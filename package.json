@@ -7,7 +7,16 @@
   "scripts": {
     "check": "node scripts/check-docs.mjs",
     "format:check": "prettier --check \"**/*.{md,mdx,json,ts,mjs,yml,yaml}\"",
-    "format:write": "prettier --write \"**/*.{md,mdx,json,ts,mjs,yml,yaml}\""
+    "format:write": "prettier --write \"**/*.{md,mdx,json,ts,mjs,yml,yaml}\"",
+    "prepare:site": "node scripts/prepare-site.mjs",
+    "dev": "node scripts/prepare-site.mjs && astro dev --root .astro-site --port 4321",
+    "build": "node scripts/prepare-site.mjs && astro build --root .astro-site && node scripts/postbuild-site.mjs",
+    "preview": "astro preview --root .astro-site --port 4321"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/starlight": "^0.42.6",
+    "astro": "^7.2.9"
   },
   "devDependencies": {
     "prettier": "^3.5.3"

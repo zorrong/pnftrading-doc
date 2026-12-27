@@ -1,5 +1,8 @@
 node_modules/
 package-lock.json
+.astro/
+.astro-site/
+dist/
 assets/
 src-assets/
 docs/

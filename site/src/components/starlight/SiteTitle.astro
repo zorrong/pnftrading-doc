@@ -1,0 +1,105 @@
+---
+/**
+ * Override Starlight `SiteTitle`:
+ * Logo + tiêu đề trỏ về `${base}/guide/` (hoặc `${base}/en/guide/`),
+ * kèm liên kết nhỏ quay về https://pnftrading.com.
+ */
+import { logos } from 'virtual:starlight/user-images';
+import config from 'virtual:starlight/user-config';
+import { MAIN_SITE_ORIGIN, withBase } from '../../config/site.mjs';
+
+const { siteTitle, locale } = Astro.locals.starlightRoute;
+const isEn = locale === 'en' || Astro.currentLocale === 'en';
+const ACADEMY_HOME = withBase(isEn ? '/en/guide/' : '/guide/');
+const MAIN_SITE = `${MAIN_SITE_ORIGIN}/`;
+---
+
+<div class="academy-title sl-flex">
+  <a href={ACADEMY_HOME} class="site-title sl-flex">
+    {
+      config.logo && logos.dark && (
+        <>
+          <img
+            class:list={{ 'light:sl-hidden print:hidden': !('src' in config.logo) }}
+            alt={config.logo.alt}
+            src={logos.dark.src}
+            width={logos.dark.width}
+            height={logos.dark.height}
+          />
+          {!('src' in config.logo) && (
+            <img
+              class="dark:sl-hidden print:block"
+              alt={config.logo.alt}
+              src={logos.light?.src}
+              width={logos.light?.width}
+              height={logos.light?.height}
+            />
+          )}
+        </>
+      )
+    }
+    <span class:list={{ 'sr-only': config.logo?.replacesTitle }} translate="no">{siteTitle}</span>
+  </a>
+  <a href={MAIN_SITE} class="academy-back">
+    <span aria-hidden="true">←</span>
+    <span class="academy-back-text">pnftrading.com</span>
+  </a>
+</div>
+
+<style>
+  @layer starlight.core {
+    .academy-title {
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 0;
+      overflow: clip;
+    }
+
+    .site-title {
+      align-items: center;
+      gap: var(--sl-nav-gap);
+      font-size: var(--sl-text-h4);
+      font-weight: 600;
+      color: var(--sl-color-text-accent);
+      text-decoration: none;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .site-title span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-title img {
+      height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: 0 50%;
+    }
+
+    .academy-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      font-size: var(--sl-text-xs);
+      font-weight: 500;
+      color: var(--sl-color-gray-3);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .academy-back:hover {
+      color: var(--sl-color-accent-high);
+      border-color: var(--sl-color-accent);
+    }
+
+    @media (max-width: 46rem) {
+      .academy-back-text {
+        display: none;
+      }
+    }
+  }
+</style>

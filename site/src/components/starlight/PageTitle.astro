@@ -1,0 +1,270 @@
+---
+/**
+ * Override Starlight `PageTitle`.
+ * Breadcrumb (hỗ trợ cả subpath DOCS_BASE và root '/'), H1, và ngày Tạo/Cập nhật.
+ */
+const PAGE_TITLE_ID = '_top';
+import { getAcademyUi, getCategoryLabel } from '../../config/academy.mjs';
+import { DOCS_SITE, stripBase, withBase } from '../../config/site.mjs';
+
+const { entry, locale, lastUpdated } = Astro.locals.starlightRoute;
+const isEn = locale === 'en' || Astro.currentLocale === 'en';
+const currentLang = isEn ? 'en' : 'vi';
+const academyHome = withBase(isEn ? '/en/guide/' : '/guide/');
+const siteOrigin = Astro.site?.origin || DOCS_SITE;
+
+const isSplash = entry.data.template === 'splash';
+
+// Bỏ prefix DOCS_BASE (ví dụ '/pnftrading-doc') trước khi tách segments
+const strippedPath = stripBase(Astro.url.pathname).replace(/\/+$/, '');
+const rawSegments = strippedPath.split('/').filter(Boolean);
+const segments = rawSegments[0] === 'en' ? rawSegments.slice(1) : rawSegments;
+
+// segments[0] = 'guide'
+const hasCategory = segments.length >= 3;
+const categorySlug = hasCategory ? segments[1] : null;
+
+const academyLabel = getAcademyUi('academy', currentLang);
+const createdLabel = getAcademyUi('created', currentLang);
+const updatedLabel = getAcademyUi('updated', currentLang);
+const breadcrumbAria = getAcademyUi('breadcrumbAria', currentLang);
+
+let categoryLabel = '';
+if (categorySlug) {
+  categoryLabel = getCategoryLabel(categorySlug, currentLang);
+}
+
+const pageTitle = entry.data.title;
+
+const breadcrumbItems = [];
+if (!isSplash) {
+  breadcrumbItems.push({
+    '@type': 'ListItem',
+    position: 1,
+    name: academyLabel,
+    item: `${siteOrigin}${academyHome}`,
+  });
+
+  if (hasCategory && categoryLabel) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: categoryLabel,
+      item: `${siteOrigin}${academyHome}#${categorySlug}`,
+    });
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: pageTitle,
+      item: `${siteOrigin}${Astro.url.pathname}`,
+    });
+  } else {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: pageTitle,
+      item: `${siteOrigin}${Astro.url.pathname}`,
+    });
+  }
+}
+
+const jsonLd =
+  breadcrumbItems.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems,
+      }
+    : null;
+
+function formatDate(d: Date | string | undefined | null): string | null {
+  if (!d) return null;
+  const date = d instanceof Date ? d : new Date(d);
+  if (isNaN(date.getTime())) return null;
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+const createdDateStr = formatDate(entry.data.date);
+const updatedDateStr = formatDate(lastUpdated);
+---
+
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+{
+  !isSplash && (
+    <nav aria-label={breadcrumbAria} class="academy-breadcrumb print:hidden">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item">
+          <a href={academyHome} class="breadcrumb-link">
+            {academyLabel}
+          </a>
+        </li>
+        {hasCategory && categoryLabel && (
+          <>
+            <li class="breadcrumb-separator" aria-hidden="true">
+              ›
+            </li>
+            <li class="breadcrumb-item">
+              <span class="breadcrumb-group">{categoryLabel}</span>
+            </li>
+          </>
+        )}
+        <li class="breadcrumb-separator" aria-hidden="true">
+          ›
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          <span class="breadcrumb-current">{pageTitle}</span>
+        </li>
+      </ol>
+    </nav>
+  )
+}
+
+<h1 id={PAGE_TITLE_ID}>{pageTitle}</h1>
+
+{
+  !isSplash && (createdDateStr || updatedDateStr) && (
+    <div class="academy-page-meta">
+      {createdDateStr && (
+        <span class="meta-item">
+          <span class="meta-label">{createdLabel}:</span>{' '}
+          <time datetime={entry.data.date?.toISOString ? entry.data.date.toISOString() : undefined}>
+            {createdDateStr}
+          </time>
+        </span>
+      )}
+      {createdDateStr && updatedDateStr && (
+        <span class="meta-dot" aria-hidden="true">
+          ·
+        </span>
+      )}
+      {updatedDateStr && (
+        <span class="meta-item">
+          <span class="meta-label">{updatedLabel}:</span>{' '}
+          <time datetime={lastUpdated instanceof Date ? lastUpdated.toISOString() : undefined}>
+            {updatedDateStr}
+          </time>
+        </span>
+      )}
+    </div>
+  )
+}
+
+<style>
+  @layer starlight.core {
+    .academy-breadcrumb {
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: var(--sl-text-sm, 0.875rem);
+      color: var(--sl-color-gray-3);
+    }
+
+    .breadcrumb-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .breadcrumb-item {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .breadcrumb-link {
+      color: var(--sl-color-gray-3);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .breadcrumb-link:hover {
+      color: var(--sl-color-accent-high);
+      text-decoration: underline;
+    }
+
+    .breadcrumb-group {
+      color: var(--sl-color-gray-3);
+    }
+
+    .breadcrumb-separator {
+      color: var(--sl-color-gray-4);
+      user-select: none;
+      font-size: 0.95em;
+    }
+
+    .breadcrumb-current {
+      color: var(--sl-color-gray-2);
+      font-weight: 500;
+      max-width: 28rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    h1 {
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 700;
+      color: var(--sl-color-white);
+      letter-spacing: -0.02em;
+    }
+
+    .academy-page-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: var(--sl-text-xs, 0.8125rem);
+      color: var(--sl-color-gray-4);
+      margin-top: -0.25rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--sl-color-hairline);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .meta-label {
+      color: var(--sl-color-gray-4);
+    }
+
+    .meta-item time {
+      color: var(--sl-color-gray-3);
+      font-family: var(--sl-font-mono);
+      font-size: 0.95em;
+    }
+
+    .meta-dot {
+      color: var(--sl-color-gray-5);
+      font-weight: bold;
+    }
+
+    @media (max-width: 50rem) {
+      .breadcrumb-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .breadcrumb-list::-webkit-scrollbar {
+        display: none;
+      }
+      .breadcrumb-current {
+        max-width: none;
+      }
+    }
+  }
+</style>

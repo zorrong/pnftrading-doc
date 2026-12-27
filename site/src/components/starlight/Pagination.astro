@@ -1,0 +1,160 @@
+---
+/**
+ * Override Starlight `Pagination`.
+ * Hai thẻ lớn cạnh nhau (Bài trước / Bài sau). Mobile: xếp dọc.
+ */
+import { getAcademyUi } from '../../config/academy.mjs';
+
+const { dir, pagination, locale } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
+
+const currentLang = locale === 'en' || Astro.currentLocale === 'en' ? 'en' : 'vi';
+const prevLabel = getAcademyUi('prevPage', currentLang);
+const nextLabel = getAcademyUi('nextPage', currentLang);
+---
+
+<nav class="pagination-container print:hidden" aria-label="Pagination" dir={dir}>
+  <div class="pagination-grid">
+    {
+      prev && (
+        <a href={prev.href} rel="prev" class="pagination-card pagination-prev">
+          <div class="pagination-meta">
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span class="pagination-hint">{prevLabel}</span>
+          </div>
+          <span class="pagination-title">{prev.label}</span>
+        </a>
+      )
+    }
+    {
+      next && (
+        <a href={next.href} rel="next" class="pagination-card pagination-next">
+          <div class="pagination-meta">
+            <span class="pagination-hint">{nextLabel}</span>
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </div>
+          <span class="pagination-title">{next.label}</span>
+        </a>
+      )
+    }
+  </div>
+</nav>
+
+<style>
+  @layer starlight.core {
+    .pagination-container {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--sl-color-hairline);
+    }
+
+    .pagination-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .pagination-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--sl-color-hairline);
+      border-radius: 12px;
+      background: var(--sl-color-bg-inline-code);
+      text-decoration: none;
+      transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        transform 0.18s ease;
+      min-width: 0;
+    }
+
+    .pagination-card:hover {
+      border-color: var(--sl-color-accent);
+      background-color: rgba(16, 185, 129, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .pagination-prev {
+      grid-column: 1;
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    .pagination-next {
+      grid-column: 2;
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .pagination-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: var(--sl-text-xs, 0.8rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--sl-color-gray-4);
+      transition: color 0.18s ease;
+    }
+
+    .pagination-card:hover .pagination-meta {
+      color: var(--sl-color-accent-high);
+    }
+
+    .pagination-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: var(--sl-text-lg, 1.15rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--sl-color-white);
+      transition: color 0.18s ease;
+      word-break: break-word;
+    }
+
+    .pagination-card:hover .pagination-title {
+      color: var(--sl-color-accent-high);
+    }
+
+    @media (max-width: 50rem) {
+      .pagination-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .pagination-next {
+        grid-column: 1;
+        text-align: left;
+        align-items: flex-start;
+      }
+      .pagination-next .pagination-meta {
+        flex-direction: row-reverse;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="512" height="512" role="img">
+  <title>pnfTrading icon</title>
+  <rect width="144" height="144" rx="34" fill="#0F6E56"/>
+  <path d="M35.3 96.2 L34.2 94.6 L33.2 92.8 L32.3 91.0 L31.6 89.0 L31.1 86.9 L30.7 84.7 L30.5 82.4 L30.6 80.1 L30.8 77.7 L31.2 75.3 L31.9 72.8 L32.8 70.4 L34.0 68.0 L35.4 65.6 L37.0 63.3 L38.9 61.1 L41.0 59.0 L43.4 57.1 L46.0 55.3 L48.8 53.7 L51.8 52.3 L55.0 51.2 L58.4 50.3 L61.9 49.7 L65.6 49.4 L69.4 49.5 L73.3 49.8 L77.2 50.6 L81.2 51.7" fill="none" stroke="#5DCAA5" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke-linecap="round" stroke-width="8">
+    <path d="M76 42L102 68M102 42L76 68" stroke="#FFFFFF"/>
+    <circle cx="55" cy="89" r="13" stroke="#5DCAA5"/>
+  </g>
+</svg>

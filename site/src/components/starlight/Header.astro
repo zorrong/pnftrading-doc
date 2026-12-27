@@ -1,0 +1,80 @@
+---
+/**
+ * Override Starlight `Header` cho site tài liệu độc lập:
+ * giữ logo + tiêu đề + tìm kiếm + chọn ngôn ngữ của Starlight và thêm nút
+ * mở biểu đồ pnftrading.com/chart (không dùng tài khoản / Supabase nội bộ).
+ */
+import Default from '@astrojs/starlight/components/Header.astro';
+import { getAcademyUi } from '../../config/academy.mjs';
+import { CHART_URL } from '../../config/site.mjs';
+
+const { locale } = Astro.locals.starlightRoute;
+const openChartLabel = getAcademyUi('openChart', locale);
+---
+
+<div class="guide-header-wrap">
+  <Default {...Astro.props} />
+  <div class="guide-header-actions print:hidden" data-pagefind-ignore>
+    <a href={CHART_URL} class="guide-chart-cta">
+      <span>{openChartLabel}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  @layer starlight.core {
+    .guide-header-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--sl-nav-gap);
+      height: 100%;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .guide-header-wrap > :global(.header) {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .guide-header-actions {
+      display: none;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .guide-chart-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      background: var(--sl-color-accent);
+      color: #06281f;
+      font-size: var(--sl-text-xs, 0.8125rem);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .guide-chart-cta:hover {
+      background: var(--sl-color-accent-high);
+      color: #06281f;
+    }
+
+    .guide-chart-cta:active {
+      transform: scale(0.97);
+    }
+
+    @media (min-width: 50rem) {
+      .guide-header-wrap {
+        gap: 0.85rem;
+      }
+      .guide-header-actions {
+        display: inline-flex;
+      }
+    }
+  }
+</style>

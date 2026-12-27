@@ -1,0 +1,100 @@
+---
+/**
+ * Override Starlight `Head`.
+ *
+ * - Khi DOCS_NOINDEX = true (mặc định trên github.io): gắn `<meta name="robots" content="noindex, nofollow" />`
+ *   cho mọi trang để tránh trùng lặp SEO với pnftrading.com.
+ * - Khi DOCS_NOINDEX = false (subdomain riêng): kiểm soát robots & hreflang theo cờ ACADEMY_EN_ENABLED
+ *   và trang fallback tiếng Anh.
+ */
+import { ACADEMY_EN_ENABLED } from '../../config/academy.mjs';
+import { DOCS_NOINDEX, DOCS_SITE, stripBase, withBase } from '../../config/site.mjs';
+
+const { head, locale, isFallback } = Astro.locals.starlightRoute;
+const stripped = stripBase(Astro.url.pathname);
+const isEn = locale === 'en' || stripped.startsWith('/en/');
+
+let processedHead = head;
+
+if (isFallback) {
+  const viPath = withBase(stripped.replace(/^\/en(?=\/)/, ''));
+  const canonical = `${DOCS_SITE}${viPath}`;
+  processedHead = processedHead
+    .filter(
+      (item) => !(item.tag === 'link' && item.attrs?.rel === 'alternate' && item.attrs?.hreflang)
+    )
+    .map((item) => {
+      if (item.tag === 'link' && item.attrs?.rel === 'canonical') {
+        return { ...item, attrs: { ...item.attrs, href: canonical } };
+      }
+      return item;
+    })
+    .filter((item) => !(item.tag === 'meta' && item.attrs?.name === 'robots'));
+  processedHead.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' } });
+}
+
+if (!ACADEMY_EN_ENABLED) {
+  processedHead = processedHead.filter((item) => {
+    if (item.tag === 'link' && item.attrs?.rel === 'alternate' && item.attrs?.hreflang) {
+      return false;
+    }
+    return true;
+  });
+
+  if (isEn) {
+    processedHead = [
+      ...processedHead.filter((item) => !(item.tag === 'meta' && item.attrs?.name === 'robots')),
+      {
+        tag: 'meta',
+        attrs: { name: 'robots', content: 'noindex, nofollow' },
+      },
+    ];
+  }
+}
+
+if (DOCS_NOINDEX) {
+  processedHead = [
+    ...processedHead.filter(
+      (item) =>
+        !(item.tag === 'meta' && item.attrs?.name === 'robots') &&
+        !(item.tag === 'link' && item.attrs?.rel === 'sitemap')
+    ),
+    {
+      tag: 'meta',
+      attrs: { name: 'robots', content: 'noindex, nofollow' },
+    },
+  ];
+}
+---
+
+{processedHead.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+
+<script is:inline>
+  function init() {
+    if (
+      !('IntersectionObserver' in window) ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return;
+    var io = new IntersectionObserver(
+      function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document
+      .querySelectorAll('.sl-markdown-content > *, .start-here-card, .hero > *')
+      .forEach(function (el, i) {
+        el.style.setProperty('--i', String(i % 4));
+        el.classList.add('js-reveal');
+        io.observe(el);
+      });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+</script>

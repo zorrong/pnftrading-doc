@@ -1,0 +1,69 @@
+---
+/**
+ * Override Starlight `Footer`:
+ * giữ phần chân trang chuẩn của Starlight (EditLink, LastUpdated, Pagination)
+ * và thêm chân trang gọn độc lập cho site tài liệu (không kéo gói @pnf/*).
+ */
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { getAcademyUi } from '../../config/academy.mjs';
+import { CHART_URL, MAIN_SITE_ORIGIN, withBase } from '../../config/site.mjs';
+
+const { locale } = Astro.locals.starlightRoute;
+const openChartLabel = getAcademyUi('openChart', locale);
+const changelogLabel = getAcademyUi('changelog', locale);
+const termsLabel = getAcademyUi('terms', locale);
+const privacyLabel = getAcademyUi('privacy', locale);
+const disclaimer = getAcademyUi('disclaimer', locale);
+---
+
+<Default><slot /></Default>
+
+<div class="docs-footer print:hidden" data-pagefind-ignore>
+  <nav class="docs-footer-links" aria-label="Liên kết pnfTrading">
+    <a href={`${MAIN_SITE_ORIGIN}/`}>pnftrading.com</a>
+    <a href={CHART_URL}>{openChartLabel}</a>
+    <a href={withBase('/changelog/')}>{changelogLabel}</a>
+    <a href={`${MAIN_SITE_ORIGIN}/terms`}>{termsLabel}</a>
+    <a href={`${MAIN_SITE_ORIGIN}/privacy`}>{privacyLabel}</a>
+  </nav>
+  <p class="docs-footer-note">{disclaimer}</p>
+</div>
+
+<style>
+  @layer starlight.core {
+    .docs-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--sl-color-gray-3);
+    }
+
+    .docs-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .docs-footer-links a {
+      color: var(--sl-color-gray-2);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .docs-footer-links a:hover {
+      color: var(--sl-color-accent-high);
+      text-decoration: underline;
+    }
+
+    .docs-footer-note {
+      margin: 0;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--sl-color-gray-4);
+    }
+  }
+</style>
