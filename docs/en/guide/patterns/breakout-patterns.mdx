@@ -1,0 +1,227 @@
+---
+title: Breakout Patterns
+description: 'P&F breakout patterns: Double Top, Triple Top, Spread and Catapult — detection rules, entry and stop loss, and why changing box size changes every pattern.'
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '3.1 Breakout Patterns'
+lastUpdated: 2026-12-20
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+If you already have [the two parameters, box size and reversal](/en/guide/basics/box-size-and-reversal/),
+down, you have the foundation for reading patterns. P&F patterns are not decorative shapes — they
+are **repeating column structures** defined in numbers, so the app can check them mechanically and
+you can verify them by eye.
+
+This article covers the **breakout** family — structures that break a level and keep going. The
+reversal and trap family is in [the next article](/en/guide/patterns/reversal-patterns-and-traps/).
+
+## Three conditions every pattern shares
+
+Before we tell Double Top from Triple Top, three things are always true:
+
+1. **The column must be complete.** A pattern is only evaluated on a closed column — a column still
+   forming can grow longer, so any conclusion drawn from it is premature.
+2. **Only the same mark type can be compared.** An `X` column against the previous `X` column, an `O`
+   column against the previous `O` column. Nobody compares the top of an `X` column with the bottom
+   of an `O` column.
+3. **Configuration determines the result.** Same symbol, change the box size or the reversal, and you
+   get a different set of patterns. So a pattern must always be read together with its
+   `box size × reversal`, never as a standalone label.
+
+## The basic signals: Buy signal and Sell signal
+
+These are the two simplest patterns, and also the ones you will see most often on a chart:
+
+- **Buy signal** — an `X` column rises above the top of the previous `X` column.
+- **Sell signal** — an `O` column falls below the bottom of the previous `O` column.
+
+On the FPT daily chart with `Box: 1.46` from `ATR(14)` and `Rev: 3`, a buy signal means the new `X`
+column has climbed at least one box — `1.46` points — above the previous `X` top. That is the
+smallest breakout the chart will acknowledge.
+
+## Double Top and Double Bottom
+
+**Double Top** is a buy signal with verification:
+
+- two `X` columns touch **the same top level** (the same resistance),
+- a third `X` column breaks above it.
+
+**Double Bottom** is the mirror image below: two `O` columns touch the same support level, and a
+third `O` column breaks below it.
+
+| | Bias | Entry | Stop loss |
+| --- | --- | --- | --- |
+| Double Top | Bullish | 1 box above resistance | 1 box below the structure's support |
+| Double Bottom | Bearish | 1 box below support | 1 box above the structure's resistance |
+
+Why is "twice" more trustworthy than "once"? Because the market **confirmed that resistance twice**.
+One `X` column above the top only says price is strong; two columns being turned away at the same
+level, and then a third pushing through, says there are real sellers at that level — and that those
+sellers have been absorbed.
+
+## Triple Top, Spread and Quadruple
+
+This group differs from Double only in how many times the level is tested:
+
+- **Triple Top** — three `X` columns at the same top, the fourth breaks up. The structure is thicker,
+  so the signal is cleaner; the trade-off is that you enter later. In P&F studies this is usually
+  the most common bullish pattern — not because it is the "strongest" but because it appears the most
+  often.
+- **Quadruple Top** — four `X` columns at the same top, the fifth breaks up. The more tests, the
+  rarer the pattern — but the clearer the resistance.
+- **Spread Double Top / Spread Triple Top** — a variant with **one column in between** the touches.
+  The touches are not adjacent; they are separated by a swing, so the structure looks "sparser".
+  Many P&F traders rank Spread patterns in the top tier because the level was tested across several
+  different pullbacks, not just one narrow range.
+
+**Triple Bottom**, **Quadruple Bottom** and **Spread Double/Triple Bottom** are the mirror images
+below: enter 1 box below support with a stop loss 1 box above the structure's resistance.
+
+## Bullish Catapult — pressure builds before the break
+
+The Catapult differs from everything above in that it demands **failure before success**:
+
+- at least **two** `X` columns are turned away at the same resistance (failures),
+- then an `X` column **breaks through** that level,
+- and the structure needs **at least 7 columns** to fit all those attempts.
+
+The full sequence of a bullish catapult is: breakout → mild pullback → another breakout. That middle
+pullback is what separates it from a Triple Top: with a Triple Top you only see multiple touches of a
+level; with a Catapult you see a breakout signal appear, get pulled back, then get confirmed again.
+
+**Bearish Catapult** is the mirror image: repeated failures at support, then one successful break
+lower.
+
+## Triangles: compression before expansion
+
+A triangle on P&F is a **converging** structure — the swing of successive columns narrows:
+
+| Pattern | Conditions | Bias |
+| --- | --- | --- |
+| Bullish Triangle (symmetrical) | Lower highs and higher lows, breaks up | Bullish |
+| Bearish Triangle (symmetrical) | Lower highs and higher lows, breaks down | Bearish |
+| Ascending Triangle | Flat resistance, higher lows, breaks up | Bullish |
+| Descending Triangle | Flat support, lower highs, breaks down | Bearish |
+
+The point to remember: a triangle **does not tell you the direction by itself**. Convergence only
+says the swing is being compressed; the direction is decided by the column that breaks out. In an
+ascending triangle, the horizontal resistance is the level you use as the trigger — the same
+"1 box above resistance" logic as a Double Top.
+
+## Quick reference table
+
+| Pattern | Times the level is tested | Entry | Bias |
+| --- | --- | --- | --- |
+| Buy signal | 1 break above the previous `X` top | When the `X` column exceeds the previous top | Bullish |
+| Sell signal | 1 break below the previous `O` bottom | When the `O` column breaks the previous bottom | Bearish |
+| Double Top / Bottom | 2 | 1 box beyond the resistance/support | Bullish / Bearish |
+| Triple Top / Bottom | 3 | 1 box beyond the level | Bullish / Bearish |
+| Quadruple Top / Bottom | 4 | 1 box beyond the level | Bullish / Bearish |
+| Spread Double / Triple | 2–3, separated by one column | 1 box beyond the level | Bullish / Bearish |
+| Catapult | ≥ 2 failures, structure ≥ 7 columns | After the final break | Bullish / Bearish |
+| Triangle (symmetrical) | Convergence, at least 5–6 columns | In the direction of the break | Follows the break |
+| Ascending / Descending Triangle | Horizontal resistance/support | 1 box beyond the horizontal level | Bullish / Bearish |
+
+## Patterns on the pnfTrading chart
+
+Turn on `Show Patterns` in `Chart Settings` and the app marks each pattern right on the column where
+it was detected with a **colored box and a symbol**:
+
+<img
+  src="/assets/academy/patterns-breakout-app.png"
+  alt="Daily P&amp;F chart of FPT with the Show Patterns layer enabled, pattern boxes marked in red and green"
+  width="1600"
+  height="900"
+/>
+
+The symbols you will see:
+
+- `X` in a colored box — a bullish-leaning pattern.
+- `O` in a colored box — a bearish-leaning pattern.
+- `⚡` — Catapult.
+- `Δ` — triangle.
+- `T` — trap (next article).
+
+Zoom into a region of columns and you will see the markers sitting exactly on the detecting column:
+
+<img
+  src="/assets/academy/patterns-breakout-zoom.png"
+  alt="Close-up of the pattern marker boxes on the daily FPT chart, X and O symbols inside colored boxes"
+  width="680"
+  height="1173"
+  loading="lazy"
+/>
+
+<Aside type="note" title="What is free and what is not">
+`Show Patterns` is the basic pattern layer — it covers Buy/Sell signals and the Double, Triple, Spread
+and Quadruple groups. The advanced groups (Catapult, triangles, traps, pole, flag, shakeout, signal
+reversed) live in the `Advanced Patterns` section of the settings panel and require the PRO plan.
+That only affects **the app drawing the labels**; reading the structure by eye does not change.
+</Aside>
+
+## Why the same symbol produces different patterns
+
+Three causes, in the order you meet them most often:
+
+1. **Box size.** A small box gives each column more boxes, so pullbacks are recorded in full and
+   patterns appear often and small. A large box does the opposite — small patterns vanish and only
+   large structures remain.
+2. **Reversal.** A reversal of 3 merges tiny pullbacks into one column; a reversal of 1 keeps every
+   swing. The same stretch of price action can produce a Triple Top at reversal 1 while reversal 3
+   gives only a Double Top.
+3. **Price source.** `Close` and `High/Low` check level breaks in two different ways, so a pattern
+   can show up in one mode and not the other.
+
+So when comparing two charts of the same symbol, compare the whole `box size × reversal × price
+source` set, not just the shapes.
+
+## Three common mistakes
+
+- **Reading a pattern on an incomplete column.** A column still running can extend or pull back; a
+  pattern only counts once the column closes.
+- **Entering right at resistance.** The rule is **1 box beyond the level**. Entering earlier means
+  you are guessing, and the stop loss will sit in the wrong place.
+- **Trading every pattern.** A pattern only says the price structure is complete. It says nothing
+  about the larger trend context, liquidity, or how noisy the box size you are using is.
+
+## Frequently asked questions
+
+### Which P&F pattern is the most reliable?
+
+No pattern is better in itself — there are only trade-offs. Double Top appears often but requires the
+least confirmation; Triple Top and Spread have more tests behind them but you enter later. Catapult
+needs the longest structure (at least 7 columns), so it is the rarest.
+
+### Why doesn't my chart show Catapult or triangle labels?
+
+Those groups are in `Advanced Patterns` and require the PRO plan. The basic `Show Patterns` layer
+covers Buy/Sell signals and the Double, Triple, Spread and Quadruple groups.
+
+### How long must a column be to count as a pattern?
+
+It depends on the pattern and on `reversal`. With `Rev: 3`, a column needs at least 3 boxes to create
+a valid pullback, and patterns like Catapult need a structure of at least 7 columns. Conditions are
+always counted in boxes, never in sessions.
+
+### Should I enter while the breakout column is still open?
+
+No. A pattern is only confirmed when the column closes; while the column is still running, the
+pattern can disappear.
+
+## Further reading
+
+- [Reversal patterns and traps](/en/guide/patterns/reversal-patterns-and-traps/) — when structure
+  breaks and then turns back.
+- [45° trendlines and channels](/en/guide/trendlines/45-degree-lines/) — the trend context for
+  every pattern above.
+- [P&F stock pattern screener](/tools/stock-selector/) — find symbols with a breakout structure
+  right now.
+- [Point & Figure chart guide](/guide/point-and-figure/point-and-figure-chart-guide/) — chart operations
+  from picking a symbol to turning on the `Show Patterns` layer.
+- [P&F glossary](/en/guide/glossary/) — quick lookup for the terms in this article.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely for
+> illustrating how to read charts.

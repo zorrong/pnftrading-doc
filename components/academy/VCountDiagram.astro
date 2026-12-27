@@ -1,0 +1,220 @@
+---
+/**
+ * Sơ đồ cách đếm ô của một cột X cho V-Count.
+ * Thuần SVG nên hiển thị sắc nét ở mọi kích thước, tự lấy màu theo theme
+ * của Học viện (Starlight).
+ */
+interface Props {
+  boxes?: number;
+  label?: string;
+}
+
+// Bản địa hoá theo locale (giống pattern PageTitle/Pagination: VI là root).
+import { academyLang, fill } from './i18n';
+
+const lang = academyLang(Astro);
+const T = {
+  vi: {
+    title: 'Sơ đồ đếm số ô của một cột X: cột gồm {n} ô, đếm từ đáy cột lên đỉnh cột',
+    columnBottom: 'Đáy cột — mốc xuất phát',
+    columnTop: 'Đỉnh cột — mức kích hoạt',
+    boxCount: '{n} ô',
+    defaultLabel: 'Cột X',
+    countFromBottom: 'đếm từ đáy lên',
+    caption:
+      'Đếm số ô của cột: mỗi dấu X là một ô. Mốc xuất phát của mục tiêu là đáy cột, không phải giá hiện tại.',
+  },
+  en: {
+    title: 'Counting the boxes of an X column: the column has {n} boxes, counted from the bottom of the column up to the top',
+    columnBottom: 'Column bottom — starting point',
+    columnTop: 'Column top — trigger level',
+    boxCount: '{n} boxes',
+    defaultLabel: 'X column',
+    countFromBottom: 'counted from the bottom up',
+    caption:
+      'Counting the boxes of a column: each X marks one box. The target starts from the column bottom, not the current price.',
+  },
+}[lang];
+
+const { boxes = 8, label } = Astro.props;
+const columnLabel = label ?? T.defaultLabel;
+
+const BOX_W = 48;
+const BOX_H = 44;
+const X0 = 300;
+const BOTTOM = 400;
+const TOP = BOTTOM - boxes * BOX_H;
+const ROWS = Array.from({ length: boxes }, (_, i) => {
+  const index = i + 1; // 1 = ô dưới cùng
+  const y = BOTTOM - index * BOX_H;
+  return { index, y, mid: y + BOX_H / 2 };
+});
+---
+
+<figure class="vc-diagram not-content">
+  <svg
+    viewBox="0 0 720 500"
+    role="img"
+    aria-labelledby="vc-diagram-title"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="vc-diagram-title">
+      {fill(T.title, { n: boxes })}
+    </title>
+
+    <!-- Đường đáy cột: mốc xuất phát của mục tiêu -->
+    <line
+      x1={X0 - 90}
+      y1={BOTTOM}
+      x2={X0 + 240}
+      y2={BOTTOM}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text x={X0 - 90} y={BOTTOM + 26} fill="var(--sl-color-orange-high)" font-size="14">
+      {T.columnBottom}
+    </text>
+
+    <!-- Đường đỉnh cột: mức kích hoạt -->
+    <line
+      x1={X0 - 90}
+      y1={TOP}
+      x2={X0 + 240}
+      y2={TOP}
+      stroke="var(--sl-color-gray-4)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text x={X0 - 90} y={TOP - 12} fill="var(--sl-color-gray-3)" font-size="14">
+      {T.columnTop}
+    </text>
+
+    <!-- Cột X -->
+    {
+      ROWS.map(({ index, y }) => (
+        <g>
+          <rect
+            x={X0}
+            y={y}
+            width={BOX_W}
+            height={BOX_H}
+            fill="var(--sl-color-bg-inline-code)"
+            stroke="var(--sl-color-hairline)"
+            stroke-width="1"
+          />
+          <line
+            x1={X0 + 4}
+            y1={y + 4}
+            x2={X0 + BOX_W - 4}
+            y2={y + BOX_H - 4}
+            stroke="var(--sl-color-accent-high)"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <line
+            x1={X0 + BOX_W - 4}
+            y1={y + 4}
+            x2={X0 + 4}
+            y2={y + BOX_H - 4}
+            stroke="var(--sl-color-accent-high)"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <text
+            x={X0 + BOX_W + 16}
+            y={y + BOX_H / 2 + 6}
+            fill="var(--sl-color-gray-3)"
+            font-size="15"
+            font-family="var(--sl-font-mono)"
+          >
+            {index}
+          </text>
+        </g>
+      ))
+    }
+
+    <!-- Ngoặc đếm số ô -->
+    <line
+      x1={X0 - 26}
+      y1={TOP}
+      x2={X0 - 26}
+      y2={BOTTOM}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="2"
+    />
+    <line
+      x1={X0 - 34}
+      y1={TOP}
+      x2={X0 - 18}
+      y2={TOP}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="2"
+    />
+    <line
+      x1={X0 - 34}
+      y1={BOTTOM}
+      x2={X0 - 18}
+      y2={BOTTOM}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="2"
+    />
+    <text
+      x={X0 - 44}
+      y={(TOP + BOTTOM) / 2}
+      fill="var(--sl-color-orange-high)"
+      font-size="17"
+      font-weight="600"
+      text-anchor="end"
+    >
+      {fill(T.boxCount, { n: boxes })}
+    </text>
+
+    <!-- Chú thích cột -->
+    <text
+      x={X0 + 30}
+      y={BOTTOM + 56}
+      fill="var(--sl-color-text)"
+      font-size="15"
+      text-anchor="middle"
+    >
+      {columnLabel}
+    </text>
+    <text
+      x={X0 + 30}
+      y={BOTTOM + 78}
+      fill="var(--sl-color-gray-3)"
+      font-size="13"
+      text-anchor="middle"
+    >
+      {T.countFromBottom}
+    </text>
+  </svg>
+  <figcaption>
+    {T.caption}
+  </figcaption>
+</figure>
+
+<style>
+  .vc-diagram {
+    margin: 1.5rem 0;
+    padding: 1rem 0.5rem 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 12px;
+    background: var(--sl-color-bg-inline-code);
+  }
+  .vc-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+  .vc-diagram figcaption {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm, 0.875rem);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>

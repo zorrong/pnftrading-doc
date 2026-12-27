@@ -1,0 +1,86 @@
+---
+title: Giao dịch giả lập (Paper trading)
+description: Đặt lệnh mua bán bằng tiền ảo trên chart, quản lý vị thế, lệnh chờ và xem thống kê tài khoản giả lập.
+sidebar:
+  order: 4
+  label: 4.4 Giao dịch giả lập
+lastUpdated: 2026-10-28
+---
+
+Paper trading cho bạn đặt lệnh thật trên dữ liệu thật nhưng bằng tiền ảo, để thử cách vào lệnh và quản lý vị thế mà không rủi ro.
+
+## Mở tính năng
+
+1. Đăng nhập tài khoản pnfTrading.
+2. Mở chart của mã muốn giao dịch.
+3. Bấm biểu tượng `Paper trade` trên thanh công cụ phía trên chart.
+4. Bảng `Trading Lab` mở bên phải. Chọn chế độ `Live`.
+
+Khách chưa đăng nhập chỉ thấy dòng `Log in to practise with virtual money` và nút `Log in`.
+
+## Các bước đặt lệnh
+
+1. Chọn tài khoản tiền tệ `VND` hoặc `USD` ở đầu bảng.
+2. Chọn `Buy` hoặc `Sell`.
+3. Chọn loại lệnh: `Market`, `Limit` hoặc `Stop`.
+4. Nhập `Quantity`, hoặc bấm `25%`, `50%`, `100%` để tính khối lượng theo tiền mặt.
+5. Với lệnh `Limit` hoặc `Stop`, nhập `Limit price` hoặc `Stop price`. Bước giá hợp lệ hiện cạnh nhãn.
+6. Nhập `Stop loss` và `Take profit` nếu cần; cả hai là tuỳ chọn.
+7. Kiểm tra `Value` và `Fee` ở phần xem trước.
+8. Bấm `Place order · Buy` hoặc `Place order · Sell`.
+9. Theo dõi kết quả ở các tab `Positions`, `Orders`, `History`, `Stats`.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `VND` / `USD` | Tài khoản tiền tệ dùng để đặt lệnh | `VND` |
+| `Buy` / `Sell` | Chiều lệnh | `Buy` |
+| `Market` | Khớp ở nến 1 phút kế tiếp | `Market` |
+| `Limit` | Chờ khớp tại mức giá hoặc tốt hơn | – |
+| `Stop` | Kích hoạt khi giá chạm mức dừng | – |
+| `Quantity` | Khối lượng; phải đúng lô giao dịch | Trống |
+| `25%` / `50%` / `100%` | Tính khối lượng theo tiền mặt hoặc theo vị thế đang giữ | – |
+| `Limit price` / `Stop price` | Giá đặt lệnh | Giá hiện tại |
+| `Stop loss` | Giá cắt lỗ, tuỳ chọn | Trống |
+| `Take profit` | Giá chốt lời, tuỳ chọn | Trống |
+| `Reset` | Xoá toàn bộ lệnh, vị thế và lịch sử của tài khoản tiền tệ đang chọn | – |
+
+Số lệnh chờ hiện ở cuối biểu mẫu dưới dạng `Open orders: n / max`. Với cổ phiếu Việt Nam, app không cho bán khống và bỏ qua T+ cũng như giá trần/sàn.
+
+## Các tab kết quả
+
+| Tab | Nội dung |
+| --- | --- |
+| `Positions` | Vị thế đang mở, giá vốn, giá cuối và lãi/lỗ; nút `Close` để đóng |
+| `Orders` | Lệnh chờ; nút `Cancel` để huỷ |
+| `History` | Các lần khớp lệnh đã xảy ra |
+| `Stats` | Số lệnh, tỷ lệ thắng, profit factor, sụt giảm tối đa, lãi/lỗ ròng, lệnh tốt nhất và xấu nhất |
+
+## Gói cần có
+
+Paper trading có ở mọi gói nhưng cần đăng nhập. Số lệnh chờ tối đa: FREE 5, PRO 50, VIP 200. Chạm hạn mức, app hiện `Open order limit reached. Upgrade for more.`
+
+## Mẹo
+
+- Lệnh `Market` không khớp ngay mà khớp ở nến 1 phút kế tiếp; đừng ngạc nhiên khi thấy lệnh còn chờ trong giây lát.
+- Đặt `Stop loss` ngay khi vào lệnh để bảng `Stats` phản ánh đúng cách bạn quản lý rủi ro.
+- Lệnh chờ tự hết hạn sau 30 ngày.
+- `Reset` xoá sạch tài khoản tiền tệ đang chọn; đổi sang `USD` nếu muốn giữ tài khoản `VND`.
+
+## Lỗi thường gặp
+
+- **`This instrument cannot be traded`**: mã đang mở không thuộc nhóm giao dịch được.
+- **`Enter a valid quantity`** hoặc **`Quantity does not match the lot size`**: khối lượng sai định dạng hoặc không đúng lô.
+- **`Price is not on the price step`**: giá lệch bước giá; xem bước giá hiện cạnh nhãn.
+- **`SL/TP are on the wrong side of the entry`**: cắt lỗ hoặc chốt lời đặt sai phía so với giá vào.
+- **`Short selling is not allowed for VN stocks`**: cổ phiếu Việt Nam chỉ đặt lệnh mua.
+- **`Not enough cash`**: giảm khối lượng hoặc `Reset` tài khoản.
+- **`No FX rate available for this cross pair on Live`**: chưa có tỷ giá cho cặp tiền tệ chéo; thử cặp có USD.
+- **`Open order limit reached`**: huỷ bớt lệnh chờ hoặc nâng cấp gói.
+
+## Xem thêm
+
+- [Lab: luyện tập & backtest](/guide/tools/lab/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)
+- [Trading Lab: cách đọc kết quả](/guide/tools/lab/)

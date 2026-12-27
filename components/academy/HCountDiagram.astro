@@ -1,0 +1,304 @@
+---
+/**
+ * Sơ đồ H-Count: đo chiều RỘNG của vùng tích lũy rồi chiếu thành chiều CAO.
+ * Thuần SVG, màu lấy từ token Starlight nên khớp theme Học viện.
+ */
+import { academyLang, fill } from './i18n';
+
+interface Props {
+  width?: number; // số cột đếm được
+  reversal?: number; // reversal đang dùng
+}
+
+// Bản địa hoá theo locale — không nhân bản component.
+const T = {
+  vi: {
+    title:
+      'Sơ đồ H-Count: chiều rộng vùng tích lũy {w} cột nhân reversal {r} rồi chiếu lên thành mục tiêu giá',
+    zoneTop: 'Đỉnh vùng tích lũy — mức phá vỡ',
+    zoneBottom: 'Đáy vùng tích lũy — mốc xuất phát',
+    widthLabel: 'width = {w} cột',
+    breakColumn: 'cột phá vỡ',
+    target: 'Mục tiêu H',
+    boxesCount: '{n} ô',
+    formula: '({w} cột × {r} − 1)',
+    caption:
+      'H-Count đo <strong>chiều rộng</strong> của vùng tích lũy rồi chiếu thành <strong>chiều cao</strong>: mục tiêu = đáy vùng + (<em>width</em> × <em>reversal</em> − 1) ô. Trên chart, app vẽ đúng hình dạng chữ L này — một đoạn ngang thể hiện số cột đã đếm, rồi một đoạn dọc đi lên tới mức mục tiêu.',
+  },
+  en: {
+    title:
+      'H-Count diagram: the width of the accumulation zone ({w} columns) multiplied by reversal {r}, then projected upward into a price target',
+    zoneTop: 'Top of the accumulation zone — breakout level',
+    zoneBottom: 'Bottom of the accumulation zone — starting point',
+    widthLabel: 'width = {w} columns',
+    breakColumn: 'breakout column',
+    target: 'H target',
+    boxesCount: '{n} boxes',
+    formula: '({w} columns × {r} − 1)',
+    caption:
+      'H-Count measures the <strong>width</strong> of the accumulation zone and projects it into <strong>height</strong>: target = zone bottom + (<em>width</em> × <em>reversal</em> − 1) boxes. On the chart, the app draws exactly this L shape — a horizontal run covering the counted columns, then a vertical leg up to the target.',
+  },
+}[academyLang(Astro)];
+
+const { width = 5, reversal = 3 } = Astro.props;
+
+const BOX = 20;
+const BASE = 452; // đáy của ô hàng 0
+const yTop = (row: number) => BASE - (row + 1) * BOX;
+const COL_W = 40;
+const C0 = 96;
+
+// 5 cột tích lũy nằm trong khoảng hàng 0..3 (dao động qua lại)
+const RANGES: Array<[number, number]> = [
+  [0, 2],
+  [1, 3],
+  [0, 2],
+  [1, 3],
+  [0, 2],
+];
+
+// cột phá vỡ
+const BREAK_X = C0 + RANGES.length * COL_W + 12;
+const BREAK_ROWS: [number, number] = [1, 6];
+
+const BOXES = width * reversal - 1; // số ô chiếu lên
+const TARGET_Y = BASE - BOXES * BOX;
+---
+
+<figure class="hc-diagram not-content">
+  <svg
+    viewBox="0 0 860 560"
+    role="img"
+    aria-labelledby="hc-diagram-title"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="hc-diagram-title">
+      {fill(T.title, { w: width, r: reversal })}
+    </title>
+
+    <!-- mức kháng cự của vùng tích lũy (đỉnh vùng) -->
+    <line
+      x1={C0 - 24}
+      y1={yTop(3)}
+      x2={C0 + RANGES.length * COL_W + 70}
+      y2={yTop(3)}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text x={C0 - 24} y={yTop(3) - 10} fill="var(--sl-color-orange-high)" font-size="13">
+      {T.zoneTop}
+    </text>
+
+    <!-- đáy vùng tích lũy: mốc xuất phát của mục tiêu -->
+    <line
+      x1={C0 - 24}
+      y1={BASE}
+      x2={BREAK_X + 60}
+      y2={BASE}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text x={C0 - 24} y={BASE + 26} fill="var(--sl-color-orange-high)" font-size="13">
+      {T.zoneBottom}
+    </text>
+
+    <!-- 5 cột tích lũy -->
+    {
+      RANGES.map(([from, to], i) => (
+        <g>
+          {Array.from({ length: to - from + 1 }, (_, k) => {
+            const row = from + k;
+            const x = C0 + i * COL_W;
+            const isX = i % 2 === 1;
+            return (
+              <g>
+                <rect
+                  x={x}
+                  y={yTop(row)}
+                  width={BOX}
+                  height={BOX}
+                  fill="var(--sl-color-bg-inline-code)"
+                  stroke="var(--sl-color-hairline)"
+                  stroke-width="1"
+                />
+                {isX ? (
+                  <g stroke="var(--sl-color-accent-high)" stroke-width="2" stroke-linecap="round">
+                    <line x1={x + 5} y1={yTop(row) + 5} x2={x + BOX - 5} y2={yTop(row) + BOX - 5} />
+                    <line x1={x + BOX - 5} y1={yTop(row) + 5} x2={x + 5} y2={yTop(row) + BOX - 5} />
+                  </g>
+                ) : (
+                  <circle
+                    cx={x + BOX / 2}
+                    cy={yTop(row) + BOX / 2}
+                    r={BOX / 2 - 5}
+                    fill="none"
+                    stroke="var(--sl-color-red-high, #f87171)"
+                    stroke-width="2"
+                  />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+
+    <!-- ngoặc đo chiều rộng -->
+    <line
+      x1={C0}
+      y1={BASE + 46}
+      x2={C0 + RANGES.length * COL_W}
+      y2={BASE + 46}
+      stroke="var(--sl-color-accent-high)"
+      stroke-width="2"
+    />
+    <line
+      x1={C0}
+      y1={BASE + 38}
+      x2={C0}
+      y2={BASE + 54}
+      stroke="var(--sl-color-accent-high)"
+      stroke-width="2"
+    />
+    <line
+      x1={C0 + RANGES.length * COL_W}
+      y1={BASE + 38}
+      x2={C0 + RANGES.length * COL_W}
+      y2={BASE + 54}
+      stroke="var(--sl-color-accent-high)"
+      stroke-width="2"
+    />
+    <text
+      x={C0 + (RANGES.length * COL_W) / 2}
+      y={BASE + 76}
+      fill="var(--sl-color-accent-high)"
+      font-size="15"
+      font-weight="600"
+      text-anchor="middle"
+    >
+      {fill(T.widthLabel, { w: width })}
+    </text>
+
+    <!-- cột phá vỡ -->
+    {
+      Array.from({ length: BREAK_ROWS[1] - BREAK_ROWS[0] + 1 }, (_, k) => {
+        const row = BREAK_ROWS[0] + k;
+        return (
+          <g>
+            <rect
+              x={BREAK_X}
+              y={yTop(row)}
+              width={BOX}
+              height={BOX}
+              fill="var(--sl-color-bg-inline-code)"
+              stroke="var(--sl-color-hairline)"
+              stroke-width="1"
+            />
+            <g stroke="var(--sl-color-accent-high)" stroke-width="2" stroke-linecap="round">
+              <line
+                x1={BREAK_X + 5}
+                y1={yTop(row) + 5}
+                x2={BREAK_X + BOX - 5}
+                y2={yTop(row) + BOX - 5}
+              />
+              <line
+                x1={BREAK_X + BOX - 5}
+                y1={yTop(row) + 5}
+                x2={BREAK_X + 5}
+                y2={yTop(row) + BOX - 5}
+              />
+            </g>
+          </g>
+        );
+      })
+    }
+    <text
+      x={BREAK_X + BOX / 2}
+      y={yTop(6) - 16}
+      fill="var(--sl-color-text)"
+      font-size="13"
+      text-anchor="middle"
+    >
+      {T.breakColumn}
+    </text>
+
+    <!-- đường mục tiêu -->
+    <line
+      x1={BREAK_X - 30}
+      y1={TARGET_Y}
+      x2={BREAK_X + 140}
+      y2={TARGET_Y}
+      stroke="var(--sl-color-green-high, #22c55e)"
+      stroke-width="2"
+    />
+    <text x={BREAK_X + 148} y={TARGET_Y + 5} fill="var(--sl-color-green-high, #22c55e)" font-size="14">
+      {T.target}
+    </text>
+
+    <!-- đo chiều cao: width × reversal − 1 ô -->
+    <line
+      x1={BREAK_X + 96}
+      y1={BASE}
+      x2={BREAK_X + 96}
+      y2={TARGET_Y}
+      stroke="var(--sl-color-green-high, #22c55e)"
+      stroke-width="1.5"
+      stroke-dasharray="5 4"
+    />
+    <line
+      x1={BREAK_X + 89}
+      y1={TARGET_Y}
+      x2={BREAK_X + 103}
+      y2={TARGET_Y}
+      stroke="var(--sl-color-green-high, #22c55e)"
+      stroke-width="1.5"
+    />
+    <line
+      x1={BREAK_X + 89}
+      y1={BASE}
+      x2={BREAK_X + 103}
+      y2={BASE}
+      stroke="var(--sl-color-green-high, #22c55e)"
+      stroke-width="1.5"
+    />
+    <text
+      x={BREAK_X + 112}
+      y={(BASE + TARGET_Y) / 2 - 8}
+      fill="var(--sl-color-green-high, #22c55e)"
+      font-size="15"
+      font-weight="600"
+    >
+      {fill(T.boxesCount, { n: BOXES })}
+    </text>
+    <text x={BREAK_X + 112} y={(BASE + TARGET_Y) / 2 + 14} fill="var(--sl-color-gray-3)" font-size="13">
+      {fill(T.formula, { w: width, r: reversal })}
+    </text>
+  </svg>
+  <figcaption set:html={T.caption} />
+</figure>
+
+<style>
+  .hc-diagram {
+    margin: 1.5rem 0;
+    padding: 1rem 0.5rem 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 12px;
+    background: var(--sl-color-bg-inline-code);
+  }
+  .hc-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .hc-diagram figcaption {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm, 0.875rem);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>

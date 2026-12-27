@@ -1,0 +1,106 @@
+---
+title: Sức mạnh tương đối
+description: So sánh một mã với mã chuẩn bằng biểu đồ P&F của tỷ lệ giá theo thang log %, đọc trạng thái Dẫn dắt hoặc Tụt hậu theo Dorsey Wright và so sánh hai tầng (mã so với ngành, ngành so với thị trường).
+sidebar:
+  order: 6
+  label: 4.6 Sức mạnh tương đối
+lastUpdated: 2026-12-17
+---
+
+Công cụ Sức mạnh tương đối vẽ P&F của tỷ lệ giá giữa mã đang xem và một mã so sánh, giúp bạn thấy dòng tiền đang nghiêng về bên nào. Từ bản cập nhật 2026-12-17, công cụ dùng thang **log %** theo phương pháp Dorsey Wright, hiện **trạng thái RS** (Dẫn dắt, Tụt hậu…) và cho so sánh **hai tầng**.
+
+![Trang Relative Strength với tỷ lệ BTCUSDT/ETHUSDT vẽ thành cột X và O](/assets/guide/tools/relative-strength.webp)
+
+## Mở tính năng
+
+Bấm dấu `+` ở thanh tab dưới cùng, chọn `Relative`. Trang mở với tiêu đề `Relative Strength` và lấy mã đang xem trên chart làm `Mã gốc`.
+
+## Các bước vẽ
+
+1. Kiểm tra dòng `Mã gốc`. Đây là mã hiện tại của chart, không đổi trong trang này.
+2. Nhập mã so sánh vào ô `So sánh với`, rồi chọn một dòng trong danh sách gợi ý. Mặc định là `VNINDEX`.
+3. Chọn `Thang đo RS`: `Log % (Dorsey)` (mặc định) hoặc `Box cố định`.
+4. Đặt `Box size` (với `Log % (Dorsey)` là `1%`, `2%` hoặc `3%`; mặc định `2%`) và `Reversal` (mặc định `3`).
+5. Chọn `Khung thời gian`.
+6. Tuỳ chọn: ở ô `Chỉ số tầng 2 (tùy chọn)` chọn `VNINDEX`, `VN30` hoặc `SPY` để so sánh thêm tầng thứ hai. Để `Không dùng (1 tầng)` nếu chỉ cần một tầng.
+7. Bấm `Vẽ biểu đồ RS` và chờ app tải dữ liệu một năm của các mã.
+8. Đọc biểu đồ và phần tóm tắt (xem các mục dưới).
+
+Cột `X` màu xanh là tỷ lệ đang tăng (mã mạnh hơn mã chuẩn), cột `O` màu đỏ là tỷ lệ đang giảm.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Mã gốc` | Mã lấy từ chart hiện tại | Mã đang mở |
+| `So sánh với` | Mã dùng để so sánh | `VNINDEX` |
+| `Thang đo RS` | `Log % (Dorsey)`: mỗi ô là một tỷ lệ % cố định của giá trị tỷ lệ. `Box cố định`: mỗi ô là một số đơn vị cố định, như cách cũ | `Log % (Dorsey)` |
+| `Box size` | Với `Log % (Dorsey)`: `1%`, `2%` hoặc `3%` mỗi ô. Với `Box cố định`: số đơn vị mỗi ô của biểu đồ tỷ lệ | `2%` (log) hoặc `1` (cố định) |
+| `Reversal` | Số ô cần đảo chiều để vẽ cột mới | `3` |
+| `Khung thời gian` | Khung thời gian của dữ liệu so sánh | Khung của chart |
+| `Chỉ số tầng 2 (tùy chọn)` | Chỉ số thị trường để so sánh tầng thứ hai: `VNINDEX`, `VN30`, `SPY`, hoặc `Không dùng (1 tầng)` | `Không dùng (1 tầng)` |
+| `Vẽ biểu đồ RS` | Tải dữ liệu và vẽ lại biểu đồ | – |
+
+## Thang log % khác gì box cố định
+
+Với `Box cố định`, mỗi ô luôn cách nhau cùng một số đơn vị. Khi tỷ lệ giá đi từ 1 lên 3, một ô 1 đơn vị là thay đổi rất lớn lúc đầu và rất nhỏ lúc sau. Với `Log % (Dorsey)`, mỗi ô là cùng một **tỷ lệ phần trăm** (ví dụ 2%), nên các cột nhìn đều nhau dù tỷ lệ giá cao hay thấp. Đây là cách Dorsey Wright dùng cho biểu đồ sức mạnh tương đối, và là lựa chọn mặc định.
+
+## Đọc trạng thái RS
+
+Sau khi vẽ, phần tóm tắt hiển thị `Tầng 1 (mã gốc / mã so sánh)`, `Cột hiện tại` (`X` hoặc `O`), `Tín hiệu` RS gần nhất và `Mức đảo chiều RS`: mức giá trị tỷ lệ mà nếu chạm tới, cột hiện tại sẽ đảo chiều.
+
+Dorsey Wright ghép **tín hiệu RS** (xu hướng sức mạnh tương đối dài hơn) với **cột hiện tại** (nhịp ngắn hạn) thành bốn trạng thái:
+
+| Trạng thái hiển thị | Tín hiệu RS | Cột hiện tại | Ý nghĩa |
+| --- | --- | --- | --- |
+| `Dẫn dắt — vượt trội cả dài hạn & ngắn hạn` | Mua | X | Mã mạnh hơn mã chuẩn ở cả hai thời gian |
+| `Dẫn dắt điều chỉnh — giữ tín hiệu RS mua, yếu ngắn hạn` | Mua | O | Vẫn dẫn dắt dài hạn nhưng đang yếu đi ngắn hạn |
+| `Tụt hậu hồi phục — nhịp nảy ngắn trong xu hướng RS bán` | Bán | X | Yếu dài hạn, chỉ nảy ngắn hạn |
+| `Tụt hậu — yếu hơn cả dài hạn & ngắn hạn` | Bán | O | Mã yếu hơn mã chuẩn ở cả hai thời gian |
+
+Khi chưa có tín hiệu RS nào trong dữ liệu một năm, trạng thái hiện `Chưa có tín hiệu RS (cột X)` hoặc `Chưa có tín hiệu RS (cột O)`, tuỳ cột hiện tại.
+
+## So sánh hai tầng
+
+Chọn một `Chỉ số tầng 2` để thấy thêm dòng `Tầng 2`:
+
+- **Tầng 1:** mã gốc so với mã so sánh (ví dụ cổ phiếu so với chỉ số ngành hoặc với `VNINDEX`).
+- **Tầng 2:** mã so sánh so với chỉ số tầng 2 (ví dụ chỉ số ngành so với `VNINDEX`).
+
+Hai tầng cùng tốt (cùng `Dẫn dắt`) là bằng chứng mạnh hơn một tầng. Nếu mã mạnh trong ngành nhưng ngành yếu so với thị trường, hai tầng sẽ lệch nhau. Nếu chỉ số tầng 2 trùng với mã so sánh, tầng 2 không được tính; nếu tải dữ liệu tầng 2 lỗi, app vẫn hiện tầng 1 và bỏ qua tầng 2.
+
+## Cách app tính
+
+- App lấy giá đóng cửa của các mã trong một năm gần nhất, ghép theo mốc thời gian rồi tính `giá mã base / giá mã so sánh`.
+- Chuỗi tỷ lệ được nhân với 1, 10 hoặc 100 để đưa về thang dễ đọc, tuỳ tỷ lệ ban đầu.
+- Với `Log % (Dorsey)`, app vẽ P&F trên chuỗi tỷ lệ theo thang log % (mỗi ô bằng `Box size` phần trăm), nguồn giá `Close`. Với `Box cố định`, app dùng box cố định như trước.
+
+Vì vậy, biểu đồ này không phải giá cổ phiếu; trục giá bên phải là giá trị tỷ lệ đã nhân.
+
+Các điều kiện `Tín hiệu RS P&F`, `Cột RS P&F` và `Trạng thái RS P&F` trong [Bộ lọc cổ phiếu](/guide/tools/screener/) dùng cùng cách tính này (2%/ô, đảo chiều 3 ô, so với `VNINDEX`) để lọc cả rổ mã Việt Nam.
+
+## Gói cần có
+
+Công cụ mở ở mọi gói, không có giới hạn riêng.
+
+## Mẹo
+
+- So sánh cùng thị trường trước, ví dụ một cổ phiếu Việt Nam với `VNINDEX`, để tránh sai lệch do khác múi giờ hoặc lịch giao dịch.
+- Giữ `Log % (Dorsey)` với `2%` làm mặc định; chọn `1%` nếu biểu đồ có quá ít cột, chọn `3%` nếu quá dày.
+- Dùng `Chỉ số tầng 2` để kiểm tra xem sức mạnh của mã có đi cùng sức mạnh của ngành hay không.
+- Đổi mã so sánh rồi bấm `Vẽ biểu đồ RS` lại; app không tự vẽ lại khi bạn sửa ô.
+- Dùng kết quả này như bộ lọc ý tưởng, không phải tín hiệu mua bán.
+
+## Lỗi thường gặp
+
+- **`Không đủ dữ liệu lịch sử để tính tỷ số`**: một trong hai mã không có đủ dữ liệu trong một năm.
+- **`Không tìm thấy mốc thời gian trùng khớp giữa hai mã này`**: hai mã không có mốc thời gian trùng nhau, thường do khác múi giờ hoặc lịch giao dịch.
+- **`Không tạo được cột P&F nào`**: box quá lớn so với biên độ tỷ lệ; giảm `Box size`.
+- **`Không thể tải nguồn dữ liệu cho <nguồn>`**: nguồn của mã so sánh chưa hỗ trợ trong phiên hiện tại; chọn mã ở nguồn khác.
+
+## Xem thêm
+
+- [Bộ lọc (Screener)](/guide/tools/screener/)
+- [Thiết lập P&F](/guide/point-and-figure/pnf-settings/)
+- [Tìm mã & nguồn dữ liệu](/guide/charts/symbol-search-and-data-sources/)
+- [Các loại biểu đồ](/guide/charts/chart-types/)

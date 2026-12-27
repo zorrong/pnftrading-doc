@@ -1,0 +1,64 @@
+---
+title: Kết nối Claude
+description: Kết nối Claude với pnfTrading bằng OAuth hoặc API key.
+sidebar:
+  order: 2
+  label: 6.2 Kết nối Claude
+lastUpdated: 2026-12-18
+---
+
+Máy chủ: `https://mcp.pnftrading.com/mcp`.
+
+## Claude web, desktop và ứng dụng di động (OAuth)
+
+1. Trong Claude, mở phần quản lý connectors, chọn thêm custom connector và nhập URL máy chủ ở trên. Tên mục và đường dẫn menu có thể khác theo phiên bản và nền tảng.
+2. Chọn OAuth nếu Claude hỏi phương thức xác thực.
+3. Đăng nhập pnfTrading nếu được chuyển tới trang đăng nhập.
+4. Trên `/oauth/consent`, kiểm tra tên ứng dụng, tên miền chuyển hướng, email tài khoản và các quyền được yêu cầu. Chỉ tiếp tục nếu bạn nhận ra ứng dụng, tên miền chuyển hướng đúng với Claude và phạm vi quyền phù hợp.
+5. Tài khoản phải có `apiAccess`; với gói Free hoặc Basic, nút **Cho phép** bị ẩn. Nếu đủ quyền, bấm **Cho phép** để quay lại Claude.
+
+Trang đồng ý nêu quyền của các công cụ phân tích là chỉ đọc. Các scope khác có thể bao gồm danh tính, email, hồ sơ, số điện thoại hoặc duy trì phiên; chỉ chấp thuận những gì trang thực tế hiển thị và bạn đồng ý.
+
+## Claude Code với API key
+
+Tạo API key tại [trang API Key](/guide/account/api-key/), sau đó chạy lệnh trong terminal:
+
+```bash
+claude mcp add --transport http pnftrading https://mcp.pnftrading.com/mcp --header "Authorization: Bearer pnf_…"
+```
+
+Thay `pnf_…` bằng key của bạn. Giữ kín key, không đưa vào mã nguồn công khai.
+
+### Claude Code với OAuth
+
+Claude Code hỗ trợ OAuth cho máy chủ MCP HTTP từ xa. Tài liệu Claude Code xác nhận có thể thêm máy chủ không kèm header:
+
+```bash
+claude mcp add --transport http pnftrading https://mcp.pnftrading.com/mcp
+```
+
+Sau đó mở `/mcp` trong phiên Claude Code và chọn đăng nhập/xác thực. Việc hoàn tất OAuth còn phụ thuộc khả năng client/server tương thích trong môi trường đang dùng.
+
+## Claude Desktop với API key qua `mcp-remote`
+
+Thêm mục này vào `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "pnftrading": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://mcp.pnftrading.com/mcp",
+        "--header",
+        "Authorization: Bearer pnf_…"
+      ]
+    }
+  }
+}
+```
+
+## Ngắt kết nối
+
+Xóa connector khỏi ứng dụng Claude để ngắt kết nối. Không có nút thu hồi OAuth trên pnftrading.com. Với API key, thu hồi key tại [`/account#api-keys`](https://pnftrading.com/account#api-keys).

@@ -1,0 +1,192 @@
+---
+title: Bộ lọc và cảnh báo mẫu hình Point & Figure
+description: 'Cách lọc và cảnh báo mẫu hình P&F thay vì soi từng mã: quét mẫu hình, Screener PnF với cấu hình box, đảo chiều và cảnh báo theo mẫu hình hay giá breakout.'
+date: 2026-10-18
+sidebar:
+  order: 1
+  label: '9.1 Bộ lọc và cảnh báo mẫu hình'
+lastUpdated: 2026-12-24
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Soi tay từng mã thì không thể nào theo kịp vài trăm mã trên HOSE, HNX, crypto và forex. Giải pháp
+của pnfTrading là **đảo ngược quy trình**: thay vì bạn tìm mẫu hình, bạn mô tả điều kiện một lần rồi
+để máy quét tìm giúp. Có ba tầng, chạy từ thô đến chi tiết: **quét mẫu hình trên trang chủ → Screener
+PnF với cấu hình riêng → cảnh báo theo từng mã trong app**.
+
+## Tầng 1: nhận diện mẫu hình P&F tự động
+
+Mở [trang chủ](/#patterns), kéo xuống mục *Nhận diện Mẫu hình P&F Tự động* và bấm `Quét ngay`. Kết
+quả là một bảng: mỗi dòng là một mẫu hình vừa được tìm thấy, kèm tín hiệu mua/bán và mức vào lệnh.
+
+<img
+  src="/assets/academy/pnf-home-automated-patterns.png"
+  alt="Bảng Nhận diện Mẫu hình P&F tự động trên trang chủ pnfTrading với bộ lọc nhóm mẫu hình, mua bán và cột Mã, Mẫu hình, Tín hiệu, Điểm vào, Trạng thái"
+  width="1600"
+  height="1000"
+/>
+
+Cấu trúc bảng:
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| `Mã` | Mã và tên doanh nghiệp |
+| `Mẫu hình`, `Tín hiệu` | Tên mẫu hình và hướng: ▲ MUA / ▼ BÁN |
+| `Giá`, `Điểm vào` | Giá hiện tại và mức kích hoạt theo cấu trúc |
+| `Mục tiêu`, `R:R` | Mục tiêu và tỷ lệ rủi ro – lợi nhuận nếu có |
+| `Cột`, `Trạng thái` | Cột đang chạy (`X`/`O`) và tín hiệu mới (`MỚI`) hay đang hiệu lực |
+
+Bộ lọc phía trên bảng gồm nhóm mẫu hình (kèm số lượng), hướng Mua/Bán, nút `Chỉ tín hiệu mới` và
+lọc theo thị trường. Trên tài khoản FREE, bảng chỉ hiển thị mẫu hình cơ bản (Double Top/Bottom, tín hiệu Mua/Bán); các
+nhóm nâng cao và mục tiêu V/H Count cần gói PRO.
+
+## Tầng 2: Screener PnF với cấu hình riêng
+
+Mục *Bộ lọc Kỹ thuật* ở [trang chủ](/#screener) có ba tab: `Screener Nến`, `Screener PnF (v22)` và
+`Supply/Demand`. Tab PnF là tầng quét mạnh nhất, vì nó cho phép **bạn đặt bộ tham số**:
+
+<img
+  src="/assets/academy/pnf-home-screener-pnf-config.png"
+  alt="Bảng cấu hình quét P&F trên trang chủ pnfTrading gồm danh sách mã, khung thời gian, phương pháp box, giá trị box, giá dùng để vẽ, đảo chiều và các tuỳ chọn quét"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+Trong `Cấu hình quét P&F` bạn chọn được:
+
+- **Danh sách mã**: tất cả thị trường, VN30, chỉ cổ phiếu VN, cổ phiếu Mỹ, crypto major, forex major.
+- **Khung thời gian**: `5m` đến `1 tuần` — một tập con của các khung bạn dựng biểu đồ.
+- **Phương pháp box** và giá trị box: `Traditional`, `Percentage`, `ATR`, `Fixed`, `Chartcraft`.
+- **Giá dùng để vẽ**: `Giá đóng cửa` hay biên độ cao – thấp.
+- **Đảo chiều (ô)**: từ `1` tới `9`.
+- Ba lớp quét: `Scan Patterns`, `SDZ Zone` (vùng cung cầu), `SDZ BoS` (phá cấu trúc).
+
+Bấm `Áp dụng & quét` (mất khoảng 20 giây), bảng kết quả hiện ra với các cột `MÃ & THỊ TRƯỜNG`,
+`GIÁ HIỆN TẠI`, `CỘT`, `BIAS`, `PATTERN`, `BREAKOUT`, `TARGET`, `SCORE`:
+
+<img
+  src="/assets/academy/pnf-home-screener-pnf.png"
+  alt="Kết quả Screener PnF (v22) trên trang chủ pnfTrading với bộ lọc cột X/O, xu hướng, bias và bảng mẫu hình kèm breakout, target, score"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+Dòng trạng thái bên trái từng mã đọc theo bốn mức: `fresh` (tín hiệu vừa hình thành), `active` (còn
+hiệu lực), `stale` (đã cũ), `invalidated` (đã bị vô hiệu). Cột `SCORE` cộng điểm cho tín hiệu mới và
+trừ điểm cho tín hiệu cũ hoặc đã vô hiệu, nên đó là cột sắp xếp mặc định hữu ích nhất.
+
+<Aside type="note" title="Quét một lần, đọc một bộ tham số">
+Dòng tóm tắt phía trên bảng ghi rõ bộ tham số vừa dùng — ví dụ *Quét 1 ngày · traditional · đảo
+chiều 3*. Hãy đối chiếu dòng này với thanh thông tin trên biểu đồ của bạn; hai bộ tham số khác nhau
+thì hai kết quả không thể so với nhau.
+</Aside>
+
+## Tầng 3: cảnh báo theo từng mã trong app
+
+Quét trả lời *"bây giờ thị trường có gì"*. Cảnh báo trả lời câu hỏi khác: *"mã của tôi bao giờ thì có
+gì đó"*. Ngay trên thanh công cụ phía trên biểu đồ, bấm nút `Alerts` (`Cảnh báo`) để mở popup nổi cạnh
+chart rồi bấm `New` (`Mới`) — hoặc rê chuột vào trục giá trên biểu đồ P&F rồi bấm `+` để mở nhanh biểu
+mẫu với mức giá điền sẵn (xem chi tiết ở [hướng dẫn Cảnh báo](/guide/tools/alerts/)):
+
+<img
+  src="/assets/academy/pnf-alerts-tab.png"
+  alt="Popup Alerts nổi cạnh phải biểu đồ P&F trong app pnfTrading với nút Alerts trên thanh công cụ, đường cảnh báo giá trên chart và danh sách quy tắc"
+  width="1440"
+  height="900"
+  loading="lazy"
+/>
+
+Mỗi quy tắc gồm bốn phần:
+
+1. **Phạm vi**: mã (`Symbol`), nguồn dữ liệu (`Source`), khung thời gian (`Timeframe`, hỗ trợ 7 khung:
+   `5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W`).
+2. **Điều kiện**: `Pattern contains` — mẫu hình chứa chuỗi ký tự bạn nhập (ví dụ `Double Top`), hoặc
+   `Price breaks` (`above ≥` / `below <`) — giá vượt lên hoặc xuống mức bạn đặt (có thể kéo đường giá
+   trực tiếp trên chart để điều chỉnh).
+3. **Thời gian giãn cách**: `Cooldown (min)` để cùng một quy tắc không kích hoạt liên tục.
+4. **Kênh nhận**: `In-App` (gói FREE), `Telegram` (PRO), `Email` và `Webhook` (VIP).
+
+Khi điều kiện thỏa, app hiện thông báo bật lên (`toast`) ngay trên tab biểu đồ, cập nhật thời điểm nổ
+gần nhất (`Last:`) trên dòng quy tắc trong popup, và gửi kênh ngoài app bạn đã bật (Telegram, Email,
+Webhook) — bạn kiểm tra cấu trúc trực tiếp trên chart trước khi ra quyết định, không bấm lệnh ngay từ
+thông báo.
+
+<Aside type="caution" title="Cảnh báo là sự kiện phân tích, không phải lệnh">
+Một cảnh báo nói "mẫu hình Double Top xuất hiện" chứ không nói "mua đi". Giá kích hoạt có thể nằm
+trong vùng nhiễu, mẫu hình có thể chưa đóng cột, và cấu trúc có thể sai ngay nhịp sau. Mọi quyết định
+vẫn phải qua [quy trình giao dịch](/guide/workflow/trading-playbook/) sáu bước.
+</Aside>
+
+## Bốn quy tắc để quét mà không tự lừa mình
+
+- **Đồng bộ bộ tham số giữa quét và biểu đồ.** Screener quét với `Traditional` đảo chiều `3` mà bạn
+  lại nhìn biểu đồ `ATR` đảo chiều `2` thì hai bên đang nói hai ngôn ngữ khác nhau.
+- **Luôn mở chart trước khi quyết định.** Bảng quét cho biết mức độ; chỉ chart mới cho biết cấu trúc
+  có sạch không — cột đã đóng chưa, có đang ở giữa nhịp hồi không, vùng cung cầu có cản ngay trên
+  không.
+- **Đừng đếm `fresh` như thành tích.** Nhiều tín hiệu mới cùng lúc thường là dấu hiệu thị trường
+  biến động mạnh, không phải dấu hiệu nhiều cơ hội.
+- **Quét ít, đọc sâu.** Một danh sách 144 mã sau khi lọc vẫn là 144 quyết định phải đọc. Hãy thu hẹp
+  bằng khung, thị trường và hướng bias trước, rồi mới nhìn điểm `SCORE`.
+
+## Câu hỏi thường gặp
+
+### Screener PnF khác gì phần "Nhận diện mẫu hình" ở trên?
+
+Phần trên là quét mẫu hình **mặc định**, nhanh, chạy cho mọi người và phù hợp để nắm thị trường tổng
+quan. Screener PnF là quét **có cấu hình**: bạn tự chọn khung, phương pháp box, đảo chiều và lớp quét
+(mẫu hình, vùng cung cầu, phá cấu trúc). Muốn kết quả khớp với biểu đồ bạn đang đọc thì phải dùng
+tầng này.
+
+### Cảnh báo có tự ra quyết định thay tôi không?
+
+Không. Cảnh báo chỉ báo rằng một **sự kiện phân tích** đã xảy ra trên biểu đồ bạn theo dõi. Việc kiểm
+tra cấu trúc, đặt dừng lỗ và quyết định khối lượng vẫn thuộc về bạn.
+
+### Vì sao quét xong tôi không thấy mẫu hình nào?
+
+Hai nguyên nhân thường gặp: bộ tham số quá chặt (box size lớn, đảo chiều lớn khiến biểu đồ thành cột
+dài) hoặc quét sai danh sách mã (ví dụ chọn `Chỉ cổ phiếu VN` trong khi bạn đang tìm crypto). Kiểm
+tra `Danh sách mã`, `Khung thời gian` và `Đảo chiều` trước khi kết luận "thị trường không có gì".
+
+### Một ngày nên quét bao nhiêu lần?
+
+Với khung ngày, một lần sau khi thị trường đóng là đủ; thêm một lần giữa phiên nếu bạn giao dịch
+intraday. Quét liên tục chỉ tạo ra nhiều dòng `fresh` hơn, không tạo thêm thông tin — nên nếu cần
+nhắc nhở, hãy đặt [cảnh báo](/chart/) theo mã thay vì tự quét tay.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Quy trình giao dịch với P&F" icon="list-format">
+    Bước tiếp theo sau khi có danh sách mã: kiểm tra cấu trúc và đặt rủi ro.
+
+    [Đọc bài →](/guide/workflow/trading-playbook/)
+  </Card>
+  <Card title="Mẫu hình bứt phá" icon="right-arrow">
+    Những tên mẫu hình thường xuất hiện nhất trong bảng quét.
+
+    [Đọc bài →](/guide/patterns/breakout-patterns/)
+  </Card>
+  <Card title="Vùng cung cầu" icon="up-arrow">
+    Giải thích lớp `SDZ Zone` và `SDZ BoS` trong cấu hình quét PnF.
+
+    [Đọc bài →](/guide/supply-demand/pnf-supply-demand/)
+  </Card>
+  <Card title="Công cụ lọc cổ phiếu theo P&F" icon="magnifier">
+    Lọc cổ phiếu theo cấu trúc Point & Figure với giao diện riêng.
+
+    [Mở công cụ →](/tools/stock-selector/)
+  </Card>
+  <Card title="Mở biểu đồ pnfTrading" icon="laptop">
+    Kiểm tra kết quả quét ngay trên biểu đồ tương tác.
+
+    [Mở chart →](/chart/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Kết quả quét và cảnh báo là dữ liệu
+> phân tích, không phải tín hiệu mua bán.

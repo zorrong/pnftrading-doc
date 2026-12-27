@@ -1,0 +1,184 @@
+---
+title: 45° Lines and Channels
+description: How pnfTrading draws 45° bullish support and bearish resistance lines, when a line counts as broken, and why changing the box size redraws them all.
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '4.1 45° Lines and Channels'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+On a candlestick chart, everyone draws a trendline their own way: drag from this low to that low, at
+an angle that depends on the timeframe you happen to be looking at. On a Point & Figure chart there
+is **only one angle**, and that is why P&F trendlines can be checked by a machine: the horizontal
+axis counts **columns** (not time), the vertical axis counts **boxes**, so "one box up per one
+column" is a definition nobody can misread.
+
+That is also why you will not find the phrase "45° line" in P&F literature meaning 45 geometric
+degrees on screen — it means **one box per one column**.
+
+## Two lines, two roles
+
+pnfTrading computes both families of 45° lines with the same set of rules:
+
+| | Bullish support line | Bearish resistance line |
+| --- | --- | --- |
+| Starts from | The bottom of an `O` column | The top of an `X` column |
+| Activation condition | The next `X` column must have at least `reversal + 2` boxes | The next `O` column must have at least `reversal + 2` boxes |
+| Starting point | One box **below** the bottom of the `O` column | One box **above** the top of the `X` column |
+| Direction | One box up per column | One box down per column |
+| Ends when | A column touches or crosses the line | A column touches or crosses the line |
+
+The `reversal + 2` condition is little known but very important: with `Rev: 3`, a column must reach
+**5 boxes** before it qualifies to start a 45° line. In other words, the app doesn't draw a line
+through every pullback — it only draws one when there is a genuinely strong move.
+
+There is one more condition for a line to be kept: it must survive for **at least 3 columns**. Lines
+that are too short are discarded, because a line broken after two columns has no value as a
+reference.
+
+## Main line and internal line
+
+The app doesn't draw an unlimited number of 45° lines. For each direction, it keeps at most **one
+main line** and **one internal line**:
+
+- When a new candidate appears, the app compares its starting point with the active **main** line.
+- If the new line starts **lower** (for support) or **higher** (for resistance) than the main line,
+  it becomes the new main line and the old one is demoted to an internal line.
+- If both lines start at the **same level**, the candidate is dropped — the app treats them as the
+  same line.
+- If the candidate's starting point doesn't beat the main line, it stays as an internal line.
+
+On the chart, main and internal lines are both dashed, but they play different roles when you read
+the trend: **the main line is the trend boundary**; internal lines are the narrower structures inside
+that trend.
+
+## Read the trend with three questions
+
+Instead of asking "is this line broken?", ask in this order:
+
+1. **Is the nearest bullish support line still valid?** Valid means no column has closed below it.
+   The uptrend counts as intact.
+2. **Is a bearish resistance line pressing down on price?** If price is being held down by a
+   downward 45° line, every bullish pattern is fighting the larger trend.
+3. **Is the signal that just appeared on the correct side of those lines?** A Double Top breaking
+   resistance while the bullish support line is intact is a signal with context; the same pattern
+   while price already sits below a bearish resistance line is a countertrend signal.
+
+These three questions are only partly independent of the box size you choose: pick a different box
+and you get a different set of lines, but the order — "is support still there or lost → is resistance
+still pressing → which side is the signal on" — always stays the same.
+
+## See it on the pnfTrading chart
+
+Turn on `Chart Settings → Show Trendlines`. The one-day VNINDEX chart below has a bullish support
+line rising between the columns:
+
+<img
+  src="/assets/academy/trendline-support-app.png"
+  alt="Daily VNINDEX chart with a green dashed 45-degree bullish support line drawn through the columns"
+  width="1600"
+  height="900"
+/>
+
+And an SSI chart with a bearish resistance line pressing down through the columns:
+
+<img
+  src="/assets/academy/trendline-resistance-app.png"
+  alt="Daily SSI chart with a red dashed 45-degree bearish resistance line descending through the columns"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+<Aside type="note" title="Don't confuse it with Fair Value Trend">
+If you see **staircase** lines (each column stepping up or down one notch) on the chart, that is the
+`Fair Value Trend` layer — a separate indicator, not a 45° line. The app's 45° lines are drawn as
+straight dashes: green for the support line and red for the resistance line.
+</Aside>
+
+## Channels: a concept, not an indicator
+
+On P&F, a **channel** is two parallel 45° lines: one holding price up and one running parallel above
+it. When price travels inside a channel, the trend has both direction and limits.
+
+pnfTrading draws the 45° lines (main and internal) but **does not draw channels for you**. To get a
+channel, read the two existing 45° lines and build the parallel line on the opposite side — or
+simpler: treat the distance between the two lines as the trend's normal swing range.
+
+When that range narrows — bottoms rising while tops sit flat or move down — you are looking at a
+triangle structure, the compression phase before the breakout:
+
+<img
+  src="/assets/academy/trendline-channel-zoom.png"
+  alt="Close-up of a daily VCB chart with the bullish support and bearish resistance 45-degree lines converging"
+  width="840"
+  height="996"
+  loading="lazy"
+/>
+
+## Why changing the box size changes every 45° line
+
+This is the part that trips people up most. The rule is "one box per column", so change the box size
+from `1.0` to `0.5` and the same 8-box column represents 8 points instead of 4 — the slope
+**measured in points** is cut in half. The 45° rule doesn't change, but the numbers change
+completely.
+
+Practical consequences:
+
+- Don't treat the 45° lines of two charts using different box sizes as equivalent lines.
+- When you change the box size, re-identify the main line instead of carrying the old conclusion
+  over.
+- To compare trends across symbols, use the same timeframe **and** the same box method (`ATR` with
+  the same period, or `Fixed` with the same value).
+
+## Three common mistakes
+
+- **Dragging trendlines by hand onto a P&F chart.** Hand-drawn lines don't follow the one box / one
+  column rule, so they can't be compared with the app's lines and can't be checked objectively.
+- **Treating an internal line as the trend boundary.** Only the **main** line plays that role;
+  internal lines just describe the structure inside.
+- **Entering a trade just because "the 45° line broke".** A broken line is a warning that the trend
+  is weakening, not an entry signal. Signals still have to come from column structure — see
+  [breakout patterns](/en/guide/patterns/breakout-patterns/) and
+  [reversal patterns and traps](/en/guide/patterns/reversal-patterns-and-traps/).
+
+## Frequently asked questions
+
+### Why don't P&F 45° lines depend on time?
+
+Because the P&F horizontal axis counts **columns**, not sessions. "45°" here means **one box per one
+column**, so the line always has the same definition regardless of the timeframe you are viewing.
+
+### Do the 45° lines change when I change the box size?
+
+Yes, completely in numeric terms. Because the rule is one box per column, halving the box size also
+halves the slope measured in points. After changing the box size, re-identify the main line instead
+of keeping the old conclusion.
+
+### Which line is the trend boundary?
+
+The **main** line. The internal line only describes narrower structure inside the trend. When a new
+candidate starts lower (for support) or higher (for resistance) than the current main line, it
+becomes the new main line.
+
+### Is a broken 45° line a sell signal?
+
+No. A broken line is a warning that the trend is weakening. Entry signals still have to come from
+column structure.
+
+## Further reading
+
+- [Breakout patterns](/en/guide/patterns/breakout-patterns/) — bullish structures, with the 45°
+  line as context.
+- [Reversal patterns and traps](/en/guide/patterns/reversal-patterns-and-traps/) — when lines break
+  and structure turns around.
+- [Point & Figure stock screener](/tools/point-and-figure/) — filter stocks by P&F structure and
+  trend.
+- [Open the P&F chart](/chart/) — turn on `Show Trendlines` and check the 45° lines on a symbol you
+  follow.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

@@ -1,0 +1,191 @@
+---
+title: 'P&F Supply and Demand Zones: Bases and Departures'
+description: "How pnfTrading spots supply and demand zones on P&F charts: the four RBR, DBR, DBD and RBD base types, fresh versus tested states, and how to trade from zones."
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '6.1 P&F Supply & Demand Zones'
+lastUpdated: 2026-12-20
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A supply and demand zone on a P&F chart is a **price base** that price then **leaves by a long enough
+move** (the departure). A supply zone is a base that price leaves in a falling column; a demand zone
+is a base that price leaves in a rising column. Unlike a pattern — which describes a single event — a
+supply or demand zone describes a **price range** you can keep coming back to many times afterwards.
+
+## Bases and departure points
+
+pnfTrading builds a zone out of two mandatory parts:
+
+| Part | Default condition | Meaning |
+| --- | --- | --- |
+| Leg-in column | The column immediately before the base, at least 3 boxes tall | Price entered the base with a real move |
+| Base | 2 – 4 consecutive columns, at most 6 boxes tall | A sideways price range where orders get absorbed |
+| Departure | The column leaving the base exceeds the base edge by ≥ 4 boxes | Confirms the base is broken and price is moving on |
+
+These three conditions explain why a supply/demand zone is nothing like a "price box you draw
+yourself": the base must be **narrow** (≤ 6 boxes), there must have been a **leg-in** before it, and
+the departure must be **decisive** (≥ 4 boxes). A base without a strong enough departure is just
+price going sideways — it tells you nothing yet.
+
+When there are several candidates, the app also picks the **tightest** base: the one with fewer boxes
+tall wins, and if they tie, the base with more columns wins. Once a base has been used to create a
+zone, its columns can't be reused for another zone.
+
+## The four types: RBR, DBR, DBD, RBD
+
+A zone's name combines two letters: the first is the **leg-in** (the move into the base), the second
+is the **departure** (the move out of it). `R` = Rally (an `X` column up), `D` = Drop (an `O` column
+down).
+
+| Type | Leg-in | Departure | Zone type | Reads as |
+| --- | --- | --- | --- | --- |
+| **RBR** | Up (`X`) | Up (`X`) | Demand | Rally – base – rally: uptrend continuation |
+| **DBR** | Down (`O`) | Up (`X`) | Demand | Drop – base – rally: reversal into an uptrend |
+| **DBD** | Down (`O`) | Down (`O`) | Supply | Drop – base – drop: downtrend continuation |
+| **RBD** | Up (`X`) | Down (`O`) | Supply | Rally – base – drop: reversal into a downtrend |
+
+`RBR` and `DBD` are **continuation** types, `DBR` and `RBD` are **reversal** types. Note what the
+letters describe: the **structure that already happened**, not a trading recommendation — an `RBR`
+means the base was left by a rising column, not a promise that price will keep rising.
+
+The app only keeps an `RBR` when the departure move also clears the leg-in, and a `DBD` when the
+departure drops below the leg-in. That way a small departure can't qualify as a continuation zone.
+
+## Zone states: fresh, tested, breached
+
+Once a zone forms, its state changes with the columns that appear afterward:
+
+| State | Appears when | What it means in practice |
+| --- | --- | --- |
+| `fresh` | The zone just formed, no column has come back to touch it | The zone has never been tested |
+| `tested` | An `O` column (for demand) or `X` column (for supply) comes back **inside** the zone | The zone has been verified — price returned and was held |
+| `breached` | A column closes **through** the zone edge | The zone is broken and no longer a reference |
+
+Two pieces of information ride along with the state:
+
+- **Touch count.** A `tested` zone can be touched repeatedly; the app shows `tested ×3`, `tested ×2`,
+  and so on. The more touches, the more the market has paid attention to that zone.
+- **Zone eaten into.** If price comes back and moves more than 50% through the zone's depth, the app
+  shrinks the effective range to the part not yet pierced — so the drawn zone reflects what's still
+  open, not the whole original rectangle.
+
+The chart label combines both: `DBD · tested ×3` means a `DBD` supply zone has been tested by price
+three times. If the zone is the first of its kind after an opposite zone, the label carries a `1st`
+prefix.
+
+## Settings in pnfTrading
+
+`PnF Supply & Demand` lives in the `Indicators` tab of `Chart Settings`. The accompanying parameters:
+
+| Parameter | Meaning |
+| --- | --- |
+| `Min Departure Boxes` | Minimum boxes price must move out of the base to count as a departure |
+| `Min Leg-in Boxes` | Minimum height of the column before the base |
+| `Min Base Cols` / `Max Base Cols` | The range of columns accepted as a base |
+| `Base Max Retrace` | The base's maximum retracement against the leg-in |
+| `Max Zones` | Cap on the number of zones drawn on the chart |
+| `Hide Breached Zones` | Hide zones that have been broken |
+| `Merge Overlaps` | Merge overlapping zones into one |
+| `1st Patterns Only` | Keep only the first zone of each type |
+
+## See it on the pnfTrading chart
+
+Turn on `PnF Supply & Demand` in the `Indicators` tab of `Chart Settings`. The VCB chart below is on
+the daily timeframe with a red `DBD` supply zone — the label `DBD · tested ×3` tells you price came
+back and touched the zone three times:
+
+<img
+  src="/assets/academy/sd-vcb-app.png"
+  alt="Daily P&F chart of VCB in the pnfTrading app with the PnF Supply &amp; Demand layer on, a red DBD supply zone and a green demand zone"
+  width="1600"
+  height="900"
+/>
+
+An `RBR` demand zone on FPT: a narrow base left by a rising column, and because the zone **hasn't
+been retested** it's still in the `fresh` state:
+
+<img
+  src="/assets/academy/sd-rbr-fpt.png"
+  alt="P&F chart of FPT with a green RBR demand zone labeled 1st RBR fresh, still untested"
+  width="1056"
+  height="688"
+  loading="lazy"
+/>
+
+A `DBD` supply zone on VCB: the base was left by a falling column, then price came back and touched
+the zone several times, so the state moved to `tested ×3`:
+
+<img
+  src="/assets/academy/sd-dbd-vcb.png"
+  alt="P&F chart of VCB with a red DBD supply zone labeled as tested three times"
+  width="1056"
+  height="688"
+  loading="lazy"
+/>
+
+These two images show the most important thing about reading supply and demand zones: **state matters
+more than location**. A `fresh` zone is an untested hypothesis; a `tested ×3` zone has been confirmed
+three times; a `breached` zone is only history.
+
+## Using zones in a trading plan
+
+- **A demand zone below price** is where you wait for a reaction when price comes back, with the
+  negation level at the bottom edge of the zone. This is how you place a stop loss based on
+  structure instead of a percentage.
+- **A supply zone above price** is a warning zone: price entering there often gets turned back. If
+  you're holding a long position, that's where you scale out part of it — not where you buy more.
+- **Several zones stacked on each other** is the strongest signal — a daily demand zone overlapping a
+  weekly demand zone means two different contexts pointing at the same price level.
+
+Supply and demand zones also pair well with price targets: the zone tells you **where** a reaction
+comes, [V-Count](/en/guide/price-targets/v-count/) and [H-Count](/en/guide/price-targets/h-count/)
+tell you **how far** it may go.
+
+## Three common mistakes
+
+- **Treating every zone as equally reliable.** `fresh`, `tested` and `breached` are three different
+  levels of trust — read the state before reading the location.
+- **Tuning the parameters to get more zones.** Lowering `Min Departure Boxes` produces a flood of
+  small zones, mostly noise. The default parameters exist so a base has to be genuinely broken.
+- **Mixing P&F zones up with candlestick chart zones.** On P&F, a zone is defined in columns and
+  boxes, so it can be checked objectively — not a hand-drawn rectangle around a cluster of candles.
+
+## Frequently asked questions
+
+### How is a supply/demand zone different from an ordinary accumulation base?
+
+An accumulation base is just price going sideways. A supply/demand zone adds two more conditions:
+a tall enough leg-in column before the base, and a departure far enough away (at least 4 boxes).
+Without either one, the app doesn't create a zone.
+
+### Why did my supply/demand zone disappear after a few sessions?
+
+Probably the zone turned `breached` — price closed through the zone's edge. If `Hide Breached Zones`
+is on, the zone is hidden immediately. You can turn that option off to keep seeing broken zones.
+
+### Is `RBR` a buy signal?
+
+No. `RBR` only says the base was left by a rising column. The entry itself still has to come from a
+signal on the spot — see [breakout patterns](/en/guide/patterns/breakout-patterns/) — plus the 45°
+line context.
+
+### Can supply and demand zones be used on daily and weekly timeframes at the same time?
+
+Yes, and that's the most useful way to use them. Each timeframe builds zones with its own box size,
+so the two timeframes can produce different zones; where they overlap is the level worth noting.
+
+## Further reading
+
+- [V-Count price targets](/en/guide/price-targets/v-count/) — measuring a target from the breakout
+  column.
+- [Breakout patterns](/en/guide/patterns/breakout-patterns/) — the signals that form at zones.
+- [Supply and demand stock screener](/tools/supply-demand/) — find symbols that currently have
+  supply/demand zones.
+- [Open the P&F chart on pnfTrading](/chart/) — turn on the `PnF Supply & Demand` layer yourself and
+  check.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

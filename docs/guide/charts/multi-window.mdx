@@ -1,0 +1,141 @@
+---
+title: Chart nhiều cửa sổ
+description: Mở tối đa 4 biểu đồ cùng lúc với bố cục 1/2/3/4 ô, nhóm liên kết A/B/C, kéo thanh chia, đổi chỗ cửa sổ và thao tác trên điện thoại.
+sidebar:
+  order: 10
+  label: 2.10 Chart nhiều cửa sổ
+lastUpdated: 2026-12-27
+---
+
+Chế độ **Chart nhiều cửa sổ** cho phép mở từ 1 đến 4 biểu đồ ngay trong cùng một tab làm việc để so sánh nhiều mã, nhiều khung thời gian hoặc nhiều loại biểu đồ cạnh nhau.
+
+![Menu Layout với 5 bố cục 1, 2, 2 rows, 3, 4 cùng tuỳ chọn chia sẻ Symbol, Interval, Crosshair và nhóm liên kết A/B/C](/assets/guide/charts/multi-window-layout-menu.webp)
+
+> **Lưu ý về ngôn ngữ giao diện:** các nhãn trong menu `Layout` và chú thích từng cửa sổ hiện hiển thị bằng tiếng Anh giống trong ứng dụng.
+
+## Mở tính năng
+
+Bấm nút **`Layout`** trên thanh trên cùng (nằm ngay sau nút `Cloud Sync`). Khi đang mở nhiều hơn 1 cửa sổ, nút `Layout` sáng viền và hiện thêm con số số lượng cửa sổ đang mở (`2`, `3` hoặc `4`).
+
+## Các bước dùng nhanh
+
+1. Bấm **`Layout`** trên thanh trên cùng.
+2. Chọn một trong 5 bố cục: `1`, `2`, `2 rows`, `3` hoặc `4`.
+3. Bấm trực tiếp vào một cửa sổ để chọn làm **cửa sổ đang thao tác** (có viền xanh ở cạnh trên và khung trong). Các nút đổi mã, khung thời gian, `Chart Settings` và `Replay` trên thanh trên cùng sẽ áp dụng cho cửa sổ này.
+4. Nếu muốn đồng bộ mã, khung thời gian hoặc crosshair giữa các cửa sổ, mở lại **`Layout`** để bật tuỳ chọn chia sẻ và gán nhóm liên kết (`A`, `B`, `C`).
+5. Kéo thanh chia giữa các ô để chỉnh kích thước, hoặc kéo tay nắm chấm ở góc trên bên trái của một cửa sổ để đổi chỗ với cửa sổ khác.
+
+## Năm bố cục có sẵn
+
+| Bố cục | Số cửa sổ | Mô tả | Tỉ lệ chia mặc định |
+| --- | --- | --- | --- |
+| `1` | 1 | Một biểu đồ toàn màn hình (mặc định) | `100%` |
+| `2` | 2 | Hai cột đứng cạnh nhau | `50%` / `50%` |
+| `2 rows` | 2 | Hai hàng xếp chồng trên – dưới | `50%` / `50%` |
+| `3` | 3 | Một ô lớn bên trái, hai ô xếp chồng bên phải | Trái `62%` / Phải `38%`; hai ô phải `50%` / `50%` |
+| `4` | 4 | Lưới `2 × 2` | Cột `50%` / `50%`; hàng `50%` / `50%` |
+
+Mỗi cửa sổ giữ cấu hình biểu đồ riêng (mã, nguồn dữ liệu, khung thời gian, loại biểu đồ, box size, chỉ báo). Khi giảm số cửa sổ hoặc quay về `1`, ứng dụng giữ lại cấu hình cửa sổ chính (`main`) và giải phóng các cửa sổ phụ đã đóng. Logo thương hiệu ở góc dưới bên trái chỉ vẽ một lần trên toàn lưới nhiều cửa sổ.
+
+## Liên kết cửa sổ (nhóm A / B / C)
+
+Khi đang mở từ 2 cửa sổ trở lên, menu **`Layout`** hiển thị thêm hai phần:
+
+### Tuỳ chọn chia sẻ (`Linked windows share`)
+
+| Công tắc | Mặc định | Tác dụng khi các cửa sổ cùng nhóm |
+| --- | --- | --- |
+| `Symbol` | **Bật** | Đổi mã / nguồn dữ liệu ở một cửa sổ sẽ cập nhật các cửa sổ khác cùng nhóm |
+| `Interval` | **Tắt** | Đổi khung thời gian ở một cửa sổ sẽ cập nhật các cửa sổ khác cùng nhóm |
+| `Crosshair` | **Bật** | Vẽ một đường dọc nét đứt đồng bộ theo mốc thời gian (timestamp) ở các cửa sổ cùng nhóm, theo màu của nhóm |
+
+### Gán nhóm liên kết (`Link groups`)
+
+Mỗi cửa sổ có thể gán vào một trong bốn trạng thái:
+
+- `Off` (không liên kết)
+- **`A`** (xanh dương)
+- **`B`** (vàng cam)
+- **`C`** (xanh lá)
+
+Ngoài chọn từng dòng trong menu `Layout`, bạn có thể:
+
+- Bấm nút **Link group** ở góc trên bên phải của từng cửa sổ để xoay vòng `Off → A → B → C → Off`.
+- Bấm **`Link all windows`** ở cuối menu `Layout` để đưa toàn bộ cửa sổ vào nhóm `A`, hoặc **`Unlink all windows`** khi tất cả đã ở nhóm `A` để gỡ liên kết.
+
+![Lưới 4 cửa sổ BTCUSDT với nhóm A (30m, 1h) đồng bộ crosshair dọc nét đứt màu xanh và nhóm B (4h, 30m) màu vàng cam](/assets/guide/charts/multi-window-4-grid.webp)
+
+## Điều khiển từng cửa sổ
+
+Ở mỗi ô trong lưới nhiều cửa sổ có ba vùng thao tác (trên máy tính hiện khi rê chuột hoặc focus; trên điện thoại luôn hiển thị mờ rõ để dễ chạm):
+
+| Điều khiển | Vị trí | Cách dùng |
+| --- | --- | --- |
+| Tay nắm kéo đổi chỗ | Góc trên bên trái (biểu tượng 6 chấm) | Kéo sang một ô khác để đổi vị trí hiển thị giữa hai cửa sổ. Việc đổi chỗ chỉ đổi vị trí trên lưới, không tải lại dữ liệu hay làm gián đoạn luồng trực tiếp. |
+| Nút nhóm liên kết (`A` / `B` / `C` / biểu tượng mắt xích) | Góc trên bên phải | Bấm để đổi vòng `Off → A → B → C → Off`. |
+| Nút phóng to / thu nhỏ | Góc trên bên phải (ngoài cùng) | Bấm để phóng to một cửa sổ chiếm toàn vùng chart; bấm lại hoặc nhấn `Esc` để quay về lưới. Bạn cũng có thể **nhấp đúp** vào vùng trống của cửa sổ để phóng to/thu nhỏ. |
+
+Khi một cửa sổ đang được phóng to, các cửa sổ còn lại tạm ẩn: phép tính P&F và chỉ báo của các cửa sổ ẩn dừng ngay để tiết kiệm tài nguyên, và luồng dữ liệu trực tiếp được giải phóng nếu ẩn liên tục **5 phút**.
+
+## Kéo thanh chia chỉnh kích thước
+
+- Rê chuột (hoặc chạm) lên ranh giới giữa hai cột/hai hàng rồi kéo để thay đổi tỉ lệ. Khi kéo, ứng dụng chỉ vẽ đường xem trước và cập nhật lại kích thước biểu đồ sau khi thả chuột để tránh giật.
+- Ở bố cục `4`, giao điểm ở giữa có **tay nắm trung tâm** cho phép chỉnh đồng thời cả cột và hàng.
+- **Nhấp đúp** lên thanh chia (hoặc tay nắm trung tâm) để đưa tỉ lệ về đều nhau `50%` / `50%`.
+- Khi đang kéo thanh chia, nhấn **`Esc`** để huỷ thao tác và giữ nguyên tỉ lệ cũ.
+- Khi focus vào thanh chia (dùng `Tab`), nhấn các phím **mũi tên** để dịch tỉ lệ theo bước **2%**.
+- Kích thước tối thiểu của mỗi cửa sổ là **150 px** chiều rộng và **96 px** chiều cao.
+
+## Phím tắt nhiều cửa sổ
+
+| Phím | Tác dụng |
+| --- | --- |
+| `Alt + ← / → / ↑ / ↓` | Chuyển cửa sổ đang chọn sang ô lân cận |
+| `Alt + Shift + ← / → / ↑ / ↓` | Đổi chỗ cửa sổ đang chọn với ô lân cận |
+| `Esc` | Huỷ kéo thanh chia (nếu đang kéo), đóng menu `Layout` (nếu đang mở), hoặc thoát chế độ phóng to một cửa sổ |
+| `← / → / ↑ / ↓` (khi focus thanh chia) | Chỉnh tỉ lệ chia theo bước `2%` |
+
+Xem danh sách phím tắt đầy đủ tại [Phím tắt](/guide/charts/keyboard-shortcuts/).
+
+## Hiển thị trên điện thoại
+
+- Trên điện thoại (chiều rộng dưới **768 px**, hoặc điện thoại xoay ngang có cảm ứng với chiều cao dưới **500 px**), lưới nhiều cửa sổ hiển thị trực tiếp các ô trên màn hình thay vì ẩn bớt cửa sổ phụ.
+- Vùng chạm của thanh chia được nới rộng lên **24 px** (tay nắm trung tâm ở bố cục `4` là **28 × 28 px**) và các nút đổi nhóm/phóng to/tay nắm kéo luôn hiện để dễ thao tác bằng tay.
+- Menu `Layout` tự co chiều rộng theo màn hình và hỗ trợ cuộn dọc nếu màn hình thấp.
+- Khi từng ô quá hẹp:
+  - Dưới **320 px**: dòng thông tin ở đầu ô thu gọn để giữ lại mã đang xem.
+  - Dưới **260 px**: cụm nút điều hướng phía dưới thu nhỏ còn **24 px**, chuyển sang canh trái và ẩn hai nút `Scroll Left` / `Scroll Right` (giữ `Zoom Out`, `Zoom In`, `Reset View` và nút trợ lý AI).
+- Giao diện máy tính và máy tính bảng từ **768 px** trở lên giữ nguyên kích thước nút và vùng kéo như bình thường.
+
+![Bố cục 2 rows trên điện thoại với viền xanh cửa sổ đang chọn, nút nhóm A, nút phóng to và tay nắm kéo luôn hiển thị](/assets/guide/charts/multi-window-mobile.webp)
+
+## Tự động lưu & giới hạn dung lượng
+
+- Bố cục nhiều cửa sổ của từng tab được **tự động lưu** cục bộ trên thiết bị (không tải lên đồng bộ đám mây R2).
+- Cấu hình cửa sổ chính (`main`) vẫn nằm trong cấu hình gốc của tab để giữ tương thích dữ liệu khi chuyển phiên bản.
+- Tổng dung lượng workspace có giới hạn cứng **400 KB**. Nếu thêm cửa sổ làm vượt ngưỡng này, ứng dụng sẽ hiện cảnh báo và không lưu các cửa sổ phụ mới để bảo vệ dữ liệu tab chính.
+
+## Gói cần có
+
+Quyền mở nhiều cửa sổ được quản lý qua hệ thống Access Features với 3 khoá: `feature.chartWindows2` (2 cửa sổ), `feature.chartWindows3` (3 cửa sổ) và `feature.chartWindows4` (4 cửa sổ).
+
+Theo cấu hình mặc định hiện tại trong mã nguồn, cả 3 khoá đều có mức mặc định là `guest` — tức là **Khách chưa đăng nhập, FREE, PRO và VIP đều mở được tối đa 4 cửa sổ**. Nếu quản trị viên thay đổi cấu hình giới hạn theo gói, các bố cục vượt hạn mức sẽ hiện biểu tượng khoá `PRO` và mở hộp thoại nâng cấp khi bấm vào. Xem thêm [Các gói & quyền](/guide/getting-started/plans-and-features/).
+
+## Lưu ý cho bản build & cờ tính năng
+
+- Tính năng chỉ xuất hiện khi bản build bật cờ `VITE_MULTI_WINDOW=1`.
+- Khi cờ build đã bật, nút `Layout` **mặc định hiện** với mọi người dùng. Bạn có thể tạm tắt trên trình duyệt bằng tham số URL `?mw=0` (hoặc bật lại bằng `?mw=1`).
+
+## Lỗi thường gặp
+
+- **Không thấy nút `Layout`:** kiểm tra xem URL có chứa `?mw=0` không, hoặc bản build hiện tại chưa bật `VITE_MULTI_WINDOW=1`. Trên màn hình hẹp, cuộn ngang thanh trên cùng để tìm nút nằm ngay sau `Cloud Sync`.
+- **Đổi mã ở một cửa sổ nhưng cửa sổ kia không đổi:** kiểm tra cả hai cửa sổ có cùng nhóm liên kết (`A`, `B` hoặc `C`) và công tắc `Symbol` trong `Layout` đang bật hay không.
+- **Nhấn `Alt + Arrow` không chuyển cửa sổ:** đảm bảo con trỏ không đang nằm trong ô nhập liệu, menu, hộp thoại hoặc thanh chia.
+- **Không kéo thanh chia nhỏ hơn được nữa:** mỗi ô bị giới hạn tối thiểu `150 × 96 px` để biểu đồ vẫn đọc được.
+
+## Xem thêm
+
+- [Tổng quan giao diện](/guide/getting-started/interface-overview/)
+- [Chia sẻ, chụp ảnh & lưu bố cục](/guide/charts/share-and-save-layouts/)
+- [Phím tắt](/guide/charts/keyboard-shortcuts/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)

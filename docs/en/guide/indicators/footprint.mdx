@@ -1,0 +1,207 @@
+---
+title: 'Footprint chart: reading bid, ask, delta and POC'
+description: 'Footprint charts open every candle into bid and ask volume at each price level. Learn to read delta, POC, value area and imbalance signals on pnfTrading.'
+date: 2026-10-18
+sidebar:
+  order: 1
+  label: '7.1 Footprint chart: bid/ask, delta, POC'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+A footprint chart is a candlestick chart "unfolded": each candle is replaced by a grid of numbers at
+every price level, where the number on the left is sell volume (bid) and the number on the right is
+buy volume (ask) at that level. From those two columns of numbers you can derive **delta** (buy
+volume minus sell volume), **POC** (the price level where volume concentrates most), and signs of
+imbalance between buyers and sellers — things a regular candle just hides inside a single colored
+bar.
+
+## What's inside a footprint candle
+
+Each candle is split into "price level" cells (clusters). The price width of each cell is the tick
+size. At one price level, the app shows two numbers:
+
+| Component | Meaning |
+| --- | --- |
+| Left number | Sell volume traded at this price level (matched at the bid) |
+| Right number | Buy volume traded at this price level (matched at the ask) |
+| Cell delta | `buy − sell`: positive means buyers were more aggressive |
+| Candle delta | The total delta of all cells in the candle |
+| POC | The price level with the largest total volume in the candle |
+
+Hover over a cluster and the `Footprint` tooltip shows the full set: `O/H/L/C`, `Delta` with its
+percentage, `Buy / Sell`, `Volume`, `POC`, `Min/Max Δ`, plus alerts like `Unfinished Auction`. By
+reading the delta of each candle, you see where the money went instead of just whether the candle
+closed green or red.
+
+<img
+  src="/assets/academy/pnf-footprint-btcusdt.png"
+  alt="BTCUSDT 5-minute footprint chart on pnfTrading with bid/ask clusters by price level and a Footprint tooltip showing Delta, Buy/Sell, POC and Unfinished Auction"
+  width="1600"
+  height="1000"
+/>
+
+## Turn on Footprint in pnfTrading
+
+Footprint is its own chart type, on the same level as P&F, candles and TPO: click the chart type
+name in the top bar and pick `Footprint (Order Flow)`. It is open to every account, no upgrade
+needed — only the second timeframes (`S1`–`S30`) belong to the PRO/VIP plan.
+
+A few things to know when you open it:
+
+- **Timeframes**: footprint runs from second timeframes up to daily (`D1`). Weekly and monthly
+  timeframes have no price-level data, so the app falls back to estimating from candles.
+- **Data**: if the data source has tick-by-tick trade history, the numbers are real volume at each
+  price level. If not, the app estimates the volume split from candles and says so on the badge in
+  the chart corner (`Real ticks` or `Estimated from candles`). That badge tells you whether you are
+  reading real data or derived data — on small timeframes, read delta only from a real source and
+  stay consistent with it.
+- **Own settings**: footprint has its own set of parameters in `Chart Settings`, and they are saved
+  for your next visit.
+
+## Four ways to draw a cell
+
+The `Mode` entry under `Footprint & Order Flow` changes how a price cell is drawn:
+
+| Mode | Cell shows | Use it when |
+| --- | --- | --- |
+| `Bid x Ask` (default) | Dual number column: sell left, buy right | Reading each level in detail |
+| `Delta` | A single delta number, blue background (buyers aggressive) or red (sellers aggressive), darker as it grows | At-a-glance view of who is winning at each level |
+| `Volume` | Total volume, blue/red background by direction | Finding busy areas regardless of side |
+| `Leader` | Volume of the side that is in control | Seeing which camp is in charge |
+
+<img
+  src="/assets/academy/pnf-footprint-delta.png"
+  alt="BTCUSDT 5-minute footprint in Delta mode, each price cell a single delta number on a blue or red background, with a delta summary table below the chart"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+The `Display` entry has two choices: `Cluster` (full number clusters as above) or `Profile` (each
+cell as a horizontal bar, tidier when zoomed out).
+
+## POC, value area and the volume profile on the right
+
+The three foundations of volume analysis all live here:
+
+- **POC** (Point of Control) — the price level with the largest total volume in each candle. The app
+  also flags "prominent" POCs: levels that have been the POC several times, drawn as dashed lines
+  with a `POC x<n>` label.
+- **Value Area** — the price range holding about 70% of the candle's volume, bounded by `VAH` and
+  `VAL`.
+- **Volume Profile (Right Panel)** — a volume distribution table on the right of the chart; blue
+  bars are buy volume, red bars are sell volume; the inside of the value area is brighter, and an
+  orange line marks the **VPOC** (the level with the largest volume across the range you are
+  viewing).
+
+This also answers the question "which area should price come back to": the most heavily traded area
+usually acts as soft support/resistance, while levels with almost no numbers are price zones that
+were "skipped" along the way.
+
+## Imbalance signals the app flags itself
+
+By comparing diagonally (the current price level against the one directly below/above), the app
+automatically draws the following structures. All are on by default, and each one can be turned off
+in `Footprint & Order Flow`:
+
+| Label on chart | Condition | Meaning |
+| --- | --- | --- |
+| Orange frame `[ ]` (stacked imbalance) | At least 3 consecutive levels skewed past the threshold in the same direction | One side pushed price through several levels in a row |
+| `Market Sweep` | 4 or more levels with only one side of orders | Orders swept a whole price stretch clean |
+| `UA` + dashed line (unfinished auction) | The highest (or lowest) level of the candle has both buy and sell orders | The auction isn't finished at the edge and keeps getting retested |
+| `ZP B` / `ZP S` (zero prints) | A candle edge has only one-sided orders | No supply/demand ever showed up at that level |
+| `TRAP B` / `TRAP S` (absorption) | Price breaks the previous candle high with positive delta but closes in the lower half of the candle body (and vice versa) | Buyers/sellers are trapped, absorbed by opposing orders |
+| `Δ Div ▲` / `Δ Div ▼` | Price makes a new low with positive delta, or a new high with negative delta | Momentum and price disagree |
+| `XD` / `wB` / `wS` | Extreme delta, or delta too weak for the volume | The push is exhausted, or never had enough force |
+
+The default imbalance threshold is `3.0` — the buy cell must be 3× the sell cell (300%) versus the
+diagonal neighbor before it counts as an imbalance. You can adjust this; drop it to 2.0 and signals
+get denser but noisier.
+
+## Delta summary table under the chart
+
+With `Bar Delta Summary Table` on, a table sits under the time axis with one column per candle and
+rows `Delta`, `Delta %`, `Min/Max`, `Volume`, `Cum. Delta`. The `Cum. Delta` (cumulative delta) row
+shows which side the market is leaning toward overall in the session — this is the "cumulative
+delta" order flow traders like to watch. Candles without tick data show a `-` in the delta rows,
+while `Volume` still shows the candle's real volume.
+
+## Options in Footprint & Order Flow
+
+Open `Chart Settings` while in footprint mode; the `Footprint & Order Flow` section contains:
+
+| Option | Default | Notes |
+| --- | --- | --- |
+| `Mode` | `Bid x Ask` | The four display modes above |
+| `Tick Size (0 = Auto)` | `0` | With `0`, the app picks the granularity from the recent range (about 15 cells per average candle) |
+| `Display` | `Cluster` | `Cluster` or `Profile` |
+| `Imbalance Ratio (e.g. 3.0 = 300%)` | `3` | Diagonal comparison threshold |
+| `Bar Delta Summary Table` | On | Delta table under the chart |
+| `Volume Profile (Right Panel)` | On | Includes `Volume POC` (orange line) |
+| `Point of Control (POC)`, `Value Area (VAH / VAL)` | On | POC and VAH/VAL lines per candle |
+| `Exhaustion Prints`, `Stacked Imbalances Framing`, `Unfinished Auctions`, `Absorption & Trapped Traders (TRAP)`, `Delta Divergence Signals (Δ Div)`, `Zero Prints`, `Prominent POC & POC Slingshot`, `Market Sweep Detector`, `Extreme / Weak Delta Flags` | On | Turn some off when the chart gets too busy; keep only the layers you are using |
+| `Delta Candles Strip` | Off | Strip of small candles showing cumulative delta under the chart |
+
+<img
+  src="/assets/academy/pnf-footprint-settings.png"
+  alt="Chart Settings panel on pnfTrading showing the full Footprint & Order Flow options: Mode, Tick Size, Display, Imbalance Ratio and the signal toggles"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+## Four limits to keep in mind
+
+- **Footprint is a small-timeframe chart.** The bid/ask structure only means something while there
+  is enough trade data; on the daily timeframe each candle is a whole session, and weekly
+  timeframes have no price-level data at all.
+- **Estimated data means estimated numbers.** When the badge reads `Estimated from candles`, the
+  buy/sell split inside a candle is inferred from the candle body and wicks, not from a real order
+  book; labels like `Market Sweep`, stacked imbalance and `UA` are only approximations then. Don't
+  draw conclusions about "real buying power" from an estimated source.
+- **Real tick data is usually only available for recent bars.** Many exchanges only keep about a
+  week of trade history; older candles are drawn as regular candles, and the badge shows how many
+  candles have data (`n/total candles`).
+- **Delta is not a buy/sell signal.** A positive-delta candle at a top can be a sign of absorption,
+  not strong buying. Footprint describes what just happened; the decision still has to rest on
+  structure and risk planning — see the [trading playbook](/en/guide/workflow/trading-playbook/).
+
+## Frequently asked questions
+
+### How is footprint different from Volume-by-Price?
+
+Footprint splits volume by **price level inside each candle**, while
+[Volume-by-Price](/en/guide/indicators/volume-by-price/) pools all volume by price level across the
+**whole P&F chart**. One reads candle-by-candle detail; the other reads the overall distribution.
+
+### Why do the delta columns under my chart show a `-`?
+
+Because the source has no price-level trade data for that candle. The app doesn't invent numbers:
+the delta rows stay empty, and only the `Volume` row still shows the candle's volume.
+
+### What does a 300% imbalance mean?
+
+Compared with the diagonal neighboring level, the buy cell is 3× the sell cell (or the other way
+around). Drop it to 2.0 for denser signals, raise it to 4.0 to keep only the strongest pushes.
+
+### Do I need the PRO plan to use footprint?
+
+No. Footprint is open to every account; only the second timeframes belong to the PRO/VIP plan.
+
+## See also
+
+- [TPO and Market Profile](/en/guide/indicators/tpo-market-profile/) — reading value areas over the
+  session, a way to look "longer" than footprint.
+- [Volume-by-Price on Point & Figure charts](/en/guide/indicators/volume-by-price/) — volume
+  distribution by price on the very X/O chart you are using.
+- [Point & Figure vs Japanese candlesticks: when to use which](/en/guide/basics/pnf-vs-candlesticks/)
+  — the two chart types compared side by side.
+- [P&F pattern stock screener](/tools/stock-selector/) — scan patterns across the whole market
+  before opening a chart.
+- [Point & Figure chart guide](/guide/point-and-figure/point-and-figure-chart-guide/) — basic moves on
+  the pnfTrading chart.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

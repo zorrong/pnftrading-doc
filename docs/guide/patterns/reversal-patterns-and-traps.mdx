@@ -1,0 +1,161 @@
+---
+title: Mẫu hình đảo chiều và bẫy giá
+description: Bull Trap, Bear Trap, Signal Reversed, High/Low Pole và nhóm mẫu hình theo đường 45° — điều kiện xác nhận, hướng giao dịch thực tế và cách đặt dừng lỗ.
+date: 2026-10-17
+sidebar:
+  order: 2
+  label: '3.2 Mẫu hình đảo chiều và bẫy giá'
+lastUpdated: 2026-12-20
+---
+
+import TrapPoleDiagram from '../../../../components/academy/TrapPoleDiagram.astro';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+[Bài trước](/guide/patterns/breakout-patterns/) nói về các cấu trúc **thành công**: cột thứ ba vượt
+qua mức, và xu hướng đi tiếp. Bài này nói về phía còn lại — cấu trúc **thất bại**.
+
+Với biểu đồ P&F, thất bại không phải tai nạn cần bỏ qua. Nó là dữ liệu: một cột `X` vượt kháng cự
+rồi bị đẩy ngược xuống dưới mức đó nói rằng lực mua ở mức đó đã bị hấp thụ, và số người đang mua
+phá vỡ vừa trở thành số người bị kẹt. Đó chính là định nghĩa của một cái bẫy.
+
+## Bull Trap và Bear Trap
+
+**Bull Trap** là một phá vỡ giả phía trên:
+
+1. Cột `X` vượt lên trên mức kháng cự — đúng như một Double Top hợp lệ.
+2. Cột `O` kế tiếp quay lại **xuống dưới** mức kháng cự đó.
+
+Điều kiện thứ hai mới là điều kiện quyết định. Nếu cột `O` chỉ hồi về **trên** mức kháng cự, bạn
+không có bẫy — bạn có một phá vỡ bình thường kèm nhịp hồi. Chỉ khi giá đóng cửa trở lại dưới mức đã
+phá, tín hiệu mua mới chính thức bị vô hiệu và chuyển thành tín hiệu bán.
+
+**Bear Trap** là bản đối xứng phía dưới: cột `O` thủng hỗ trợ rồi một cột `X` kéo giá trở lại **trên**
+hỗ trợ.
+
+<TrapPoleDiagram />
+
+Hai đặc điểm chung của mọi bẫy giá:
+
+- **Chúng xuất hiện ngay sau khi có tín hiệu.** Bẫy chỉ tồn tại vì trước đó thị trường đã tạo ra một tín
+  hiệu trông rất hợp lệ. Một cột `O` xuống dưới kháng cự trong khi chưa từng có cột `X` nào vượt lên thì
+  không phải bẫy — chỉ là xu hướng giảm bình thường.
+- **Chúng cần cột hoàn tất để xác nhận.** Trong lúc cột đang chạy, mọi thứ đều giống nhau. Bạn chỉ
+  biết là bẫy khi cột `O` đã đóng lại phía dưới mức kháng cự.
+
+## Signal Reversed — khi tín hiệu cơ bản bị đảo
+
+Nếu bạn muốn phiên bản nhẹ hơn của bẫy, pnfTrading có nhóm **Signal Reversed**, dựa trên hai tín
+hiệu cơ bản ở bài trước:
+
+| Tín hiệu ban đầu | Sau khi bị đảo | Bias thực tế | Ý nghĩa |
+| --- | --- | --- | --- |
+| Sell signal (cột `O` thủng đáy cột `O` trước) | **Bearish Signal Reversed** | Tăng | Lực bán đã cạn, phe mua tiếp quản |
+| Buy signal (cột `X` vượt đỉnh cột `X` trước) | **Bullish Signal Reversed** | Giảm | Lực mua đã cạn, phe bán tiếp quản |
+
+Cách đọc tên rất dễ nhầm, nên nhớ quy tắc: **tên gọi mô tả tín hiệu đã bị đảo, không phải hướng giao
+dịch**. `Bearish Signal Reversed` là một tín hiệu **giảm** bị đảo, nên nó là tín hiệu **mua** — và đó
+cũng đúng là nhãn mà app hiển thị trong bộ lọc: `Bearish Signal Reversed (Buy)`.
+
+## Đảo chiều phía dưới
+
+Về cấu trúc, nhóm đảo chiều giảm là bản đối xứng của nhóm bứt phá tăng:
+
+- **Triple Bottom** — ba cột `O` cùng chạm một mức đáy, cột `O` thứ tư xuống dưới mức đó.
+- **Quadruple Bottom** — bốn lần chạm, lần thứ năm thủng.
+- **Spread Triple Bottom** — ba lần chạm nhưng cách nhau một cột, mức hỗ trợ bị kiểm chứng qua nhiều
+  nhịp hồi khác nhau.
+
+Quy tắc vào lệnh và dừng lỗ không đổi so với bài trước: vào 1 ô ngoài mức, dừng lỗ 1 ô ở phía bên kia
+của cấu trúc. Một cấu trúc càng nhiều lần chạm thì biên dừng lỗ càng rộng, nhưng xác suất cấu trúc
+đó thật càng cao — bạn luôn đánh đổi giữa hai thứ này.
+
+## Pole dài: High Pole và Low Pole
+
+**High Pole** là một cột `X` vươn cao hơn đỉnh cột `X` liền trước **hơn 3 ô**, nhanh và dài hơn hẳn phần
+còn lại của biểu đồ. Pole chỉ thành cảnh báo khi cột `O` ngay sau đó **hồi xuống quá 50% số ô của chính
+cột pole** (ví dụ pole 10 ô, cột `O` giảm quá 5 ô). **Low Pole** là bản đối xứng phía dưới.
+
+Giá trị thực dụng của pole không nằm ở hướng giao dịch mà ở **quản trị rủi ro**:
+
+- Một cột `X` dài 7 ô nghĩa là nhịp hồi hợp lệ (1 ô) vẫn cách đáy cột rất xa. Nếu bạn đặt dừng lỗ
+  theo đáy cột, dừng lỗ sẽ rất rộng so với mức giá hiện tại.
+- Vì vậy khi thấy pole, hãy thu nhỏ kích thước vị thế cho khớp với dừng lỗ rộng hơn, thay vì nới dừng
+  lỗ ra và giữ nguyên khối lượng.
+
+## Nhóm mẫu hình theo đường 45°
+
+Nhóm này gắn cấu trúc cột với các đường 45° trong [bài về đường 45°](/guide/trendlines/45-degree-lines/):
+
+| Mẫu hình | Điều kiện | Vào lệnh | Dừng lỗ |
+| --- | --- | --- | --- |
+| Bullish Resistance Line | Kháng cự bị chạm ≥ 3 lần rồi bị phá lên | 1 ô trên kháng cự | 1 ô dưới nhịp hồi gần nhất |
+| Bearish Resistance Line | Kháng cự giữ vững, phá vỡ thất bại, rồi thủng hỗ trợ | 1 ô dưới hỗ trợ | 1 ô trên kháng cự |
+| Bullish Support Line | Hỗ trợ bị chạm ≥ 3 lần rồi bật lên | 2 ô trên hỗ trợ | 1 ô dưới hỗ trợ |
+| Bearish Support Line | Hỗ trợ bị thủng | 1 ô dưới hỗ trợ | 1 ô trên đỉnh nhịp hồi gần nhất |
+
+Điểm đáng chú ý: `Bullish Support Line` là mẫu hình duy nhất trong bộ này yêu cầu vào lệnh **2 ô**
+trên mức hỗ trợ thay vì 1 ô — mức đệm rộng hơn để tránh đúng những nhịp thử hỗ trợ giả.
+
+## Trên biểu đồ pnfTrading
+
+App vẽ mỗi mẫu hình bằng một **ô màu ngay tại cột phát hiện**, ký hiệu cho biết nhóm:
+
+| Ký hiệu | Nhóm |
+| --- | --- |
+| `X` | Mẫu hình thiên về tăng |
+| `O` | Mẫu hình thiên về giảm |
+| `T` | Bẫy giá (Bull / Bear Trap) |
+| `⚡` | Catapult |
+| `Δ` | Tam giác |
+
+<Aside type="note" title="Vì sao sơ đồ trong bài được vẽ tay">
+Lớp `Show Patterns` (miễn phí) phủ tín hiệu cơ bản và nhóm Double/Triple/Spread/Quadruple. Các nhóm
+Catapult, tam giác, bẫy giá, pole, flag, shakeout, signal reversed nằm trong `Advanced Patterns` và cần
+gói PRO. Vì vậy phần bẫy giá và pole ở trên dùng sơ đồ minh hoạ; nhãn ô màu trên chart của bạn có thể
+chỉ là lớp mẫu hình cơ bản, nhưng cấu trúc thì luôn đọc được bằng mắt.
+</Aside>
+
+## Bốn sai lầm thường gặp
+
+- **Đoán bẫy trước khi cột đóng.** Nghĩ rằng "chắc là phá vỡ giả" rồi vào lệnh ngược ngay khi cột `X`
+  vượt kháng cự. Chưa có cột `O` nào đóng phía dưới thì chưa có bẫy.
+- **Đánh đồng bẫy với đảo chiều.** Bẫy cần **một phá vỡ đã xảy ra trước đó**; đảo chiều chỉ cần cấu
+  trúc bị thủng. Hai tình huống khác nhau về vị trí dừng lỗ.
+- **Bỏ qua bối cảnh đường 45°.** Một Bull Trap xuất hiện khi giá đang nằm trên đường hỗ trợ tăng có ý
+  nghĩa rất khác với cùng mẫu hình đó khi xu hướng đã gãy.
+- **Bắt bẫy bằng box size quá nhỏ.** Box càng nhỏ thì càng nhiều phá vỡ giả — phần lớn trong số đó chỉ
+  là nhiễu, không phải bẫy thật.
+
+## Câu hỏi thường gặp
+
+### Bull Trap và Bear Trap khác gì một phá vỡ bình thường?
+
+Khác ở cột xác nhận. Một phá vỡ bình thường giữ được mức đã phá; bẫy giá chỉ xuất hiện khi cột kế tiếp
+đóng **trở lại phía bên kia** mức đó. Chỉ khi đó tín hiệu ban đầu mới chính thức bị vô hiệu.
+
+### Vì sao tín hiệu "Signal Reversed" lại có tên ngược với hướng giao dịch?
+
+Tên mô tả tín hiệu **bị đảo**, không mô tả hướng vào lệnh. `Bearish Signal Reversed` là một tín hiệu
+giảm bị đảo, nên nó là tín hiệu mua — đúng như nhãn `(Buy)` trong bộ lọc của app.
+
+### Khi nào nên dùng dừng lỗ rộng hơn cho nhóm mẫu hình này?
+
+Khi cấu trúc có pole — một cột dài bất thường. Lúc đó đáy cột cách giá hiện tại rất xa, nên giảm khối
+lượng vị thế thay vì giữ nguyên khối lượng với dừng lỗ rộng.
+
+### Mẫu hình bẫy giá có xuất hiện trên mọi khung thời gian không?
+
+Có, nhưng tần suất thay đổi theo box size. Box nhỏ tạo ra rất nhiều "phá vỡ giả" chỉ là nhiễu; box lớn
+cho ra ít bẫy hơn nhưng mỗi cái có ý nghĩa hơn.
+
+## Xem thêm
+
+- [Mẫu hình bứt phá (breakout)](/guide/patterns/breakout-patterns/) — nhóm cấu trúc thành công mà bẫy
+  giá đảo ngược lại.
+- [Đường 45° và kênh](/guide/trendlines/45-degree-lines/) — bối cảnh xu hướng cho mọi mẫu hình đảo chiều.
+- [Công cụ lọc cổ phiếu theo mẫu hình P&F](/tools/stock-selector/) — lọc theo nhóm mẫu hình và bias.
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/) — thao
+  tác trên chart từ chọn mã đến đọc cấu trúc.
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

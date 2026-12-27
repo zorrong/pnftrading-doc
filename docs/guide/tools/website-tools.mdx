@@ -1,0 +1,109 @@
+---
+title: Công cụ trên website
+description: Dùng bộ quét vùng cung cầu, bản đồ nhiệt, tổng quan thị trường và trang mã trên pnftrading.com mà không cần mở app.
+sidebar:
+  order: 7
+  label: 4.7 Công cụ trên website
+lastUpdated: 2026-12-20
+---
+
+Ngoài app biểu đồ, pnftrading.com có bốn trang phân tích mở trực tiếp trên trình duyệt, không cần cài đặt: bộ quét vùng cung cầu, bản đồ nhiệt chứng khoán Việt Nam, tổng quan đa thị trường và trang riêng cho từng mã.
+
+## Mở tính năng
+
+- Bộ quét vùng cung cầu: `/tools/supply-demand`
+- Bản đồ nhiệt: `/heatmap`
+- Tổng quan thị trường: `/markets`
+- Trang mã: `/symbol/<MÃ>`, ví dụ `/symbol/FPT`
+
+Cả bốn trang đều nằm trong menu bên trái của website, mục `THỊ TRƯỜNG` và `CÔNG CỤ`. Trang mã còn mở được từ ô tìm kiếm ở đầu trang.
+
+## Các bước dùng bộ quét vùng cung cầu
+
+![Bộ quét vùng cung cầu với kết quả ba mã CII, CTS, GAS đang trong vùng cầu](/assets/guide/tools/tool-supply-demand.webp)
+
+1. Chọn `Thị trường`: `VN Stock`, `US Stock`, `Crypto` hoặc `Forex`.
+2. Chọn `Khung thời gian`: `5m`, `15m`, `1H`, `4H`, `1D` hoặc `1W`.
+3. Với thị trường VN, chọn thêm `Index (VN)`: `Tất cả`, `VN30`, `VN100` hoặc `HNX30`.
+4. Đặt `Gần vùng (%)` — khoảng cách tối đa từ giá hiện tại tới đường proximal của vùng.
+5. Gõ mã vào ô `Tìm mã` nếu chỉ muốn xem một mã.
+6. Chọn trạng thái ở hàng chip: `Tất cả`, `Trong vùng cầu`, `Gần vùng cầu`, `Trong vùng cung`, `Gần vùng cung`.
+7. Kéo thanh `Confidence tối thiểu` để bỏ qua các vùng có điểm tin cậy thấp.
+8. Bấm `Quét`. Dòng tổng hợp phía trên bảng cho biết số mã trong vùng cầu, gần vùng cầu, trong vùng cung, gần vùng cung và ngoài vùng, kèm giờ quét.
+
+Kết quả hiển thị cột `Mã`, `Giá`, `Trạng thái`, `Vùng cầu gần nhất`, `Vùng cung gần nhất`, `Fresh zones`, `Confidence cao nhất`, `R:R` và liên kết `Chart`. Trong ô vùng, số thứ nhất là proximal (entry), số thứ hai là distal (stop). Chấm xanh cạnh giá là vùng còn mới.
+
+## Các bước dùng bản đồ nhiệt
+
+![Bản đồ nhiệt cổ phiếu Việt Nam gom theo ngành ICB, ô lớn nhất là VC3 và SHS](/assets/guide/tools/tool-heatmap.webp)
+
+1. Chọn rổ ở ô đầu tiên: `Toàn thị trường`, `Sàn HOSE`, `Sàn HNX`, `Sàn UPCoM`, `VN30`, `VN100` hoặc `HNX30`.
+2. Chọn `Khung hiệu suất`. Hiện chỉ `Hiệu suất 1 ngày` chọn được; các khung 5 phút, 30 phút, 1 giờ, 1 tuần, 1 tháng, 3 tháng, 6 tháng, 1 năm và YTD đang bị mờ.
+3. Chọn kích thước ô: `Giá trị khớp` (giá trị giao dịch trong phiên) hoặc `Thanh khoản TB20`. `Vốn hóa` đang bị mờ vì cần dữ liệu số cổ phiếu lưu hành.
+4. Bấm tên ngành trên bản đồ để phóng to ngành đó; bấm `Tất cả ngành` ở thanh breadcrumb để quay lại.
+5. Bấm một mã để mở trang mã tương ứng.
+6. Bấm `Bảng` để xem danh sách thay cho bản đồ, bấm biểu tượng toàn màn hình để phóng to.
+7. Bấm `Làm mới` để tải lại ngay; trang cũng tự làm mới mỗi 60 giây.
+
+## Các bước dùng tổng quan thị trường
+
+![Trang tổng quan thị trường với chỉ số chính, tâm lý thị trường và hiệu suất liên thị trường](/assets/guide/tools/tool-markets.webp)
+
+1. Xem hàng chỉ số chính: VN-Index, S&P 500, Bitcoin, Vàng, Dầu WTI, USD/VND, kèm mức thay đổi và sparkline.
+2. Xem khối `Tâm lý thị trường`: số chỉ số tăng/giảm, chỉ số sợ hãi VIX, độ rộng HOSE, tỷ lệ cổ phiếu trên MA50 và MA200.
+3. Xem `Hiệu suất liên thị trường`, lọc theo `Tất cả`, `Việt Nam`, `Chỉ số`, `Cổ phiếu Mỹ`, `Crypto`, `Ngoại hối`, `Hàng hóa`; đổi giữa `Biểu đồ` và `Bảng`.
+4. Theo dõi thanh phiên giao dịch ở đầu trang để biết sàn nào đang mở.
+5. Bấm `Làm mới` nếu muốn cập nhật ngay.
+
+## Các bước dùng trang mã
+
+![Trang mã FPT với biểu đồ Point & Figure, khung ngày, box ChartCraft, đảo chiều 3 ô](/assets/guide/tools/tool-symbol.webp)
+
+1. Mở `/symbol/<MÃ>` hoặc gõ mã vào ô tìm kiếm ở đầu website.
+2. Chọn `Khung`: `Ngày`, `Tuần`, `4 giờ` hoặc `1 giờ`, đều lấy tối đa lịch sử nguồn dữ liệu có.
+3. Chọn `Box`: `ChartCraft`, `Truyền thống`, `% giá`, `ATR(14)` hoặc `Cố định`. Với cổ phiếu, ô `Giá trị` bị khoá và hiện `không áp dụng`.
+4. Chọn `Đảo chiều` từ 1 đến 5 ô.
+5. Bấm `Áp dụng`. Bấm `Mặc định` để trở lại cấu hình gốc của mã.
+6. Xem tiếp các khối `Mẫu hình & kế hoạch`, `Mục tiêu giá còn hiệu lực`, `Chỉ báo nến`.
+7. Bấm `Xem dạng bảng` dưới biểu đồ để đọc từng cột X/O.
+8. Bấm `Mở chart tương tác` để mở đúng mã đó trong app biểu đồ.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Thị trường` (quét cung cầu) | Thị trường áp dụng cho lần quét | `VN Stock` |
+| `Khung thời gian` (quét cung cầu) | Khung nến dùng để tìm vùng | `1D` |
+| `Index (VN)` | Giới hạn rổ cổ phiếu Việt Nam | `Tất cả` |
+| `Gần vùng (%)` | Giá cách đường proximal bao nhiêu % thì tính là gần vùng | `2` |
+| `Confidence tối thiểu` | Ngưỡng điểm tin cậy của vùng | `0%` |
+| Rổ (bản đồ nhiệt) | Phạm vi cổ phiếu hiển thị | `Toàn thị trường` |
+| `Khung hiệu suất` | Khoảng thời gian tính % thay đổi | `Hiệu suất 1 ngày` |
+| Kích thước ô | Đại lượng quyết định diện tích ô | `Giá trị khớp` |
+| `Khung` (trang mã) | Khung nến của biểu đồ P&F | `Ngày (tối đa)` |
+| `Box` (trang mã) | Cách tính box size | `ChartCraft` với cổ phiếu, `Truyền thống` với crypto |
+| `Đảo chiều` (trang mã) | Số ô cần thiết để đảo cột | `3 ô` |
+
+## Gói cần có
+
+Bốn trang này mở công khai, không cần đăng nhập và không cần gói trả phí. Nút `Mở chart tương tác` dẫn sang app biểu đồ, nơi giới hạn theo gói bắt đầu áp dụng.
+
+## Mẹo
+
+- Bản đồ nhiệt cập nhật VN100 và HNX30 mỗi phút trong phiên, các mã khác mỗi 15 phút. Trần/sàn tính theo biên độ HOSE ±7%, HNX ±10%.
+- Bộ quét cung cầu dùng thuật toán supply-and-demand-zones (MIT). Điểm `Confidence` pha trộn 7 nhân tố: sức mạnh nến bứt phá, biên độ, volume, thời gian tích lũy, vị trí giá, độ mới của vùng và R:R.
+- Nếu bảng quét trống, hạ `Confidence tối thiểu` về 0% và chuyển trạng thái về `Tất cả` trước khi kết luận là không có vùng.
+- Trang mã đang được đặt `noindex` nên không xuất hiện trên công cụ tìm kiếm; hãy lưu liên kết nếu dùng thường xuyên.
+
+## Lỗi thường gặp
+
+- **`Không kết nối được máy chủ dữ liệu. Đang thử lại...`**: máy chủ dữ liệu chưa phản hồi. Bấm `Thử lại` hoặc `Làm mới`; nếu vẫn lỗi, thử lại sau ít phút.
+- **`Không tải được dữ liệu.`**: cùng nguyên nhân trên, thường gặp ở bản đồ nhiệt khi tải toàn bộ danh sách mã.
+- **Không thấy dữ liệu ở một khung hiệu suất**: khung đó đang bị mờ, chỉ khung 1 ngày dùng được.
+- **`Bấm Quét để tải dữ liệu.`**: bảng chưa có kết quả; bấm nút `Quét`.
+
+## Xem thêm
+
+- [Vùng cung cầu trên Học viện](/guide/supply-demand/pnf-supply-demand/)
+- [Bộ lọc (Screener) trong app](/guide/tools/screener/)
+- [Hướng dẫn sử dụng biểu đồ Point and Figure](/guide/point-and-figure/point-and-figure-chart-guide/)

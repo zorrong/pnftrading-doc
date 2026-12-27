@@ -1,0 +1,100 @@
+---
+title: Chỉ báo
+description: Bật, chỉnh và tắt chỉ báo trong tab Indicators của Chart Config, kèm danh sách chỉ báo và mặc định.
+sidebar:
+  order: 5
+  label: 2.5 Chỉ báo
+lastUpdated: 2026-12-20
+---
+
+Tab `Indicators` trong `Chart Config` bật tắt các lớp chỉ báo và overlay; mỗi chỉ báo có thể có cài đặt riêng ngay bên dưới.
+
+![Tab Indicators của Chart Config trên biểu đồ P&F với Ichimoku Cloud, pnfTrading SDz và Show Volume](/assets/guide/charts/indicators.webp)
+
+## Mở tính năng
+
+Bấm `Chart Settings` (biểu tượng bánh răng) rồi chọn tab `Indicators`.
+
+## Các bước thêm, chỉnh, xoá chỉ báo
+
+1. Mở tab `Indicators`.
+2. Bấm vào dòng chỉ báo để bật. Công tắc chuyển sang màu xanh và chỉ báo xuất hiện trên chart.
+3. Bấm mũi tên cạnh tên (nếu có) để mở cài đặt riêng: chu kỳ, màu, ngưỡng, chế độ hiển thị.
+4. Chỉnh xong, đóng bảng để xem kết quả.
+5. Để xoá chỉ báo, bấm lại vào dòng của nó để tắt.
+
+Không có nút “xoá” riêng: tắt công tắc là cách gỡ chỉ báo khỏi chart.
+
+## Danh sách chỉ báo
+
+| Chỉ báo | Loại chart | Việc nó làm | Mặc định |
+| --- | --- | --- | --- |
+| `Ichimoku Cloud` | Nến | Vẽ mây, Tenkan, Kijun, Chikou | Tắt |
+| `Fair Value Trend` | Nến | Đường xu hướng giá trị hợp lý | Bật |
+| `Channel Bands` | Nến | Dải kênh quanh Fair Value Trend | Tắt |
+| `CPR (Central Pivot Range)` | Nến | Dải `TC`/`P`/`BC`, `Virgin CPR`, `Camarilla`, `S&R` và `Setup` | Tắt |
+| `pnfTrading Target` | Nến | Mục tiêu giá theo thrust count | Bật |
+| `Wyckoff Wave Signals` | Nến | Sóng Wyckoff, nhãn volume/delta | Tắt |
+| `Big Trade Detector` | Nến | Đánh dấu lệnh lớn theo σ volume | Tắt |
+| `pnfTrading SDz` | Nến | Vùng cung cầu SDz, BoS, FVG, OB | Tắt |
+| `BPR Zones` | P&F | Vùng balanced price range | Tắt |
+| `FTR Zones` | P&F | Vùng failed to return | Tắt |
+| `Order Blocks` | P&F, nến | Order block | Tắt |
+| `PnF Supply & Demand` | P&F | Vùng cung cầu P&F (RBR, DBR, …) | Tắt |
+| `Show Volume` | Mọi loại | Histogram volume | Bật |
+| `Volume-by-Price` | Mọi loại | Volume phân bổ theo mức giá | Tắt |
+| `Volume Spike` | Mọi loại | Đánh dấu volume đột biến | Tắt |
+| `Order flow pane` | Nến | Pane Delta/CVD dưới chart | Tắt |
+
+Một số chỉ báo chỉ hiện khi chọn đúng loại chart. Ví dụ `BPR Zones` và `FTR Zones` không có trên biểu đồ nến.
+
+## Cài đặt thường dùng
+
+| Cài đặt | Thuộc chỉ báo | Ý nghĩa | Mặc định |
+| --- | --- | --- | --- |
+| `Waves` | Wyckoff | `ATR reversal` hoặc `Gann swing` | `ATR reversal` |
+| `Effort` | Wyckoff | Nguồn volume cho tín hiệu | `Side volume (default)` |
+| `Signal filter` | Wyckoff | `None`, `Smart`, `Trend following`, `Countertrend` | `None` |
+| `Lookback` | Big Trade | Số nến tính trung bình volume | `5` |
+| `Sensitivity (σ)` | Big Trade | Ngưỡng lệnh lớn | `3` |
+| `Marker size` | Big Trade | `3 tiers` hoặc `By volume` | `3 tiers` |
+| `Session` | Big Trade | `All hours`, `Morning`, `Afternoon`, `Night` | `All hours` |
+| `Mode` | Order flow pane | `Delta`, `CVD` hoặc cả hai | Cả hai |
+| `Divergence` | Order flow pane | Đánh dấu phân kỳ delta/giá | Bật |
+
+## CPR (Central Pivot Range)
+
+Chỉ báo **`CPR (Central Pivot Range)`** chỉ hiện trên biểu đồ nến (`Candlestick`). Để bật: mở `Chart Settings` → tab `Indicators` → bật `CPR (Central Pivot Range)` (mặc định tắt). Khi bật, các tuỳ chọn con hiển thị ngay bên dưới:
+
+| Tuỳ chọn | Chú thích phụ trong app | Mặc định |
+| --- | --- | --- |
+| `Chu kỳ` | Chọn `Daily`, `Weekly` hoặc `Monthly` | `Daily` |
+| `Virgin CPR` | `CPR chưa bị chạm, kéo dài tới khi giá chạm` | Bật |
+| `Camarilla (H3 H4 L3 L4)` | `H4/L4 ngưỡng breakout, H3/L3 vùng đảo chiều` | Tắt |
+| `S&R (R1–R3, S1–S3)` | Các đường kháng cự `R1–R3` và hỗ trợ `S1–S3` kỳ hiện tại | Tắt |
+| `Setup (Entry / TGT / SL)` | `Vùng mục tiêu và dừng lỗ của kỳ hiện tại` | Tắt |
+| `Vùng mục tiêu / dừng lỗ (BG)` | Tô nền vùng mục tiêu và dừng lỗ (chỉ hiện khi `Setup (Entry / TGT / SL)` đang bật) | Tắt |
+
+Xem chi tiết cách đọc dải CPR, bảng giao dịch trên chart và bộ quét đa mã tại [CPR Scanner](/guide/tools/cpr-scanner/).
+
+## Gói cần có
+
+Theo catalog tính năng hiện tại, nhóm chỉ báo đặt mức `guest` nên không chặn theo gói. Hai mục P&F trong tab `Settings` là `Advanced Patterns` và `Price Targets (V/H Count)` cần PRO hoặc VIP. Nếu một dòng chỉ báo hiện ổ khoá, gói hiện tại chưa được cấp quyền cho mục đó.
+
+## Mẹo
+
+- Bật từng chỉ báo một để biết lớp nào làm chart rối.
+- `Volume Spike` có thêm mục `Higher Timeframe Spikes` để so volume với khung lớn hơn.
+- Trên P&F, ưu tiên `PnF Supply & Demand` và trendline trước khi thêm chỉ báo nến.
+
+## Lỗi thường gặp
+
+- **Bật chỉ báo nhưng không thấy gì:** chỉ báo đó chỉ dành cho loại chart khác, hoặc mã/nguồn không có dữ liệu cần thiết (volume, order flow).
+- **Chart chậm sau khi bật nhiều chỉ báo:** tắt bớt các chỉ báo nặng như order flow pane và Big Trade.
+- **Cài đặt biến mất:** cài đặt chỉ hiện khi chỉ báo đang bật.
+
+## Xem thêm
+
+- [Cài đặt biểu đồ](/guide/charts/chart-settings/)
+- [Volume by Price (Học viện)](/guide/indicators/volume-by-price/)
+- [Wyckoff Wave Signals (blog)](/guide/indicators/wyckoff-wave-signals-guide/)

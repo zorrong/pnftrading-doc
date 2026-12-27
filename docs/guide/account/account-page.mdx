@@ -1,0 +1,63 @@
+---
+title: Trang tài khoản
+description: Sáu nhóm việc trong trang /account của pnfTrading, từ hồ sơ, gói dịch vụ, bảo mật đến API Key và Affiliate.
+sidebar:
+  order: 1
+  label: 5.1 Trang tài khoản
+lastUpdated: 2026-10-28
+---
+
+Trang tài khoản tại `/account` là nơi quản lý hồ sơ, gói dịch vụ, mật khẩu, API Key, thông báo, nhật ký hoạt động và chương trình giới thiệu trong một màn hình.
+
+## Mở tính năng
+
+Bấm tên tài khoản ở góc trên bên phải website rồi chọn `Tài khoản`, hoặc mở trực tiếp `/account`. Trang yêu cầu đăng nhập; nếu chưa đăng nhập, website chuyển sang `/login?next=/account`.
+
+## Các bước dùng trang tài khoản
+
+1. Xem đầu trang: avatar, tên hiển thị, email và nhãn gói hiện tại (`FREE`, `PRO`, `VIP`).
+2. Chọn một mục ở cột trái. Mỗi mục là một tab riêng, đường dẫn có dạng `/account#billing`, `/account#security`.
+3. Ở tab `Hồ sơ`, sửa `Tên hiển thị` và `Avatar URL (tuỳ chọn)`, xem trước avatar rồi bấm `Lưu thay đổi`.
+4. Ở tab `Gói dịch vụ`, xem gói hiện tại, trạng thái, cổng thanh toán, ngày hết hạn, bảng `Hạn mức & Sử dụng` và `Lịch sử thanh toán`.
+5. Ở tab `Bảo mật`, xem email đã xác thực hay chưa, đổi mật khẩu, đăng xuất thiết bị này hoặc đăng xuất khỏi tất cả thiết bị.
+6. Ở tab `Thông báo`, đọc thông báo hệ thống, đánh dấu từng thông báo hoặc `Đánh dấu tất cả đã đọc`.
+7. Ở tab `Nhật ký`, xem 20 hoạt động gần nhất: đăng nhập, đổi mật khẩu, cập nhật hồ sơ, tạo hoặc thu hồi API Key.
+8. Các tab còn lại (`API Key`, `Affiliate`) có trang riêng trong nhóm này.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Tên hiển thị` | Tên hiện trong menu người dùng và phần cộng đồng | Lấy từ email |
+| `Avatar URL` | Liên kết ảnh đại diện | Trống |
+| `Mật khẩu mới` | Mật khẩu thay thế, tối thiểu 6 ký tự | Trống |
+| `Xác nhận mật khẩu mới` | Nhập lại mật khẩu mới | Trống |
+| `Đăng xuất thiết bị này` | Kết thúc phiên trên trình duyệt hiện tại | – |
+| `Đăng xuất khỏi tất cả thiết bị` | Kết thúc mọi phiên đăng nhập của tài khoản | – |
+
+`API Key` chỉ tạo được khi gói có quyền `apiAccess` (VIP). Nếu không, ô tạo khoá bị ẩn và hiện dòng `API key dành riêng cho gói VIP/Premium.`
+
+## Gói cần có
+
+Trang tài khoản có ở mọi gói, kể cả FREE. Một số tab phụ thuộc gói: `API Key` cần VIP, `Affiliate` cần email đã xác thực.
+
+## Mẹo
+
+- Mỗi tab có đường dẫn riêng, nên bạn có thể lưu `/account#billing` để mở thẳng phần gói dịch vụ.
+- Bảng `Hạn mức & Sử dụng` đọc số liệu từ máy chủ, nên có thể chậm hơn vài giây so với lúc bạn thao tác trong app.
+- Nếu bảng hạn mức báo `Không thể tải hạn mức.`, tải lại trang; lỗi này thường do phiên đăng nhập đã hết hạn.
+
+## Lỗi thường gặp
+
+- **Bị đẩy về trang đăng nhập**: phiên đã hết hạn. Đăng nhập lại rồi mở `/account`.
+- **`Mật khẩu mới phải có tối thiểu 6 ký tự`**: mật khẩu quá ngắn.
+- **`Mật khẩu xác nhận không khớp`**: hai ô mật khẩu không giống nhau.
+- **`Lưu hồ sơ thất bại: ...`**: thường do `Avatar URL` không phải URL hợp lệ hoặc mất kết nối.
+- **Bảng `profiles` chưa có**: thông báo dành cho quản trị, không phải lỗi của bạn; báo lại cho hỗ trợ.
+
+## Xem thêm
+
+- [Bảng giá & nâng cấp gói](/#pricing)
+- [Đồng bộ đám mây & nhiều thiết bị](/guide/account/cloud-sync/)
+- [API Key (VIP)](/guide/account/api-key/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)

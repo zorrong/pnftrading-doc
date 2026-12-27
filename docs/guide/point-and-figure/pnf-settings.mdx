@@ -1,0 +1,71 @@
+---
+title: Thiết lập P&F
+description: Chọn box size, reversal và nguồn giá cho biểu đồ Point & Figure trong pnfTrading.
+sidebar:
+  order: 1
+  label: 3.1 Thiết lập P&F
+lastUpdated: 2026-12-20
+---
+
+Box size và reversal quyết định độ phân giải của biểu đồ P&F; đổi một trong hai là đổi toàn bộ cấu trúc cột.
+
+![Bảng Chart Config của P&F với Method ATR, Value 14, Reversal 3 và Type H/L](/assets/guide/point-and-figure/pnf-settings.webp)
+
+## Mở tính năng
+
+Chọn biểu đồ `Point & Figure (PnF)`, bấm `Chart Settings` rồi mở tab `Settings`. Nhóm `Box Size` nằm trên cùng.
+
+## Các bước thiết lập
+
+1. Chọn `Method` (cách tính box).
+2. Nhập `Value` nếu phương pháp cần tham số.
+3. Nhập `Reversal` (số box để đảo chiều).
+4. Chọn `Type`: `H/L` hoặc `Close`.
+5. Quan sát số cột và số box trên chart; chỉnh lại nếu cấu trúc quá nhiễu hoặc quá thô.
+
+## Bảng cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Method` | `ATR`, `Traditional`, `Percentage`, `Fixed`, `Chartcraft` | `ATR` |
+| `Value` | Chu kỳ ATR, % của giá hoặc giá trị box cố định | `14` |
+| `Reversal` | Số box cần thiết để vẽ cột đảo chiều | `3` |
+| `Type` | `H/L` dùng high/low, `Close` chỉ dùng giá đóng cửa | `H/L` |
+
+## Ý nghĩa từng phương pháp
+
+| Phương pháp | Cách tính | `Value` dùng làm gì |
+| --- | --- | --- |
+| `ATR` | ATR của chu kỳ `Value` | Số nến tính ATR, mặc định 14 |
+| `Traditional` | Thang box theo độ lớn giá | Không hiện ô `Value` |
+| `Percentage` | `Value`% của giá hiện tại | Ví dụ 1 = 1% |
+| `Fixed` | Box cố định theo giá | Giá trị box, ví dụ 0.5 |
+| `Chartcraft` | Thang box thay đổi theo mức giá | Không hiện ô `Value` |
+
+## Reversal và Type
+
+- `Reversal` càng nhỏ, chart càng nhiều cột và càng nhạy. Mặc định `3` là mức cân bằng cho swing.
+- `Type = H/L` dùng giá cao nhất và thấp nhất trong khung, phù hợp để thấy biên độ thật.
+- `Type = Close` bỏ qua râu nến, cho cấu trúc mượt hơn.
+
+## Gói cần có
+
+Thiết lập box size dùng được ở mọi gói. P&F khung `1m`–`15m` cần PRO hoặc VIP; khung giây cũng cần PRO hoặc VIP.
+
+## Mẹo
+
+- Muốn nhìn dài hạn: tăng `Value` hoặc dùng `Traditional`/`Chartcraft`, giữ `Reversal = 3`.
+- Muốn thấy phá vỡ nhỏ: giảm `Value` hoặc giảm `Reversal`, nhưng chart sẽ nhiều nhiễu.
+- Đổi box size sẽ mở một bộ bản vẽ khác; vẽ lại nếu bạn đổi để so sánh.
+
+## Lỗi thường gặp
+
+- **Chart quá nhiều cột:** box quá nhỏ hoặc reversal quá thấp. Tăng một trong hai.
+- **Không thấy ô `Value`:** bạn chọn `Traditional` hoặc `Chartcraft`; hai phương pháp này tự tính.
+- **Cấu trúc khác hẳn sau khi đổi `Type`:** đúng thiết kế, vì nguồn giá đổi từ high/low sang close.
+
+## Xem thêm
+
+- [Box size và Reversal (Học viện)](/guide/basics/box-size-and-reversal/)
+- [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/)
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/)

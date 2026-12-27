@@ -1,0 +1,221 @@
+---
+title: Khung thời gian và nguồn dữ liệu Point & Figure
+description: Khung thời gian trong Point & Figure là khung dữ liệu đầu vào. Cách chọn timeframe, đọc box size theo khung và chọn nguồn VN, Binance, FMP cho biểu đồ P&F.
+date: 2026-10-18
+sidebar:
+  order: 3
+  label: '2.3 Khung thời gian và nguồn dữ liệu'
+lastUpdated: 2026-12-25
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Biểu đồ Point & Figure không có trục thời gian, nhưng nó vẫn được **dựng từ nến**: mỗi cột X/O sinh
+ra từ một tập nến có khung thời gian xác định. Chọn khung 1 ngày là bạn đang cho biểu đồ "đọc" nến
+ngày; chọn khung tuần là mỗi cột phản ánh cả tuần giao dịch. Cùng một mã, khác khung hoặc khác nguồn
+dữ liệu thì ra hai biểu đồ khác nhau.
+
+Vì vậy "khung thời gian" và "nguồn dữ liệu" là hai quyết định đầu tiên, đặt trước cả box size.
+
+## Khung thời gian là khung của dữ liệu đầu vào
+
+Điểm cần nhớ: khung thời gian **không** kéo dài hay rút ngắn thời gian trên biểu đồ P&F — trục ngang
+của P&F đã là trục sự kiện rồi. Nó quyết định một việc khác: dữ liệu nào được đưa vào bộ dựng biểu đồ.
+
+- Khung `D` (1 ngày): mỗi cột được dựng từ nến ngày. Một cột X dài 5 ô có thể mất hai tuần nếu giá
+  không đi đủ xa.
+- Khung `W` (1 tuần): mỗi cột dựng từ nến tuần. Cùng độ dài 5 ô, cột đó chỉ cần một vài tuần.
+- Khung `30m`, `1h`, `4h`: dựng từ nến intraday, biểu đồ nhạy hơn hẳn và đảo chiều thường xuyên hơn.
+
+Thanh thông tin trên chart của pnfTrading ghi rõ khung đang dùng, cùng với box size và nguồn:
+`FPT VN | Box: 1.46 | ATR(14) | Rev: 3 | Price: 58.20`. Ba tham số `Box`, `ATR(14)` và `Rev` là
+toàn bộ "công thức" của biểu đồ bạn đang nhìn.
+
+## Danh sách khung thời gian trong pnfTrading
+
+Biểu đồ P&F trong pnfTrading dựng được từ `1s` tới `M`. Khung nào được dùng còn phụ thuộc gói dịch
+vụ và nguồn dữ liệu:
+
+| Nhóm | Các khung | Ghi chú |
+| --- | --- | --- |
+| Giây | `1s`, `5s`, `15s`, `30s` | Hiện với nguồn có hỗ trợ dữ liệu giây (như cTrader, Dukascopy và một số nguồn khác); cần gói PRO/VIP |
+| Phút (intraday) | `1m`, `3m`, `5m`, `15m` | P&F intraday cần gói PRO/VIP; trên tài khoản FREE các khung này bị khoá |
+| Swing | `30m`, `1h`, `4h` | `30m` trở lên dùng được ngay trên tài khoản FREE |
+| Ngày và dài hơn | `D`, `3D`, `W`, `M` | Phù hợp cho cấu trúc trung – dài hạn |
+
+Mở bảng chọn khung thời gian trên biểu đồ VCB khung 1 ngày, bạn sẽ thấy đúng quy tắc trên: các khung
+dưới 30 phút đều kèm biểu tượng khoá.
+
+<img
+  src="/assets/academy/pnf-timeframe-menu-locked.png"
+  alt="Bảng chọn khung thời gian trên biểu đồ P&amp;F VCB, các khung 1s đến 15m hiển thị biểu tượng khoá, 30m không khoá"
+  width="1600"
+  height="1000"
+/>
+
+Cuộn nốt xuống phía dưới bảng chọn là các khung còn lại — `30m`, `1h`, `4h`, `D`, `3D`, `W`, `M` —
+tất cả đều dùng được.
+
+<img
+  src="/assets/academy/pnf-timeframe-menu-daily.png"
+  alt="Phần dưới của bảng chọn khung thời gian pnfTrading với các khung 30 phút, 1 giờ, 4 giờ, ngày, 3 ngày, tuần và tháng"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+<Aside type="note" title="P&F intraday cần gì?">
+P&F dựng từ nến phút (`1m`–`15m`) và nến giây là tính năng của gói PRO/VIP. Tài khoản FREE bắt đầu
+từ khung `30m` — với swing trading theo ngày, mức này vẫn đủ dùng.
+</Aside>
+
+## Box size đi theo khung thời gian
+
+Box size tự động (`ATR`) được tính từ chính khung nến đầu vào, nên đổi khung là đổi box:
+
+| Biểu đồ | Khung | Box (ATR 14) |
+| --- | --- | --- |
+| FPT | 1 ngày | `1.46` |
+| FPT | 1 tuần | `3.82` |
+| VCB | 1 ngày | `0.819` |
+
+Biến động của nến tuần luôn lớn hơn biến động của nến ngày, nên box size khung tuần lớn hơn. Điều
+này có hai hệ quả thực tế:
+
+1. **Không so trực tiếp hai khung.** Một "Double Top" trên khung tuần là một cấu trúc dài nhiều tháng;
+   cùng tên gọi trên khung 30 phút có thể chỉ là vài giờ. Cùng tên, khác bản chất.
+2. **Đổi khung thì phải đặt lại bộ tham số.** Nếu bạn giữ nguyên box `1.46` rồi chuyển từ khung ngày
+   sang khung tuần, box quá nhỏ so với biến động của nến tuần: mỗi cột chứa rất nhiều ô và tín hiệu
+   trở nên dày đặc, nhiễu. Hãy để `ATR` tự tính lại theo khung mới.
+
+## Nguồn dữ liệu quyết định biểu đồ sinh ra từ đâu
+
+P&F loại bỏ thời gian, nhưng không loại bỏ **nguồn giá**. Biểu đồ được dựng từ nến do một nhà cung
+cấp dữ liệu gửi tới, và hai nhà cung cấp có thể chốt giá, xử lý phiên giao dịch hay làm tròn hơi khác
+nhau. Kết quả: cùng một mã, hai biểu đồ khác nhau ở vài cột cuối.
+
+Trong pnfTrading, nguồn dữ liệu chọn ngay trong bảng tìm mã, bên phải ô tìm kiếm. Mỗi mã đi kèm
+nhãn nguồn, và bạn lọc được theo từng nguồn hoặc để `All`:
+
+<img
+  src="/assets/academy/pnf-symbol-source-filter.png"
+  alt="Bảng tìm mã trên chart pnfTrading với bộ lọc nguồn dữ liệu gồm All, BINANCE, BYBIT, cTrader, DNSE, DUKASCOPY và FMP"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+Các nhóm nguồn chính:
+
+| Nhóm thị trường | Nguồn dữ liệu | Dùng cho |
+| --- | --- | --- |
+| Cổ phiếu Việt Nam | `VN` | HOSE, HNX, UPCoM |
+| Crypto | `BINANCE`, `BYBIT` và các sàn khác | Giao dịch 24/7, cập nhật liên tục |
+| Cổ phiếu Mỹ | `FMP` | Đại chúng Mỹ, khung ngày và intraday |
+| Forex, kim loại, chỉ số | `cTrader`, `DUKASCOPY` | Có dữ liệu giây cho khung rất ngắn |
+
+Chọn mã nào thì biểu đồ nhận dữ liệu của nguồn đó; thanh thông tin luôn ghi tên nguồn ngay sau mã
+(`VCB VN`, `BTC BINANCE`). Đây cũng là lý do hai người cùng nhìn "FPT khung 1 ngày" nhưng ở hai
+nền tảng lại thấy vài cột cuối khác nhau — không ai sai, chỉ là khác quy ước.
+
+## Ví dụ trên khung tuần
+
+Đây là biểu đồ FPT dựng từ nến **tuần** (nút range `10Y`, nhưng nguồn chỉ có dữ liệu từ năm 2022;
+`Box: 3.82`, `ATR(14)`, `Rev: 3`):
+
+<img
+  src="/assets/academy/pnf-weekly-fpt.png"
+  alt="Biểu đồ Point &amp; Figure FPT khung tuần giai đoạn 2022–2026 với box ATR 3.82, hiển thị xu hướng tăng nhiều năm và nhịp điều chỉnh gần đây"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Ba điểm cần đọc từ biểu đồ này:
+
+- **Mỗi cột là một nhịp đi cả tuần trở lên.** Cột `X` dài nhất nằm trong pha tăng nhiều năm; mỗi ô
+  tương ứng `3.82` điểm giá, nên một cột 10 ô là hành trình hơn 38 điểm (cột dài nhất trong ảnh
+  khoảng 14 ô, tức hơn 53 điểm).
+- **Số cột rất ít.** Gần bốn năm chỉ dựng ra chừng mười lăm cột — đúng như mục đích của P&F: chỉ
+  giữ lại các sự kiện đủ lớn.
+- **Mẫu hình trên khung tuần thường phản ánh cấu trúc dài hạn hơn nhưng kích hoạt chậm hơn.** Phá vỡ trên
+  khung tuần có thể mất nhiều tuần mới hoàn thành, nên nó hợp với lệnh giữ vị thế hơn lệnh lướt
+  phiên.
+
+Thực hành: mở [biểu đồ](/chart/) với mã bạn quen, đổi qua lại `D` và `W`, và để ý hai thứ — box size
+trên thanh thông tin thay đổi thế nào, và số cột trên màn hình thay đổi thế nào. Hai quan sát đó
+giải thích hầu hết mọi hiểu nhầm về "khung thời gian trong P&F".
+
+## Bốn lỗi thường gặp
+
+- **Đổi khung liên tục rồi so tín hiệu.** Mỗi khung là một bộ dữ liệu và một bộ tham số riêng. Nếu
+  muốn so, hãy giữ nguyên khung, nguồn và box size.
+- **Mang box size của khung ngày sang khung tuần.** Box quá nhỏ so với biến động tuần làm cột dài
+  vô nghĩa và tín hiệu thì dày đặc. Hãy để `ATR` tính lại.
+- **Tìm "thời gian vào lệnh" trong khung P&F.** Khung nói dữ liệu đầu vào, không nói bạn nên giữ
+  lệnh bao lâu. Thời gian giữ lệnh đến từ kích thước dừng lỗ và mục tiêu, không đến từ khung nến.
+- **So biểu đồ với nền tảng khác mà quên nguồn.** Nếu hai biểu đồ khác nhau ở cột cuối, kiểm tra
+  phần "nguồn dữ liệu" trước, rồi mới kiểm tra box size.
+
+## Câu hỏi thường gặp
+
+### Biểu đồ P&F có cần chọn khung thời gian không?
+
+Có. P&F không có trục thời gian nhưng vẫn phải dựng từ nến có khung xác định. Khung chọn càng lớn,
+biểu đồ càng lọc được nhiều nhiễu và càng ít tín hiệu; khung chọn càng nhỏ, biểu đồ càng nhạy và càng
+dễ có tín hiệu giả.
+
+### Vì sao box size khung tuần lớn hơn khung ngày?
+
+Vì box tự động theo `ATR` lấy biến động của chính khung nến đầu vào. Nến tuần có biên độ lớn hơn
+nến ngày nên ATR lớn hơn, kéo theo box lớn hơn. Với FPT, box `ATR(14)` là `1.46` ở khung ngày và
+`3.82` ở khung tuần.
+
+### Tôi muốn giao dịch intraday với P&F thì dùng khung nào?
+
+P&F intraday dựng từ `1m`–`15m` là tính năng gói PRO/VIP. Trên tài khoản FREE, khung nhỏ nhất dùng
+được là `30m`; swing theo ngày hoặc tuần dùng `D`, `3D`, `W` thoải mái.
+
+### Đổi nguồn dữ liệu thì biểu đồ có bị đổi không?
+
+Có thể đổi ở vài cột cuối, vì mỗi nguồn chốt giá và xử lý phiên hơi khác. Nếu bạn so sánh tín hiệu
+trong nhật ký giao dịch, hãy cố định một nguồn cho mỗi mã.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Box size & Reversal" icon="setting">
+    Hai tham số quyết định độ nhạy của biểu đồ, năm phương pháp tính box size và cách chọn theo khung
+    thời gian.
+
+    [Đọc bài →](/guide/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="Point & Figure là gì" icon="open-book">
+    Vì sao biểu đồ X/O bỏ trục thời gian, và bốn quy tắc dựng biểu đồ.
+
+    [Đọc bài →](/guide/basics/what-is-pnf/)
+  </Card>
+  <Card title="Quy trình giao dịch với P&F" icon="list-format">
+    Sáu bước dựng biểu đồ, đọc cấu trúc và đặt rủi ro theo một thứ tự cố định.
+
+    [Đọc bài →](/guide/workflow/trading-playbook/)
+  </Card>
+  <Card title="Bộ lọc và cảnh báo mẫu hình" icon="magnifier">
+    Quét cả thị trường theo điều kiện P&F thay vì soi từng mã.
+
+    [Đọc bài →](/guide/tools/pattern-screener-alerts/)
+  </Card>
+  <Card title="Công cụ lọc cổ phiếu P&F" icon="magnifier">
+    Lọc cổ phiếu theo cấu trúc Point & Figure thay vì đọc từng mã.
+
+    [Mở công cụ →](/tools/point-and-figure/)
+  </Card>
+  <Card title="Hướng dẫn dùng biểu đồ P&F" icon="laptop">
+    Thao tác trên chart pnfTrading: chọn mã, đổi khung, đổi box size, bật lớp hiển thị.
+
+    [Đọc hướng dẫn →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

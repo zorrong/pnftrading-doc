@@ -1,0 +1,230 @@
+---
+/**
+ * Sơ đồ Bearish Signal Reversed: chuỗi đỉnh X thấp dần và đáy O thấp dần trong
+ * tối thiểu 7 cột, rồi bị một cột X vượt đỉnh X trước đảo ngược. Thuần SVG, màu
+ * lấy từ token của Starlight nên khớp theme Học viện.
+ */
+import { academyLang } from './i18n';
+
+// Bản địa hoá theo locale — không nhân bản component.
+const T = {
+  vi: {
+    title: 'Sơ đồ Bearish Signal Reversed: chuỗi đỉnh và đáy thấp dần bị một cột X đảo chiều',
+    subTitle: 'Bearish Signal Reversed — xu hướng thấp dần bị đảo',
+    trigger: 'đỉnh X trước — điểm kích hoạt (vượt 1 ô)',
+    chain: 'đỉnh X thấp dần, đáy O thấp dần — tối thiểu 7 cột',
+    breakLine: 'cột X vượt đỉnh X trước',
+    buySignal: '→ tín hiệu mua',
+    stop: 'dừng lỗ: 1 ô dưới đáy cột O gần nhất',
+    nameNoteA: 'Tên gọi mô tả ',
+    nameNoteItalic: 'tín hiệu bị đảo',
+    nameNoteB: ', không phải hướng giao dịch:',
+    nameNote2: 'tín hiệu bán bị đảo thành Bearish Signal Reversed — một cấu trúc thiên về tăng.',
+    caption:
+      '<strong>Bearish Signal Reversed</strong> hình thành khi biểu đồ đi xuống với đỉnh X thấp dần và đáy O thấp dần trong ít nhất 7 cột, rồi bất ngờ có một cột X vượt lên trên đỉnh cột X gần nhất đúng 1 ô. Cột vượt này chính là điểm kích hoạt; phía bên kia cấu trúc là mức dừng lỗ.',
+  },
+  en: {
+    title: 'Bearish Signal Reversed: a chain of lower tops and lower bottoms reversed by one X column',
+    subTitle: 'Bearish Signal Reversed — the lower trend gets reversed',
+    trigger: 'previous X top — the trigger (1 box above)',
+    chain: 'lower X tops, lower O bottoms — at least 7 columns',
+    breakLine: 'X column breaks the previous X top',
+    buySignal: '→ buy signal',
+    stop: 'stop loss: 1 box below the most recent O column bottom',
+    nameNoteA: 'The name describes the ',
+    nameNoteItalic: 'reversed signal',
+    nameNoteB: ', not the trade direction:',
+    nameNote2: 'a sell signal reversed into Bearish Signal Reversed — a bullish structure.',
+    caption:
+      '<strong>Bearish Signal Reversed</strong> forms when the chart declines with lower X tops and lower O bottoms across at least 7 columns, then an X column suddenly closes exactly 1 box above the most recent X column top. That breakout column is the trigger; the other side of the structure is the stop loss.',
+  },
+}[academyLang(Astro)];
+
+const BOX = 24;
+const BASE = 400; // đáy của ô hàng 0
+const yTop = (row: number) => BASE - (row + 1) * BOX;
+
+interface Col {
+  x: number;
+  type: 'X' | 'O';
+  from: number;
+  to: number;
+}
+
+const C0 = 90;
+const cols: Col[] = [
+  { x: C0 + 0 * 32, type: 'O', from: 8, to: 9 }, // đáy 8 (i-7)
+  { x: C0 + 1 * 32, type: 'X', from: 6, to: 8 }, // đỉnh cao nhất (i-6)
+  { x: C0 + 2 * 32, type: 'O', from: 6, to: 7 }, // đáy 6 (i-5)
+  { x: C0 + 3 * 32, type: 'X', from: 4, to: 6 }, // đỉnh 6 (i-4)
+  { x: C0 + 4 * 32, type: 'O', from: 4, to: 5 }, // đáy 4 (i-3)
+  { x: C0 + 5 * 32, type: 'X', from: 2, to: 4 }, // đỉnh 4 (i-2)
+  { x: C0 + 6 * 32, type: 'O', from: 2, to: 3 }, // đáy 2 (i-1)
+  { x: C0 + 7 * 32, type: 'X', from: 3, to: 6 }, // cột đảo chiều (i)
+];
+
+const ACTIVATION_ROW = 4; // đỉnh cột X trước — điểm kích hoạt
+const PREV_O_BOTTOM = 2; // đáy cột O gần nhất
+const LAST_X = C0 + 7 * 32 + BOX;
+---
+
+<figure class="sr-diagram not-content">
+  <svg
+    viewBox="0 0 760 500"
+    role="img"
+    aria-labelledby="sr-diagram-title"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="sr-diagram-title">
+      {T.title}
+    </title>
+
+    <text x="90" y="30" fill="var(--sl-color-text)" font-size="15" font-weight="600">
+      {T.subTitle}
+    </text>
+
+    <!-- mức kích hoạt: đỉnh cột X trước -->
+    <line
+      x1={C0 - 20}
+      y1={yTop(ACTIVATION_ROW)}
+      x2={LAST_X + 70}
+      y2={yTop(ACTIVATION_ROW)}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text
+      x={LAST_X + 74}
+      y={yTop(ACTIVATION_ROW) + 4}
+      fill="var(--sl-color-orange-high)"
+      font-size="12"
+    >
+      {T.trigger}
+    </text>
+
+    {
+      cols.map((c) => (
+        <g>
+          {Array.from({ length: c.to - c.from + 1 }, (_, i) => {
+            const row = c.from + i;
+            const isX = c.type === 'X';
+            return (
+              <g>
+                <rect
+                  x={c.x}
+                  y={yTop(row)}
+                  width={BOX}
+                  height={BOX}
+                  fill="var(--sl-color-bg-inline-code)"
+                  stroke="var(--sl-color-hairline)"
+                  stroke-width="1"
+                />
+                {isX ? (
+                  <g stroke="var(--sl-color-accent-high)" stroke-width="2.2" stroke-linecap="round">
+                    <line
+                      x1={c.x + 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + BOX - 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                    <line
+                      x1={c.x + BOX - 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                  </g>
+                ) : (
+                  <circle
+                    cx={c.x + BOX / 2}
+                    cy={yTop(row) + BOX / 2}
+                    r={BOX / 2 - 5}
+                    fill="none"
+                    stroke="var(--sl-color-red-high, #f87171)"
+                    stroke-width="2.2"
+                  />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+
+    <!-- mũi tên xu hướng thấp dần trên các đỉnh -->
+    <line
+      x1={C0 + 1 * 32 + BOX / 2}
+      y1={yTop(9) + 6}
+      x2={C0 + 5 * 32 + BOX / 2}
+      y2={yTop(5) + 6}
+      stroke="var(--sl-color-gray-4)"
+      stroke-width="1.2"
+      stroke-dasharray="4 4"
+    />
+    <text x={C0 + 72} y={yTop(10) + 14} fill="var(--sl-color-gray-3)" font-size="12">
+      {T.chain}
+    </text>
+
+    <!-- cột đảo chiều -->
+    <text x={LAST_X + 14} y={yTop(6) - 8} fill="var(--sl-color-green-high, #22c55e)" font-size="12">
+      {T.breakLine}
+    </text>
+    <text x={LAST_X + 14} y={yTop(6) + 10} fill="var(--sl-color-green-high, #22c55e)" font-size="12">
+      {T.buySignal}
+    </text>
+
+    <!-- dừng lỗ -->
+    <line
+      x1={C0 - 20}
+      y1={yTop(PREV_O_BOTTOM - 1)}
+      x2={LAST_X + 70}
+      y2={yTop(PREV_O_BOTTOM - 1)}
+      stroke="var(--sl-color-red-high, #f87171)"
+      stroke-width="1.2"
+      stroke-dasharray="3 4"
+    />
+    <text
+      x={LAST_X + 70}
+      y={yTop(PREV_O_BOTTOM - 1) + 16}
+      fill="var(--sl-color-red-high, #f87171)"
+      font-size="12"
+      text-anchor="end"
+    >
+      {T.stop}
+    </text>
+
+    <text x="90" y={BASE + 40} fill="var(--sl-color-gray-3)" font-size="12">
+      {T.nameNoteA}
+      <tspan font-style="italic">{T.nameNoteItalic}</tspan>
+      {T.nameNoteB}
+    </text>
+    <text x="90" y={BASE + 58} fill="var(--sl-color-gray-3)" font-size="12">
+      {T.nameNote2}
+    </text>
+  </svg>
+  <figcaption set:html={T.caption} />
+</figure>
+
+<style>
+  .sr-diagram {
+    margin: 1.5rem 0;
+    padding: 1rem 0.5rem 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 12px;
+    background: var(--sl-color-bg-inline-code);
+  }
+  .sr-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .sr-diagram figcaption {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm, 0.875rem);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>

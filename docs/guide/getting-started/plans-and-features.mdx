@@ -1,0 +1,95 @@
+---
+title: Các gói & quyền sử dụng
+description: Bảng so sánh quyền và hạn mức của gói FREE, PRO và VIP trong pnfTrading, không kèm giá.
+sidebar:
+  order: 5
+  label: 1.5 Các gói & quyền
+lastUpdated: 2026-12-27
+---
+
+pnfTrading có ba gói: **FREE**, **PRO** (gói basic) và **VIP** (gói premium); bảng dưới cho biết mỗi gói mở khoá gì.
+
+## Mở tính năng
+
+- Xem quyền lợi và giá hiện hành tại [pnftrading.com/#pricing](https://pnftrading.com/#pricing).
+- Xem gói đang dùng trong trang tài khoản, tab `Gói dịch vụ`.
+- Nâng cấp bằng `View pricing` trong bảng `Upgrade your plan` khi bấm một tính năng bị khoá.
+
+## Các bước kiểm tra quyền
+
+1. Đăng nhập, mở menu tài khoản và chọn trang tài khoản.
+2. Mở tab `Gói dịch vụ` để xem gói hiện tại và ngày hết hạn.
+3. Mở tab `Tổng quan` để xem hạn mức đã dùng: `AI Queries`, `Chart Symbols`.
+4. Khi cần thêm quyền, bấm `View pricing` để mở bảng giá.
+
+## Bảng quyền tính năng
+
+| Tính năng | FREE | PRO | VIP |
+| --- | --- | --- | --- |
+| Biểu đồ PnF và nến | Có | Có | Có |
+| Chart nhiều cửa sổ (tối đa 4 cửa sổ) | Có (4) ‡ | Có (4) ‡ | Có (4) ‡ |
+| Biểu đồ TPO và footprint | Theo gói † | Theo gói † | Theo gói † |
+| Mẫu hình P&F nâng cao | Không | Có | Có |
+| Trendline và bộ chỉ báo đầy đủ | Không | Có | Có |
+| P&F khung trong ngày (M1–M15) | Không | Có | Có |
+| Khung thời gian giây | Không | Có | Có |
+| Watchlist | Có | Có | Có |
+| Screener | Có | Có | Có |
+| Cảnh báo trong app | Có | Có | Có |
+| Cảnh báo Telegram | Không | Có | Có |
+| Cảnh báo email | Không | Không | Có |
+| Cảnh báo webhook | Không | Không | Có |
+| Giao dịch giả lập | Có | Có | Có |
+| `Replay` và backtest nâng cao | Không | Có | Có |
+| Đồng bộ đám mây, nhiều thiết bị | Không | Có | Có |
+| Xuất ảnh không watermark | Không | Có | Có |
+| API Key | Không | Không | Có |
+| Ưu tiên dữ liệu | Không | Có | Có |
+| Hỗ trợ ưu tiên | Không | Không | Có |
+| Tính năng thử sớm | Không | Không | Có |
+
+† TPO và footprint có thể bị khoá tuỳ gói: quyền mở từng loại biểu đồ do quản trị viên cấu hình cho mỗi gói, nên biểu tượng khoá cạnh tên loại biểu đồ mới là thông tin đúng. Bấm vào mục bị khoá để xem bảng nâng cấp; đừng mặc định gói FREE có đủ bốn loại.
+
+‡ Quyền mở 2, 3 và 4 cửa sổ (`feature.chartWindows2`, `feature.chartWindows3`, `feature.chartWindows4`) do hệ thống Access Features quản lý. Theo cấu hình mặc định trong mã nguồn hiện tại, cả ba mức đều mở sẵn cho mọi gói kể cả **khách chưa đăng nhập** (`defaultLevel: "guest"`). Nếu quản trị viên điều chỉnh giới hạn theo gói, các bố cục vượt hạn mức sẽ hiện khoá `PRO`. Xem [Chart nhiều cửa sổ](/guide/charts/multi-window/).
+
+Các kênh cảnh báo Telegram, email và webhook đã chính thức gửi tin qua máy chủ: máy chủ kiểm tra quy tắc định kỳ (mỗi 5 phút) và gửi kênh bạn đã bật, kể cả khi app đang đóng. Kênh `Telegram` cần liên kết trước trong trang tài khoản, tab `Thông báo`. Xem [Kết nối Telegram](/guide/account/telegram/) và [Câu hỏi thường gặp](/guide/support/faq/).
+
+## Bảng hạn mức
+
+| Hạn mức | FREE | PRO | VIP |
+| --- | --- | --- | --- |
+| Mã xem mỗi ngày | 3 | Không giới hạn | Không giới hạn |
+| Mã trong watchlist | 3 | 20 | 1.000 |
+| Số watchlist | 1 | 5 | 20 |
+| Quy tắc cảnh báo | 3 | 50 | 200 |
+| Dòng kết quả screener | 20 | 500 | 5.000 |
+| Mã mỗi lần quét | 50 | 500 | 5.000 |
+| Bố cục đã lưu | 1 | 10 | 50 |
+| Câu hỏi AI mỗi ngày | 3 | 30 | 200 |
+| Lệnh chờ paper trading | 5 | 50 | 200 |
+| Lần backtest mỗi ngày | 3 | Không giới hạn | Không giới hạn |
+| Chiến lược đã lưu | 0 | 10 | 50 |
+| API request mỗi phút | 30 | 120 | 300 |
+| API request mỗi ngày | 500 | 5.000 | 50.000 |
+
+## Gói cần có
+
+Bảng trên là toàn bộ khác biệt quyền lợi. Gói FREE dùng được chart PnF và nến, watchlist, screener, cảnh báo trong app và paper trading trong hạn mức nhỏ. PRO mở khoá dữ liệu trong ngày, chỉ báo đầy đủ, replay, đồng bộ và kênh cảnh báo Telegram. VIP thêm email, webhook, API Key và hỗ trợ ưu tiên.
+
+## Mẹo
+
+- PRO có 7 ngày dùng thử, VIP có 14 ngày dùng thử. Kiểm tra kỹ hạn mức trước khi chọn gói.
+- Nếu chỉ xem vài mã mỗi ngày, gói FREE là đủ. Nếu cần quét thị trường hoặc chạy backtest, chọn PRO.
+- Giá và chương trình khuyến mãi thay đổi theo thời điểm; luôn xem [bảng giá](https://pnftrading.com/#pricing) thay vì ghi nhớ con số.
+
+## Lỗi thường gặp
+
+- **Bấm tính năng nhưng hiện `Upgrade your plan`:** gói hiện tại chưa có quyền đó. Bảng trên cho biết gói tối thiểu cần nâng.
+- **Hạn mức đã dùng không về 0:** hạn mức ngày đặt lại theo ngày, không theo lần đăng nhập. Hạn mức watchlist và chiến lược chỉ giảm khi bạn xoá bớt.
+- **Đã nâng cấp nhưng quyền chưa đổi:** tải lại trang để app nhận gói mới. Nếu vẫn không đổi, xem [Khắc phục sự cố](/guide/support/troubleshooting/).
+
+## Xem thêm
+
+- [Tạo tài khoản & đăng nhập](/guide/getting-started/create-account/)
+- [Trang tài khoản](/guide/account/account-page/)
+- [Bảng giá & nâng cấp gói](/#pricing)

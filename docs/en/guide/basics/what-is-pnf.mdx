@@ -1,0 +1,234 @@
+---
+title: What is Point & Figure?
+description: Point & Figure charts plot only when price moves far enough. Why X/O filters noise better than candles, the four chart rules, and a 5-step reading method.
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '2.1 What is Point & Figure?'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Open a one-year daily chart of FPT and you will see about 250 candlesticks. Most of them carry
+no new information: open, close, high and low are nearly identical. A Point & Figure chart drops
+the time axis entirely and only draws once price has moved far enough to be worth drawing.
+
+That is the whole idea. Everything else follows from it.
+
+## The problem is the time axis
+
+Candlestick charts answer the question: *"how did price behave during this period?"*. So they are
+forced to draw one candle for every session, even when price went nowhere and nothing happened.
+
+P&F answers a different question: *"has price moved far enough to create a new event?"*.
+
+- If price hasn't moved far enough, the chart **does not change** — even if ten sessions have passed.
+- If price moves very fast, the chart can add several boxes in a **single session**.
+
+The result is a chart of events only, with no dead air. Three weeks of sideways market compress
+into one narrow column instead of fifteen hard-to-read small candles.
+
+## Two characters, two parameters
+
+The chart has only two column types:
+
+- **X column** — price is rising. An X column only extends with X and never contains an O.
+- **O column** — price is falling. An O column only extends with O.
+
+The chart changes direction via two parameters:
+
+| Parameter | Meaning |
+| --- | --- |
+| **Box size** | How much price one box is worth. Price must move one full box before another mark is drawn. |
+| **Reversal** | How many boxes price must move the other way before an opposite column can open. |
+
+On the FPT daily chart, pnfTrading calculates `Box: 1.46` from `ATR(14)` with `Rev: 3`. That means
+each X is 1.46 price points apart, and price must pull back `3 × 1.46 = 4.38` points before the X
+column ends to open an O column. These numbers appear right in the chart's info bar.
+
+<Aside type="note" title="These two parameters are not minor details">
+Changing the box size changes the entire chart: the number of columns, the position of tops and
+bottoms, breakout signals, and price targets. The [Box Size & Reversal](/en/guide/basics/box-size-and-reversal/)
+article goes deep into how to choose them.
+</Aside>
+
+## A box is not a price level
+
+This is the most common source of confusion when comparing P&F across two platforms.
+
+A box in P&F is a **price range**, not a price level. With a box size of 1.0, the box labeled `58`
+covers `58.00` to `58.99`; the box labeled `59` covers `59.00` to `59.99`. An X in a box only tells
+you price touched that range at some point, not the exact price.
+
+So two platforms charting FPT can produce slightly different charts: different price sources,
+different rounding, different scales. Neither is "wrong" — they are just different conventions.
+What matters is that you use one set of conventions consistently, and know exactly what those
+conventions are.
+
+## Four rules for building a chart
+
+<Steps>
+
+1. **A column has only one type of mark.** An X column is all X, an O column is all O. Never mixed.
+2. **Less than one box is not drawn.** Price moving 0.9 of a box is the same as not moving. This is
+   the main noise filter.
+3. **An opposite column requires the full reversal distance.** With a reversal of 3, price must pull
+   back 3 boxes from the top of the X column before the O column can begin.
+4. **Time is not evenly spaced.** A column can be one session or several weeks. The horizontal axis
+   is no longer a time axis — it is an event axis.
+
+</Steps>
+
+## Example: same symbol, two views
+
+The two charts below are **the same FPT symbol, same daily timeframe, about the same one year**.
+Only the display differs.
+
+<CardGrid>
+  <Card title="Candlestick chart">
+    <img
+      src="/assets/academy/fpt-1d-candlestick.png"
+      alt="Daily candlestick chart of FPT over one year, about 250 candles with many small pullbacks"
+      width="1600"
+      height="900"
+    />
+  </Card>
+  <Card title="Point & Figure chart">
+    <img
+      src="/assets/academy/fpt-1d-pnf.png"
+      alt="Daily Point &amp; Figure chart of FPT with an ATR box of 1.46, reversal 3, and a few dozen X and O columns"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+</CardGrid>
+
+On the candlestick chart, one year of FPT is 250 candles with lots of small pullbacks. On the P&F
+chart, that same period compresses into a few dozen columns, and every pullback smaller than 4.38
+points has disappeared. What you see left is **structure**: which tops were broken, which bottoms
+held, and where the trend is under threat.
+
+Turn on the pattern and trendline layers and the chart shows every breakout pnfTrading detects on
+its own:
+
+<img
+  src="/assets/academy/fpt-1d-patterns.png"
+  alt="Daily P&amp;F chart of FPT with the pattern and 45-degree trendline layers enabled"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+## What P&F does well
+
+- **Makes support and resistance stand out.** Every top of an X column and every bottom of an O
+  column is a price level confirmed by the market, not a hand-drawn line.
+- **Breakouts mean more.** A P&F breakout already includes clearing the noise threshold, so there
+  are fewer false signals than breakouts on candlesticks.
+- **Measurable price targets.** Columns have a definite number of boxes, so a price target can be
+  calculated as a concrete number — see [V-Count](/en/guide/price-targets/v-count/).
+- **Less overtrading.** When the chart doesn't change, there's nothing to trade. That is an
+  underrated advantage.
+
+## What P&F doesn't do well
+
+Straight talk, so you don't misuse the tool:
+
+- **No time axis.** A P&F signal doesn't tell you whether it just happened or happened long ago,
+  unless you also look at the month markers. To know "fast or slow", go back to candlesticks.
+- **No open/close, no gaps.** Any analysis based on candle bodies, gaps, or up/down sessions does
+  not apply.
+- **Entirely parameter-dependent.** Same symbol, but change the box size from 1.46 to 3 and you are
+  looking at a different chart. So when comparing two points in time, keep the parameters fixed.
+- **Not a forecasting tool.** Every point on the chart is history. A price target is a hypothesis
+  with a trigger condition and an invalidation condition — not a promise.
+
+## Reading a P&F chart in 5 steps
+
+<Steps>
+
+1. **Is the last column X or O?** That is the first question, always.
+2. **Find the nearest extreme of the same column type.** In an O column, look at previous O bottoms;
+   in an X column, look at previous X tops.
+3. **Has price broken that level?** Breaking the previous X top = buy signal; breaking the previous
+   O bottom = sell signal.
+4. **Draw the two 45° trendlines.** The bullish support line and the bearish resistance line tell
+   you whether the primary trend is intact or broken.
+5. **If there is a breakout, measure the target.** Count the boxes of the column that produced the
+   breakout, then multiply by box size and reversal.
+
+</Steps>
+
+## Try it right on pnfTrading
+
+Open the [chart](/chart/) with a symbol you know well, then check:
+
+- The info bar at the top tells you the box size in use, the method (`ATR(14)`, `Fixed`, `%`…), and
+  the reversal. These three numbers determine everything you see.
+- Click **Chart Settings** to open the box size configuration and the display layers.
+- Hover over a column to see which price range its box covers.
+
+After reading, try changing the box size and answer for yourself: where does the chart change, which
+structures survive, which ones disappear. It's the cheapest exercise for understanding P&F.
+
+## Frequently asked questions
+
+### What is the most important difference between P&F and candlestick charts?
+
+It comes down to the input data. Candlesticks draw every session; P&F only draws when price has
+moved far enough (one full box, then a full reversal). That's why a pullback smaller than
+`box size × reversal` never creates a column — noise is filtered out at construction time, not when
+you analyze.
+
+### Why does my P&F chart stand still while price keeps moving?
+
+Because price hasn't reached the threshold yet. The chart only changes when price can draw one more
+box in the continuation direction, or moves back `box size × reversal` against the trend to reverse.
+For FPT with a `1.46` box, that threshold is 4.38 points.
+
+### Can I use only P&F and drop candlesticks?
+
+Yes, but you lose the time axis and all information about gaps and candle bodies. A common setup is
+P&F for reading structure and [box size](/en/guide/basics/box-size-and-reversal/), and
+candlesticks for rhythm and liquidity.
+
+### Does P&F work on short timeframes?
+
+Yes, but you must lower the box size accordingly, and the chart becomes far more sensitive. On daily
+charts, an `ATR(14)`-based box is usually a better starting point than a fixed number.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Box Size & Reversal" icon="setting">
+    The two parameters that determine chart sensitivity, five box size methods, and how to choose
+    one per timeframe.
+
+    [Read the article →](/en/guide/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="V-Count" icon="right-arrow">
+    How to measure a price target from the height of a column.
+
+    [Read the article →](/en/guide/price-targets/v-count/)
+  </Card>
+  <Card title="P&F Glossary" icon="open-book">
+    Quick reference for the terms you meet on charts and in pnfTrading reports.
+
+    [View the table →](/en/guide/glossary/)
+  </Card>
+  <Card title="P&F stock screener" icon="magnifier">
+    Screen stocks by Point & Figure structure instead of reading symbols one by one.
+
+    [Open the tool →](/tools/point-and-figure/)
+  </Card>
+  <Card title="P&F chart guide" icon="laptop">
+    Hands-on with the pnfTrading chart: pick a symbol, change box size, toggle display layers.
+
+    [Read the guide →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

@@ -1,0 +1,173 @@
+---
+title: Đường 45° và kênh
+description: 'Đường 45° trên Point & Figure: cách pnfTrading vẽ đường hỗ trợ tăng và kháng cự giảm, khi nào đường bị coi là gãy, và vì sao đổi box size là đổi hết các đường.'
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '4.1 Đường 45° và kênh'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Trên biểu đồ nến, mỗi người vẽ một kiểu trendline: kéo từ đáy này sang đáy kia, góc khác nhau tuỳ
+thời gian đang xem. Trên Point & Figure thì **chỉ có một góc duy nhất**, và đó là lý do trendline P&F
+kiểm tra được bằng máy: trục ngang đếm **cột** (không phải thời gian), trục dọc đếm **ô**, nên
+"đi lên 1 ô mỗi 1 cột" là một định nghĩa không thể hiểu sai.
+
+Chính vì vậy bạn sẽ không gặp cụm từ "đường 45°" trong tài liệu P&F với ý nghĩa 45 độ hình học trên
+màn hình — nó có nghĩa là **1 ô trên 1 cột**.
+
+## Hai đường, hai vai trò
+
+pfnTrading tính hai họ đường 45° bằng cùng một bộ quy tắc:
+
+| | Đường hỗ trợ tăng (bullish support) | Đường kháng cự giảm (bearish resistance) |
+| --- | --- | --- |
+| Bắt đầu từ | Đáy của một cột `O` | Đỉnh của một cột `X` |
+| Điều kiện kích hoạt | Cột `X` kế tiếp phải có ít nhất `reversal + 2` ô | Cột `O` kế tiếp phải có ít nhất `reversal + 2` ô |
+| Điểm xuất phát | 1 ô **dưới** đáy cột `O` | 1 ô **trên** đỉnh cột `X` |
+| Hướng đi | Lên 1 ô mỗi cột | Xuống 1 ô mỗi cột |
+| Kết thúc khi | Có cột chạm hoặc xuyên qua đường | Có cột chạm hoặc xuyên qua đường |
+
+Điều kiện `reversal + 2` là điểm ít người biết nhưng rất quan trọng: với `Rev: 3`, một cột phải đạt
+**5 ô** mới đủ tư cách bắt đầu một đường 45°. Nói cách khác, app không vẽ đường qua mọi nhịp hồi — nó
+chỉ vẽ khi có một động thái thật sự đủ mạnh.
+
+Có một điều kiện nữa để một đường được giữ lại: nó phải tồn tại **tối thiểu 3 cột**. Đường quá ngắn bị
+loại bỏ, vì một đường gãy sau hai cột không có giá trị tham chiếu.
+
+## Đường chính và đường phụ
+
+App không vẽ vô hạn đường 45°. Với mỗi hướng, nó giữ tối đa **một đường chính** (main) và **một đường
+phụ** (internal):
+
+- Khi có ứng viên mới, app so vị trí xuất phát của nó với đường **chính** đang hoạt động.
+- Nếu đường mới xuất phát **thấp hơn** (với hỗ trợ) hoặc **cao hơn** (với kháng cự) so với đường chính,
+  nó trở thành đường chính mới và đường cũ bị hạ xuống thành đường phụ.
+- Nếu hai đường bắt đầu ở **cùng một mức**, ứng viên bị bỏ — app coi đó là cùng một đường.
+- Nếu ứng viên xuất phát không vượt qua được đường chính, nó là đường phụ.
+
+Trên biểu đồ, đường chính và đường phụ cùng là nét đứt, nhưng đóng vai trò khác nhau khi bạn đọc xu
+hướng: **đường chính là ranh giới xu hướng**; đường phụ là các cấu trúc hẹp hơn bên trong xu hướng đó.
+
+## Đọc xu hướng bằng ba câu hỏi
+
+Thay vì hỏi "đường này có bị gãy chưa", hãy hỏi theo thứ tự:
+
+1. **Đường hỗ trợ tăng gần nhất còn hiệu lực không?** Còn hiệu lực nghĩa là chưa có cột nào đóng xuống
+   dưới nó. Xu hướng tăng được coi là còn nguyên vẹn.
+2. **Có đường kháng cự giảm nào đang đè lên giá không?** Nếu giá đang bị đè bởi một đường 45° đi xuống,
+   mọi mẫu hình tăng đều đang phải chiến đấu với xu hướng lớn hơn.
+3. **Tín hiệu vừa xuất hiện có nằm đúng phía của các đường đó không?** Một Double Top vượt kháng cự
+   trong khi đường hỗ trợ tăng còn nguyên là một tín hiệu có bối cảnh; cùng mẫu hình đó khi giá đã nằm
+   dưới đường kháng cự giảm là tín hiệu đi ngược xu hướng.
+
+Ba câu hỏi này độc lập với box size bạn chọn ở một mức độ: chọn box khác thì ra bộ đường khác, nhưng
+thứ tự "hỗ trợ còn hay mất → kháng cự có còn đè không → tín hiệu thuộc phía nào" thì luôn giữ nguyên.
+
+## Xem trên biểu đồ pnfTrading
+
+Bật `Chart Settings → Show Trendlines`. Biểu đồ VNINDEX khung 1 ngày dưới đây có một đường hỗ trợ tăng
+đi lên giữa các cột:
+
+<img
+  src="/assets/academy/trendline-support-app.png"
+  alt="Biểu đồ VNINDEX khung 1 ngày với đường hỗ trợ tăng 45 độ màu xanh vẽ bằng nét đứt qua các cột"
+  width="1600"
+  height="900"
+/>
+
+Và biểu đồ SSI với đường kháng cự giảm đè lên các cột:
+
+<img
+  src="/assets/academy/trendline-resistance-app.png"
+  alt="Biểu đồ SSI khung 1 ngày với đường kháng cự giảm 45 độ màu đỏ đi xuống qua các cột"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+<Aside type="note" title="Đừng lẫn với Fair Value Trend">
+Nếu bạn thấy các nét **bậc thang** (mỗi cột nhảy lên/xuống một bậc) trên biểu đồ, đó là lớp
+`Fair Value Trend` — một chỉ báo riêng, không phải đường 45°. Đường 45° của app được vẽ bằng nét đứt
+thẳng: màu xanh cho đường hỗ trợ và màu đỏ cho đường kháng cự.
+</Aside>
+
+## Kênh: khái niệm, không phải chỉ báo
+
+Trên P&F, một **kênh** là hai đường 45° song song: một đường nâng đỡ và một đường phía trên chạy song
+song với nó. Giá đi trong kênh thì xu hướng vừa có hướng, vừa có giới hạn.
+
+pnfTrading vẽ các đường 45° (chính và phụ), nhưng **không tự vẽ kênh**. Muốn có kênh, bạn đọc hai đường
+45° đang có rồi tự dựng đường song song phía đối diện, hoặc đơn giản hơn: coi khoảng cách giữa hai
+đường là biên độ dao động bình thường của xu hướng.
+
+Khi biên độ hẹp dần — đáy cao lên trong khi đỉnh nằm ngang hoặc thấp xuống — bạn đang có cấu trúc tam
+giác, tức giai đoạn nén trước khi phá vỡ:
+
+<img
+  src="/assets/academy/trendline-channel-zoom.png"
+  alt="Cận cảnh biểu đồ VCB khung 1 ngày với đường hỗ trợ tăng và đường kháng cự giảm 45 độ hội tụ lại"
+  width="840"
+  height="996"
+  loading="lazy"
+/>
+
+## Vì sao đổi box size là đường 45° đổi hết
+
+Đây là điều dễ gây nhầm lẫn nhất. Quy tắc là "1 ô mỗi cột", nên nếu bạn đổi box size từ `1.0` sang
+`0.5`, cùng một cột 8 ô sẽ biểu diễn 8 điểm thay vì 4 điểm — độ dốc **tính bằng điểm** giảm một nửa.
+Đường 45° không đổi về quy tắc, nhưng đổi hoàn toàn về con số.
+
+Hệ quả thực tế:
+
+- Không so đường 45° của hai biểu đồ dùng box size khác nhau như hai đường tương đương.
+- Khi đổi box size, hãy xác định lại đường chính thay vì giữ nguyên kết luận cũ.
+- Muốn so xu hướng giữa nhiều mã, dùng cùng khung thời gian **và** cùng cách tính box (`ATR` cùng chu
+  kỳ, hoặc `Fixed` cùng giá trị).
+
+## Ba lỗi thường gặp
+
+- **Kéo trendline tay trên chart P&F.** Đường vẽ tay không theo quy tắc 1 ô / 1 cột, nên không so được
+  với đường của app và không kiểm tra được.
+- **Coi đường phụ là ranh giới xu hướng.** Chỉ đường **chính** đóng vai trò đó; đường phụ chỉ mô tả
+  cấu trúc bên trong.
+- **Vào lệnh chỉ vì "gãy đường 45°".** Gãy đường là cảnh báo xu hướng yếu đi, không phải tín hiệu vào
+  lệnh. Tín hiệu vẫn phải đến từ cấu trúc cột — xem
+  [mẫu hình bứt phá](/guide/patterns/breakout-patterns/) và
+  [mẫu hình đảo chiều](/guide/patterns/reversal-patterns-and-traps/).
+
+## Câu hỏi thường gặp
+
+### Vì sao đường 45° trên P&F không phụ thuộc thời gian?
+
+Vì trục ngang của P&F đếm **cột**, không đếm phiên. "45°" ở đây nghĩa là **1 ô mỗi 1 cột**, nên đường
+luôn có cùng một định nghĩa bất kể khung thời gian bạn đang xem.
+
+### Đổi box size thì các đường 45° có đổi không?
+
+Có, đổi hoàn toàn về con số. Vì quy tắc là 1 ô mỗi cột, khi box size giảm một nửa thì độ dốc tính bằng
+điểm cũng giảm một nửa. Sau khi đổi box size, hãy xác định lại đường chính thay vì giữ kết luận cũ.
+
+### Đường nào là ranh giới xu hướng?
+
+Đường **chính** (main). Đường phụ (internal) chỉ mô tả cấu trúc hẹp hơn bên trong xu hướng. Khi một ứng
+viên mới xuất phát thấp hơn (với hỗ trợ) hoặc cao hơn (với kháng cự) đường chính đang có, nó trở thành
+đường chính mới.
+
+### Gãy đường 45° có phải tín hiệu bán không?
+
+Không. Gãy đường là cảnh báo xu hướng yếu đi. Tín hiệu vào lệnh vẫn phải đến từ cấu trúc cột.
+
+## Xem thêm
+
+- [Mẫu hình bứt phá (breakout)](/guide/patterns/breakout-patterns/) — cấu trúc tăng, kèm bối cảnh
+  đường 45°.
+- [Mẫu hình đảo chiều và bẫy giá](/guide/patterns/reversal-patterns-and-traps/) — khi đường bị gãy và
+  cấu trúc quay đầu.
+- [Công cụ lọc cổ phiếu Point & Figure](/tools/point-and-figure/) — lọc theo cấu trúc và xu hướng P&F.
+- [Mở biểu đồ P&F](/chart/) — bật `Show Trendlines` và tự kiểm tra các đường 45° trên mã bạn quan tâm.
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

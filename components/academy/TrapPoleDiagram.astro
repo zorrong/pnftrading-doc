@@ -1,0 +1,293 @@
+---
+/**
+ * Sơ đồ hai cấu trúc bẫy/cột dài: Bull Trap (phá vỡ giả) và High Pole.
+ * Thuần SVG, màu lấy từ token của Starlight nên khớp theme Học viện.
+ */
+import { academyLang, fill } from './i18n';
+
+// Bản địa hoá theo locale — không nhân bản component.
+const T = {
+  vi: {
+    title: 'Sơ đồ Bull Trap và High Pole trên biểu đồ Point and Figure',
+    trapTitle: 'Bull Trap — phá vỡ rồi quay lại',
+    resistance: 'Kháng cự',
+    step1a: '1. cột X',
+    step1b: 'vượt kháng cự',
+    step2a: '2. cột O quay lại dưới kháng cự',
+    step2b: '→ phá vỡ thất bại: tín hiệu đảo chiều',
+    poleTitle: 'High Pole — cột đi quá nhanh',
+    boxCount: '{n} ô',
+    poleNote1: 'Cột X dài bất thường (≥3 ô) rồi hồi',
+    poleNote2: '→ nhịp hồi sau đó thường sâu, dừng lỗ phải rộng',
+    caption:
+      'Hai cấu trúc cảnh báo: <strong>Bull Trap</strong> — cột X vượt kháng cự rồi cột O quay lại phía dưới mức đó, biến tín hiệu mua thành tín hiệu bán. <strong>High Pole</strong> — một cột X đi quá nhanh so với phần còn lại của biểu đồ; nhịp hồi sau đó thường sâu nên dừng lỗ đặt theo cấu trúc sẽ rất xa.',
+  },
+  en: {
+    title: 'Bull Trap and High Pole on a Point and Figure chart',
+    trapTitle: 'Bull Trap — breakout then failure',
+    resistance: 'Resistance',
+    step1a: '1. X column',
+    step1b: 'breaks resistance',
+    step2a: '2. O column falls back below resistance',
+    step2b: '→ failed breakout: reversal signal',
+    poleTitle: 'High Pole — a column that runs too fast',
+    boxCount: '{n} boxes',
+    poleNote1: 'Unusually long X column (≥3 boxes), then a pullback',
+    poleNote2: '→ the pullback that follows is usually deep, so the stop must be wide',
+    caption:
+      'Two warning structures: <strong>Bull Trap</strong> — an X column breaks resistance and the following O column falls back below it, turning a buy signal into a sell signal. <strong>High Pole</strong> — an X column that runs far ahead of the rest of the chart; the pullback that follows is usually deep, so a structure-based stop sits far away.',
+  },
+}[academyLang(Astro)];
+
+const BOX = 26;
+const BASE = 356; // đáy của ô hàng 0
+const yTop = (row: number) => BASE - (row + 1) * BOX;
+const mid = (row: number) => BASE - row * BOX - BOX / 2;
+
+interface Col {
+  x: number;
+  type: 'X' | 'O';
+  from: number; // hàng dưới cùng (0 = thấp nhất)
+  to: number; // hàng trên cùng
+}
+
+// Panel 1 — Bull Trap
+const TRAP_X = 78;
+const trapCols: Col[] = [
+  { x: TRAP_X + 0 * 34, type: 'X', from: 1, to: 4 },
+  { x: TRAP_X + 1 * 34, type: 'O', from: 2, to: 3 },
+  { x: TRAP_X + 2 * 34, type: 'X', from: 2, to: 5 },
+  { x: TRAP_X + 3 * 34, type: 'O', from: 1, to: 3 },
+];
+const trapResistance = 4; // hàng của mức kháng cự
+
+// Panel 2 — High Pole
+const POLE_X = 540;
+const poleCols: Col[] = [
+  { x: POLE_X + 0 * 34, type: 'X', from: 0, to: 6 },
+  { x: POLE_X + 1 * 34, type: 'O', from: 2, to: 5 },
+  { x: POLE_X + 2 * 34, type: 'X', from: 3, to: 6 },
+];
+
+const glyph = (c: Col, row: number) => c.type;
+---
+
+<figure class="tp-diagram not-content">
+  <svg
+    viewBox="0 0 900 470"
+    role="img"
+    aria-labelledby="tp-diagram-title"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="tp-diagram-title">
+      {T.title}
+    </title>
+
+    <!-- ================= PANEL 1: BULL TRAP ================= -->
+    <text x="78" y="34" fill="var(--sl-color-text)" font-size="16" font-weight="600">
+      {T.trapTitle}
+    </text>
+
+    <!-- mức kháng cự -->
+    <line
+      x1="56"
+      y1={yTop(trapResistance)}
+      x2="272"
+      y2={yTop(trapResistance)}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text x="272" y={yTop(trapResistance) - 10} fill="var(--sl-color-orange-high)" font-size="12" text-anchor="end">
+      {T.resistance}
+    </text>
+
+    {
+      trapCols.map((c) => (
+        <g>
+          {Array.from({ length: c.to - c.from + 1 }, (_, i) => {
+            const row = c.from + i;
+            const isX = c.type === 'X';
+            return (
+              <g>
+                <rect
+                  x={c.x}
+                  y={yTop(row)}
+                  width={BOX}
+                  height={BOX}
+                  fill="var(--sl-color-bg-inline-code)"
+                  stroke="var(--sl-color-hairline)"
+                  stroke-width="1"
+                />
+                {isX ? (
+                  <g stroke="var(--sl-color-accent-high)" stroke-width="2.4" stroke-linecap="round">
+                    <line
+                      x1={c.x + 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + BOX - 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                    <line
+                      x1={c.x + BOX - 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                  </g>
+                ) : (
+                  <circle
+                    cx={c.x + BOX / 2}
+                    cy={yTop(row) + BOX / 2}
+                    r={BOX / 2 - 5}
+                    fill="none"
+                    stroke="var(--sl-color-red-high, #f87171)"
+                    stroke-width="2.4"
+                  />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+
+    <!-- nhãn 1: breakout -->
+    <text x="204" y="96" fill="var(--sl-color-gray-3)" font-size="12" text-anchor="end">
+      {T.step1a}
+    </text>
+    <text x="204" y="111" fill="var(--sl-color-gray-3)" font-size="12" text-anchor="end">
+      {T.step1b}
+    </text>
+    <line x1="214" y1="118" x2="214" y2={yTop(5) + 4} stroke="var(--sl-color-gray-4)" stroke-width="1.2" />
+
+    <!-- nhãn 2: quay lại -->
+    <text x="84" y="404" fill="var(--sl-color-gray-3)" font-size="12">
+      {T.step2a}
+    </text>
+    <text x="84" y="420" fill="var(--sl-color-orange-high)" font-size="12">
+      {T.step2b}
+    </text>
+
+    <!-- ================= PANEL 2: HIGH POLE ================= -->
+    <text x="500" y="34" fill="var(--sl-color-text)" font-size="16" font-weight="600">
+      {T.poleTitle}
+    </text>
+
+    {
+      poleCols.map((c) => (
+        <g>
+          {Array.from({ length: c.to - c.from + 1 }, (_, i) => {
+            const row = c.from + i;
+            const isX = c.type === 'X';
+            return (
+              <g>
+                <rect
+                  x={c.x}
+                  y={yTop(row)}
+                  width={BOX}
+                  height={BOX}
+                  fill="var(--sl-color-bg-inline-code)"
+                  stroke="var(--sl-color-hairline)"
+                  stroke-width="1"
+                />
+                {isX ? (
+                  <g stroke="var(--sl-color-accent-high)" stroke-width="2.4" stroke-linecap="round">
+                    <line
+                      x1={c.x + 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + BOX - 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                    <line
+                      x1={c.x + BOX - 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                  </g>
+                ) : (
+                  <circle
+                    cx={c.x + BOX / 2}
+                    cy={yTop(row) + BOX / 2}
+                    r={BOX / 2 - 5}
+                    fill="none"
+                    stroke="var(--sl-color-red-high, #f87171)"
+                    stroke-width="2.4"
+                  />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+
+    <!-- ngoặc đếm số ô của pole -->
+    <line
+      x1={POLE_X - 16}
+      y1={yTop(6)}
+      x2={POLE_X - 16}
+      y2={BASE - BOX}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="2"
+    />
+    <line
+      x1={POLE_X - 24}
+      y1={yTop(6)}
+      x2={POLE_X - 8}
+      y2={yTop(6)}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="2"
+    />
+    <line
+      x1={POLE_X - 24}
+      y1={BASE - BOX}
+      x2={POLE_X - 8}
+      y2={BASE - BOX}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="2"
+    />
+    <text
+      x={POLE_X - 34}
+      y={mid(3)}
+      fill="var(--sl-color-orange-high)"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >
+      {fill(T.boxCount, { n: 7 })}
+    </text>
+
+    <text x="500" y="404" fill="var(--sl-color-gray-3)" font-size="12">
+      {T.poleNote1}
+    </text>
+    <text x="500" y="420" fill="var(--sl-color-orange-high)" font-size="12">
+      {T.poleNote2}
+    </text>
+  </svg>
+  <figcaption set:html={T.caption} />
+</figure>
+
+<style>
+  .tp-diagram {
+    margin: 1.5rem 0;
+    padding: 1rem 0.5rem 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 12px;
+    background: var(--sl-color-bg-inline-code);
+  }
+  .tp-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .tp-diagram figcaption {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm, 0.875rem);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>

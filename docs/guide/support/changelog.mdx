@@ -1,0 +1,71 @@
+---
+title: Nhật ký thay đổi
+description: Theo dõi các bản cập nhật của pnfTrading và biết cách đọc nhật ký thay đổi để nắm tính năng mới hoặc thay đổi hành vi.
+sidebar:
+  order: 3
+  label: 7.3 Nhật ký thay đổi
+lastUpdated: 2026-12-27
+---
+
+Nhật ký thay đổi là nơi công bố tính năng mới, thay đổi hành vi và bản sửa lỗi của pnfTrading. Trang nằm ngoài Hướng dẫn sử dụng, tại `/changelog`.
+
+## Mở tính năng
+
+Mở [Nhật ký thay đổi](/changelog), hoặc vào menu bên trái website, mục `VỀ PNFTrading` rồi chọn `Có gì mới?`.
+
+## Các bước theo dõi thay đổi
+
+1. Mở `/changelog` sau mỗi lần app có giao diện lạ.
+2. Đọc mục mới nhất trước; mỗi mục ghi ngày và nội dung thay đổi.
+3. Đối chiếu với trang hướng dẫn tương ứng nếu thay đổi ảnh hưởng tới thao tác bạn đang dùng.
+4. Nếu một tính năng bạn dùng đã đổi tên hoặc đổi vị trí, xem lại nhóm 02 và nhóm 04 của hướng dẫn này.
+
+## Cập nhật gần đây
+
+### 2026-12-27 — Chart nhiều cửa sổ (Multi-window)
+
+- **Nút `Layout` và 5 bố cục lưới (`1`, `2`, `2 rows`, `3`, `4`):** chia màn hình chart thành tối đa 4 cửa sổ độc lập trong cùng một tab, mỗi cửa sổ có mã, khung thời gian, loại biểu đồ và chỉ báo riêng; ô đang chọn được đánh dấu viền xanh ở cạnh trên. Đã bật mặc định cho mọi gói (khi build bật cờ `VITE_MULTI_WINDOW=1`) và quản lý hạn mức qua Access Features (`feature.chartWindows2`, `feature.chartWindows3`, `feature.chartWindows4`, mặc định `guest` — tối đa 4 cửa sổ cho khách và mọi gói).
+- **Nhóm liên kết `A` / `B` / `C`:** bật/tắt chia sẻ `Symbol` (mặc định bật), `Interval` (mặc định tắt) và `Crosshair` (mặc định bật — đường dọc nét đứt đồng bộ theo timestamp); hỗ trợ `Link all windows` / `Unlink all windows` và nút đổi vòng nhóm ngay trên từng cửa sổ.
+- **Kéo thanh chia, đổi chỗ và phóng to:** kéo ranh giới giữa các ô (hoặc tay nắm trung tâm ở bố cục `4`) với đường xem trước không gây giật, nhấp đúp để chia đều 50/50, nhấn `Esc` khi kéo để huỷ, chỉnh bằng phím mũi tên bước 2%; kéo tay nắm góc trên trái để đổi chỗ cửa sổ mà không tải lại dữ liệu; nhấp đúp vùng trống hoặc bấm nút phóng to để xem toàn màn hình (nhấn `Esc` để thu nhỏ về lưới). Bổ sung phím tắt `Alt + mũi tên` (chuyển ô) và `Alt + Shift + mũi tên` (đổi chỗ ô).
+- **Lưu tự động & giới hạn dung lượng:** bố cục tự lưu theo từng tab (tối đa 400 KB toàn workspace).
+- **Hiển thị gọn trên điện thoại:** trên điện thoại (`< 768 px` hoặc xoay ngang cảm ứng `< 500 px`), lưới nhiều cửa sổ hiển thị trực tiếp với thanh chia dễ chạm hơn (`24 px`, tay nắm trung tâm `28 × 28 px`), các nút cửa sổ luôn hiện và dòng thông tin / nút điều khiển tự thu gọn theo độ rộng từng ô. Xem [Chart nhiều cửa sổ](/guide/charts/multi-window/).
+
+### 2026-12-17 — RS P&F theo Dorsey Wright, điểm Hình thái và tab Độ rộng (BPI)
+
+- **Sức mạnh tương đối theo thang log %:** công cụ [Sức mạnh tương đối](/guide/tools/relative-strength/) mặc định dùng thang `Log % (Dorsey)` (2% mỗi ô), hiện trạng thái `Dẫn dắt`, `Dẫn dắt điều chỉnh`, `Tụt hậu hồi phục` hoặc `Tụt hậu`, `Mức đảo chiều RS` và cho so sánh hai tầng (mã so với ngành, ngành so với thị trường). `Box cố định` vẫn dùng được.
+- **Ba điều kiện RS P&F trong Bộ lọc:** `Tín hiệu RS P&F`, `Cột RS P&F` và `Trạng thái RS P&F`, so với VNINDEX, dùng cho rổ mã Việt Nam.
+- **Bộ lọc mẫu mới `Phục hồi chất lượng`:** breakout P&F, đang trên đường hỗ trợ tăng và có RS P&F ở cột X.
+- **Cột `Hình thái` và sắp xếp theo điểm 0–100:** điểm Chart Shape Score cho biết cấu trúc biểu đồ P&F đẹp đến đâu; chọn `Xếp: Hình thái (0–100)` để đưa mã có điểm cao lên trước. Xem [Điểm Hình thái](/guide/tools/screener/#điểm-hình-thái-chart-shape-score).
+- **Tab `Độ rộng (BPI)`:** tính Bullish Percent Index cho từng rổ cổ phiếu, kèm trạng thái thị trường (sáu trạng thái), biến động 1 tuần, biểu đồ P&F của BPI và bảng tín hiệu từng mã. Xem [Tab Độ rộng (BPI)](/guide/tools/screener/#tab-độ-rộng-bpi).
+
+### 2026-12-03 — Bộ lọc cổ phiếu mới, điều kiện CPR và bộ lọc đã lưu
+
+- **`Bộ lọc cổ phiếu` thay cho trang `Screener` cũ:** tab `Bộ lọc` mới cho phép kết hợp nhiều điều kiện (giá, động lượng, đường MA, tăng/giảm, đỉnh/đáy, mẫu nến, Point & Figure, cung cầu, chỉ báo, ngành và so sánh với VNINDEX), chọn `Tất cả điều kiện` hoặc `Bất kỳ điều kiện`, `Quét lùi N phiên`, 20 bộ lọc mẫu, bảng kết quả có `Khớp`, `Điểm`, `Điều kiện khớp`, cột P&F (giá vào → mục tiêu, R:R) và `Xuất CSV`. Mở từ mục `Bộ lọc cổ phiếu` trong menu người dùng hoặc `/chart/app/screener`. Xem [Bộ lọc (Screener)](/guide/tools/screener/).
+- **Điều kiện CPR trong Bộ lọc:** CPR trending, đi ngang, CPR hẹp, gần Virgin CPR, nén giá, có setup, giá so với từng mốc CPR và độ mạnh CPR, theo chu kỳ ngày, tuần hoặc tháng; kết quả xem được dạng bảng hoặc dạng thẻ. Setup CPR trên CPR Scanner và trên chart nay ghi `Setup tăng` / `Setup giảm`.
+- **Bộ lọc đã lưu:** lưu, đổi tên, nhân bản, xoá bộ lọc trong `Bộ lọc của tôi` (lưu trong trình duyệt), xuất/nhập JSON và lọc `Chỉ hiện mã mới so với lần quét trước`.
+- **Bỏ tab `Signal scanner`:** các nguồn tín hiệu cũ nay là điều kiện và bộ lọc mẫu trong tab `Bộ lọc`. Tab `CPR Scanner` giữ nguyên.
+
+### 2026-12-02 — CPR Scanner, chỉ báo CPR và rổ cổ phiếu VN mới
+
+- **CPR Scanner trên trang `Screener`:** thêm chế độ `CPR Scanner` bên cạnh `Signal scanner`, hỗ trợ quét CPR (`Daily` / `Weekly` / `Monthly`), các mốc `R1–R3` / `S1–S3`, `Camarilla` (`H3`, `H4`, `L3`, `L4`), `Virgin CPR`, bộ lọc `Nén giá (chờ breakout)`, chế độ `▦ Thẻ` / `☰ Danh sách` và thanh thống kê đọc thị trường. Xem [CPR Scanner](/guide/tools/cpr-scanner/).
+- **Chỉ báo `CPR (Central Pivot Range)` trên biểu đồ nến:** vẽ dải CPR từng kỳ, hỗ trợ/kháng cự, `Camarilla`, `Virgin CPR`, đường và vùng nền `Setup` (`Entry`, `TGT-1`, `TGT-2`, `SL`, `Trailing SL`), kèm bảng giao dịch CPR góc trên trái và hai thanh đo độ mạnh/độ rộng ở góc dưới phải.
+- **Danh sách mã mới trong `Screener`:** bổ sung `VN100`, `HNX30` và 7 rổ ngành Việt Nam (`VN · Ngân hàng`, `VN · Chứng khoán`, `VN · Bất động sản`, `VN · Xây dựng & Vật liệu`, `VN · Tài nguyên & Thép`, `VN · Dầu khí`, `VN · Thực phẩm & Đồ uống`), đồng thời làm mới danh sách `VN30`.
+
+## Cài đặt
+
+Trang nhật ký không có cài đặt. Nội dung do nhóm sản phẩm cập nhật theo từng bản phát hành.
+
+## Gói cần có
+
+Mọi gói đều xem được nhật ký thay đổi, kể cả khách chưa đăng nhập.
+
+## Mẹo
+
+- Mỗi lần app yêu cầu tải lại để nhận bản mới, mở `/changelog` để biết có gì thay đổi.
+- Nếu hướng dẫn này chưa khớp với app, nhật ký là nơi xác nhận thay đổi nào vừa xảy ra.
+
+## Xem thêm
+
+- [Câu hỏi thường gặp](/guide/support/faq/)
+- [Lộ trình phát triển](/roadmap)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)

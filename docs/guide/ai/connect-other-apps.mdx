@@ -1,0 +1,43 @@
+---
+title: Kết nối Cursor và ứng dụng khác
+description: Cấu hình Cursor hoặc MCP client tương thích với Streamable HTTP bằng API key pnfTrading.
+sidebar:
+  order: 4
+  label: 6.4 Kết nối Cursor và ứng dụng khác
+lastUpdated: 2026-12-18
+---
+
+URL máy chủ: `https://mcp.pnftrading.com/mcp`. Cần gói có quyền `apiAccess` và một API key từ [trang API Key](/guide/account/api-key/).
+
+## Cursor
+
+Thêm hoặc cập nhật `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "pnftrading": {
+      "url": "https://mcp.pnftrading.com/mcp",
+      "headers": {
+        "Authorization": "Bearer pnf_…"
+      }
+    }
+  }
+}
+```
+
+Thay `pnf_…` bằng key thật. Không chia sẻ tệp cấu hình có chứa key.
+
+## MCP client khác
+
+Client cần hỗ trợ Streamable HTTP và header `Authorization: Bearer pnf_…`. Ví dụ dùng `curl` để liệt kê công cụ:
+
+```bash
+curl -sS https://mcp.pnftrading.com/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'Authorization: Bearer pnf_…' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+```
+
+Nếu nhận được lỗi xác thực, kiểm tra key và quyền gói. Có thể thu hồi API key tại `/account#api-keys`.

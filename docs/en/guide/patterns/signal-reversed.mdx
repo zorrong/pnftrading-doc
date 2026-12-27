@@ -1,0 +1,187 @@
+---
+title: Signal Reversed in Point & Figure
+description: 'Signal Reversed P&F pattern: a 7-column structure of lower highs and lower lows flipped by one column. Conditions, naming, trigger, stop loss and price target.'
+date: 2026-10-18
+sidebar:
+  order: 4
+  label: '3.4 Signal Reversed'
+lastUpdated: 2026-12-20
+---
+
+import SignalReversedDiagram from '../../../../../components/academy/SignalReversedDiagram.astro';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Signal Reversed is a pattern that describes a trend **stepping down steadily and then reversing in a
+single column**. It takes at least 7 columns to form, and the name is misleading: `Bearish Signal
+Reversed` is a **bullish** structure, because what gets reversed is a sell signal.
+
+[The previous article](/en/guide/patterns/reversal-patterns-and-traps/) summarized this pattern in a
+few lines. This one goes deep: the exact conditions pnfTrading's engine uses, the three price levels
+that come with it, and how to tell it apart from a trap.
+
+## Why this pattern exists
+
+Not every breakout continues. There are phases where the market lowers its highs and lows in an
+orderly way — each pullback weaker than the last — and then a single `X` column suddenly pushes price
+above the most recent cluster of `X` tops. The story it tells: the sellers are exhausted, and buyers
+took back control in a single column.
+
+Because Signal Reversed requires an **orderly descending sequence**, it filters out a lot of "messy
+decline": if the market is not lowering highs and lows evenly, the pattern does not form.
+
+## Conditions of a Bearish Signal Reversed
+
+Applied to a descending structure, with an `X` column as the breakout column:
+
+| Condition | Requirement |
+| --- | --- |
+| Length | A series of at least **7 columns** before the breakout (the breakout is the 8th column) |
+| `X` tops | Three consecutive `X` tops, each **at least 1 box below the previous** |
+| `O` bottoms | Four consecutive `O` bottoms, each **at least 1 box below the previous** |
+| Detection | The current `X` column exceeds the previous `X` top by **at least 1 box** |
+
+<SignalReversedDiagram />
+
+The important point: both sequences must fall **evenly and continuously**. An `X` top that is not
+lower than the one before it invalidates the pattern, even if the final `X` column does break up.
+
+## The three price levels
+
+| Marker | How it is determined |
+| --- | --- |
+| **Trigger** | 1 box above the top of the most recent `X` column |
+| **Stop loss** | 1 box below the bottom of the most recent `O` column |
+| **Price target** | The bottom of the breakout column plus `boxes in the column × reversal` — the [V-Count](/en/guide/price-targets/v-count/) projection |
+
+The distance from trigger to stop loss is usually **wider than a Double Top's**, because the
+structure has already lowered several highs and lows before reversing. This is the pattern where you
+adjust the position size to fit the stop, instead of widening the stop to keep the same size.
+
+## Bullish Signal Reversed — the mirror image
+
+The reverse case for an ascending structure: `X` tops rising, `O` bottoms rising, then an `O` column
+breaking at least 1 box below the most recent `O` column bottom. Then:
+
+- Name: `Bullish Signal Reversed` — describing a reversed buy signal.
+- Direction: **bearish**.
+- Trigger: 1 box below the most recent `O` bottom; stop loss: 1 box above the most recent `X` top.
+
+## Reading the name correctly
+
+This is the most common mistake with this pattern, so the rule in one line:
+
+> **The name describes the signal that was reversed, not the trading direction.**
+
+| Pattern name | Reversed signal | Actual direction |
+| --- | --- | --- |
+| `Bearish Signal Reversed` | Sell signal (Double Bottom) | **Bullish** |
+| `Bullish Signal Reversed` | Buy signal (Double Top) | **Bearish** |
+
+In pnfTrading's filter, the pattern is also written with its direction in parentheses — for example
+`Bearish Signal Reversed (Buy)` — so you don't have to work it out yourself.
+
+## How Signal Reversed differs from Bull/Bear Trap
+
+Both are about the dominant side failing, but they fail in different places:
+
+| | Bull / Bear Trap | Signal Reversed |
+| --- | --- | --- |
+| Structure | Breaks **one** resistance/support level and then returns | A sequence of **many highs and lows** stepping down, then reversed |
+| Minimum columns | Few — just the break and the return | 7 columns |
+| Key level | The resistance/support that was falsely broken | The most recent `X` top (the trigger) |
+| Message | Buying or selling at that level has been absorbed | The trend is exhausted across the whole structure |
+
+In short: a trap is an **event at a level**; Signal Reversed is **behavior across an entire phase**.
+
+<Aside type="note" title="Theoretical background">
+This structure comes from Robert E. Davis's research on P&F patterns, quoted by Tom Dorsey in Point &
+Figure Charting. That research was run on historical US market data — useful for understanding why
+the pattern is worth noting, not for promising any win rate or return today.
+</Aside>
+
+## On the pnfTrading chart
+
+The `Signal Reversed` label belongs to the `Advanced Patterns` group in the `Chart Settings` panel
+and requires the PRO plan. Chart construction and the basic patterns still run free:
+
+<img
+  src="/assets/academy/pnf-chart-settings-panel.png"
+  alt="The pnfTrading Chart Settings panel showing the locked Show Patterns and Advanced Patterns layers alongside Price Targets"
+  width="1600"
+  height="900"
+/>
+
+When the advanced group is enabled, the pattern is marked right on the breakout column with a
+colored box and a symbol — the same display as a Double Top, only the position differs: Signal
+Reversed always sits at **column 7 or later** of a descending sequence, not at a resistance level.
+
+To verify by hand, turn on the basic `Show Patterns` layer for comparison: the Double Bottom you see
+on the chart is exactly what Signal Reversed "flips".
+
+## Three common mistakes
+
+- **Reading the name and trading the wrong way.** `Bearish Signal Reversed` is a buy signal. Trade by
+  the name and you go against the structure every single time.
+- **Accepting a broken sequence.** An `X` top that is not lower than the previous one invalidates the
+  pattern, even if the final column does break up. Count the seven columns by hand before trusting
+  the label.
+- **Placing the stop right next to the trigger.** The distance to the bottom of the most recent `O`
+  column is usually wider than you expect. If that stop exceeds your allowed risk, the right fix is
+  to **reduce the size**, not to widen the stop.
+
+## Frequently asked questions
+
+### Is Signal Reversed a continuation pattern?
+
+No, it is a **reversal** pattern. What gets reversed is a sequence — down or up — lasting at least 7
+columns. If you want to describe a structure that pauses and then continues, that is a flag or a
+channel — a different family.
+
+### Why does the pattern require exactly 7 columns?
+
+Seven columns (three `X` tops and four `O` bottoms) is the minimum length of the series per the DWA
+course, not counting the breakout column. A shorter structure does not have enough evidence to say "the trend is exhausted".
+
+### Are the trigger and the entry the same?
+
+Structurally, yes: the trigger is 1 box above the top of the most recent `X` column. But the distance
+to the stop loss sits on the other side of the structure, so position size must be computed from that
+distance, not from feel.
+
+### Can the pattern disappear before the column closes?
+
+Yes. A running `X` column can be pushed back below the previous top, and the pattern dissolves. Only
+recognize a pattern when the column closes — the general rule for every P&F pattern.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Reversal Patterns and Traps" icon="down-arrow">
+    Bull Trap, Bear Trap and the Signal Reversed summary table this article expands on.
+
+    [Read the article →](/en/guide/patterns/reversal-patterns-and-traps/)
+  </Card>
+  <Card title="Breakout Patterns" icon="up-arrow">
+    Double Top and Double Bottom — the two signals that Signal Reversed flips.
+
+    [Read the article →](/en/guide/patterns/breakout-patterns/)
+  </Card>
+  <Card title="V-Count" icon="right-arrow">
+    The formula for a price target from the boxes of the breakout column.
+
+    [Read the article →](/en/guide/price-targets/v-count/)
+  </Card>
+  <Card title="P&F stock screener" icon="magnifier">
+    Scan the market to find structures that are currently forming.
+
+    [Open the tool →](/tools/point-and-figure/)
+  </Card>
+  <Card title="P&F chart guide" icon="laptop">
+    Enable the pattern layer and read the labels on the pnfTrading chart.
+
+    [Read the guide →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The patterns and figures in this article are purely for
+> illustrating how to read charts.

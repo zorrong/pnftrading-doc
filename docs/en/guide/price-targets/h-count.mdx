@@ -1,0 +1,180 @@
+---
+title: 'H-Count: Price Targets from Accumulation Width'
+description: "H-Count measures an accumulation zone's width and projects a price target: the formula, how columns are counted, the risk-reward filter, and negation."
+date: 2026-10-17
+sidebar:
+  order: 2
+  label: '5.2 H-Count: Target from the Width'
+lastUpdated: 2026-12-20
+---
+
+import HCountDiagram from '../../../../../components/academy/HCountDiagram.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+The horizontal count (H-Count) measures the **width** of an accumulation zone and projects it into a
+price target: count the columns in the sideways range, multiply by reversal, then add up from the
+bottom of the zone. If V-Count measures the strength of a single column, H-Count measures **how long
+price went sideways** — the longer it lasts, the farther the target.
+
+## The H-Count formula
+
+For a bullish breakout:
+
+```
+Target = lowest bottom of the accumulation zone + (width × reversal − 1) boxes
+```
+
+Where:
+
+- **width** — the number of columns you counted in the accumulation zone.
+- **reversal** — the reversal setting in use (usually 3).
+- **The bottom of the accumulation zone** is the starting point — not the current price, and not the
+  breakout point.
+
+For a downside breakout the formula is mirrored: take the **highest top** of the zone and subtract
+`(width × reversal − 1)` boxes.
+
+Subtracting one box is a technical detail: the target is calculated to the **last box** the
+measurement reaches, not the box after it.
+
+## How width is counted
+
+width is not "the number of columns in whatever time window you feel like picking". The app counts
+the way the accumulation zone does it: start from the breakout column, walk **backwards** one column
+at a time, and gradually widen the overlapping price range between columns. The first column that no
+longer overlaps that range ends the zone — and the number of columns traversed is width.
+
+Two practical consequences:
+
+- **width is the run of consecutive columns that genuinely went sideways**, not counting the pullback
+  that created a new trend.
+- **There is a minimum threshold.** By default the app requires **width ≥ 5 columns** before it
+  treats the zone as wide enough to measure. Narrower zones are skipped — and you can adjust this
+  threshold in the `Min H-Count width (columns)` field of the
+  [Price Targets on charts layer](/en/guide/price-targets/price-targets-on-charts/).
+
+<HCountDiagram width={5} reversal={3} />
+
+With the defaults (`width ≥ 5`, `reversal = 3`), the smallest possible H target is
+`5 × 3 − 1 = 14 boxes`. Multiply by the box size in use and you have the target in price points.
+
+## Breakout condition, trigger and negation level
+
+An H target is only created when there is a genuine breakout, and every level is measured in boxes:
+
+| | Upside breakout | Downside breakout |
+| --- | --- | --- |
+| Breakout condition | An `X` column whose top is at least 1 box above the top of the previous comparable `X` column | An `O` column whose bottom is at least 1 box below the bottom of the previous comparable `O` column |
+| Trigger (entry) | 1 box above the top of the previous `X` column | 1 box below the bottom of the previous `O` column |
+| Negation level | 1 box below the lowest bottom of the accumulation zone | 1 box above the highest top of the accumulation zone |
+| Target is valid when | Higher than the top of the breakout column | Lower than the bottom of the breakout column |
+
+The negation level is how you know the structure has failed: for an H target, "failed" means price
+came back and broke the bottom (or top) of the very accumulation zone that produced the target.
+
+## How H-Count differs from V-Count
+
+The two methods answer two different questions, and both use **the bottom/top of the structure** as
+their starting point — never the current price:
+
+| | H-Count | V-Count |
+| --- | --- | --- |
+| Measures | The **width** of the accumulation zone (columns) | The **height** of a column (boxes) |
+| Formula | `width × reversal − 1` boxes | `boxes in the column × reversal` boxes (of the target column) |
+| Minimum threshold | width ≥ 5 columns | Target column ≥ 3 boxes |
+| When to use it | Long sideways structure, wide base | One strong breakout column, measuring the leg |
+| Initial status | Live the moment it is created | Has a pending trigger phase |
+
+That last difference is the one people get wrong: pnfTrading's H targets **have no trigger gate** —
+as soon as the accumulation zone and the breakout column are valid, the target counts as active. V
+targets have to wait for price to cross the trigger level first. That's why H targets can appear on
+your chart earlier.
+
+## Why you sometimes see no H target
+
+This is a very common question, and it's usually not a rendering bug. The app checks the
+**risk-reward ratio** before keeping a target:
+
+- The ratio compares the distance `entry → target` with `entry → negation level`.
+- Only targets whose ratio falls in **0.3 – 4.0** are kept.
+- Outside that range, the target is dropped — so the chart never draws it.
+
+In other words: a zone that is far too wide relative to its depth can produce a target so far away
+that the ratio blows past the threshold and gets discarded. That is a quality filter, not missing
+data.
+
+## See it on the pnfTrading chart
+
+Turn on `Price Targets (V/H Count)` in `Chart Settings`. On the chart, an H target is drawn as a
+dashed line with **two segments**: a **horizontal** segment showing the number of columns counted,
+then a **vertical** segment rising to the target. The label at the middle of the horizontal segment
+is `H:<columns>`, and the label at the top of the vertical segment is `H: <price target>`:
+
+<img
+  src="/assets/academy/price-targets-app.png"
+  alt="P&F chart of BTCUSDT on BINANCE with the Price Targets V/H Count layer, showing H and V target lines with values"
+  width="1600"
+  height="900"
+/>
+
+In the image, the `H:` targets sit on both sides: the targets above were created from accumulation
+zones broken to the upside, while `H: 51150.00` is a bearish target created after a zone was broken
+to the downside.
+
+## Worked example with FPT
+
+Say you are reading FPT on the daily timeframe with `Box: 1.46` from `ATR(14)` and `Rev: 3`, and one
+structure's accumulation zone has a width of 5 columns:
+
+- Target in boxes: `5 × 3 − 1 = 14` boxes.
+- Converted to points: `14 × 1.46 ≈ 20.4` points, added from the **bottom** of the accumulation zone.
+
+Change the box size to `1.0` and the target is no longer 20.4 points — it's 14 points. Same
+structure, same width, but the unit of measurement changed. This is why every target must be read
+together with the box size and reversal, just like in the [V-Count article](/en/guide/price-targets/v-count/).
+
+## Three limits to know
+
+- **A zone that is too narrow produces no target.** The width ≥ 5 columns threshold removes exactly
+  the thin bases that aren't trustworthy enough.
+- **The risk-reward filter can hide targets.** A dropped target doesn't mean the structure is bad —
+  only that the ratio falls outside the range the app accepts.
+- **H-Count says nothing about time.** The target may be hit in a few weeks or never; P&F has no time
+  axis, so don't read a deadline out of the column count.
+
+## Frequently asked questions
+
+### Should I use H-Count or V-Count?
+
+Use both as two independent measurements. V-Count measures a strong breakout column; H-Count measures
+a wide sideways base. When the two produce levels close to each other, the structure deserves more
+attention than a lone target.
+
+### Why does my H target differ from the one I counted by hand?
+
+Three common causes: you counted from the current price instead of the bottom of the zone, you
+included in width the pullback that created a new trend, or you used a box size different from the
+`Box` shown on the chart.
+
+### Does an H target disappear on its own when price hits the negation level?
+
+A target counts as achieved when price touches the target level, and negated when price comes back
+and breaks the negation level. The exact conditions per structure are in the table above.
+
+### Does H-Count work in every market?
+
+The formula depends only on box size and reversal, so it applies everywhere. What differs between
+markets is the box size you choose — see [how to pick a box size](/en/guide/basics/box-size-and-reversal/).
+
+## Further reading
+
+- [V-Count: Price Targets from the Vertical Column](/en/guide/price-targets/v-count/) — the
+  height-based method.
+- [45° Lines and Channels](/en/guide/trendlines/45-degree-lines/) — the trend context surrounding
+  the accumulation zone.
+- [P&F pattern stock screener](/tools/stock-selector/) — find symbols that currently have structure.
+- [Point & Figure chart guide](/guide/point-and-figure/point-and-figure-chart-guide/) — working on the
+  chart, from picking a symbol to reading structure.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

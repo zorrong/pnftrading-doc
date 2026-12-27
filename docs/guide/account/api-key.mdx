@@ -1,0 +1,77 @@
+---
+title: API Key (VIP)
+description: Tạo, xem và thu hồi khoá API dành cho bot và kịch bản tự động trong tab API Key của trang tài khoản pnfTrading.
+sidebar:
+  order: 5
+  label: 5.5 API Key (VIP)
+lastUpdated: 2026-12-18
+---
+
+Khoá API cho phép bot và kịch bản tự động của bạn truy cập dữ liệu pnfTrading thay cho thao tác tay trên app. Mỗi khoá gắn với tài khoản và có thể thu hồi bất cứ lúc nào.
+
+## Mở tính năng
+
+Đăng nhập, mở `/account#api-keys`. Tab `API Key` chỉ hiện ô tạo khoá khi gói của bạn có quyền `apiAccess` (VIP).
+
+## Các bước tạo khoá API
+
+1. Mở `/account#api-keys`.
+2. Gõ tên gợi nhớ vào ô `Tên khoá (ví dụ: trading-bot)`, tối đa 60 ký tự. Để trống thì khoá được đặt tên `Default key`.
+3. Bấm `Tạo khoá`.
+4. Sao chép chuỗi khoá trong ô `Sao chép ngay — khoá bí mật này sẽ không hiển thị lại`. Đây là lần duy nhất bạn thấy khoá đầy đủ.
+5. Lưu khoá vào trình quản lý bí mật hoặc biến môi trường của bot.
+
+## Các bước thu hồi khoá
+
+1. Mở `/account#api-keys`.
+2. Tìm khoá trong danh sách. Mỗi dòng ghi `Tạo ngày`, `Sử dụng lần cuối` nếu đã dùng, và nhãn `REVOKED` nếu đã thu hồi.
+3. Bấm `Thu hồi` ở dòng tương ứng. Khoá mất hiệu lực ngay với API; với kết nối MCP, có thể mất tối đa khoảng 1 phút.
+
+## Dùng khoá API ở đâu
+
+Mỗi khoá dùng được cho cả hai cách dưới đây. Lượt gọi từ cả hai tính chung vào hạn mức ngày của gói.
+
+- **Kết nối AI qua MCP**: cho Claude Code, Claude Desktop hoặc Cursor đọc số liệu Point & Figure và ảnh biểu đồ. Máy chủ: `https://mcp.pnftrading.com/mcp`, gửi khoá trong header `Authorization: Bearer pnf_…`. Xem [Tổng quan kết nối AI](/guide/ai/overview/) và [hướng dẫn Claude](/guide/ai/connect-claude/).
+- **Gọi API từ bot hoặc kịch bản**: gửi khoá trong header `X-API-Key: pnf_…` tới `https://api.pnftrading.com/functions/v1`. Danh sách endpoint và ví dụ `curl` / Python / JavaScript nằm ở trang [API Docs](/chart/docs/api/) trong app.
+
+```bash
+curl -X POST https://api.pnftrading.com/functions/v1/pnf-analyze \
+  -H "X-API-Key: pnf_…" \
+  -H "Content-Type: application/json" \
+  -d '{"symbol": "BTCUSDT", "source": "binance", "timeframe": "1d", "boxMethod": "atr", "reversal": 3}'
+```
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Tên khoá` | Nhãn gợi nhớ cho khoá, tối đa 60 ký tự | `Default key` nếu để trống |
+| `Tạo khoá` | Sinh khoá mới và hiện khoá bí mật một lần | – |
+| `Sao chép ngay` | Ô chứa khoá bí mật, chỉ hiện sau khi tạo | Ẩn |
+| `Thu hồi` | Vô hiệu hoá khoá đang dùng | – |
+| `REVOKED` | Nhãn cho khoá đã thu hồi | – |
+
+## Gói cần có
+
+Tạo khoá API cần gói `VIP`. Gói `FREE` và `PRO` thấy dòng `API key dành riêng cho gói VIP/Premium.` và không có ô tạo khoá.
+
+## Mẹo
+
+- Đặt tên khoá theo nơi dùng, ví dụ `bot-telegram`, `script-screener`, để sau này thu hồi đúng khoá khi cần.
+- Tạo một khoá riêng cho mỗi bot. Khi một bot bị lộ khoá, bạn chỉ thu hồi khoá đó.
+- Đừng dán khoá vào mã nguồn công khai hay ảnh chụp màn hình.
+
+## Lỗi thường gặp
+
+- **Không thấy ô tạo khoá**: gói hiện tại chưa có quyền `apiAccess`.
+- **`Tạo khoá API thất bại: ...`**: máy chủ từ chối; thường do mất phiên đăng nhập hoặc đã đạt giới hạn khoá.
+- **`Tải danh sách API key thất bại: ...`**: không tải được danh sách, tải lại trang.
+- **`Thu hồi khoá thất bại: ...`**: thử lại; nếu vẫn lỗi, đăng xuất rồi đăng nhập lại.
+- **Đã mất khoá bí mật**: không xem lại được. Thu hồi khoá đó và tạo khoá mới.
+
+## Xem thêm
+
+- [Kết nối AI qua MCP](/guide/ai/overview/)
+- [Trang tài khoản](/guide/account/account-page/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)
+- [Nhật ký thay đổi](/changelog)

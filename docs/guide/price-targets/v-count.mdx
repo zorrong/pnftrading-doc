@@ -1,0 +1,240 @@
+---
+title: 'V-Count: mục tiêu giá từ cột dọc'
+description: Cách tính mục tiêu giá V-Count theo đúng công thức pnfTrading đang chạy — đếm số ô của cột, nhân với box size và reversal, và biết khi nào mục tiêu mất giá trị.
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '5.1 V-Count: mục tiêu từ cột dọc'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import VCountDiagram from '../../../../components/academy/VCountDiagram.astro';
+
+Đây là câu hỏi thực tế nhất sau khi đã đọc được biểu đồ: **đi đến đâu thì dừng**.
+
+V-Count trả lời bằng một phép tính đơn giản: đo độ cao của cột vừa tạo ra tín hiệu, rồi chiếu
+quãng đường đó lên phía trước. "Cột càng cao thì quãng đường còn lại càng dài" — đó là toàn bộ
+giả định của phương pháp này.
+
+## Công thức
+
+<figure class="vc-formula">
+  <div class="line">
+    <span class="tag tag-up">Mục tiêu tăng</span>
+    <code>mục tiêu = đáy cột X + (số ô × box size × reversal)</code>
+  </div>
+  <div class="line">
+    <span class="tag tag-down">Mục tiêu giảm</span>
+    <code>mục tiêu = đỉnh cột O − (số ô × box size × reversal)</code>
+  </div>
+</figure>
+
+Ba thành phần:
+
+- **Số ô của cột** — số dấu X (hoặc O) trong cột vừa tạo tín hiệu.
+- **Box size** — một ô đáng bao nhiêu điểm giá.
+- **Reversal** — với chuẩn 3 ô, quãng đường được nhân lên 3 lần.
+
+Reversal xuất hiện trong công thức vì mục tiêu được đo bằng **đơn vị cấu trúc**, không phải bằng
+một ô đơn lẻ. Một ô chỉ là bước nhỏ nhất mà biểu đồ ghi nhận; ba ô mới là ngưỡng để thị trường
+được coi là thực sự đổi hướng.
+
+## Đếm số ô như thế nào
+
+<VCountDiagram boxes={8} label="Cột X bứt phá" />
+
+Đếm từ đáy cột lên đỉnh cột, mỗi dấu X là một ô. Trong ví dụ trên, cột có 8 ô. Mốc xuất phát của
+mục tiêu là **đáy cột** — không phải giá hiện tại, và cũng không phải giá bạn vào lệnh.
+
+Ví dụ với một mã có box size 1.0 và reversal 3:
+
+| Thành phần | Giá trị |
+| --- | --- |
+| Đáy cột X | 50.0 |
+| Số ô của cột | 8 |
+| Box size | 1.0 |
+| Reversal | 3 |
+| **Mục tiêu** | **50 + (8 × 1.0 × 3) = 74.0** |
+
+Quãng đường dự kiến là 24 điểm, tương đương khoảng 48% từ mốc xuất phát. Đây là lý do V-Count
+thường cho ra những mục tiêu trông khá tham vọng — và cũng là lý do phải đọc nó kèm điều kiện.
+
+## Một cột có được tính hay không
+
+Không phải cột nào cũng tạo ra mục tiêu. pnfTrading áp ba điều kiện trước khi tính:
+
+<Steps>
+
+1. **Cột phải đủ cao.** Tối thiểu **3 ô**. Cột 1–2 ô bị bỏ qua vì chúng quá phổ biến trong vùng
+   đi ngang, không mang thông tin về dòng tiền.
+2. **Cột phải xuất phát từ một cực trị đã xác nhận.** Với cột X, đáy trước cột phải thấp hơn rõ rệt
+   so với các đáy cùng loại cách đó 2, 4 và 6 cột. Nói cách khác: phải là một đáy thật, không phải
+   một nhịp hồi giữa xu hướng tăng.
+3. **Cột đảo chiều ngay sau đó phải đã bắt đầu.** Điều kiện này buộc cột phải đã kết thúc hoàn toàn
+   trước khi được dùng làm mốc — tránh việc lấy một cột đang chạy dở rồi chiếu mục tiêu.
+
+</Steps>
+
+Hệ thống cũng giới hạn số mục tiêu được giữ (99 mục tiêu gần nhất). Mục tiêu cũ bị loại bỏ để
+không làm rối biểu đồ.
+
+## Một mục tiêu có ba mức giá, không phải một
+
+Đây là phần quan trọng nhất và cũng hay bị bỏ qua. Mỗi mục tiêu V-Count được lưu kèm ba mức giá:
+
+| Mức giá | Ý nghĩa | Với mục tiêu tăng |
+| --- | --- | --- |
+| **Mốc xuất phát** | Nơi phép tính bắt đầu | Đáy cột X |
+| **Mức kích hoạt** | Giá phải vượt qua để mục tiêu trở thành "đang sống" | Một ô phía trên đỉnh cột X |
+| **Mức vô hiệu** | Nếu giá đóng dưới mức này, mục tiêu hết giá trị | Một ô dưới đáy của cột X được đếm (giảm giá: một ô trên đỉnh của cột O được đếm) |
+
+Vòng đời của một mục tiêu đi theo thứ tự:
+
+1. **Chưa kích hoạt** — đã tính ra con số, nhưng giá chưa vượt mức kích hoạt.
+2. **Đã kích hoạt** — giá đã vượt mức kích hoạt, mục tiêu trở thành một tham chiếu chốt lời.
+3. **Đã đạt** — giá chạm mục tiêu. Cấu trúc đã hoàn thành, nên chuyển sự chú ý sang cột/mẫu hình mới.
+4. **Bị vô hiệu** — giá quay đầu vượt mức vô hiệu sau khi mục tiêu đã được kích hoạt.
+
+<Aside type="note" title="Điểm cần nhớ">
+Mức vô hiệu hoạt động như một **điểm dừng động** bám theo cấu trúc, không phải một mức cố định.
+Vì vậy mục tiêu V-Count không phải "một con số để cắm chốt lời", mà là một giả thuyết có điều kiện
+kích hoạt và điều kiện huỷ.
+</Aside>
+
+## Xem trên biểu đồ pnfTrading
+
+Bật lớp **Price Targets (V/H Count)** trong Chart Settings, biểu đồ sẽ vẽ các đường mục tiêu kèm
+nhãn `V` (đếm dọc) và `H` (đếm ngang) cùng trạng thái của từng mục tiêu:
+
+<img
+  src="/assets/academy/price-targets-app.png"
+  alt="Biểu đồ P&amp;F BTCUSDT trên BINANCE với lớp Price Targets (V/H Count) bật, các đường mục tiêu H và V kèm giá trị"
+  width="1600"
+  height="900"
+/>
+
+Cách đọc: mục tiêu còn `live` nghĩa là cấu trúc đang "hẹn" mức đó; khi mục tiêu chuyển sang
+`achieved` thì phần việc của cấu trúc đó đã xong. Một biểu đồ có quá nhiều mục tiêu cùng lúc là
+dấu hiệu box size đang quá nhỏ. Cách bật lớp, ý nghĩa từng trạng thái và hai tuỳ chọn con của lớp
+này (lịch sử mục tiêu, ngưỡng width của H-Count) được trình bày trong
+[bài Price Targets trên chart](/guide/price-targets/price-targets-on-charts/).
+
+<img
+  src="/assets/academy/v-count-column.png"
+  alt="Biểu đồ P&amp;F FPT khung 1 ngày với các cột X/O để tự đếm số ô theo phương pháp V-Count"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Ảnh trên là biểu đồ FPT khung 1 ngày với box size cố định 1.0 và reversal 3. Hãy thử tự đếm một
+cột X bứt phá, áp công thức, rồi so với con số mà app hiển thị — đây là cách nhanh nhất để kiểm tra
+xem bạn đã hiểu đúng phương pháp chưa.
+
+Làm lại đúng quy trình đó với một mã ngân hàng và một box size nhỏ hơn (VCB khung 1 ngày, box cố
+định 0.5, reversal 3). Box nhỏ hơn nghĩa là mỗi cột chứa nhiều ô hơn, biểu đồ chi tiết hơn — nhưng
+giá trị mỗi ô cũng nhỏ hơn, nên mục tiêu tính ra gần hơn về số điểm. Chỉ box size đổi, mà cả số ô
+lẫn giá trị mỗi ô đều đổi:
+
+<img
+  src="/assets/academy/v-count-vcb.png"
+  alt="Biểu đồ P&amp;F VCB khung 1 ngày với box size cố định 0.5 và reversal 3"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+## V-Count hay H-Count?
+
+Hai phương pháp trả lời hai câu hỏi khác nhau:
+
+<Tabs>
+  <TabItem label="V-Count — đếm dọc">
+    Đo **độ cao** của một cột. Phù hợp khi thị trường di chuyển mạnh, dứt khoát, có dòng tiền đẩy
+    giá đi nhanh. Mục tiêu thường xa và xuất hiện sau các nhịp bứt phá.
+  </TabItem>
+  <TabItem label="H-Count — đếm ngang">
+    Đo **chiều rộng** của một vùng tích lũy trước khi phá vỡ. Phù hợp với các nền giá dài, nơi
+    thời gian tích lũy quan trọng hơn một cột cao.
+  </TabItem>
+</Tabs>
+
+H-Count sẽ có bài riêng. Nguyên tắc chung khi cả hai cùng xuất hiện: **ưu tiên mục tiêu gần hơn**,
+và luôn đối chiếu mục tiêu với hỗ trợ/kháng cự thực tế trên biểu đồ.
+
+## Những giới hạn phải biết
+
+- **Mục tiêu phụ thuộc hoàn toàn vào box size.** Cùng một mã, đổi box size từ 1.0 sang 3.0 là số ô
+  giảm, và mục tiêu thay đổi theo. Mục tiêu V-Count chỉ có nghĩa khi đi kèm bộ tham số đã dùng.
+- **Mốc xuất phát là đáy cột, không phải giá vào lệnh của bạn.** Nếu bạn vào muộn, phần quãng đường
+  còn lại ít hơn con số trên biểu đồ.
+- **Mục tiêu không phải dự báo.** Nó là một phép đo cấu trúc dựa trên giả định "độ cao dẫn tới độ
+  cao". Giả định đó đúng thường xuyên, không phải luôn luôn.
+- **Quá nhiều mục tiêu là tín hiệu xấu.** Nếu mỗi cột đều sinh ra một mục tiêu, biểu đồ đang nhiễu —
+  hãy tăng box size.
+
+## Checklist khi dùng V-Count
+
+- Xác nhận cột đủ 3 ô và xuất phát từ một cực trị thật.
+- Đếm lại số ô bằng mắt trước khi tin vào con số của app.
+- Ghi lại mốc xuất phát, mức kích hoạt và mức vô hiệu — không chỉ ghi mục tiêu.
+- So mục tiêu với kháng cự/hỗ trợ gần nhất. Nếu mục tiêu nằm sau một kháng cự lớn, hãy coi mục tiêu
+  là hai chặng thay vì một.
+- Kiểm tra lại khi box size thay đổi: mục tiêu cũ không còn giá trị.
+
+## Câu hỏi thường gặp
+
+### V-Count đo từ đâu?
+
+Từ **đáy của cấu trúc** (với mục tiêu tăng) hoặc **đỉnh của cấu trúc** (với mục tiêu giảm), không phải
+từ giá hiện tại. Đây là lỗi phổ biến nhất khi tự tính mục tiêu bằng tay.
+
+### Vì sao app không hiện mục tiêu cho cột tôi vừa thấy phá vỡ?
+
+Có thể cột chưa đủ ngưỡng tối thiểu (3 ô với cấu hình mặc định), hoặc mục tiêu bị bộ lọc tỉ lệ lãi/rủi
+loại. Bộ lọc chỉ giữ những mục tiêu có tỉ lệ nằm trong khoảng hợp lý nên một số cấu trúc sẽ không có
+mục tiêu nào.
+
+### Một mục tiêu có mấy mức giá?
+
+Ba: mốc xuất phát, mức kích hoạt và mức vô hiệu. Chỉ nhìn một con số mục tiêu là thiếu — mức vô hiệu
+mới là mức cho bạn biết giả thuyết đã sai.
+
+### Khi nào mục tiêu hết giá trị?
+
+Khi giá quay lại phá mức vô hiệu, hoặc khi bạn đổi box size/reversal. Mục tiêu giá là một giả thuyết
+có điều kiện, không phải một mức cố định.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="H-Count" icon="right-arrow">
+    Đo mục tiêu theo chiều rộng của vùng tích lũy thay vì chiều cao của cột.
+
+    [Đọc bài →](/guide/price-targets/h-count/)
+  </Card>
+  <Card title="Box size & Reversal" icon="setting">
+    Hiểu vì sao đổi box size là đổi toàn bộ mục tiêu giá.
+
+    [Đọc bài →](/guide/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="Thuật ngữ P&F" icon="open-book">
+    Bảng tra nhanh: V-Count, H-Count, thrust column, kích hoạt, vô hiệu, swing.
+
+    [Xem bảng →](/guide/glossary/)
+  </Card>
+  <Card title="Công cụ lọc cổ phiếu P&F" icon="magnifier">
+    Lọc cổ phiếu theo cấu trúc và mục tiêu giá Point & Figure.
+
+    [Mở công cụ →](/tools/point-and-figure/)
+  </Card>
+  <Card title="Mở biểu đồ P&F" icon="laptop">
+    Bật `Price Targets (V/H Count)` trên mã bạn quan tâm và tự kiểm tra các mức.
+
+    [Mở biểu đồ →](/chart/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

@@ -1,0 +1,198 @@
+---
+title: 'TPO and Market Profile: reading value area, POC and IB'
+description: 'Market Profile builds one TPO letter per time block at every price. Learn to read the POC, the 70% value area, Initial Balance and single prints on pnfTrading.'
+date: 2026-10-18
+sidebar:
+  order: 2
+  label: '7.2 TPO and Market Profile'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+TPO (Time Price Opportunity), or Market Profile, answers a question that candlestick and P&F charts
+both answer only vaguely: **how much time did price spend in each area, and which areas did the
+market actually accept**. Each letter on the chart is a time block (30 minutes by default) during
+which price traded through a given level; stack the letters and you get a "profile" of the session.
+
+## How a TPO profile is built
+
+Each time block is assigned a letter `A`, `B`, `C`… `Z`, then `a`, `b`… `z` in session order; past
+52 blocks the letters repeat (`AA`, `BB`…). A few important rules:
+
+- **Letters only count real trading time.** On markets with a lunch break like HOSE, the morning may
+  end at letter `E` and the afternoon resume at `F` — no letter is "spent" on the break.
+- **Row size** is chosen automatically by default so a profile lands at around 50 rows; you can also
+  set the number of ticks manually.
+- **Profile period**: group by `Session` (one profile per session, the default), `1H`, `4H`, `Week`
+  or `Month`. Changing the period changes how "the day" is cut — grouping by `Week` for instance
+  shows a whole week as a single profile.
+
+When you zoom out far enough, the app automatically switches from letters to solid color blocks
+(`Layout: Auto`); both render the same letter count, differing only in visual detail.
+
+<img
+  src="/assets/academy/pnf-tpo-vcbb.png"
+  alt="VCB 30-minute TPO chart on pnfTrading with session profiles, TPO letters, the price line, a single prints band and POC, Open, Close labels"
+  width="1600"
+  height="1000"
+/>
+
+## POC and Value Area
+
+The two most important levels of a profile:
+
+- **POC (Point of Control)** — the row with the most letters, i.e. where the market spent the most
+  time. When two rows tie, the app picks the row closer to the middle of the profile, then the lower
+  row.
+- **Value Area** — the range around the POC holding about **70%** of the profile's letters
+  (`Value area %` is adjustable, 10–100). It is bounded by `VAH` and `VAL`.
+
+There are two schools for expanding the value area, and the app lets you choose: `1 row per side
+(Sierra)` — add the row on the side with more letters at each step (default), or `2 rows per side
+(CBOT)` — add rows in pairs at each step. You can also pick the basis: count by letters
+(`TPO count`) or by volume (`Volume (estimate)`).
+
+How to read it: price inside the Value Area means the market **accepts** that level; price outside
+the Value Area means the market is **testing** a new level — price may come back to value or shift
+value to a new area, and coming back is never guaranteed.
+
+## Initial Balance and the levels around it
+
+**Initial Balance (IB)** is the range of the first `IB blocks` blocks of the session — **2 blocks**
+by default, i.e. 60 minutes with 30-minute blocks (with 15-minute blocks the IB is only the first 30
+minutes). IB is not "the first hour" in a fixed sense; it is always the first *n* blocks per your
+configuration.
+
+The app draws the IB as a solid vertical bar on the left edge of the profile and (when you turn it
+on) draws the extension marks at 50%, 100%, 150%, 200% of the IB range (`IB extensions (50–200%)`)
+— the 100% level is simply the IB range projected equally on both sides, commonly used as the
+target for an IB-break move.
+
+Along with the IB, the app also computes **range extension**: the first column (block) to trade
+beyond the IB range, along with how many rows it went past it.
+
+## Structures you read on the profile
+
+| Structure | Condition on chart | Meaning |
+| --- | --- | --- |
+| `Single prints` | A row with just 1 letter, sitting between the upper and lower parts of the profile | A price zone rushed through; usually refilled later |
+| `Poor high` / `Poor low` | The top (or bottom) edge has 2 or more letters | The edge isn't "clean" and price often returns to retest it |
+| `Midpoint` | A dashed horizontal line through the middle of the session range | The session's pivot |
+| `LVN` (low volume node) | A row with at most 2 letters and no more than two neighboring rows like it | A rejected price zone that price moved through quickly |
+| `Balance target` (BT) | A purple dashed mark on the right of the profile | Projects a longer profile range through the POC |
+| Naked POC | A previous session's POC that price has never touched again | A price magnet that is still "fresh" |
+
+Each of these levels can be drawn or hidden in the `Lines & labels` table, with both `Show`,
+`Extend` (draw beyond the profile) and `Label` choices. By default the app only turns on Single
+prints, POC, Value Area, IB and Open/Close; `IB extensions`, `LVN`, `Balance target`,
+`Poor high/low`, `Naked POC`, `Midpoint` and `Summary info` start off — switch them on as needed.
+
+The app also tags each profile with a **session type** label in the header: `Trend`, `Trend Dist`
+(Trend Distribution), `Normal Var` (Normal Variation) or `Neutral`, along with the total TPO count
+and a `Power` score (`P+33`, `P-10`) versus the previous session. Note: the session type label is a
+**relative statistical classification** — the app compares each session's ratio of total TPO to TPO
+count at the POC against the mean and standard deviation of the profiles currently on screen — so
+the label can change when you change how many sessions are visible. The names are borrowed from the
+day types of Market Profile (Dalton), but this classification is not Dalton's classical definition.
+Use it as a reference and sanity-check it against the shape of the profile.
+
+## Turn on TPO in pnfTrading
+
+TPO is its own chart type: click the chart type name in the top bar and choose `TPO (Market
+Profile)`, or open a link with the `?ct=tpo` parameter. This feature is open to every account. The
+app ships with presets:
+
+| Preset | Block | Notes |
+| --- | --- | --- |
+| `1H · 5m` | 5 minutes | One profile per hour, 12 letters |
+| `4H · 15m` | 15 minutes | One profile per 4 hours, 16 letters |
+| `1D · 30m` | 30 minutes | Default; for crypto pair it with `Session preset: Crypto 24h` |
+| `1W · 1D`, `1M · 1D` | 1 day | Grouped by week/month |
+
+Block and period must combine sensibly (daily blocks only with `Week`/`Month`), and the app adjusts
+automatically when you pick an invalid pair. `Session preset` decides what a "session" is: `Auto`
+(per the data source — Vietnamese stocks map to HOSE/HNX), `Crypto 24h`, `Forex / CFD 24h`,
+`US Stocks RTH`, or `Custom` with your own time zone and trading windows.
+
+## Main options and profile merging/splitting
+
+Besides the sections above, `Chart Settings → TPO` also has: `Row size`, `Value area %`,
+`Value area method`, `Value area basis`, `IB blocks`, `Layout` (`Auto`/`Letters`/`Blocks`),
+`Split profile`, `Volume profile` (with `Placement`, `Volume POC`, `Volume VAH/VAL`),
+`Session header`, `Colour mode` (`Value area` or `Gradient`), `Opacity outside VA`, the `Price
+line` with its price source, `Low-volume nodes`, `Balance target`, `Summary info` with 13 metrics
+(`HL range`, `VA range`, `POC`, `Total TPO`, `Rotation factor`, `IB high/low/range`…).
+
+<img
+  src="/assets/academy/pnf-tpo-settings.png"
+  alt="The TPO section of the Chart Settings panel on pnfTrading with Block size, Profile period, Session preset, Row size, Value area %, IB blocks and the Lines and labels table"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+One interaction worth remembering: **right-click (or long-press on mobile) on a profile** to
+`Merge with previous profile`, `Merge with next profile`, `Split profile` or `Reset all merges`.
+Merging two consecutive sessions produces one combined profile — the classic way to see a multi-day
+sideways range as a single large profile. Merges are stored per symbol, period and block, so they
+don't affect other symbols.
+
+With `Volume profile` on, a volume distribution table appears beside the profile on the left or
+right (the volume here is an estimate): rows inside the value area get brighter colors, and you can
+add the `Volume POC`, `Volume VAH` and `Volume VAL` lines.
+
+<img
+  src="/assets/academy/pnf-tpo-volume-profile.png"
+  alt="VCB TPO chart with a Volume profile table to the right of the profiles, an orange Volume POC line and a single prints band extending outward"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+## Using TPO as context for P&F
+
+TPO and P&F each fill in the rest of the picture: TPO shows **where value sits and how it is
+migrating** between sessions, while P&F shows what price structure has confirmed. One practical
+rule: when price breaks a P&F structure exactly as the session's Value Area is migrating in that
+direction (value migration), the context is far stronger than a breakout that happens while value
+is still moving sideways.
+
+## Frequently asked questions
+
+### How is POC on TPO different from POC on Footprint?
+
+Both mark "the price level where things concentrate most", but the TPO POC is measured in **time**
+(letters) within a session, while the [footprint](/en/guide/indicators/footprint/) POC is measured
+in **volume** within each candle.
+
+### Why does my value area differ from other people's?
+
+Three parameters matter: `Value area %`, `Value area method` (Sierra/CBOT) and `Value area basis`
+(TPO or volume). Check all three against whoever you are comparing with.
+
+### What is a "developing" session?
+
+The last profile, while the session is still open, is marked as developing and updates continuously
+— don't draw conclusions about its POC/Value Area before the session closes.
+
+### Does TPO work for crypto?
+
+Yes. For crypto, choose `Session preset: Crypto 24h` so a "session" is the full 24-hour day instead
+of an equity session.
+
+## See also
+
+- [TPO (Market Profile) chart guide](/guide/indicators/tpo-market-profile-guide/) — the full
+  options table and how to read each field in the tooltip.
+- [Trading with the TPO chart](/guide/indicators/how-to-trade-tpo-charts/) — session-based patterns and
+  placing orders around value areas.
+- [Footprint chart: reading bid, ask, delta and POC](/en/guide/indicators/footprint/) — reading
+  volume inside each candle.
+- [Volume-by-Price on Point & Figure charts](/en/guide/indicators/volume-by-price/) — volume
+  distribution by price on the X/O chart.
+- [P&F pattern stock screener](/tools/stock-selector/) — find symbols with structure before opening
+  a profile.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

@@ -1,0 +1,187 @@
+---
+title: Signal Reversed trong Point & Figure
+description: 'Signal Reversed P&F: cấu trúc 7 cột đỉnh thấp dần, đáy thấp dần rồi bị một cột phá ngược. Điều kiện nhận diện, cách đọc tên, kích hoạt, dừng lỗ và mục tiêu.'
+date: 2026-10-18
+sidebar:
+  order: 4
+  label: '3.4 Signal Reversed'
+lastUpdated: 2026-12-20
+---
+
+import SignalReversedDiagram from '../../../../components/academy/SignalReversedDiagram.astro';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Signal Reversed là mẫu hình mô tả một xu hướng **đi xuống đều đặn rồi bị đảo ngược bằng một cột**.
+Nó cần tối thiểu 7 cột để hình thành, và tên gọi thì gây nhầm: `Bearish Signal Reversed` là một cấu
+trúc **tăng**, vì thứ bị đảo là một tín hiệu bán.
+
+[Bài trước](/guide/patterns/reversal-patterns-and-traps/) đã tóm tắt mẫu hình này trong vài dòng.
+Bài này đi sâu: điều kiện chính xác mà bộ máy pnfTrading dùng, ba mức giá đi kèm, và cách phân biệt
+nó với bẫy giá.
+
+## Vì sao có mẫu hình này
+
+Không phải mọi phá vỡ đều đi tiếp. Có những giai đoạn thị trường hạ dần đỉnh và đáy một cách có
+thứ tự — mỗi nhịp hồi yếu hơn nhịp trước — rồi bất ngờ một cột `X` đẩy giá vượt lên trên đỉnh `X`
+cụm gần nhất. Câu chuyện được kể lại là: phe bán đã kiệt sức, và người mua giành lại quyền kiểm
+soát chỉ sau một cột.
+
+Vì Signal Reversed đòi hỏi **chuỗi đi xuống có trật tự**, nên nó loại được khá nhiều "suy giảm
+tạp nham": thị trường không hạ đỉnh và đáy đều nhau thì mẫu hình không hình thành.
+
+## Điều kiện của Bearish Signal Reversed
+
+Áp dụng cho cấu trúc đi xuống, với cột phá vỡ là một cột `X`:
+
+| Điều kiện | Yêu cầu |
+| --- | --- |
+| Độ dài | Chuỗi tối thiểu **7 cột** trước cột phá vỡ (cột phá vỡ là cột thứ 8) |
+| Đỉnh `X` | Ba đỉnh `X` liên tiếp, mỗi đỉnh **thấp hơn đỉnh trước ít nhất 1 ô** |
+| Đáy `O` | Bốn đáy `O` liên tiếp, mỗi đáy **thấp hơn đáy trước ít nhất 1 ô** |
+| Phát hiện | Cột `X` hiện tại vượt đỉnh cột `X` trước **ít nhất 1 ô** |
+
+<SignalReversedDiagram />
+
+Điểm quan trọng: cả hai chuỗi phải hạ **đều và liên tục**. Một đỉnh `X` không thấp hơn đỉnh trước
+là mẫu hình hỏng, kể cả khi cột `X` cuối vẫn phá lên.
+
+## Ba mức giá đi kèm
+
+| Mốc | Cách xác định |
+| --- | --- |
+| **Điểm kích hoạt** | 1 ô phía trên đỉnh của cột `X` gần nhất |
+| **Dừng lỗ** | 1 ô phía dưới đáy của cột `O` gần nhất |
+| **Mục tiêu** | Đáy của cột phá vỡ cộng `số ô cột × reversal` — cách chiếu [V-Count](/guide/price-targets/v-count/) |
+
+Khoảng cách từ điểm kích hoạt tới dừng lỗ thường **rộng hơn Double Top**, vì cấu trúc đã hạ nhiều
+đỉnh – đáy trước khi đảo. Đây là mẫu hình mà bạn phải điều chỉnh kích thước vị thế cho khớp khoảng
+dừng, thay vì nới dừng ra để giữ nguyên khối lượng.
+
+## Bullish Signal Reversed — bản đối xứng
+
+Bản ngược lại cho cấu trúc đi lên: đỉnh `X` cao dần, đáy `O` cao dần, rồi một cột `O` thủng đáy cột
+`O` gần nhất ít nhất 1 ô. Khi đó:
+
+- Tên gọi: `Bullish Signal Reversed` — mô tả tín hiệu mua bị đảo.
+- Hướng giao dịch: **giảm**.
+- Điểm kích hoạt: 1 ô dưới đáy cột `O` gần nhất; dừng lỗ: 1 ô trên đỉnh cột `X` gần nhất.
+
+## Cách đọc tên cho đúng
+
+Đây là lỗi sai phổ biến nhất với mẫu hình này, nên quy tắc ghi một dòng:
+
+> **Tên gọi mô tả tín hiệu đã bị đảo, không phải hướng giao dịch.**
+
+| Tên mẫu hình | Tín hiệu bị đảo | Hướng thực tế |
+| --- | --- | --- |
+| `Bearish Signal Reversed` | Tín hiệu bán (Double Bottom) | **Tăng** |
+| `Bullish Signal Reversed` | Tín hiệu mua (Double Top) | **Giảm** |
+
+Trong bộ lọc của pnfTrading, mẫu hình còn được ghi kèm hướng trong ngoặc — ví dụ `Bearish Signal
+Reversed (Buy)` — để bạn khỏi phải tự suy luận.
+
+## Signal Reversed khác Bull/Bear Trap ở đâu
+
+Cả hai đều nói về sự thất bại của phe chiếm ưu thế, nhưng thất bại ở hai chỗ khác nhau:
+
+| | Bull / Bear Trap | Signal Reversed |
+| --- | --- | --- |
+| Cấu trúc | Phá vỡ **một mức** kháng cự/hỗ trợ rồi quay lại | Chuỗi **nhiều đỉnh và đáy** hạ dần, rồi bị đảo |
+| Số cột tối thiểu | Ít, chỉ cần nhịp phá + nhịp quay lại | 7 cột |
+| Mức giá quan trọng | Mức kháng cự/hỗ trợ bị phá giả | Đỉnh `X` gần nhất (điểm kích hoạt) |
+| Thông điệp | Lực mua/bán ở mức đó bị hấp thụ | Xu hướng đã kiệt sức trên toàn cấu trúc |
+
+Nói ngắn gọn: Trap là một **sự kiện tại một mức**; Signal Reversed là **hành vi của cả một pha**.
+
+<Aside type="note" title="Bối cảnh lý thuyết">
+Cấu trúc này bắt nguồn từ nghiên cứu của Robert E. Davis về các mẫu hình P&F, được Tom Dorsey trích
+dẫn trong cuốn Point & Figure Charting. Nghiên cứu đó được thực hiện trên dữ liệu thị trường Mỹ
+trong quá khứ — hữu ích để hiểu vì sao mẫu hình đáng chú ý, không phải để cam kết xác suất thắng
+hay mức lợi nhuận nào cho ngày hôm nay.
+</Aside>
+
+## Trên biểu đồ pnfTrading
+
+Nhãn `Signal Reversed` thuộc nhóm `Advanced Patterns` trong bảng `Chart Settings` và cần gói PRO.
+Bản thân việc dựng biểu đồ và các mẫu hình cơ bản vẫn chạy miễn phí:
+
+<img
+  src="/assets/academy/pnf-chart-settings-panel.png"
+  alt="Bảng Chart Settings trên pnfTrading hiển thị các lớp Show Patterns, Advanced Patterns đang khoá và Price Targets"
+  width="1600"
+  height="900"
+/>
+
+Khi nhóm nâng cao được bật, mẫu hình được đánh dấu ngay tại cột phá vỡ bằng ô màu kèm ký hiệu —
+giống cách hiển thị của Double Top, chỉ khác vị trí: Signal Reversed luôn nằm ở **cột thứ 7 trở
+đi** của một chuỗi hạ dần, chứ không nằm ngay tại một mức kháng cự.
+
+Muốn kiểm chứng thủ công, hãy bật `Show Patterns` cơ bản để so sánh: Double Bottom mà bạn thấy trên
+chart chính là thứ mà Signal Reversed "lật kèo".
+
+## Ba lỗi thường gặp
+
+- **Đọc tên và giao dịch ngược hướng.** `Bearish Signal Reversed` là tín hiệu mua. Nếu bạn giao
+  dịch theo tên gọi, bạn sẽ đi ngược cấu trúc mỗi lần.
+- **Chấp nhận chuỗi không liên tục.** Một đỉnh `X` không thấp hơn đỉnh trước là mẫu hình hỏng, kể
+  cả khi cột cuối vẫn phá lên. Hãy đếm tay bảy cột trước khi tin nhãn.
+- **Đặt dừng lỗ sát điểm kích hoạt.** Khoảng cách tới đáy cột `O` gần nhất thường rộng hơn bạn mong
+  đợi. Nếu khoảng dừng vượt quá mức rủi ro cho phép của bạn, cách đúng là **giảm khối lượng**, không
+  phải nới dừng.
+
+## Câu hỏi thường gặp
+
+### Signal Reversed có phải là mẫu hình tiếp diễn không?
+
+Không, nó là mẫu hình **đảo chiều**. Thứ bị đảo là một chuỗi đi xuống (hoặc đi lên) kéo dài ít nhất
+7 cột. Nếu bạn muốn nói về cấu trúc tạm dừng rồi đi tiếp, đó là cờ (flag) hay kênh — nhóm cấu trúc
+khác.
+
+### Vì sao mẫu hình đòi hỏi đúng 7 cột?
+
+Bảy cột (ba đỉnh `X` và bốn đáy `O`) là độ dài tối thiểu của chuỗi theo tài liệu DWA, chưa tính cột phá vỡ.
+Cấu trúc ngắn hơn không đủ bằng chứng để nói "xu hướng đã kiệt sức".
+
+### Điểm kích hoạt và điểm vào lệnh có phải một không?
+
+Về cấu trúc thì đúng vậy: kích hoạt tại 1 ô trên đỉnh cột `X` gần nhất. Nhưng khoảng cách tới dừng
+lỗ nằm ở phía bên kia của cấu trúc, nên khối lượng vị thế phải tính theo khoảng cách đó, không tính
+theo cảm giác.
+
+### Mẫu hình có tự biến mất khi cột chưa đóng?
+
+Có. Cột `X` đang chạy có thể bị đẩy ngược xuống dưới đỉnh cột trước, và mẫu hình tan. Chỉ công nhận
+mẫu hình khi cột kết thúc — quy tắc chung của mọi mẫu hình P&F.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Mẫu hình đảo chiều và bẫy giá" icon="down-arrow">
+    Bull Trap, Bear Trap và bảng tóm tắt Signal Reversed mà bài này đi sâu.
+
+    [Đọc bài →](/guide/patterns/reversal-patterns-and-traps/)
+  </Card>
+  <Card title="Mẫu hình bứt phá (breakout)" icon="up-arrow">
+    Double Top và Double Bottom — hai tín hiệu mà Signal Reversed đảo ngược.
+
+    [Đọc bài →](/guide/patterns/breakout-patterns/)
+  </Card>
+  <Card title="V-Count" icon="right-arrow">
+    Công thức tính mục tiêu từ số ô của cột phá vỡ.
+
+    [Đọc bài →](/guide/price-targets/v-count/)
+  </Card>
+  <Card title="Công cụ lọc cổ phiếu P&F" icon="magnifier">
+    Quét thị trường để tìm các cấu trúc đang hình thành.
+
+    [Mở công cụ →](/tools/point-and-figure/)
+  </Card>
+  <Card title="Hướng dẫn dùng biểu đồ P&F" icon="laptop">
+    Bật lớp mẫu hình và đọc các nhãn trên chart pnfTrading.
+
+    [Đọc hướng dẫn →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mẫu hình và số liệu trong bài chỉ để
+> minh hoạ cách đọc biểu đồ.

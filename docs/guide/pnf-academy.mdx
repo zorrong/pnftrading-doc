@@ -1,0 +1,179 @@
+---
+title: Học viện Point & Figure
+description: Học Point & Figure bằng tiếng Việt, từ nguyên lý biểu đồ X/O, cách chọn box size và reversal, đến mẫu hình, trendline 45° và mục tiêu giá V-Count/H-Count.
+template: splash
+hero:
+  image:
+    file: ../../../assets/academy-ticker-1922.jpg
+    alt: Phòng máy ticker của Sở Giao dịch Chứng khoán New York năm 1922
+  title: Học viện Point & Figure
+  tagline: Học P&F bằng tiếng Việt — từ nguyên lý biểu đồ X/O đến mục tiêu giá, viết cho thị trường Việt Nam và bám sát cách pnfTrading tính toán thật.
+  actions:
+    - text: Bắt đầu từ bài 1
+      link: /guide/basics/what-is-pnf/
+      variant: primary
+    - text: Xem thuật ngữ P&F
+      link: /guide/glossary/
+      variant: secondary
+lastUpdated: 2026-12-20
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Học viện là phần lý thuyết của **pnfTrading**. Mọi công thức ở đây khớp với thứ bạn thấy trên
+[biểu đồ](/chart/): cùng cách chọn box size, cùng cách đếm cột, cùng cách suy ra mục tiêu giá.
+Đọc xong một bài, bạn mở lại chart và kiểm tra được ngay.
+
+<div class="academy-trio not-content">
+  <figure>
+    <img src="/assets/home/ticker-nyse-1922.jpg" alt="Phòng máy ticker của Sở Giao dịch Chứng khoán New York năm 1922" width="1100" height="864" />
+    <figcaption>Phòng ticker của NYSE, 1922: giá in ra từng dòng băng giấy.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/home/ticker-edison.jpg" alt="Máy in ticker của Edison dưới nắp thủy tinh" width="900" height="1113" />
+    <figcaption>Máy in ticker của Edison: nguồn giá mà các nhà giao dịch thời đầu dùng để vẽ cột X và O bằng tay.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/home/nyse-floor.jpg" alt="Sàn giao dịch của Sở Giao dịch Chứng khoán New York" width="1100" height="736" />
+    <figcaption>Sàn giao dịch NYSE: nơi cung và cầu gặp nhau, thứ mà biểu đồ P&amp;F ghi lại.</figcaption>
+  </figure>
+</div>
+
+
+## Lộ trình gợi ý (Start here)
+
+Nếu bạn là người mới làm quen với phương pháp Point & Figure, hãy đi theo 3 bước cốt lõi dưới đây:
+
+<div class="start-here-grid">
+  <a href="/guide/basics/what-is-pnf/" class="start-here-card">
+    <span class="start-here-step">Bước 1</span>
+    <span class="start-here-title">02. Nhập môn</span>
+    <span class="start-here-desc">Hiểu triết lý lọc nhiễu của biểu đồ X/O, cách chọn box size và reversal theo khung thời gian.</span>
+  </a>
+  <a href="/guide/patterns/breakout-patterns/" class="start-here-card">
+    <span class="start-here-step">Bước 2</span>
+    <span class="start-here-title">03. Mẫu hình</span>
+    <span class="start-here-desc">Nhận diện các thế bứt phá (breakout), bẫy giá đảo chiều và mô hình nén catapult.</span>
+  </a>
+  <a href="/guide/price-targets/v-count/" class="start-here-card">
+    <span class="start-here-step">Bước 3</span>
+    <span class="start-here-title">05. Mục tiêu giá</span>
+    <span class="start-here-desc">Đo lường đích đến của giá theo cột dọc V-Count và nền tích lũy ngang H-Count.</span>
+  </a>
+</div>
+
+## Bản đồ tài liệu (Documentation Map)
+
+<CardGrid>
+  <Card title="02. Nhập môn" icon="open-book">
+    Hiểu nguyên lý biểu đồ X/O, hai tham số box size & reversal, và sự khác biệt cốt lõi so với nến Nhật.
+
+    * [2.1 Point & Figure là gì?](/guide/basics/what-is-pnf/)
+    * [2.2 Box size & Reversal](/guide/basics/box-size-and-reversal/)
+    * [2.3 Khung thời gian và nguồn dữ liệu](/guide/basics/timeframes-and-data-sources/)
+    * [2.4 Point & Figure và nến Nhật](/guide/basics/pnf-vs-candlesticks/)
+
+    <a href="/guide/basics/what-is-pnf/" class="map-card-btn">Bắt đầu nhóm 02 →</a>
+  </Card>
+
+  <Card title="03. Mẫu hình" icon="pencil">
+    Nhận diện cấu trúc bứt phá (breakout), đảo chiều, bẫy giá và vùng nén catapult - tam giác.
+
+    * [3.1 Mẫu hình bứt phá (breakout)](/guide/patterns/breakout-patterns/)
+    * [3.2 Mẫu hình đảo chiều và bẫy giá](/guide/patterns/reversal-patterns-and-traps/)
+    * [3.3 Catapult và tam giác](/guide/patterns/catapult-and-triangles/)
+    * [3.4 Signal Reversed](/guide/patterns/signal-reversed/)
+
+    <a href="/guide/patterns/breakout-patterns/" class="map-card-btn">Bắt đầu nhóm 03 →</a>
+  </Card>
+
+  <Card title="04. Xu hướng" icon="random">
+    Bối cảnh quyết định giao dịch với đường hỗ trợ tăng và kháng cự giảm 45°.
+
+    * [4.1 Đường 45° và kênh](/guide/trendlines/45-degree-lines/)
+
+    <a href="/guide/trendlines/45-degree-lines/" class="map-card-btn">Bắt đầu nhóm 04 →</a>
+  </Card>
+
+  <Card title="05. Mục tiêu giá" icon="right-arrow">
+    Trả lời câu hỏi giá đi đến đâu bằng cách đếm cột dọc (V-Count) và chiều rộng nền (H-Count).
+
+    * [5.1 V-Count: mục tiêu từ cột dọc](/guide/price-targets/v-count/)
+    * [5.2 H-Count: mục tiêu từ chiều rộng](/guide/price-targets/h-count/)
+    * [5.3 Price Targets (V/H Count) trên chart](/guide/price-targets/price-targets-on-charts/)
+
+    <a href="/guide/price-targets/v-count/" class="map-card-btn">Bắt đầu nhóm 05 →</a>
+  </Card>
+
+  <Card title="06. Vùng cung cầu" icon="puzzle">
+    Bốn dạng nền tích lũy - phân phối RBR/DBR/DBD/RBD và cách lập kế hoạch quanh vùng giá.
+
+    * [6.1 Vùng cung cầu P&F](/guide/supply-demand/pnf-supply-demand/)
+
+    <a href="/guide/supply-demand/pnf-supply-demand/" class="map-card-btn">Bắt đầu nhóm 06 →</a>
+  </Card>
+
+  <Card title="07. Chỉ báo" icon="bars">
+    Đọc sâu dòng tiền, khối lượng và thời gian qua Footprint, Market Profile TPO và Volume-by-Price.
+
+    * [7.1 Footprint chart: bid/ask, delta, POC](/guide/indicators/footprint/)
+    * [7.2 TPO và Market Profile](/guide/indicators/tpo-market-profile/)
+    * [7.3 Volume-by-Price trên P&F](/guide/indicators/volume-by-price/)
+
+    <a href="/guide/indicators/footprint/" class="map-card-btn">Bắt đầu nhóm 07 →</a>
+  </Card>
+
+  <Card title="08. Quy trình" icon="list-format">
+    Sáu bước giao dịch lặp lại được: chọn dữ liệu, đặt độ nhạy, đọc cấu trúc và quản trị rủi ro.
+
+    * [8.1 Quy trình giao dịch với P&F](/guide/workflow/trading-playbook/)
+
+    <a href="/guide/workflow/trading-playbook/" class="map-card-btn">Bắt đầu nhóm 08 →</a>
+  </Card>
+
+  <Card title="09. Công cụ" icon="setting">
+    Quét mẫu hình tự động, Screener PnF và cấu hình cảnh báo giá trên nền tảng.
+
+    * [9.1 Bộ lọc và cảnh báo mẫu hình](/guide/tools/pattern-screener-alerts/)
+
+    <a href="/guide/tools/pattern-screener-alerts/" class="map-card-btn">Bắt đầu nhóm 09 →</a>
+  </Card>
+
+  <Card title="10. Tra cứu" icon="magnifier">
+    Sổ tay tra cứu nhanh các thuật ngữ chuyên ngành bạn gặp trên chart và báo cáo của pnfTrading.
+
+    * [10.1 Thuật ngữ P&F](/guide/glossary/)
+
+    <a href="/guide/glossary/" class="map-card-btn">Bắt đầu tra cứu →</a>
+  </Card>
+</CardGrid>
+
+## Cách dùng Học viện
+
+- **Đọc theo thứ tự** nếu bạn mới bắt đầu: mỗi bài giả định bạn đã biết bài trước đó.
+- **Nhảy thẳng** vào bài bạn cần nếu đã quen P&F — sidebar bên trái chia theo lộ trình học 10 nhóm.
+- **Mở chart song song** để đối chiếu. Mọi khái niệm đều có thể kiểm tra trực tiếp trên dữ liệu thật.
+- **Tìm kiếm** bằng nút Search ở góc trên (hoạt động offline, không cần mạng).
+
+:::note[Chương trình đã đủ mười nhóm chủ đề]
+Học viện bao phủ toàn bộ lộ trình: từ bắt đầu, nhập môn (kèm so sánh với nến), mẫu hình, xu hướng,
+mục tiêu giá, vùng cung cầu, chỉ báo dòng tiền (Footprint, TPO, Volume-by-Price), quy trình thực chiến
+đến bộ lọc cảnh báo và tra cứu thuật ngữ. Mọi bài viết đều đối chiếu trực tiếp được với biểu đồ thật.
+:::
+
+## Nguồn của nội dung
+
+Nội dung Học viện do đội ngũ pnfTrading biên soạn bằng tiếng Việt, dựa trên:
+
+1. **Cách P&F được dùng trong thực tế** — chuẩn hóa theo tài liệu P&F kinh điển và thông lệ thị trường.
+2. **Engine của pnfTrading** — công thức box size, quy tắc đổi cột, cách đếm mục tiêu đều là công thức
+   đang chạy thật trong sản phẩm, nên bạn kiểm chứng được trên biểu đồ.
+3. **Dữ liệu Việt Nam** — ví dụ, mức giá và cách chọn box size đi kèm đều lấy từ HOSE/HNX chứ không
+   phải cổ phiếu Mỹ.
+
+Học viện không sao chép lại tài liệu có bản quyền của bên thứ ba.
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong Học viện chỉ để
+> minh hoạ cách đọc biểu đồ.
+
+<p class="academy-credits">Ảnh: phòng ticker NYSE (Library of Congress, public domain), Edison stock ticker của Jaclyn Nash (public domain), NYSE trading floor của Carol M. Highsmith (public domain), qua <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.</p>

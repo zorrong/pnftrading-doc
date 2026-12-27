@@ -1,0 +1,173 @@
+---
+title: Reversal Patterns and Traps
+description: 'Bull Trap, Bear Trap, Signal Reversed, High Pole and Low Pole: how each P&F reversal pattern confirms, where to enter, and how to place the stop loss.'
+date: 2026-10-17
+sidebar:
+  order: 2
+  label: '3.2 Reversal Patterns and Traps'
+lastUpdated: 2026-12-20
+---
+
+import TrapPoleDiagram from '../../../../../components/academy/TrapPoleDiagram.astro';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+[The previous article](/en/guide/patterns/breakout-patterns/) covered **successful** structures:
+the third column breaking through a level, and the trend continuing. This one covers the other side —
+structures that **fail**.
+
+On a P&F chart, failure is not an accident to be ignored. It is data: an `X` column that breaks above
+resistance and is then pushed back below that level says the buying at that level has been absorbed,
+and the people who just bought the breakout are now the ones stuck. That is the definition of a trap.
+
+## Bull Trap and Bear Trap
+
+**Bull Trap** is a false breakout to the upside:
+
+1. An `X` column rises above the resistance — exactly like a valid Double Top.
+2. The following `O` column comes back **below** that same resistance.
+
+The second condition is the decisive one. If the `O` column only pulls back to **above** the
+resistance, you don't have a trap — you have an ordinary breakout with a pullback. Only when price
+closes back below the broken level does the buy signal officially get invalidated and turn into a
+sell signal.
+
+**Bear Trap** is the mirror image below: an `O` column breaks support, then an `X` column pulls price
+back **above** support.
+
+<TrapPoleDiagram />
+
+Two traits shared by every trap:
+
+- **They appear right after a signal.** A trap only exists because the market first produced a
+  signal that looked entirely valid. An `O` column dropping below resistance when no `X` column ever
+  broke above it is not a trap — just an ordinary downtrend.
+- **They need a completed column to confirm.** While a column is still running, everything looks the
+  same. You only know it is a trap once the `O` column has closed back below the resistance.
+
+## Signal Reversed — when the basic signal gets flipped
+
+If you want a lighter version of a trap, pnfTrading has the **Signal Reversed** group, built on the
+two basic signals from the previous article:
+
+| Original signal | After reversal | Actual bias | Meaning |
+| --- | --- | --- | --- |
+| Sell signal (`O` column breaks the previous `O` bottom) | **Bearish Signal Reversed** | Bullish | Selling is exhausted, buyers take over |
+| Buy signal (`X` column breaks the previous `X` top) | **Bullish Signal Reversed** | Bearish | Buying is exhausted, sellers take over |
+
+The naming is easy to misread, so remember the rule: **the name describes the signal that was
+reversed, not the trading direction**. `Bearish Signal Reversed` is a **bearish** signal being
+reversed, so it is a **buy** signal — and that is exactly the label the app shows in its filter:
+`Bearish Signal Reversed (Buy)`.
+
+## The downside reversal group
+
+Structurally, the bearish reversal group is the mirror image of the bullish breakout group:
+
+- **Triple Bottom** — three `O` columns at the same support level, the fourth breaks below it.
+- **Quadruple Bottom** — four touches, the fifth breaks through.
+- **Spread Triple Bottom** — three touches but separated by a column, so the support is tested across
+  several different pullbacks.
+
+Entry and stop loss rules are unchanged from the previous article: enter 1 box beyond the level, stop
+loss 1 box on the other side of the structure. The more touches a structure has, the wider the stop —
+but the higher the odds that the structure is real. You always trade one against the other.
+
+## Long poles: High Pole and Low Pole
+
+A **High Pole** is an `X` column that rises **more than 3 boxes** above the top of the previous `X`
+column, much faster and longer than the rest of the chart. The pole becomes a warning only when the
+`O` column right after it **retraces more than 50% of the pole column's boxes** (for example, a
+10-box pole followed by an `O` column falling more than 5 boxes). **Low Pole** is the mirror image below.
+
+The practical value of a pole is not in the trading direction but in **risk management**:
+
+- An `X` column seven boxes long means a valid pullback (1 box) is still a long way from the bottom
+  of the column. If you place the stop at the column bottom, it will be very wide relative to the
+  current price.
+- So when you see a pole, shrink the position size to match the wider stop, instead of widening the
+  stop and keeping the same size.
+
+## The 45° trendline group
+
+This group ties column structures to the 45° lines from [the 45° trendline
+article](/en/guide/trendlines/45-degree-lines/):
+
+| Pattern | Conditions | Entry | Stop loss |
+| --- | --- | --- | --- |
+| Bullish Resistance Line | Resistance touched ≥ 3 times, then broken upward | 1 box above resistance | 1 box below the most recent pullback |
+| Bearish Resistance Line | Resistance holds, the breakout fails, then support breaks | 1 box below support | 1 box above resistance |
+| Bullish Support Line | Support touched ≥ 3 times, then bounces | 2 boxes above support | 1 box below support |
+| Bearish Support Line | Support is broken | 1 box below support | 1 box above the top of the most recent pullback |
+
+Worth noting: `Bullish Support Line` is the only pattern in this set that requires entering **2
+boxes** above support instead of 1 — a wider buffer precisely to avoid those fake support tests.
+
+## On the pnfTrading chart
+
+The app draws each pattern as a **colored box right on the detecting column**, and the symbol tells
+you the group:
+
+| Symbol | Group |
+| --- | --- |
+| `X` | Bullish-leaning pattern |
+| `O` | Bearish-leaning pattern |
+| `T` | Trap (Bull / Bear Trap) |
+| `⚡` | Catapult |
+| `Δ` | Triangle |
+
+<Aside type="note" title="Why the diagrams here are hand-drawn">
+The `Show Patterns` layer (free) covers the basic signals and the Double/Triple/Spread/Quadruple
+groups. The Catapult, triangle, trap, pole, flag, shakeout and signal reversed groups are in
+`Advanced Patterns` and require the PRO plan. That is why the trap and pole sections above use
+illustrative diagrams; the colored labels on your chart may only reflect the basic pattern layer, but
+the structure itself is always readable by eye.
+</Aside>
+
+## Four common mistakes
+
+- **Guessing a trap before the column closes.** Deciding "it's probably a false breakout" and going
+  the other way the moment the `X` column crosses resistance. Until an `O` column closes below, there
+  is no trap.
+- **Equating traps with reversals.** A trap requires **a breakout that already happened**; a reversal
+  only requires a broken structure. The two situations differ in where the stop loss goes.
+- **Ignoring the 45° context.** A Bull Trap while price sits on a rising support line means something
+  very different from the same pattern after the trend has broken.
+- **Hunting traps with a box size that is too small.** The smaller the box, the more false breakouts —
+  and most of them are just noise, not real traps.
+
+## Frequently asked questions
+
+### How is a Bull Trap or Bear Trap different from an ordinary breakout?
+
+It comes down to the confirming column. An ordinary breakout holds the broken level; a trap only
+appears when the next column closes **back on the other side**. Only then is the original signal
+formally invalidated.
+
+### Why is "Signal Reversed" named opposite to the trading direction?
+
+The name describes the signal **that was reversed**, not the entry direction. `Bearish Signal
+Reversed` is a reversed bearish signal, so it is a buy signal — exactly like the `(Buy)` label in the
+app's filter.
+
+### When should this group use a wider stop?
+
+When the structure contains a pole — an unusually long column. The column bottom is then far from the
+current price, so reduce the position size rather than keeping the size and widening the stop.
+
+### Do trap patterns appear on every timeframe?
+
+Yes, but the frequency depends on the box size. Small boxes produce a lot of "false breakouts" that
+are just noise; large boxes produce fewer traps, each one more meaningful.
+
+## Further reading
+
+- [Breakout patterns](/en/guide/patterns/breakout-patterns/) — the successful structures that
+  traps reverse.
+- [45° trendlines and channels](/en/guide/trendlines/45-degree-lines/) — the trend context for
+  every reversal pattern.
+- [P&F stock pattern screener](/tools/stock-selector/) — filter by pattern group and bias.
+- [Point & Figure chart guide](/guide/point-and-figure/point-and-figure-chart-guide/) — chart operations
+  from picking a symbol to reading structure.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely for
+> illustrating how to read charts.

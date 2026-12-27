@@ -1,0 +1,33 @@
+---
+title: Lỗi thường gặp khi kết nối MCP
+description: Nhận biết và xử lý lỗi xác thực, gói dịch vụ, quota, dữ liệu và đầu vào của công cụ MCP.
+sidebar:
+  order: 8
+  label: 6.8 Lỗi thường gặp
+lastUpdated: 2026-12-18
+---
+
+| Thông báo | Nguyên nhân | Cách xử lý |
+| --- | --- | --- |
+| `Missing or invalid API key. Create one at https://pnftrading.com/guide/account/api-key` | Thiếu key hoặc header sai định dạng | Gửi `Authorization: Bearer pnf_…`; kiểm tra key tại trang API Key |
+| `Invalid API key. Create one at https://pnftrading.com/guide/account/api-key` | Key không hợp lệ | Tạo key mới |
+| `API key has been revoked. Create a new key at https://pnftrading.com/guide/account/api-key` | Key đã bị thu hồi | Tạo key mới và thay trong cấu hình client |
+| `API access requires the Premium plan. Upgrade at https://pnftrading.com/account#billing` | Gói hiện tại không có `apiAccess` | Nâng cấp lên gói có quyền này |
+| `Invalid or expired access token` | Token OAuth không hợp lệ hoặc hết hạn | Kết nối lại từ ứng dụng AI |
+| `TOOL_NOT_FOUND: <message>` | Tên công cụ không tồn tại trong registry | Dùng tên chính xác trong [Danh sách công cụ](/guide/ai/tools/) |
+| `INVALID_TOOL_INPUT: <message>` | Tham số không hợp lệ theo schema của công cụ | Sửa các trường theo [Danh sách công cụ](/guide/ai/tools/) |
+| Trang consent báo `Kết nối MCP yêu cầu gói VIP (Premium) có quyền apiAccess.` và không có nút **Cho phép** | Tài khoản Free hoặc Basic không có quyền `apiAccess` | Nâng cấp gói; hoặc chọn **Từ chối** để quay lại |
+| `Thiếu tham số authorization_id. Vui lòng bắt đầu kết nối lại từ ứng dụng AI của bạn.` | Mã ủy quyền bị thiếu hoặc liên kết không còn hiệu lực | Bắt đầu kết nối lại từ ứng dụng AI |
+| Bị chuyển đến `/login` | Chưa đăng nhập pnfTrading | Đăng nhập; trang consent sẽ tiếp tục sau khi quay lại |
+| `Không thể tải thông tin yêu cầu cấp quyền.` | Không lấy được chi tiết yêu cầu OAuth | Bắt đầu lại kết nối; nếu vẫn lỗi, thử lại sau |
+| `Không thể kiểm tra gói dịch vụ hiện tại. Vui lòng thử lại sau hoặc từ chối yêu cầu này.` | Trang consent không kiểm tra được quyền gói | Thử lại sau hoặc chọn **Từ chối** |
+| `Không thể xử lý yêu cầu cấp quyền. Vui lòng thử lại.` | Không thể hoàn tất chấp thuận/từ chối OAuth | Bắt đầu kết nối lại từ ứng dụng AI |
+| `Rate limit exceeded. Try again in a minute.` | Đã vượt giới hạn tốc độ | Chờ rồi thử lại |
+| `Daily API quota exceeded (<N>/day). Resets at <UTC timestamp>.` | Đã dùng hết quota ngày | Thử lại sau thời điểm reset ghi trong thông báo |
+| `Source "<X>" is not available on the pnfTrading MCP server. Available sources: …` | Nguồn không nằm trong danh sách MCP | Chọn một nguồn được hỗ trợ ở trang [Dữ liệu và hạn mức](/guide/ai/data-and-limits/) |
+| `TOOL_EXECUTION_FAILED: Could not load <SYMBOL> from <SOURCE> (<timeframe>). Check that the symbol exists on this source and the timeframe is supported, or try again later.` | Không tải được mã/khung thời gian, hoặc nguồn tạm lỗi | Kiểm tra mã, nguồn và khung thời gian bằng `resolveSymbol`; thử lại sau |
+| `Upstream data error. Try again later.` (có thể kèm mã lỗi phía trước) | Lỗi dịch vụ dữ liệu hoặc lỗi nội bộ không thể phân loại | Thử lại sau; nếu vẫn lỗi, gửi nội dung lỗi cho hỗ trợ |
+
+`<message>` thay đổi theo công cụ hoặc lỗi xác thực đầu vào; phần tiền tố là mã lỗi do registry trả về.
+
+Không chia sẻ API key trong yêu cầu hỗ trợ. Có thể thu hồi key tại [`/account#api-keys`](https://pnftrading.com/account#api-keys).

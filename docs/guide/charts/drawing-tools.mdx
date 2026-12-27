@@ -1,0 +1,85 @@
+---
+title: Công cụ vẽ
+description: Vẽ, chọn, di chuyển và xoá hình trên chart pnfTrading, cùng danh sách công cụ và công cụ nào cần gói PRO.
+sidebar:
+  order: 6
+  label: 2.6 Công cụ vẽ
+lastUpdated: 2026-12-20
+---
+
+Thanh công cụ bên trái chart cho phép đánh dấu vùng giá, vẽ mũi tên, đo mục tiêu và chú thích ngay trên biểu đồ.
+
+![Biểu đồ P&F có hình chữ nhật vừa vẽ và tay nắm chỉnh kích thước](/assets/guide/charts/drawing-tools.webp)
+
+## Mở tính năng
+
+Thanh công cụ nằm ở mép trái chart. Nếu không thấy, bấm mũi tên `Hide toolbar to edge` để mở lại. Nút `⋯` ở đầu thanh là tay nắm `Drag to move toolbar`.
+
+## Các bước vẽ và chỉnh
+
+1. Bấm một công cụ, ví dụ `Rectangle`, `Arrow` hoặc `Horizontal Line`.
+2. Bấm và kéo trên chart để tạo hình. Với công cụ đo, kéo từ điểm bắt đầu đến điểm kết thúc.
+3. Bấm vào hình để chọn; các tay nắm hiện ra.
+4. Kéo tay nắm để đổi kích thước, kéo thân hình để di chuyển.
+5. Bấm `Delete` hoặc `Backspace` để xoá hình đang chọn.
+6. Bấm `Clear All Drawings` (biểu tượng thùng rác) để xoá toàn bộ hình trên chart hiện tại.
+
+## Danh sách công cụ trên thanh
+
+| Công cụ | Dùng để | Gói |
+| --- | --- | --- |
+| `Rectangle` | Khoanh vùng giá | FREE |
+| `Arrow` | Chỉ hướng hoặc chú thích | FREE |
+| `Horizontal Line` | Đánh dấu mức giá ngang | FREE |
+| `V-Target` | Đo mục tiêu dọc trên P&F | PRO |
+| `H-Target` | Đo mục tiêu ngang trên P&F | PRO |
+| `Long Position` | Mô phỏng lệnh mua, điểm vào/stop/target | PRO |
+| `Short Position` | Mô phỏng lệnh bán, điểm vào/stop/target | PRO |
+| `Fibonacci` | Retracement | PRO |
+| `Volume Profile` | Phân bố volume theo giá | PRO |
+| `SnR Levels` | Vùng hỗ trợ/kháng cự | PRO |
+| `Gann Square of 9` | Mức giá theo Gann Square of 9 | PRO |
+| `Bar count & price range` | Đếm số cột và biên độ giá | PRO |
+
+Các công cụ có ổ khoá hiện thông báo `The "<tool>" drawing tool requires the PRO or VIP plan.` khi bấm.
+
+## Bảng thao tác
+
+| Thao tác | Cách làm | Ghi chú |
+| --- | --- | --- |
+| Chọn hình | Bấm vào hình | Hình đổi màu và hiện tay nắm |
+| Di chuyển | Kéo thân hình | Không cần chọn công cụ mới |
+| Đổi kích thước | Kéo tay nắm | Tuỳ công cụ |
+| Xoá một hình | `Delete` hoặc `Backspace` | Chỉ xoá hình đang chọn |
+| Xoá tất cả | `Clear All Drawings` | Không hoàn tác được |
+| Ẩn thanh công cụ | `Hide toolbar to edge` | Bấm lại để hiện |
+
+## Bản vẽ được lưu ở đâu
+
+Bản vẽ được lưu theo bộ khoá của chart: mã, nguồn dữ liệu, khung thời gian, phương pháp box, giá trị box và reversal. Vì vậy:
+
+- Đổi mã hoặc khung thời gian sẽ mở bộ bản vẽ khác.
+- Đổi `Box size` hoặc `Reversal` cũng mở bộ bản vẽ khác, dù vẫn cùng mã.
+- Quay lại đúng bộ khoá cũ sẽ thấy lại hình đã vẽ.
+
+## Gói cần có
+
+`Rectangle`, `Arrow`, `Horizontal Line` và các công cụ đường cơ bản dùng được ở FREE. Nhóm đo mục tiêu, Fibonacci, Volume Profile, SnR, Long/Short Position, Gann và Bar count cần PRO hoặc VIP.
+
+## Mẹo
+
+- Vẽ trên P&F nên dùng `V-Target` và `H-Target` để đo theo số box, không theo thời gian.
+- Đặt tên suy nghĩ trong đầu theo màu: một màu cho vùng cung, một màu cho vùng cầu.
+- Trước khi đổi box size để thử nghiệm, chụp lại chart nếu muốn giữ hình cũ.
+
+## Lỗi thường gặp
+
+- **Vẽ xong không thấy hình:** kiểm tra bạn có đang ở đúng mã, khung và box size lúc vẽ.
+- **Không xoá được:** bấm vào hình để chọn trước, rồi nhấn `Delete`.
+- **Bấm công cụ thấy bảng nâng cấp:** công cụ đó cần PRO hoặc VIP.
+
+## Xem thêm
+
+- [Crosshair, OHLC & thao tác chuột](/guide/charts/crosshair-and-navigation/)
+- [Phím tắt](/guide/charts/keyboard-shortcuts/)
+- [Mục tiêu giá V/H count (Học viện)](/guide/price-targets/price-targets-on-charts/)

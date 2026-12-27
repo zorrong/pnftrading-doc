@@ -1,0 +1,167 @@
+---
+title: 'H-Count: mục tiêu giá từ chiều rộng vùng tích lũy'
+description: 'H-Count đo chiều rộng vùng tích lũy rồi chiếu thành mục tiêu giá: công thức, cách đếm số cột, vì sao app lọc theo tỉ lệ lãi/rủi và khi nào mục tiêu bị vô hiệu.'
+date: 2026-10-17
+sidebar:
+  order: 2
+  label: '5.2 H-Count: mục tiêu từ chiều rộng'
+lastUpdated: 2026-12-20
+---
+
+import HCountDiagram from '../../../../components/academy/HCountDiagram.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+H-Count (horizontal count) đo **chiều rộng** của một vùng tích lũy rồi chiếu thành mục tiêu giá: đếm
+số cột trong vùng giá đi ngang, nhân với reversal, rồi cộng từ đáy vùng lên. Nếu V-Count đo độ mạnh
+của một cột, H-Count đo **thời gian giá đã đi ngang** — càng dài thì mục tiêu càng xa.
+
+## Công thức H-Count
+
+Với một phá vỡ đi lên (bullish):
+
+```
+Mục tiêu = đáy thấp nhất của vùng tích lũy + (width × reversal − 1) ô
+```
+
+Trong đó:
+
+- **width** — số cột trong vùng tích lũy đã đếm được.
+- **reversal** — tham số đảo chiều đang dùng (thường là 3).
+- **Đáy vùng tích lũy** là mốc xuất phát, không phải giá hiện tại và không phải điểm phá vỡ.
+
+Với phá vỡ đi xuống, công thức đối xứng: lấy **đỉnh cao nhất** của vùng trừ đi `(width × reversal − 1)` ô.
+
+Trừ đi 1 ô là chi tiết kỹ thuật: mục tiêu được tính tới **ô cuối cùng** mà phép đo chạm tới, không
+phải ô kế tiếp.
+
+## Đếm width như thế nào
+
+width không phải "số cột trong một khoảng thời gian bạn tự chọn". App đếm theo cách của vùng tích lũy:
+bắt đầu từ cột phá vỡ, đi **ngược về trước** từng cột một, và mở rộng dần khoảng giá chồng lấn giữa các
+cột. Cột nào không còn chồng lấn với khoảng giá đó thì vùng tích lũy kết thúc, và số cột đã đi qua
+chính là width.
+
+Hai hệ quả thực tế:
+
+- **width là số cột liên tiếp thật sự đi ngang**, không tính nhịp hồi đã tạo xu hướng mới.
+- **Có ngưỡng tối thiểu.** Mặc định app yêu cầu **width ≥ 5 cột** mới coi là một vùng tích lũy đủ rộng
+  để đo. Vùng hẹp hơn bị bỏ qua — và bạn chỉnh được ngưỡng này trong ô `Min H-Count width (columns)`
+  của lớp [Price Targets trên chart](/guide/price-targets/price-targets-on-charts/).
+
+<HCountDiagram width={5} reversal={3} />
+
+Với thiết lập mặc định (`width ≥ 5`, `reversal = 3`), mục tiêu H nhỏ nhất có thể là `5 × 3 − 1 = 14 ô`.
+Nhân với box size đang dùng là ra số điểm của mục tiêu.
+
+## Điều kiện phá vỡ, điểm kích hoạt và mức vô hiệu
+
+Một mục tiêu H chỉ được tạo khi có phá vỡ thật sự, và mọi mức đều được tính bằng ô:
+
+| | Phá vỡ lên | Phá vỡ xuống |
+| --- | --- | --- |
+| Điều kiện phá vỡ | Cột `X` có đỉnh cao hơn đỉnh cột `X` liền trước cùng loại ít nhất 1 ô | Cột `O` có đáy thấp hơn đáy cột `O` liền trước cùng loại ít nhất 1 ô |
+| Điểm kích hoạt (entry) | 1 ô trên đỉnh cột `X` trước đó | 1 ô dưới đáy cột `O` trước đó |
+| Mức vô hiệu (negation) | 1 ô dưới đáy thấp nhất của vùng tích lũy | 1 ô trên đỉnh cao nhất của vùng tích lũy |
+| Mục tiêu hợp lệ khi | Cao hơn đỉnh cột phá vỡ | Thấp hơn đáy cột phá vỡ |
+
+Mức vô hiệu là mức bạn dùng để biết cấu trúc đã sai: với mục tiêu H, "sai" nghĩa là giá quay lại phá
+đáy (hoặc đỉnh) của chính vùng tích lũy đã sinh ra mục tiêu đó.
+
+## H-Count khác V-Count ở đâu
+
+Hai phương pháp trả lời hai câu hỏi khác nhau, và dùng chung một mốc xuất phát là **đáy/đỉnh của cấu
+trúc**, không phải giá hiện tại:
+
+| | H-Count | V-Count |
+| --- | --- | --- |
+| Đo gì | Chiều **rộng** của vùng tích lũy (số cột) | Chiều **cao** của một cột (số ô) |
+| Công thức | `width × reversal − 1` ô | `số ô của cột × reversal` ô (theo cột mục tiêu) |
+| Ngưỡng tối thiểu | width ≥ 5 cột | Cột mục tiêu ≥ 3 ô |
+| Khi nào dùng | Cấu trúc đi ngang lâu, nền rộng | Một cột bứt phá mạnh, đo độ dài nhịp |
+| Trạng thái ban đầu | Đã kích hoạt ngay khi tạo | Có giai đoạn chờ kích hoạt |
+
+Điểm khác biệt cuối cùng là điểm dễ gây nhầm: mục tiêu H của pnfTrading **không có cổng kích hoạt** —
+ngay khi vùng tích lũy và cột phá vỡ hợp lệ, mục tiêu được coi là đang hoạt động. Mục tiêu V thì phải
+chờ giá vượt mức kích hoạt trước. Vì vậy trên chart bạn có thể thấy mục tiêu H xuất hiện sớm hơn.
+
+## Vì sao có lúc không thấy mục tiêu H nào
+
+Đây là câu hỏi rất hay gặp, và thường không phải lỗi hiển thị. App kiểm tra thêm **tỉ lệ lãi/rủi**
+trước khi giữ một mục tiêu:
+
+- Tỉ lệ được tính giữa khoảng cách `entry → mục tiêu` và `entry → mức vô hiệu`.
+- Chỉ những mục tiêu có tỉ lệ trong khoảng **0.3 – 4.0** mới được giữ lại.
+- Ngoài khoảng đó, mục tiêu bị loại — nên chart không vẽ.
+
+Nói cách khác: một vùng tích lũy quá rộng so với bề dày của nó có thể cho ra mục tiêu xa tới mức tỉ lệ
+vượt ngưỡng và bị bỏ. Đó là bộ lọc chất lượng, không phải thiếu dữ liệu.
+
+## Xem trên biểu đồ pnfTrading
+
+Bật `Price Targets (V/H Count)` trong `Chart Settings`. Trên chart, mục tiêu H được vẽ bằng một đường
+đứt có **hai đoạn**: một đoạn **ngang** thể hiện số cột đã đếm, rồi một đoạn **dọc** đi lên tới mức mục
+tiêu. Nhãn ở giữa đoạn ngang là `H:<số cột>`, nhãn ở đầu đoạn dọc là `H: <giá mục tiêu>`:
+
+<img
+  src="/assets/academy/price-targets-app.png"
+  alt="Biểu đồ P&amp;F BTCUSDT trên BINANCE với lớp Price Targets V/H Count, các đường mục tiêu H và V kèm giá trị"
+  width="1600"
+  height="900"
+/>
+
+Trong ảnh, các mục tiêu `H:` nằm ở cả hai phía: những mục tiêu phía trên được tạo từ vùng tích lũy bị
+phá vỡ lên, còn `H: 51150.00` là một mục tiêu giảm được tạo sau khi vùng tích lũy bị phá vỡ xuống.
+
+## Ví dụ với FPT
+
+Giả sử bạn đang đọc FPT khung 1 ngày với `Box: 1.46` theo `ATR(14)` và `Rev: 3`, và vùng tích lũy của
+một cấu trúc có width = 5 cột:
+
+- Số ô của mục tiêu: `5 × 3 − 1 = 14` ô.
+- Quy ra điểm: `14 × 1.46 ≈ 20.4` điểm, cộng từ **đáy** vùng tích lũy.
+
+Nếu bạn đổi box size sang `1.0`, mục tiêu không còn là 20.4 điểm nữa — nó là 14 điểm. Cùng một cấu
+trúc, cùng một width, nhưng đơn vị đo đã đổi. Đây là lý do mọi mục tiêu luôn phải đọc kèm box size và
+reversal, giống như ở [bài V-Count](/guide/price-targets/v-count/).
+
+## Ba giới hạn phải biết
+
+- **Vùng tích lũy quá hẹp sẽ không có mục tiêu.** Ngưỡng width ≥ 5 cột loại bỏ đúng những nền mỏng
+  không đủ tin cậy.
+- **Bộ lọc tỉ lệ lãi/rủi có thể ẩn mục tiêu.** Mục tiêu bị bỏ không có nghĩa là cấu trúc xấu — chỉ là
+  tỉ lệ không nằm trong khoảng app chấp nhận.
+- **H-Count không nói gì về thời gian.** Mục tiêu có thể đạt sau vài tuần hoặc không bao giờ; P&F không
+  có trục thời gian nên đừng suy ra hạn chót từ số cột.
+
+## Câu hỏi thường gặp
+
+### H-Count và V-Count nên dùng cái nào?
+
+Dùng cả hai như hai cách đo độc lập. V-Count đo cột bứt phá mạnh, H-Count đo nền đi ngang rộng. Khi cả
+hai cho ra những mức gần nhau, cấu trúc đó đáng chú ý hơn một mục tiêu lẻ.
+
+### Vì sao mục tiêu H của tôi khác với mục tiêu tôi tự đếm?
+
+Ba nguyên nhân thường gặp: bạn đếm từ giá hiện tại thay vì từ đáy vùng, bạn tính cả nhịp hồi đã tạo xu
+hướng mới vào width, hoặc bạn dùng box size khác với `Box` đang hiển thị trên chart.
+
+### Mục tiêu H có tự biến mất khi giá chạm mức vô hiệu không?
+
+Mục tiêu được coi là hoàn thành khi giá chạm mức mục tiêu, và bị vô hiệu khi giá quay lại phá mức vô
+hiệu. Điều kiện cụ thể theo từng cấu trúc như bảng ở trên.
+
+### H-Count có đúng với mọi thị trường không?
+
+Công thức chỉ phụ thuộc box size và reversal nên áp dụng cho mọi thị trường. Điều thay đổi giữa các
+thị trường là box size bạn chọn — xem [cách chọn box size](/guide/basics/box-size-and-reversal/).
+
+## Xem thêm
+
+- [V-Count: mục tiêu giá từ cột dọc](/guide/price-targets/v-count/) — phương pháp đo theo chiều cao.
+- [Đường 45° và kênh](/guide/trendlines/45-degree-lines/) — bối cảnh xu hướng bao quanh vùng tích lũy.
+- [Công cụ lọc cổ phiếu theo mẫu hình P&F](/tools/stock-selector/) — tìm những mã đang có cấu trúc.
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/) — thao
+  tác trên chart, từ chọn mã đến đọc cấu trúc.
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

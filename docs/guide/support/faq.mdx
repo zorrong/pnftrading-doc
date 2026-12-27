@@ -1,0 +1,127 @@
+---
+title: Câu hỏi thường gặp
+description: Giải đáp các câu hỏi hay gặp về giới hạn gói, dữ liệu, cảnh báo, giao dịch giả lập, đồng bộ và tài khoản pnfTrading.
+sidebar:
+  order: 1
+  label: 7.1 Câu hỏi thường gặp
+lastUpdated: 2026-12-25
+---
+
+Dưới đây là các câu hỏi hay gặp nhất khi dùng pnftrading.com/chart, kèm câu trả lời lấy từ giới hạn và thông báo thật trong app.
+
+## Mở tính năng
+
+Không cần mở gì: trang này đọc trực tiếp. Nếu câu hỏi của bạn chưa có ở đây, xem [Khắc phục sự cố](/guide/support/troubleshooting/) hoặc [Các gói & quyền](/guide/getting-started/plans-and-features/).
+
+## Câu hỏi thường gặp
+
+### 1. Tôi dùng thử mà không đăng nhập được không?
+
+Được, ở mức giới hạn: khách xem được 3 mã khác nhau mỗi ngày trên chart chính. Mở mã thứ 4 sẽ thấy hộp thoại **Sign in to continue** với dòng `You have viewed 3 symbols today. Sign in for free to continue.`
+
+### 2. Vì sao mở mã thứ tư lại bị chặn?
+
+Đó là cổng đăng nhập cho khách. Bộ đếm lưu trong trình duyệt theo ngày giờ Việt Nam, nên sang ngày mới bạn có 3 lượt mới.
+
+### 3. Gói FREE có những gì?
+
+Xem chart, watchlist 3 mã, 3 quy tắc cảnh báo, 3 mã chart mỗi ngày, 3 câu hỏi AI mỗi ngày, 3 lượt backtest mỗi ngày, giao dịch giả lập. Không có đồng bộ đám mây, không có Telegram, webhook hay API.
+
+### 4. `Cloud sync requires the PRO or VIP plan.` nghĩa là gì?
+
+Gói hiện tại chưa có quyền đồng bộ đám mây. Watchlist và quy tắc cảnh báo chỉ lưu trên máy cho tới khi bạn nâng cấp.
+
+### 5. `Personal Telegram alerts require the PRO or VIP plan.` là lỗi gì?
+
+Bạn đang tích kênh `Telegram` trong biểu mẫu tạo cảnh báo khi gói chưa có quyền. Bỏ tích hoặc nâng cấp gói.
+
+### 6. Watchlist báo `Watchlist quota reached: n / max symbols used.` thì làm sao?
+
+Đã đạt số mã tối đa của gói: FREE 3, PRO 20, VIP 1.000. Xoá bớt mã hoặc nâng cấp.
+
+### 7. Vì sao thêm mã vào watchlist mà không thấy gì xảy ra?
+
+Có thể mã và nguồn đó đã có trong danh sách. App báo `<MÃ> from <NGUỒN> is already in your watchlist.` nhưng thông báo này dễ bị bỏ qua. Kiểm tra lại bảng trước khi thêm.
+
+### 8. Vì sao tạo cảnh báo mà danh sách không tăng?
+
+Các nguyên nhân thường gặp: quy tắc trùng với quy tắc đã có, đã đạt hạn mức (FREE 3, PRO 50, VIP 200), nhập giá không hợp lệ, hoặc chưa chọn khung thời gian trong 7 khung hỗ trợ (`5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W` — xảy ra khi mở biểu mẫu từ chart đang ở khung khác như `M1`, `H2`, khiến ô khung hiện `Select timeframe...` / `Chọn khung...`). Biểu mẫu giữ nguyên và hiện dòng báo lỗi cụ thể ngay bên dưới (ví dụ `An identical alert rule already exists.` hoặc thông báo đã đạt hạn mức của gói).
+
+### 9. Cảnh báo của tôi không bao giờ kích hoạt?
+
+Kiểm tra ba điểm: (1) quy tắc có hiện nhãn `Not running` (`Không chạy`) không — máy chủ chỉ chạy 7 khung `5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W`, nếu dùng khung khác hãy bấm `Edit` để đổi khung; (2) với kênh `In-App`, app chỉ so với tín hiệu của các chart P&F bạn đang mở (`Bộ lọc cổ phiếu` không cập nhật tín hiệu) và `toast` chỉ hiện trên tab biểu đồ; (3) với kênh ngoài app (`Telegram`, `Email`, `Webhook`), máy chủ kiểm tra định kỳ mỗi 5 phút theo thiết lập mặc định của screener kể cả khi app đang đóng.
+
+### 10. Cảnh báo có gửi được email hoặc webhook không?
+
+Có. Máy chủ gửi cảnh báo theo kênh bạn tích trong biểu mẫu tạo cảnh báo, kể cả khi app đang đóng. `Telegram` (PRO/VIP) gửi vào chat đã liên kết qua `/account#notifications`. `Email` (VIP) gửi vào email đã xác minh của tài khoản, kèm liên kết hủy đăng ký ở cuối thư. `Webhook` (VIP) POST JSON kèm chữ ký HMAC trong header `X-PNF-Signature`; webhook secret tạo ở trang tài khoản và chỉ hiển thị một lần, URL bắt buộc `https://`. Mỗi tài khoản có tối đa 30 tin/giờ trên tất cả kênh.
+
+### 11. Vì sao biểu đồ trống và báo `Failed to load data for <MÃ>`?
+
+Nguồn dữ liệu không trả về dữ liệu cho mã, khung thời gian và vùng dữ liệu đang chọn. Đổi nguồn, đổi khung, hoặc thử mã khác.
+
+### 12. `VN data source quota exceeded. Please wait for the quota to reset and try again.` là gì?
+
+Hạn mức truy cập dữ liệu VN phía máy chủ đã hết. Đây không phải lỗi tài khoản của bạn; chờ hạn mức được làm mới rồi thử lại.
+
+### 13. `Rate limited by <NGUỒN>. Please wait a moment and try again.` là gì?
+
+Bạn gửi quá nhiều yêu cầu trong thời gian ngắn tới nguồn dữ liệu đó. Chờ một lúc rồi tải lại.
+
+### 14. Giao dịch giả lập bắt đầu với bao nhiêu tiền?
+
+Mặc định 1.000.000.000 VND và 100.000 USD. Số lệnh đang mở tối đa: FREE 5, PRO 50, VIP 200.
+
+### 15. Vì sao không mở được `Practice` trong Lab?
+
+`Practice` cần quyền `replayBacktestAdvanced`, tức gói PRO trở lên. Gói FREE chỉ dùng được phần backtest cơ bản, 3 lượt mỗi ngày.
+
+### 16. Vì sao không lưu được chiến lược trong Lab?
+
+Gói FREE có hạn mức 0 chiến lược đã lưu. PRO lưu được 10, VIP 50.
+
+### 17. API Key nằm ở đâu?
+
+Trong `/account#api-keys`. Chỉ gói VIP tạo được khoá; gói khác thấy dòng `API key dành riêng cho gói VIP/Premium.`
+
+### 18. Làm sao dùng cùng watchlist trên hai máy?
+
+Đăng nhập cùng tài khoản trên cả hai máy với gói PRO hoặc VIP, rồi bấm nút `Cloud Sync` trong app. Xem [Đồng bộ đám mây](/guide/account/cloud-sync/).
+
+### 19. Đổi mật khẩu ở đâu?
+
+`/account#security`, mục `Đổi mật khẩu`. Mật khẩu tối thiểu 6 ký tự và phải nhập lại cho khớp.
+
+### 20. Đăng xuất khỏi mọi thiết bị thế nào?
+
+`/account#security`, bấm `Đăng xuất khỏi tất cả thiết bị` và xác nhận. Mọi phiên đăng nhập của tài khoản kết thúc.
+
+### 21. CPR Scanner nằm ở đâu và có cần gói PRO không?
+
+Mở trang `Bộ lọc cổ phiếu` (chọn `Bộ lọc cổ phiếu` trong menu người dùng của app chart, bấm `+` ở thanh tab dưới cùng rồi chọn `Screener`, hoặc vào `/chart/app/screener?mode=cpr`) rồi chọn tab `CPR Scanner` cạnh tiêu đề. Các bộ lọc CPR cũng có sẵn dưới dạng điều kiện trong tab `Bộ lọc` để kết hợp với điều kiện khác, xem [Bộ lọc (Screener)](/guide/tools/screener/#nhóm-cpr). Cả `CPR Scanner` lẫn chỉ báo `CPR (Central Pivot Range)` trên biểu đồ nến hiện đều mở cho mọi gói. Xem chi tiết tại [CPR Scanner](/guide/tools/cpr-scanner/).
+
+### 22. Vì sao không thấy chỉ báo `CPR (Central Pivot Range)` trong tab `Indicators`?
+
+Chỉ báo CPR chỉ hiển thị trên biểu đồ nến (`Candlestick`). Nếu biểu đồ đang ở `PnF`, `Footprint` hoặc `TPO`, hãy đổi loại biểu đồ sang `Candlestick` rồi mở lại `Chart Settings` → `Indicators`.
+
+### 23. Vì sao một số mã trong CPR Scanner không có dòng `Setup`?
+
+Hệ thống chỉ tạo `Setup` (`Setup tăng` hoặc `Setup giảm`) khi giá đóng cửa mới nhất nằm ngoài dải CPR (`Bullish` hoặc `Bearish`). Nếu giá đang nằm `Trong CPR`, không có setup nào được dựng.
+
+## Cài đặt
+
+Trang này không có cài đặt riêng. Các con số trong câu trả lời là hạn mức mặc định của gói, xem bảng đầy đủ tại [Các gói & quyền](/guide/getting-started/plans-and-features/).
+
+## Gói cần có
+
+Mọi gói đều đọc được trang này.
+
+## Mẹo
+
+- Gặp thông báo tiếng Anh trong app, tra nhanh ở mục [Khắc phục sự cố](/guide/support/troubleshooting/) — các thông báo hay gặp được liệt kê kèm cách xử lý.
+- Trước khi báo lỗi, ghi lại mã, nguồn dữ liệu, khung thời gian và box size đang dùng; thông tin này giúp xử lý nhanh hơn.
+
+## Xem thêm
+
+- [Khắc phục sự cố](/guide/support/troubleshooting/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)
+- [Liên hệ hỗ trợ](/#faq)

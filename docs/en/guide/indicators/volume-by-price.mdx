@@ -1,0 +1,165 @@
+---
+title: 'Volume-by-Price on Point & Figure charts'
+description: 'Volume-by-Price lays volume beside your Point & Figure chart, one bar per price level. Learn how volume is allocated per cell and when to use the PRO tool.'
+date: 2026-10-18
+sidebar:
+  order: 3
+  label: '7.3 Volume-by-Price on P&F'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Volume-by-Price is a volume distribution table **by price level**, placed right beside the P&F
+chart: each horizontal row maps to a price range, and the longer the bar, the more volume traded at
+that level. It answers the question X/O columns cannot: **which areas did price move through, and
+with how much money**.
+
+## What Volume-by-Price draws
+
+When you turn the layer on, the app pools the volume of every displayed P&F column by price level
+and draws it as horizontal bars:
+
+- **Blue** bars are the volume of `X` columns (price rising), **red** bars are from `O` columns.
+- Bar length scales to the largest value; each bar is exactly one cell tall (one cell on the price
+  axis).
+- The whole layer is drawn faded (about 30% opacity), so the volume bars sit *behind* price and
+  don't cover the X/O columns.
+
+<img
+  src="/assets/academy/pnf-volume-by-price-fpt.png"
+  alt="Daily FPT P&amp;F chart with the Volume-by-Price layer on the right, blue and red bars by price level rendered behind the X/O columns"
+  width="1600"
+  height="1000"
+/>
+
+## How volume gets allocated
+
+This is the point to understand before reading the chart: **P&F does not store volume per cell**.
+An X/O column only records where price went, while volume is a quantity attached to the whole
+column. So the app spreads a column's volume evenly across all of its cells, then accumulates it by
+price level:
+
+```
+volume per cell = column volume ÷ number of cells in the column
+```
+
+An `X` column adds to the "positive" side, an `O` column to the "negative" side. Practical
+consequences:
+
+- A long column (many cells) "covers" many price levels and each cell gets a small share; a short
+  column piles all of its volume onto a few levels.
+- The distribution shows **trading habits across price zones**, not the real volume of each cell.
+  For real volume at each price level, use [footprint](/en/guide/indicators/footprint/) or the
+  Volume Profile tool below.
+
+## How to turn it on
+
+Open `Chart Settings`, go to the `Indicators` tab, `Volume` section — and flip the
+`Volume-by-Price` switch (next to `Show Volume` and `Volume Spike`). The layer is open to every
+account and belongs to the indicator group, not patterns.
+
+Two notes on scope:
+
+- This article describes the layer on the **Point & Figure chart**; the other chart types
+  (candles, footprint, TPO) each have their own volume distribution tool.
+- The scope is **every P&F column built for the selected data range**: change the timeframe or the
+  range and the distribution is recalculated.
+
+## Reading the distribution next to structure
+
+The common way to use it is to line the distribution up against the marks already on the chart:
+
+- **Dense areas** (many long bars) correspond to price zones with heavy trading — often overlapping
+  a sideways range, a [supply and demand zone](/en/guide/supply-demand/pnf-supply-demand/), or the
+  accumulation base before a breakout. When price returns to a dense area, it is a zone where "many
+  people bought/sold here".
+- **Thin areas** (short or empty bars) are zones price rushed through; price tends to refill these
+  gaps faster than dense ones.
+- **Cross-check against price targets**: if a
+  [V-Count or H-Count price target](/en/guide/price-targets/price-targets-on-charts/) sits right
+  after a dense area it deserves more attention, because that zone saw heavy trading — but this is
+  a cross-check hint, not a forecast.
+
+<Aside type="note" title="Read it comparatively, not as absolute numbers">
+Because volume is spread evenly across cells, the absolute value of any single bar has no standalone
+trading meaning. The layer's value is in the **proportions between zones**: which zone is denser
+than which, and where that zone sits relative to structure.
+</Aside>
+
+## Volume Profile tool by price range (PRO)
+
+If you want a distribution with a POC and value area, correct for **the price range you select**,
+use the `Volume Profile` drawing tool on the left toolbar (under the advanced tools group, requires
+the PRO/VIP plan):
+
+1. Click the `Volume Profile` tool, then drag a rectangle: horizontally covering the P&F columns you
+   want to measure, vertically covering the price range you want to analyze.
+2. The app recalculates everything for the selected range: blue/red bars by X/O column, a **POC
+   bar** with an orange border and a `POC <price>` label, two dashed `VAH`/`VAL` lines bounding the
+   range that holds about 70% of the selected area's volume, and a total volume label at the top of
+   the frame.
+
+The formula is unchanged: the POC is the highest-volume level and the value area expands from the
+POC out to about 70% — the difference is that the scope only includes the columns you boxed, so the
+result changes with the selected range. This is how you get the "volume concentration level" of a
+single accumulation base or breakout leg, instead of the whole chart.
+
+## Comparison with footprint and TPO
+
+The three tools answer three different questions while sharing the same philosophy of "where does
+value concentrate":
+
+| Tool | Answer | Scope |
+| --- | --- | --- |
+| [Footprint](/en/guide/indicators/footprint/) | Buy/sell volume at **each price level inside each candle** | Within one candle, small timeframes |
+| [TPO / Market Profile](/en/guide/indicators/tpo-market-profile/) | **How much time** price spent in each area during the session | Within one session, measured in letters |
+| Volume-by-Price (P&F) | Volume **accumulated by price level** on the structure chart | All displayed columns |
+
+## Three limits to know
+
+- **Even allocation is an approximation.** Without per-cell data there is no way to reconstruct each
+  cell's real volume; this layer is an honest estimate, not an absolute measurement.
+- **No POC/VA lines on this layer.** The overlay only draws bars; for a real POC/VA use the Volume
+  Profile tool by price range (PRO) or look at the volume profile on the
+  [TPO chart](/en/guide/indicators/tpo-market-profile/).
+- **Scope follows the selected data.** The distribution is computed on the columns that were built,
+  so changing the range changes the distribution — to compare two charts, use the same range and the
+  same box size/reversal parameters.
+
+## Frequently asked questions
+
+### Why is Volume-by-Price on my chart so faint?
+
+That's by design: the layer is drawn at about 30% opacity to sit behind the X/O columns. Columns and
+patterns always stand out above the volume distribution.
+
+### Can Volume-by-Price be used on candlestick charts?
+
+This article only describes the layer on Point & Figure charts. On a candlestick chart, volume per
+timeframe is already shown by the volume bars under the chart.
+
+### Do the Volume Profile tool and the Volume-by-Price layer compute the same thing?
+
+They share the same POC and 70% value area formula, but the tool only computes within the price
+range you drag and adds the POC, VAH/VAL lines; the overlay layer computes across all built columns
+and only draws bars.
+
+### Is Volume-by-Price a PRO indicator?
+
+No — the layer is open to every account. Only the `Volume Profile` drawing tool by price range
+belongs to the PRO/VIP plan.
+
+## See also
+
+- [Footprint chart: reading bid, ask, delta and POC](/en/guide/indicators/footprint/) — volume by
+  price level inside each candle.
+- [TPO and Market Profile](/en/guide/indicators/tpo-market-profile/) — time and value per session.
+- [P&F supply and demand zones](/en/guide/supply-demand/pnf-supply-demand/) — price zones that
+  were absorbed, cross-checked against volume distribution.
+- [P&F pattern stock screener](/tools/stock-selector/) — find symbols with structure before
+  analyzing volume.
+- [Open the P&F chart](/chart/) — turn on `Volume-by-Price` on the very symbol you are watching.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

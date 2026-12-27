@@ -1,0 +1,333 @@
+---
+title: CPR Scanner
+description: Quét cổ phiếu theo CPR, Camarilla, Virgin CPR và nén giá trên trang Bộ lọc cổ phiếu, đọc thẻ kết quả, mở biểu đồ nến và dùng bảng giao dịch CPR trên pnfTrading.
+sidebar:
+  order: 8
+  label: 4.8 CPR Scanner
+lastUpdated: 2026-12-20
+---
+
+## Giới thiệu
+
+**CPR Scanner** là tab thứ hai trên trang `Bộ lọc cổ phiếu`, tính tự động **CPR** (*Central Pivot Range* — vùng trục giá trung tâm) cho một rổ cổ phiếu Việt Nam, cổ phiếu Mỹ hoặc crypto. Công cụ tổng hợp sẵn `TC`/`P`/`BC`, hỗ trợ và kháng cự `R1–R3`/`S1–S3`, `Camarilla` (`H3`, `H4`, `L3`, `L4`), `Virgin CPR` (CPR chưa bị giá chạm) và nén giá. Mã đóng cửa ngoài dải CPR còn có `Setup` tham chiếu cơ học (`Setup tăng`/`Setup giảm`, `TGT-1`, `TGT-2`, `SL`, `T-SL`) để đọc nhanh bối cảnh trước khi mở biểu đồ nến.
+
+Các bộ lọc CPR (trending, đi ngang, CPR hẹp, gần Virgin CPR, nén giá, setup, vị trí giá so với từng mốc, độ mạnh) cũng có sẵn dưới dạng **điều kiện** trong tab `Bộ lọc`, để kết hợp với điều kiện giá, đường MA hay P&F, lưu bộ lọc và xuất CSV. Xem [Bộ lọc (Screener)](/guide/tools/screener/#nhóm-cpr).
+
+![Màn hình CPR Scanner sau khi quét rổ VN30 theo chu kỳ Daily dạng thẻ kèm thanh thống kê ngày 03/12/2026](/assets/guide/tools/cpr/cpr-scanner-overview.webp)
+
+## Mở CPR Scanner
+
+1. Mở trang `Bộ lọc cổ phiếu`: chọn `Bộ lọc cổ phiếu` trong menu người dùng của app chart, hoặc bấm `+` ở thanh tab dưới cùng và chọn `Screener`, hoặc vào `/chart/app/screener`.
+2. Chọn tab `CPR Scanner` cạnh tiêu đề (hoặc vào thẳng `/chart/app/screener?mode=cpr`). Bấm `Đóng` ở góc trên phải để quay về tab trước.
+
+## Các bước quét
+
+1. Chọn tab `CPR Scanner` và chọn rổ ở `Danh sách` (mặc định `VN30`; với `Custom list`, điền vào `Mã (cách nhau dấu phẩy)`).
+2. Chọn `Chu kỳ CPR` (`Daily`, `Weekly` hoặc `Monthly`), `Sắp xếp` (mặc định `Độ mạnh`) và kiểu xem `▦ Thẻ` / `☰ Danh sách`.
+3. Bấm `Quét CPR` (khi đang chạy nút đổi thành `Dừng (x/y)` để xem tiến độ hoặc huỷ giữa chừng).
+4. Bấm chip bộ lọc để thu gọn danh sách, rồi bấm vào một thẻ hoặc một dòng để mở biểu đồ nến kèm CPR.
+
+## Thanh công cụ
+
+![Cận cảnh thanh công cụ CPR Scanner gồm Danh sách, Chu kỳ CPR, Sắp xếp, kiểu hiển thị và nút Quét CPR ngày 03/12/2026](/assets/guide/tools/cpr/cpr-scanner-toolbar.webp)
+
+| Điều khiển | Ý nghĩa | Tuỳ chọn | Mặc định |
+| --- | --- | --- | --- |
+| Tab `Bộ lọc` / `CPR Scanner` | Đổi giữa bộ lọc nhiều điều kiện và CPR Scanner | `Bộ lọc`, `CPR Scanner` | `Bộ lọc` |
+| `Danh sách` | Rổ mã cần quét | `VN30`, `VN100`, `HNX30`, 7 rổ `VN · …`, `All Vietnam`, `US Large Cap`, `Crypto Majors`, `Custom list` | `VN30` |
+| `Chu kỳ CPR` | Kỳ liền trước dùng tính CPR | `Daily`, `Weekly`, `Monthly` | `Daily` |
+| `Sắp xếp` | Thứ tự hiển thị (đổi được ngay sau khi quét) | `Mã A–Z`, `% thay đổi`, `Độ mạnh`, `CPR hẹp nhất` | `Độ mạnh` |
+| `Mã (cách nhau dấu phẩy)` | Ô nhập mã khi chọn `Custom list` | Mã ngăn cách bởi `,`, `;` hoặc khoảng trắng (gợi ý: `FPT, VCB, HPG`) | Trống |
+| `▦ Thẻ` / `☰ Danh sách` | Đổi dạng lưới (`Dạng thẻ`) và dạng bảng (`Dạng danh sách`), tự lưu trên trình duyệt | `▦ Thẻ`, `☰ Danh sách` | `▦ Thẻ` |
+| `Quét CPR` / `Dừng (x/y)` | Chạy quét mới (tải song song tối đa 4 mã) hoặc dừng giữa chừng mà vẫn giữ các mã đã quét xong | Nút hành động | `Quét CPR` |
+
+Khi hai mã bằng nhau theo tiêu chí `Sắp xếp` (`Độ mạnh` giảm dần, `% thay đổi` giảm dần hoặc `CPR hẹp nhất` tăng dần), app xếp phụ theo `Mã A–Z`.
+
+## Danh sách mã
+
+CPR Scanner luôn tải nến ngày (`D1`) cho cả ba chu kỳ, với khoảng lịch sử tự động: `Daily` tải `6M`, `Weekly` tải `1Y`, `Monthly` tải `3Y`. Ranh giới ngày/tuần/tháng dùng giờ Việt Nam (**UTC+7**) với các nguồn VN và giờ **UTC** với nguồn quốc tế; tuần tính theo chuẩn ISO từ **thứ Hai**.
+
+| Tên rổ | Số mã | Nguồn | Mô tả |
+| --- | --- | --- | --- |
+| `VN30` | 30 | VN mặc định | 30 cổ phiếu vốn hoá lớn rổ VN30 |
+| `VN100` | 100 | VN mặc định | 100 cổ phiếu chỉ số VN100 (HOSE) |
+| `HNX30` | 30 | VN mặc định | 30 cổ phiếu trọng điểm sàn HNX |
+| `VN · Ngân hàng` | 18 | VN mặc định | Cổ phiếu ngân hàng trong VN100 + HNX30 |
+| `VN · Chứng khoán` | 17 | VN mặc định | Nhóm công ty chứng khoán |
+| `VN · Bất động sản` | 23 | VN mặc định | Bất động sản và khu công nghiệp |
+| `VN · Xây dựng & Vật liệu` | 14 | VN mặc định | Xây dựng, hạ tầng và vật liệu |
+| `VN · Tài nguyên & Thép` | 6 | VN mặc định | Thép và tài nguyên (`CAP`, `HPG`, `HSG`, `NKG`, `TMB`, `TVD`) |
+| `VN · Dầu khí` | 6 | VN mặc định | Dầu khí (`BSR`, `PLX`, `PVB`, `PVC`, `PVD`, `PVS`) |
+| `VN · Thực phẩm & Đồ uống` | 13 | VN mặc định | Thực phẩm, nông nghiệp, đồ uống |
+| `All Vietnam` | Toàn thị trường VN | VN mặc định | Toàn bộ mã cổ phiếu Việt Nam (quét lâu hơn) |
+| `US Large Cap` | 30 | `FMP` | 30 cổ phiếu Mỹ vốn hoá lớn (`AAPL`, `MSFT`, `NVDA`, …) |
+| `Crypto Majors` | 10 | `BINANCE` | 10 cặp crypto lớn (`BTCUSDT`, `ETHUSDT`, `SOLUSDT`, …) |
+| `Custom list` | Tuỳ nhập | VN mặc định | Danh sách mã tự nhập; tự viết hoa và lọc trùng |
+
+![CPR Scanner ở chế độ Custom list với ô Mã (cách nhau dấu phẩy) đã điền FPT, VCB, HPG, ACB, SSI ngày 03/12/2026](/assets/guide/tools/cpr/cpr-scanner-custom.webp)
+
+Lưu ý: rổ `Custom list` trong `CPR Scanner` dùng cố định nguồn cổ phiếu Việt Nam mặc định (giống `Danh sách tuỳ chọn` trong tab `Bộ lọc`).
+
+## Bộ lọc
+
+Hàng chip lọc nằm dưới thanh công cụ (chọn một chip tại một thời điểm, tự quay về trang 1 khi đổi):
+
+![Hàng bộ lọc CPR Scanner với chip Trending + Bullish đang được chọn trên kết quả quét VN30 ngày 03/12/2026](/assets/guide/tools/cpr/cpr-scanner-filters.webp)
+
+### `Tất cả`
+- **Giữ lại:** mọi mã quét thành công.
+- **Quy tắc:** không lọc.
+- **Khi dùng:** xem toàn bộ rổ và tự sắp xếp theo `Độ mạnh` hoặc `CPR hẹp nhất`.
+
+### `Trending + Bullish`
+- **Giữ lại:** mã có xu hướng và giá đóng cửa phía trên CPR.
+- **Quy tắc:** `Pattern = Trending` **và** `Sentiment = Bullish` (`close > top`).
+- **Khi dùng:** tìm nhanh nhóm cổ phiếu có cấu trúc nghiêng lên để mở chart kiểm tra điểm hồi hoặc tiếp diễn.
+
+### `Trending + Bearish`
+- **Giữ lại:** mã có xu hướng và giá đóng cửa phía dưới CPR.
+- **Quy tắc:** `Pattern = Trending` **và** `Sentiment = Bearish` (`close < bottom`).
+- **Khi dùng:** trên cổ phiếu VN (không bán khống), dùng để nhận diện nhóm chịu áp lực bán nhằm tránh bắt đáy sớm hoặc rà soát rủi ro danh mục.
+
+### `Sideways`
+- **Giữ lại:** mã đi ngang, giá trị chồng lấp kỳ trước.
+- **Quy tắc:** `Pattern = Sideways` (CPR chồng lấp kỳ trước và không phải trường hợp CPR hẹp kèm giá ngoài dải).
+- **Khi dùng:** tách nhóm dao động biên độ để tránh kỳ vọng breakout sớm.
+
+### `CPR hẹp`
+- **Giữ lại:** mã có dải CPR co hẹp rõ rệt so với lịch sử của chính nó.
+- **Quy tắc:** đủ tối thiểu **5 kỳ** lịch sử dương và `widthPct < 0,5 ×` trung vị **20 kỳ** liền trước.
+- **Khi dùng:** lọc danh sách theo dõi cho phiên/tuần mới trước các nhịp mở biên độ.
+
+### `Gần Virgin CPR`
+- **Giữ lại:** mã có vùng `Virgin CPR` chưa chạm nằm sát giá hiện tại.
+- **Quy tắc:** vùng `Virgin CPR` chưa chạm gần nhất có khoảng cách tuyệt đối tới giá đóng cửa **≤ 2%**.
+- **Khi dùng:** tìm mã đang tiến gần vùng tham chiếu cũ chưa kiểm định, nơi giá thường phản ứng hoặc chững nhịp.
+
+### `Nén giá (chờ breakout)`
+- **Giữ lại:** mã đang nén chặt cả CPR lẫn Camarilla.
+- **Quy tắc:** cần có kỳ liền trước và đồng thời đạt đủ **5 điều kiện**: (1) `widthPct ≤ 0,15%` hoặc xếp loại `CPR hẹp`; (2) `widthPct <` độ rộng kỳ trước; (3) `H3 < H3 trước` và `L3 > L3 trước`; (4) `H4 ≥ BC` (cạnh dưới) kỳ trước; (5) CPR khung lớn hơn (`Daily → Weekly`, `Weekly → Monthly`; `Monthly` luôn đạt) không nằm hoàn toàn phía trên CPR hiện tại.
+- **Khi dùng:** lập watchlist theo dõi kịch bản breakout qua `H4`/`L4`. Điều kiện chặt nên nhiều phiên chỉ ra rất ít mã.
+
+## Đọc thẻ kết quả (dạng thẻ)
+
+Chế độ `▦ Thẻ` hiển thị tối đa **24 thẻ/trang** (tự chia 6, 4, 3, 2 hoặc 1 cột theo độ rộng màn hình). Phần đầu thẻ nhuộm xanh nhạt (`Bullish`), đỏ nhạt (`Bearish`) hoặc trung tính (`Trong CPR`).
+
+![Cận cảnh một thẻ kết quả CPR Scanner của mã ACB ngày 03/12/2026 gồm độ mạnh, các nhãn, bảng mốc R1/TC/P/BC/S1, H4/L4, dòng Virgin và dòng Setup tăng](/assets/guide/tools/cpr/cpr-scanner-card.webp)
+
+| Trường trên thẻ | Ý nghĩa | Ghi chú |
+| --- | --- | --- |
+| Mã & biểu tượng `Độ mạnh` | Tên mã và thang 3 vạch (0–3 điểm) | 1 vạch vàng = `Weak`, 2 vạch xanh lá = `Medium`, 3 vạch xanh lá = `Strong` |
+| Giá & thay đổi | Giá đóng cửa mới nhất, chênh lệch và `%` so với nến trước | Tự chọn 0, 2, 3 hoặc 5 chữ số thập phân theo độ lớn giá |
+| Nhãn (tags) | Tóm tắt trạng thái CPR | `Trending`/`Sideways`; `Bullish`/`Bearish`/`Trong CPR`; `Hẹp`/`Rộng` (ẩn khi bình thường); `Virgin` (cam, ≤ 2%); `Nén` (xanh ngọc) |
+| `R1`, `TC`, `P`, `BC`, `S1` | 5 mốc CPR chính của kỳ hiện tại | `TC` luôn là cạnh trên `max`, `BC` là cạnh dưới `min` |
+| `H4 / L4` | Cặp ngưỡng breakout `Camarilla` | Hiển thị màu xanh ngọc |
+| `Độ rộng X.XX%` | Độ rộng dải CPR theo `%` của Pivot | Cho thấy độ dày dải hiện tại |
+| Dòng `Virgin` (cam) | Hiện khi có Virgin chưa chạm trong phạm vi ≤ 2% | Dạng `Virgin đáy–đỉnh · cách X.XX%` hoặc `giá đang trong vùng` |
+| Khối `Setup` | Hiện khi giá ngoài CPR (`Bullish`/`Bearish`) | `Setup tăng`/`Setup giảm` + giá vào + trạng thái (`Đang chờ`, `Đạt TGT-1`, `Đạt TGT-2`, `Chạm SL`, `Thoát T-SL`); hàng dưới ghi `TGT-1`, `TGT-2`, `SL` |
+
+## Dạng danh sách
+
+Chế độ `☰ Danh sách` hiển thị dạng bảng tối đa **50 dòng/trang**, dùng chung ô `Sắp xếp` và bộ phân trang `‹` / `›`. Bấm vào bất kỳ dòng nào (hoặc `Enter`/`Space` khi chọn bằng bàn phím) để mở chart.
+
+![Chế độ Dạng danh sách của CPR Scanner sau khi quét VN30 chu kỳ Daily ngày 03/12/2026](/assets/guide/tools/cpr/cpr-scanner-list.webp)
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| `Mã`, `Giá`, `%` | Tên mã (kèm vạch màu xanh/đỏ bên trái theo chiều giá), giá đóng cửa và `%` thay đổi |
+| `Pattern`, `Market` | `Trending`/`Sideways` và `Bullish`/`Bearish`/`Trong CPR` |
+| `Nhãn` | Nhãn phụ: `Hẹp`/`Rộng`, `Virgin X.X%` (di chuột xem vùng giá đáy–đỉnh), `Nén` |
+| `R1`, `TC`, `P`, `BC`, `S1`, `H4 / L4` | Bộ mốc CPR và Camarilla của kỳ hiện tại |
+| `Rộng`, `Mạnh` | `widthPct` (%) và biểu tượng 3 vạch độ mạnh |
+| `Setup` | `Setup tăng`/`Setup giảm` + giá vào + `TGT 1 / TGT 2` + `SL` + trạng thái (hiện `-` nếu giá `Trong CPR`) |
+
+## Thanh thống kê và "đọc thị trường"
+
+Thanh thống kê dưới cùng luôn tổng hợp trên **toàn bộ kết quả quét được** (không phụ thuộc chip lọc đang bật):
+
+- Bộ đếm: `Trending x (y%)`, `Sideways x (y%)`, `Bullish x`, `Bearish x`, `Trong CPR x`, `Tổng x`.
+- `Feed x / y`: số mã tính được CPR thành công trên tổng số yêu cầu. Khi `x < y`, một số mã bị lỗi tải dữ liệu hoặc không đủ 2 kỳ lịch sử; di chuột lên mục này để xem tooltip danh sách mã lỗi.
+- **Đọc thị trường** (góc phải):
+  - `Thị trường có xu hướng`: `Trending / Tổng ≥ 60%`.
+  - `Thị trường tích lũy`: không đạt mức trên và `Sideways / Tổng ≥ 50%`.
+  - `Thị trường phân hóa`: các trường hợp còn lại (`Trending` trên 50% đến dưới 60%).
+
+## Các khái niệm CPR dùng trong Scanner
+
+Mọi mốc của kỳ hiện tại đều tính từ giá cao nhất (`H`), thấp nhất (`L`) và đóng cửa (`C`) của **kỳ liền trước**. Kỳ đầu tiên trong lịch sử không có kỳ trước nên được bỏ qua.
+
+### Công thức các mốc giá
+
+| Mốc | Công thức | Ghi chú |
+| --- | --- | --- |
+| `P`, `BC`, `TC` | `P = (H + L + C) / 3`; `BC = (H + L) / 2`; `TC = 2P − BC` | Dải vẽ từ `bottom = min(TC, BC)` đến `top = max(TC, BC)` |
+| Độ rộng (`widthPct`) | `((top − bottom) / \|P\|) × 100%` | Tính theo `%` của Pivot (`0%` nếu `P = 0`) |
+| `R1`, `S1` | `R1 = 2P − L`; `S1 = 2P − H` | Hỗ trợ/kháng cự cấp 1 |
+| `R2`, `S2` | `R2 = P + (H − L)`; `S2 = P − (H − L)` | Hỗ trợ/kháng cự cấp 2 |
+| `R3`, `S3` | `R3 = H + 2(P − L)`; `S3 = L − 2(H − P)` | Hỗ trợ/kháng cự cấp 3 (vẽ trên chart khi bật `S&R`) |
+| `Camarilla` | `H3/L3 = C ± 0,275 × (H − L)`; `H4/L4 = C ± 0,55 × (H − L)` | `H3/L3` theo dõi đảo chiều; `H4/L4` theo dõi breakout |
+
+### Quy tắc phân loại
+
+| Tiêu chí | Quy tắc trong app |
+| --- | --- |
+| Độ rộng (`widthClass`) | Lấy trung vị `M` của tối đa **20 kỳ** trước có độ rộng `> 0` (tối thiểu **5 kỳ**). `< 0,5 × M` → `Hẹp`; `> 1,5 × M` → `Rộng`; còn lại hoặc thiếu lịch sử → bình thường (`CPR vừa`) |
+| Quan hệ CPR kỳ trước | `bottom > top trước` → **cao hơn (`higher`)**; `top < bottom trước` → **thấp hơn (`lower`)**; còn lại → **chồng lấp (`overlap`)** |
+| `Sentiment` | `close > top` → `Bullish`; `close < bottom` → `Bearish`; trong `[bottom, top]` → `Trong CPR` |
+| `Pattern` | `Trending` nếu quan hệ khác `overlap` **hoặc** (`CPR hẹp` và `Sentiment ≠ Trong CPR`); còn lại → `Sideways` |
+| `Strength` (0–3 điểm) | `+1` nếu `Trending`; `+1` nếu `Bullish + higher` hoặc `Bearish + lower`; `+1` nếu `CPR hẹp`. Điểm `0–1` = `Weak`, `2` = `Medium`, `3` = `Strong` |
+| `Virgin CPR` | Kỳ **đã kết thúc** mà không có nến nào đóng cửa trong `[bottom, top]`. Kéo dài tới nến đầu tiên có biên `[low, high]` chạm dải (`low ≤ top` và `high ≥ bottom`). Gần Virgin = khoảng cách `≤ 2%` |
+| `Nén giá` | Đủ cả 5 điều kiện (`widthPct ≤ 0,15%` hoặc `CPR hẹp`, hẹp hơn kỳ trước, `H3/L3` nằm trong `H3/L3` kỳ trước, `H4 ≥ BC` trước, và CPR khung lớn không nằm hoàn toàn phía trên) |
+
+## Setup CPR (Setup tăng / Setup giảm, TGT, SL, T-SL)
+
+Hệ thống chỉ tạo `Setup` khi giá đóng cửa nằm ngoài dải CPR:
+
+- **`Setup tăng` (`Bullish`):** `Entry = top` (`TC`), `SL = S1`, `TGT-1 = R1`, `TGT-2 = R2`.
+- **`Setup giảm` (`Bearish`):** `Entry = bottom` (`BC`), `SL = R1`, `TGT-1 = S1`, `TGT-2 = S2`.
+- Nếu kỳ trước biến động lệch cực đoan khiến `TGT-1` không vượt qua `Entry`, app đẩy `TGT-1` sang `R2`/`S2` và đặt `TGT-2 = Entry ± 2 × |Entry − SL|`.
+
+### Diễn biến trạng thái trong kỳ
+
+Nến tín hiệu là cây nến đầu tiên trong kỳ đóng cửa vượt ngoài `Entry`. Từ nến tín hiệu trở đi: chạm `TGT-1` thì dời `T-SL` về đúng `Entry` (hoà vốn); chạm `TGT-2` thì chốt `Đạt TGT-2`. Trên chính cây nến tín hiệu không kiểm tra dừng lỗ; từ nến sau trở đi, chạm `SL` (khi chưa đạt `TGT-1`) cho `Chạm SL`, còn chạm `Entry` (sau khi đã đạt `TGT-1` ở nến trước) cho `Thoát T-SL`.
+
+| Trạng thái | Nhãn trên Scanner | Nhãn trên bảng chart | Ý nghĩa |
+| --- | --- | --- | --- |
+| Mới phá khỏi CPR | `Đang chờ` | `Đang mở` | Vị thế giả định đang mở 100% |
+| Chạm mục tiêu 1 | `Đạt TGT-1` | `Đạt TGT-1` | Chốt 50% tại `TGT-1`, dời `T-SL` về `Entry` |
+| Chạm mục tiêu 2 | `Đạt TGT-2` | `Đạt TGT-2` | Chốt đủ 50% tại `TGT-1` và 50% tại `TGT-2` |
+| Chạm dừng lỗ | `Chạm SL` | `Chạm SL` | Đóng toàn bộ tại `SL` |
+| Chạm dừng lỗ trượt | `Thoát T-SL` | `Thoát T-SL` | 50% còn lại thoát hoà vốn tại `Entry` |
+
+### `Booked P&L` và `Live P&L` (ví dụ minh hoạ)
+
+`Booked P&L` là điểm đã chốt (50% ở `TGT-1`, 50% ở `TGT-2`/`T-SL`, hoặc 100% ở `SL`); `Live P&L` là điểm tạm tính của phần còn mở tại giá đóng cửa cuối (chưa gồm phí/thuế).
+
+> **Ví dụ số tròn (minh hoạ):** `Setup tăng`, `Entry = 100`, `TGT-1 = 104`, `TGT-2 = 108`, `SL = 96`.
+> - `Đang mở` tại `102`: `Booked P&L = 0,00`, `Live P&L = +2,00`.
+> - `Đạt TGT-1` (`104`), giá ở `106`: `Booked P&L = 0,5 × 4 = +2,00`, `T-SL = 100`, `Live P&L = 0,5 × 6 = +3,00`.
+> - `Đạt TGT-2` (`108`): `Booked P&L = 0,5 × 4 + 0,5 × 8 = +6,00`, `Live P&L = 0,00`.
+> - `Thoát T-SL` (về `100` sau `TGT-1`): `Booked P&L = +2,00`, `Live P&L = 0,00`.
+> - `Chạm SL` (`96` trước `TGT-1`): `Booked P&L = -4,00`, `Live P&L = 0,00`.
+
+## Mở chart từ Scanner
+
+Bấm một thẻ hoặc dòng kết quả sẽ mở tab biểu đồ mới với cấu hình tự động:
+
+- **Loại biểu đồ:** `Candlestick` (biểu đồ nến).
+- **Khung thời gian:** `H1` (`1h`) khi vừa quét `Daily`; `D1` (`1D`) khi vừa quét `Weekly` hoặc `Monthly`.
+- **Các lớp CPR bật sẵn:** `CPR (Central Pivot Range)` đúng `Chu kỳ` đã quét, `Virgin CPR`, `S&R (R1–R3, S1–S3)`, `Camarilla (H3 H4 L3 L4)` và `Setup (Entry / TGT / SL)`. Riêng `Vùng mục tiêu / dừng lỗ (BG)` mặc định tắt.
+
+## CPR trên biểu đồ nến
+
+Chỉ báo CPR chỉ hiển thị trên biểu đồ `Candlestick`. Để bật thủ công: đổi sang `Candles` → bấm `Chart Settings` → tab `Indicators` → bật `CPR (Central Pivot Range)`.
+
+![Tab Indicators trong Chart Config với mục CPR (Central Pivot Range) và toàn bộ 6 tuỳ chọn con trên biểu đồ ACB 1h ngày 03/12/2026](/assets/guide/tools/cpr/cpr-indicator-settings.webp)
+
+| Tuỳ chọn trong `Indicators` | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `CPR (Central Pivot Range)` (`TC / Pivot / BC theo kỳ trước`) | Bật/tắt toàn bộ lớp CPR và bảng CPR | Tắt |
+| `Chu kỳ` | `Daily`, `Weekly`, `Monthly` | `Daily` |
+| `Virgin CPR` (`CPR chưa bị chạm, kéo dài tới khi giá chạm`) | Vẽ tối đa 12 dải Virgin CPR gần nhất | Bật |
+| `Camarilla (H3 H4 L3 L4)` (`H4/L4 ngưỡng breakout, H3/L3 vùng đảo chiều`) | Vẽ 4 đường Camarilla của kỳ hiện tại | Tắt |
+| `S&R (R1–R3, S1–S3)` | Vẽ 6 đường `R1–R3` và `S1–S3` kỳ hiện tại | Tắt |
+| `Setup (Entry / TGT / SL)` (`Vùng mục tiêu và dừng lỗ của kỳ hiện tại`) | Vẽ đường setup, mũi tên tín hiệu và dấu `✓` | Tắt |
+| `Vùng mục tiêu / dừng lỗ (BG)` (chỉ hiện khi `Setup` đang bật) | Tô nền vùng mục tiêu và dừng lỗ | Tắt |
+
+### Các thành phần vẽ trên biểu đồ
+
+![Biểu đồ nến ACB khung 1h với dải CPR Daily, đường setup Trailing SL, TGT-1, TGT-2, mũi tên tín hiệu và dấu tích vàng ngày 03/12/2026](/assets/guide/tools/cpr/cpr-chart-overlay.webp)
+
+- **Dải CPR & `P`:** nền xanh dương nhạt, viền xanh dương (đậm hơn ở kỳ hiện tại) và đường `P` màu tím ở giữa.
+- **`S&R` (kỳ hiện tại):** `R1–R3` nét đứt đỏ, `S1–S3` nét đứt xanh lá.
+- **`Camarilla` (kỳ hiện tại):** `H3`/`L3` nét chấm vàng hổ phách, `H4`/`L4` nét đứt dài xanh ngọc.
+- **`Virgin CPR`:** dải cam nhạt viền cam nét đứt kéo dài tới nến chạm đầu tiên hoặc ra mép phải kèm nhãn `Virgin đáy–đỉnh`.
+- **Setup, mũi tên & `✓`:** đường nét đứt từ nến tín hiệu kèm nhãn giá: `Entry [giá]` (xám), `TGT-1 [giá]` / `TGT-2 [giá]` (xanh lá), `SL [giá]` (đỏ) hoặc `Trailing SL [giá]` (cam, thay cho `Entry` sau khi đạt `TGT-1`). Mũi tên xanh/đỏ đánh dấu nến đầu tiên đóng cửa ngoài CPR mỗi kỳ (tối đa 1 mũi tên mỗi chiều mỗi kỳ); dấu `✓` vàng đánh dấu nến chạm `TGT-1`/`TGT-2`.
+- **Vùng nền `BG`:** xanh lá nhạt từ `Entry` đến `TGT-2`, xám nhạt từ `Entry` đến `SL` (ẩn vùng xám khi `T-SL` đã dời về `Entry`).
+- **Nhãn mép phải:** `TC`, `P`, `BC` cùng các thẻ `R1–R3`, `S1–S3`, `H3/H4/L3/L4` và `Virgin` tự giãn cách tối thiểu 12 px để không đè chữ.
+
+![Biểu đồ ACB 1h bật đồng thời lớp S&R (R1–R3, S1–S3) và Camarilla (H3, H4, L3, L4) ngày 03/12/2026](/assets/guide/tools/cpr/cpr-chart-sr-camarilla.webp)
+
+![Biểu đồ ACB khung 1D chu kỳ CPR Weekly bật BG hiện vùng mục tiêu màu xanh từ Trailing SL đến TGT-2 ngày 03/12/2026](/assets/guide/tools/cpr/cpr-chart-zones.webp)
+
+![Biểu đồ ACB khung 1h với vùng Virgin CPR màu cam nét đứt kéo dài sang mép phải tại mốc 21.00 ngày 03/12/2026](/assets/guide/tools/cpr/cpr-chart-virgin.webp)
+
+## Bảng giao dịch CPR trên chart
+
+Khi CPR đang bật và đủ từ 2 kỳ dữ liệu trở lên, bảng giao dịch CPR hiện ở góc trên trái và hai thanh đo hiện ở góc dưới phải (hai thanh đo tự ẩn khi màn hình hẹp hơn hoặc bằng 700 px, ví dụ trên điện thoại).
+
+![Bảng giao dịch CPR ở góc trên trái với dòng Setup tăng và hai thanh đo độ mạnh, độ rộng CPR ở góc dưới phải trên biểu đồ ACB 1h ngày 03/12/2026](/assets/guide/tools/cpr/cpr-trade-panel.webp)
+
+- **Khối trái (nền xanh đậm cho `Setup tăng`, đỏ đậm cho `Setup giảm`, trung tính khi không có setup hoặc setup tắt):**
+  - Tiêu đề `CPR Daily` / `CPR Weekly` / `CPR Monthly` và nút thu gọn `˄` (`Thu gọn`) / `˅` (`Mở rộng`).
+  - Các dòng số liệu: `Setup tăng`/`Setup giảm`, `TGT-1`, `TGT-2`, `SL`, `T-SL` (hoặc `TC`, `P`, `BC` kèm dòng `Giá trong CPR, chờ breakout` / `Setup đang tắt`).
+  - 4 nút bật/tắt nhanh: `S&R` (`R1–R3 / S1–S3`), `CAM` (`Camarilla H3 H4 L3 L4`), `BG` (`Vùng mục tiêu / dừng lỗ`), `VIR` (`Virgin CPR`).
+- **Khối phải (ẩn khi thu gọn):** mã, giá đóng cửa, thay đổi giá và `%`, thẻ `Trending`/`Sideways` và `Bullish`/`Bearish`/`Trong CPR`; khi setup đang bật hiện thêm `Booked P&L`, `Live P&L` và trạng thái (`Đang mở`, `Đạt TGT-1`, `Đạt TGT-2`, `Chạm SL`, `Thoát T-SL`).
+- **Hai thanh đo (góc dưới phải):** thanh trên hiển thị độ mạnh (`Weak` 33% vàng, `Medium` 66% xanh ngọc, `Strong` 100% xanh lá); thanh dưới hiển thị độ rộng (`CPR hẹp` 100% xanh lá, `CPR vừa` 60% vàng, `CPR rộng` 25% đỏ).
+
+## Quy trình sử dụng gợi ý
+
+Đây là các gợi ý tham khảo, không phải quy tắc giao dịch bắt buộc:
+
+1. **Cuối ngày (`Daily` CPR):** sau 15:00 giờ VN, quét `VN30`, `VN100` hoặc rổ ngành bằng `Daily`. Xem thanh thống kê trước, rồi lọc qua `CPR hẹp`, `Nén giá (chờ breakout)` và `Gần Virgin CPR`, lưu mã đáng chú ý vào [Watchlist](/guide/tools/watchlist/).
+2. **Cuối tuần (`Weekly` & `Monthly` CPR):** chọn `Weekly` (và `Monthly` đầu tháng), mở `☰ Danh sách`, sắp xếp theo `Độ mạnh` hoặc `CPR hẹp nhất`, rồi mở chart `1D` kiểm tra các vùng `Virgin CPR`.
+3. **Kết hợp điều kiện khác:** trong tab `Bộ lọc`, dùng bộ lọc mẫu `CPR Daily — Trending tăng`, `CPR hẹp + gần CPR chưa chạm` hoặc `CPR nén (Compression)`, thêm điều kiện như `Giá đóng cửa trên SMA` hay `Mạnh hơn VNINDEX`, rồi lưu thành bộ lọc của bạn (xem [Bộ lọc (Screener)](/guide/tools/screener/)).
+4. **Kết hợp công cụ khác:** chuyển biểu đồ sang `Point & Figure (PnF)` để đối chiếu cột X/O và trendline 45° (xem [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/)), hoặc thử nghiệm trên [Giao dịch giả lập](/guide/tools/paper-trading/).
+
+## Giới hạn và lưu ý
+
+- **`Setup giảm` với cổ phiếu VN:** cổ phiếu cơ sở VN không bán khống được; `Setup giảm` và `Trending + Bearish` chỉ mô tả trạng thái giá đóng cửa dưới CPR, không phải một lệnh có thể thực hiện trên cổ phiếu cơ sở.
+- **Thanh toán T+2:** cổ phiếu mua trong phiên chưa bán được cùng ngày; các mốc `Daily` CPR chạm trong phiên chỉ mang tính tham khảo.
+- **Khung `H1` của `Daily` CPR:** mở chart từ `Daily` dùng nến `1h` cho góc nhìn trong phiên; nếu giữ nhiều ngày nên đối chiếu thêm `Weekly` CPR trên `1D`.
+- **Dữ liệu và tính chất cơ học:** dữ liệu có thể trễ nhẹ hoặc thiếu mã mới niêm yết; `Setup` chỉ tính cơ học từ H/L/C kỳ trước, không tính tin tức, thanh khoản hay ATO/ATC và **không phải** khuyến nghị mua bán.
+
+## Gói cần có
+
+Cả **CPR Scanner** và chỉ báo **`CPR (Central Pivot Range)`** hiện **không bị khoá theo gói** — mọi tài khoản (kể cả khách chưa đăng nhập và FREE) đều sử dụng được. Khi mở biểu đồ từ thẻ kết quả, khách chưa đăng nhập và gói FREE vẫn tuân theo hạn mức số mã xem mỗi ngày của hệ thống (xem [Các gói & quyền](/guide/getting-started/plans-and-features/)).
+
+## Câu hỏi thường gặp
+
+### 1. Vì sao mốc CPR có thể khác nhẹ trang khác?
+Do múi giờ chia kỳ (**UTC+7** cho nguồn VN, **UTC** cho quốc tế, tuần từ thứ Hai), giá điều chỉnh cổ tức theo nguồn dữ liệu, hoặc quy ước luôn gán cạnh trên `TC = max` và cạnh dưới `BC = min`.
+
+### 2. Vì sao trạng thái thẻ thay đổi trong phiên?
+Khi giá trong kỳ cập nhật và chạm `TC`/`BC`, `R1`/`R2` hay `S1`, `Setup` và `Sentiment` tự cập nhật khi bạn quét lại hoặc tải lại chart.
+
+### 3. Đánh swing cổ phiếu VN nên xem `Daily` hay `Weekly`?
+`Weekly` CPR trên `1D` phù hợp hơn cho nhịp nhiều ngày (tương thích T+2); `Daily` CPR phù hợp theo dõi vùng giá trong phiên.
+
+### 4. `Virgin CPR` khác CPR thường thế nào?
+CPR thường thuộc kỳ hiện tại. `Virgin CPR` là dải của **kỳ đã kết thúc** mà không có nến nào đóng cửa bên trong, nên được kéo dài nét đứt cam tới khi giá chạm vào.
+
+### 5. Vì sao một số mã không có `Setup`?
+Chỉ khi giá đóng cửa nằm ngoài dải CPR (`Bullish`/`Bearish`) mới có `Setup`. Mã `Trong CPR` không có setup và hiện `-` ở dạng bảng.
+
+### 6. Vì sao `Feed` thấp hơn tổng số mã?
+Mã bị bỏ qua khi lỗi tải dữ liệu hoặc thiếu tối thiểu 2 kỳ lịch sử. Di chuột lên `Feed x / y` để xem mã lỗi.
+
+### 7. Có quét được crypto và cổ phiếu Mỹ không?
+Có: chọn `Crypto Majors` (`BINANCE`) hoặc `US Large Cap` (`FMP`).
+
+### 8. Nhãn `TC`, `P`, `BC` ở mép phải chart là gì?
+Là cạnh trên (`TC`), trục giữa (`P`) và cạnh dưới (`BC`) của dải CPR kỳ hiện tại.
+
+### 9. Bấm `BG` nhưng không thấy vùng màu?
+Kiểm tra `Setup (Entry / TGT / SL)` trong `Chart Settings → Indicators` có đang bật và giá có đang ngoài CPR không. Khi `T-SL` đã dời về `Entry`, vùng dừng lỗ xám bằng 0 nên chỉ thấy vùng xanh.
+
+### 10. Lọc `Nén giá (chờ breakout)` ra 0 mã có phải lỗi?
+Không. Do yêu cầu đủ 5 điều kiện nén đồng thời, nhiều phiên có rất ít hoặc 0 mã đạt chuẩn.
+
+## Lỗi thường gặp / khắc phục
+
+| Hiện tượng | Nguyên nhân | Cách khắc phục |
+| --- | --- | --- |
+| `Chọn danh sách và bấm Quét CPR.` | Chưa chạy quét | Chọn `Danh sách`, `Chu kỳ CPR` rồi bấm `Quét CPR` |
+| `Không có mã nào khớp bộ lọc.` | Chip lọc hiện tại quá hẹp | Bấm `Tất cả` để xem lại toàn rổ |
+| `Danh sách mã trống.` | `Custom list` trống hoặc sai ký tự | Nhập mã hợp lệ cách nhau bởi dấu phẩy (`FPT, VCB, HPG`) |
+| Quét lâu hoặc muốn dừng sớm | Rổ lớn (`All Vietnam`) hoặc mạng chậm | Bấm `Dừng (x/y)` hoặc chọn `VN30`, `VN100`, rổ ngành |
+| Mở chart không thấy CPR | Đang ở `PnF`/`TPO`/`Footprint` hoặc CPR tắt | Chọn `Candlestick` → `Chart Settings → Indicators` → bật `CPR (Central Pivot Range)` |
+| Bật CPR nhưng không vẽ dải nào | Vùng dữ liệu chỉ có 1 kỳ (ví dụ `Monthly` trên `1M`) | Tăng vùng dữ liệu (`6M`, `1Y` hoặc `3Y`) để đủ ≥ 2 kỳ |
+
+Xem thêm: [Bộ lọc (Screener)](/guide/tools/screener/), [Chỉ báo](/guide/charts/indicators/), [Khắc phục sự cố](/guide/support/troubleshooting/) và bài viết [Hướng dẫn đọc CPR, Virgin CPR và Camarilla trên pnfTrading](/guide/tools/cpr-scanner-guide/).
+
+*Lưu ý rủi ro: Các mốc CPR, Camarilla, Virgin CPR và Setup trên pnfTrading được tính cơ học từ dữ liệu giá quá khứ để hỗ trợ đọc cấu trúc thị trường, không phải khuyến nghị đầu tư hay cam kết lợi nhuận. Luôn tự kiểm tra thanh khoản, quản trị rủi ro và quản trị vốn trước mọi quyết định giao dịch.*

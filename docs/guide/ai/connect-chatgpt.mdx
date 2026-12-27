@@ -1,0 +1,27 @@
+---
+title: Kết nối ChatGPT
+description: Kết nối ChatGPT với máy chủ MCP của pnfTrading bằng OAuth khi workspace cho phép.
+sidebar:
+  order: 3
+  label: 6.3 Kết nối ChatGPT
+lastUpdated: 2026-12-18
+---
+
+Máy chủ pnfTrading dùng OAuth cho kết nối ChatGPT; URL là `https://mcp.pnftrading.com/mcp`. Các công cụ trên máy chủ này chỉ đọc; chúng không thay đổi biểu đồ hoặc cài đặt.
+
+## Trước khi kết nối
+
+Theo [hướng dẫn chính thức của OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), custom MCP connections hiện có trên ChatGPT Business và Enterprise/Edu trên web; không hỗ trợ kết nối này trên ứng dụng di động. Trên Business, admin/chủ workspace tạo và xuất bản app. Trên Enterprise/Edu, admin có thể cấp quyền tạo app cho thành viên; chỉ admin/chủ workspace xuất bản. Quyền thực tế còn tùy cấu hình workspace.
+
+## Kết nối
+
+1. Trên web, mở **Plugins**, bấm nút thêm, rồi chọn **Add custom MCP server**. Khả năng hiển thị phụ thuộc quyền workspace.
+2. Nhập tên tùy chọn và URL `https://mcp.pnftrading.com/mcp`, rồi cấu hình xác thực theo hướng dẫn ChatGPT.
+3. Khi ChatGPT chuyển tới trang pnfTrading, đăng nhập nếu cần. Kiểm tra tên ứng dụng, miền chuyển hướng, tài khoản và phạm vi quyền tại `/oauth/consent`.
+4. Chỉ bấm **Cho phép** nếu thông tin đúng và tài khoản có gói VIP (Premium) với quyền `apiAccess`. Hoàn tất bước trở lại ChatGPT.
+
+Trang OpenAI hiện hành mô tả thao tác thêm custom server nhưng không xác nhận mọi workspace sẽ dùng luồng OAuth hoặc đúng một chuỗi màn hình giống nhau; hãy làm theo lựa chọn xác thực được ChatGPT hiển thị.
+
+## Ngắt kết nối
+
+Xóa connector khỏi ChatGPT hoặc workspace theo quyền quản trị của bạn. Không có nút thu hồi OAuth trên pnftrading.com.

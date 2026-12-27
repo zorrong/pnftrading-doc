@@ -1,0 +1,62 @@
+---
+title: Tìm mã & nguồn dữ liệu
+description: Cách tìm mã, lọc theo thị trường và chọn đúng nguồn dữ liệu trong pnfTrading.
+sidebar:
+  order: 1
+  label: 2.1 Tìm mã & nguồn dữ liệu
+lastUpdated: 2026-12-25
+---
+
+Ô tìm kiếm ở góc trái thanh trên cùng là nơi đổi mã và nguồn dữ liệu; mỗi mã có thể có nhiều nguồn khác nhau.
+
+![Ô tìm mã đang mở với các tab All, Forex/CFD, Crypto, US Stock, VN Stock và danh sách kết quả BTCUSDT](/assets/guide/charts/symbol-search.webp)
+
+## Mở tính năng
+
+Bấm vào ô đang hiển thị mã ở đầu trang (mặc định `BTCUSDT`). Bảng tìm kiếm mở ra ngay dưới ô.
+
+## Các bước tìm và chọn mã
+
+1. Chọn nhóm thị trường ở hàng tab: `All`, `Forex/CFD`, `Crypto`, `US Stock` hoặc `VN Stock`.
+2. Gõ mã hoặc tên vào ô `Search symbol...`. Kết quả lọc ngay khi bạn gõ.
+3. Nếu cần, mở hộp chọn nguồn bên phải để chỉ hiện một nguồn dữ liệu.
+4. Bấm vào dòng kết quả. Chart tải lại theo mã và nguồn của dòng đó.
+5. Để đóng bảng mà không đổi mã, bấm ra ngoài bảng.
+
+## Bảng thành phần
+
+| Thành phần | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| Tab thị trường | Lọc danh sách theo nhóm tài sản | `All` |
+| `Search symbol...` | Ô tìm trong bảng kết quả | Trống |
+| Hộp chọn nguồn | Chỉ hiện mã của một nguồn | `All` |
+| Nhãn nguồn trên từng dòng | Cho biết dữ liệu đến từ sàn hoặc nhà cung cấp nào | Theo mã |
+| Tên và mô tả mã | Phân biệt các mã trùng tên giữa các sàn | Theo mã |
+
+## Nguồn dữ liệu
+
+Mỗi dòng kết quả hiện một nhãn nguồn, ví dụ `BINANCE`, `GATE`, `MEXC`, `VN`, `YAHOO`, `CTRADER`. Cùng một mã có thể xuất hiện nhiều lần với nguồn khác nhau; dữ liệu, giờ giao dịch và khung thời gian hỗ trợ có thể khác nhau giữa các nguồn.
+
+Nguồn quyết định biểu đồ có dữ liệu hay không. Nếu một mã không tải được, thử chọn cùng mã ở nguồn khác trước khi kết luận mã đó không có dữ liệu.
+
+## Gói cần có
+
+Tìm kiếm và đổi mã dùng được ở mọi gói. Khách chưa đăng nhập xem được **3 mã khác nhau mỗi ngày**; sau đó app hiện hộp thoại **Sign in to continue** với dòng `You have viewed 3 symbols today. Sign in for free to continue.` Đăng nhập để xem không giới hạn số mã.
+
+## Mẹo
+
+- Gõ mã không dấu hoặc có dấu đều được với cổ phiếu Việt Nam.
+- Chọn đúng nguồn trước khi phân tích: box size và số cột P&F phụ thuộc dữ liệu của nguồn.
+- Nếu danh sách quá dài, chọn tab thị trường trước rồi mới gõ.
+
+## Lỗi thường gặp
+
+- **`No symbols found`:** không có mã khớp từ khoá trong tab hoặc nguồn đang lọc. Đổi sang `All` và xoá bớt chữ.
+- **Chọn mã nhưng chart trống:** nguồn đó không trả dữ liệu cho khung thời gian đang chọn. Đổi khung hoặc chọn nguồn khác.
+- **Bị chặn sau 3 mã:** đăng nhập để bỏ giới hạn khách.
+
+## Xem thêm
+
+- [Khung thời gian & vùng dữ liệu](/guide/charts/timeframes-and-ranges/)
+- [Các loại biểu đồ](/guide/charts/chart-types/)
+- [Tạo tài khoản & đăng nhập](/guide/getting-started/create-account/)

@@ -1,0 +1,61 @@
+---
+title: Đồng bộ đám mây & nhiều thiết bị
+description: Cách pnfTrading lưu watchlist và quy tắc cảnh báo trên máy rồi đồng bộ lên tài khoản để dùng trên thiết bị khác.
+sidebar:
+  order: 3
+  label: 5.3 Đồng bộ đám mây
+lastUpdated: 2026-10-28
+---
+
+App lưu dữ liệu trên máy trước, sau đó đồng bộ nền lên tài khoản khi bạn đăng nhập và gói có quyền đồng bộ. Nhờ vậy app vẫn dùng được khi mất mạng, và watchlist hay quy tắc cảnh báo vẫn theo bạn sang máy khác.
+
+![Hộp thoại nâng cấp khi bấm nút Cloud Sync ở gói chưa có quyền đồng bộ](/assets/guide/account/cloud-sync.webp)
+
+## Mở tính năng
+
+Đăng nhập, sau đó bấm nút `Cloud Sync` trên thanh công cụ của app (biểu tượng đám mây có mũi tên lên). Nếu gói chưa có quyền, app mở hộp thoại `Upgrade your plan` với dòng `Cloud sync requires the PRO or VIP plan.` và nút `View pricing`.
+
+## Các bước đồng bộ
+
+1. Đăng nhập bằng tài khoản đã có gói `PRO` hoặc `VIP`.
+2. Mở app và chờ lần đồng bộ đầu tiên chạy nền; app tự tải dữ liệu từ tài khoản về máy.
+3. Thêm hoặc sửa một mã trong `Watchlist`, hoặc tạo một quy tắc trong `Cảnh báo`.
+4. Chờ khoảng 5 giây. Thay đổi được gom lại rồi đẩy lên máy chủ một lần, tránh gửi quá nhiều yêu cầu.
+5. Trên thiết bị thứ hai, đăng nhập cùng tài khoản và mở app. Dữ liệu được tải về khi app khởi động.
+6. Bấm nút `Cloud Sync` bất cứ lúc nào để đồng bộ ngay thay vì chờ.
+
+App cũng tự tải lại khi bạn quay lại tab sau ít nhất 60 giây, và tự đẩy các thay đổi đang chờ khi mạng có lại.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| Nút `Cloud Sync` | Đồng bộ ngay hai chiều: đẩy thay đổi đang chờ rồi tải thay đổi mới | – |
+| Thời gian chờ trước khi đẩy | Gộp các thay đổi liên tiếp thành một lần gửi | 5 giây |
+| Giới hạn tải lại khi quay lại tab | Tránh gọi máy chủ quá nhiều lần | 60 giây |
+| Xử lý xung đột | Bản có thời điểm cập nhật mới hơn được giữ | Bản mới nhất |
+
+## Gói cần có
+
+Đồng bộ đám mây cần gói `PRO` hoặc `VIP`. Gói `FREE` chỉ lưu trên máy: xoá dữ liệu trình duyệt là mất watchlist và quy tắc cảnh báo.
+
+## Mẹo
+
+- Trước khi xoá dữ liệu trình duyệt trên máy đang dùng, bấm `Cloud Sync` một lần để chắc chắn thay đổi đã lên máy chủ.
+- Nếu hai máy cùng sửa một mục, bản lưu sau cùng sẽ thắng. Sửa xong trên máy này rồi mới chuyển sang máy kia để tránh ghi đè.
+- Đổi tên hoặc ghim mã trên một máy sẽ lan sang máy khác sau lần đồng bộ kế tiếp, không cần thao tác gì thêm.
+
+## Lỗi thường gặp
+
+- **`Upgrade your plan` với dòng `Cloud sync requires the PRO or VIP plan.`**: gói hiện tại chưa có quyền đồng bộ.
+- **Đã nâng cấp nhưng nút vẫn khoá**: tải lại trang để app nhận quyền mới.
+- **Thay đổi không sang máy khác**: kiểm tra cả hai máy đăng nhập cùng một tài khoản, rồi bấm `Cloud Sync`.
+- **Mất dữ liệu sau khi xoá cache trình duyệt**: dữ liệu trên máy bị xoá và chỉ còn bản trên máy chủ nếu gói có quyền đồng bộ.
+- **Lưu ý về tab làm việc & bản vẽ**: đồng bộ danh sách tab làm việc và bản vẽ qua bộ nhớ đám mây (R2) chỉ hoạt động khi môi trường triển khai bật tính năng này; riêng bố cục nhiều cửa sổ trong từng tab luôn chỉ lưu cục bộ trên thiết bị.
+
+## Xem thêm
+
+- [Watchlist](/guide/tools/watchlist/)
+- [Cảnh báo](/guide/tools/alerts/)
+- [Trang tài khoản](/guide/account/account-page/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)

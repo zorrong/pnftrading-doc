@@ -1,0 +1,67 @@
+---
+title: Tổng quan giao diện
+description: Đi qua từng khu vực của màn hình chart pnfTrading, từ thanh trên, thanh công cụ vẽ đến tab công cụ và trạng thái dữ liệu.
+sidebar:
+  order: 3
+  label: 1.3 Tổng quan giao diện
+lastUpdated: 2026-12-27
+---
+
+Toàn bộ pnfTrading nằm trên một màn hình: thanh điều khiển phía trên, vùng biểu đồ ở giữa, thanh công cụ vẽ bên trái và thanh tab công cụ ở dưới cùng.
+
+![Giao diện chart pnfTrading với các khu vực được đánh số 1 đến 11](/assets/guide/getting-started/interface-overview.webp)
+
+*Lưu ý: ảnh minh họa giao diện trước khi nút `Alerts` (`Cảnh báo`) được chuyển lên thanh công cụ phía trên (khu vực 7); trên bản hiện tại nút `Alerts` nằm giữa `Paper trade` và `Cloud Sync`.*
+
+## Mở tính năng
+
+Mở [pnftrading.com/chart](https://pnftrading.com/chart). Không cần đóng bảng nào để xem giao diện; mọi khu vực đều hiện sẵn.
+
+## Đọc giao diện theo thứ tự
+
+1. **Thanh trên cùng (1–8)** chứa mọi điều khiển của chart. Từ trái sang phải: menu tài khoản, ô tìm mã, `Chart Settings`, khung thời gian, vùng dữ liệu, loại biểu đồ, `Replay`, `Share`, `Paper trade`, `Alerts` (mở popup cảnh báo nổi cạnh biểu đồ), `Cloud Sync`, `Layout` (khi bật chế độ nhiều cửa sổ) và nút đổi giao diện sáng/tối.
+2. **Dòng thông tin chart** ngay dưới thanh trên cùng hiển thị mã, nguồn dữ liệu và thông số đang dùng. Với biểu đồ P&F bạn thấy `Box`, phương pháp tính box và `Rev`. Với nến hoặc footprint, dòng này hiện thêm `O` `H` `L` `C` của cây nến đang trỏ.
+3. **Vùng biểu đồ** là nơi bạn kéo, zoom và trỏ chuột. Các nút `Zoom Out`, `Zoom In`, `Reset View`, `Scroll Left`, `Scroll Right` nằm ở góc dưới bên phải. Khi chọn bố cục `2`, `2 rows`, `3` hoặc `4` trong nút `Layout`, vùng này chia thành lưới nhiều cửa sổ độc lập, mỗi cửa sổ có tay nắm đổi chỗ (góc trên trái), nút nhóm liên kết `A`/`B`/`C` và nút phóng to/thu nhỏ (góc trên phải). Ô đang được chọn có viền xanh ở cạnh trên.
+4. **Thanh công cụ vẽ (9)** ở mép trái. Tay nắm `Drag to move toolbar` cho phép kéo cả thanh sang vị trí khác; mũi tên `Hide toolbar to edge` thu gọn thanh vào sát mép.
+5. **Thanh tab công cụ (10)** ở dưới cùng mở chart, Watchlist, Screener, Relative Strength và AI Agent. Nút `+` tạo tab mới, dấu `×` đóng tab. (Cảnh báo mở trực tiếp bằng nút `Alerts` trên thanh trên cùng thay vì tạo tab riêng.)
+6. **Trạng thái dữ liệu (11)** ở góc dưới bên phải hiển thị giờ máy bạn, trạng thái kết nối và số nến đã tải.
+
+## Bảng khu vực
+
+| Khu vực | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| Menu tài khoản (1) | Đăng nhập, mở trang tài khoản, đổi gói | Khách chưa đăng nhập |
+| Ô tìm mã (2) | Tìm mã và chọn nguồn dữ liệu | `BTCUSDT`, nguồn `BINANCE` |
+| `Chart Settings` (3) | Mở bảng cài đặt biểu đồ | Đóng |
+| Khung thời gian (4) | Chọn độ lớn mỗi nến | `30m` |
+| Vùng dữ liệu (5) | Chọn khoảng thời gian tải về | `3M` |
+| Loại biểu đồ (6) | PnF, nến, footprint, TPO | `PnF` |
+| `Replay` (7) | Phát lại dữ liệu quá khứ | Tắt |
+| `Share`, `Paper trade`, `Alerts`, `Cloud Sync` (7) | Chia sẻ ảnh, giao dịch giả lập, popup cảnh báo nổi, đồng bộ | Tắt |
+| `Layout` (7) | Chia màn hình 1–4 cửa sổ, bật chia sẻ `Symbol` / `Interval` / `Crosshair` và gán nhóm `A` / `B` / `C` | `1` cửa sổ |
+| Nút giao diện (8) | Đổi nền sáng/tối | Theo lần chọn trước |
+| Thanh công cụ vẽ (9) | Chọn công cụ vẽ trên chart | Không chọn công cụ nào |
+| Thanh tab (10) | Mở công cụ trong tab riêng | Tab chart của mã đang xem |
+| Trạng thái dữ liệu (11) | Giờ, kết nối, số nến | Hiện sẵn |
+
+## Gói cần có
+
+Mọi gói đều dùng được giao diện và biểu đồ cơ bản. Một số nút trên thanh trên cùng mở khoá theo gói: `Replay`, `Cloud Sync`, khung thời gian giây và P&F trong ngày cần PRO hoặc VIP. Nút nào bị khoá sẽ hiện bảng `Upgrade your plan` khi bấm.
+
+## Mẹo
+
+- Bấm vào ô trạng thái dữ liệu để ghim bảng chi tiết; bảng hiện thêm `DATA`, `TIME`, `CANDLES` và `MARKET SESSIONS`.
+- Nếu thanh công cụ vẽ che chart, bấm `Hide toolbar to edge` để thu vào mép.
+- Trên màn hình hẹp, một số nút được gom vào menu. Kéo ngang thanh trên cùng nếu không thấy nút cần dùng.
+
+## Lỗi thường gặp
+
+- **Không thấy nút `Replay`:** cửa sổ quá hẹp hoặc gói hiện tại không có quyền. Phóng to cửa sổ trước, sau đó kiểm tra gói.
+- **Số nến bằng 0:** chart chưa tải xong hoặc nguồn dữ liệu không trả về dữ liệu cho mã và khung thời gian đã chọn. Xem [Khắc phục sự cố](/guide/support/troubleshooting/).
+
+## Xem thêm
+
+- [Tìm mã & nguồn dữ liệu](/guide/charts/symbol-search-and-data-sources/)
+- [Cài đặt biểu đồ](/guide/charts/chart-settings/)
+- [Chart nhiều cửa sổ](/guide/charts/multi-window/)
+- [Phím tắt](/guide/charts/keyboard-shortcuts/)

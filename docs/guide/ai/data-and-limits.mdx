@@ -1,0 +1,40 @@
+---
+title: Dữ liệu và hạn mức MCP
+description: Các nguồn thị trường, lịch sử nến tối đa và hạn mức gọi API của máy chủ MCP pnfTrading.
+sidebar:
+  order: 6
+  label: 6.6 Dữ liệu và hạn mức
+lastUpdated: 2026-12-25
+---
+
+MCP hỗ trợ 18 nguồn dưới đây. Nguồn cụ thể có thể không có mã hoặc khung thời gian bạn yêu cầu; công cụ sẽ báo nếu nguồn không được hỗ trợ hoặc không tải được dữ liệu.
+
+| Nhóm | Nguồn |
+| --- | --- |
+| Việt Nam | `VNMARKET` |
+| Crypto | `BINANCE`, `BYBIT`, `GATE`, `MEXC`, `HYPERLIQUID`, `CRYPTO` |
+| Cổ phiếu Mỹ | `YAHOO`, `FMP` |
+| Forex/CFD và kim loại | `DUKASCOPY`, `FPMARKET`, `ICMARKET`, `PEPPERSTONE`, `SPOTWARE`, `MT5`, `MT5REST` |
+
+Ví dụ mã theo hướng dẫn: `VNINDEX` hoặc `FPT` trên `VNMARKET`, `BTCUSDT` trên `BINANCE`, `AAPL` trên `YAHOO`. Dùng `resolveSymbol` để kiểm tra mã và nguồn phù hợp.
+
+## Lịch sử dữ liệu
+
+Mỗi lần phân tích yêu cầu tối đa 5 năm lịch sử và bị giới hạn ở 5.000 nến gần nhất. Các quy đổi dưới đây là ước tính lý thuyết theo số nến; dữ liệu thực tế còn phụ thuộc phiên giao dịch và khả năng cung cấp của nguồn.
+
+| Khung thời gian | Khoảng lịch sử xấp xỉ với 5.000 nến |
+| --- | --- |
+| 1 phút | 3,5 ngày liên tục (thị trường Việt Nam chỉ có nến trong giờ giao dịch) |
+| 1 giờ | 7 tháng |
+| 4 giờ | 2,3 năm |
+| 1 ngày | Tối đa 5 năm |
+
+## Hạn mức gọi
+
+| Hạn mức | Mức |
+| --- | --- |
+| Tốc độ MCP | 60 lần gọi công cụ mỗi phút, theo tài khoản |
+| Gói VIP (Premium) | 50.000 lần gọi API mỗi ngày |
+| `initialize` và `tools/list` | Miễn phí, không trừ quota ngày |
+
+Quota ngày tính theo UTC và đặt lại lúc `00:00 UTC`. Mỗi lần gọi công cụ tính một request; `compareBoxSettings` so sánh nhiều cấu hình trong một lần gọi vẫn tính một request.

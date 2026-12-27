@@ -1,0 +1,219 @@
+---
+title: Point & Figure Trading Playbook
+description: "A six-step Point & Figure trading workflow: choose data, set sensitivity, read structure, confirm context, place risk before the order, then review."
+date: 2026-10-18
+sidebar:
+  order: 1
+  label: '8.1 Trading Playbook for P&F'
+lastUpdated: 2026-12-25
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Trading with P&F has a fixed order: **choose data → set sensitivity → read structure → confirm
+context → place risk → review**. The next step may only start once the previous one has been
+answered. That order is what turns an X/O chart into a repeatable process instead of a screen you
+trade on whatever you see.
+
+## Six steps, in this exact order
+
+<Steps>
+
+1. **Pick the symbol, timeframe and data source.** These three decisions fix the input data: which
+   symbol, the `D` or `W` timeframe, the `VN` or `FMP` source... Everything after them follows from
+   these. Details live in [Timeframes & Data Sources](/en/guide/basics/timeframes-and-data-sources/).
+
+2. **Set the sensitivity: box size, reversal, price source.** Choose a box method (`ATR`,
+   `Traditional`, `Percentage`, `Fixed`, `Chartcraft`), leave the value volatility-based if you want
+   the chart to adapt by itself, set the reversal (usually `3`) and pick the price source — `Close`
+   or `H/L` (high – low). The goal here is not "perfect accuracy" but a chart **whose structure
+   reads clearly**.
+
+3. **Read the structure that is running.** Answer five questions: is the last column `X` or `O`?
+   What is the latest breakout? Which top or bottom is being repeated? How many boxes wide is the
+   nearest column? Is the chart trending or ranging inside a band?
+
+4. **Confirm the context.** Add the outside layers: patterns (`Show Patterns`), 45° trendlines,
+   [supply and demand zones](/en/guide/supply-demand/pnf-supply-demand/), volume. Context answers a
+   different question from step 3: is the structure **moving** or is it **getting ready**?
+
+5. **Place the risk before you enter.** Define the invalidation level (the level that makes the
+   setup wrong), the stop distance measured in **boxes**, and the target logic (V-Count, H-Count or a
+   structural threshold). If the pattern has already reversed and your plan hasn't been updated, the
+   setup is void.
+
+6. **Review after the move.** Compare what the column actually did with your original setup, and
+   check two things: was the box size too sensitive (many false signals) or too slow (it missed
+   structure), and was the pattern clean at the time or did you just "see it"?
+
+</Steps>
+
+## Step 2 in pnfTrading: the Chart Settings panel
+
+All of the sensitivity lives in one panel, opened with the `Chart Settings` button at the top right
+of the chart:
+
+<img
+  src="/assets/academy/box-size-settings.png"
+  alt="pnfTrading Chart Settings panel with fields for box size method, box value, reversal and price source"
+  width="1600"
+  height="900"
+/>
+
+Three parameter groups map exactly onto step 2 of the workflow:
+
+| Group | Field in the panel | Meaning |
+| --- | --- | --- |
+| Box size | `Box Size` section: `Method`, `Value` | How big one price box is; `ATR` computes it from volatility |
+| Reversal | `Reversal` | Minimum boxes before the column flips; default `3` |
+| Price source | `Type` (`H/L` / `Close`) | Whether the close or the high – low range builds the columns |
+
+The info bar under the chart always records the full parameter set in use — for example
+`FPT VN | Box: 1.46 | ATR(14) | Rev: 3`. This is the line you paste into your trading journal, so
+next month you can reopen the exact same chart.
+
+## Steps 3–4: read structure first, then add context
+
+The order matters here: **read the structure first, turn display layers on after**. If you switch on
+every label before looking at the chart yourself, you end up re-reading what the app already
+concluded instead of verifying it.
+
+<img
+  src="/assets/academy/patterns-breakout-app.png"
+  alt="FPT P&F chart with the Show Patterns layer enabled, pattern labels drawn right on the columns"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Work through one layer at a time:
+
+- `Show Patterns` (free): Double Top labels, Buy/Sell signals — use them to cross-check the reading
+  you made in step 3.
+- 45° lines and channels: answer "which way is the trend leaning".
+- Supply and demand zones and volume: add the money-flow story to the structure.
+- The `Advanced Patterns` group (PRO plan): Catapult, triangles, Signal Reversed — turn these on only
+  after you have read the structure yourself.
+
+## Step 5: three price levels before you press the button
+
+This is where P&F pays off, because every pattern comes with three structural markers:
+
+<img
+  src="/assets/academy/price-targets-app.png"
+  alt="P&F chart with price target lines drawn by the V-Target tool on the pnfTrading chart"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+1. **Invalidation level** — the other side of the structure (the previous `X` top for a buy signal,
+   the previous `O` bottom for a sell signal).
+2. **Stop distance** — measured in boxes, multiplied by box size to get real price points. Don't set
+   the stop by feel; set it from structure, then size the position to match.
+3. **Target** — V-Count from the breakout column, H-Count from the accumulation zone, or the nearest
+   support/resistance threshold. If the target is smaller than the stop distance, that setup **is
+   not worth taking**, however good the pattern looks.
+
+<Aside type="caution" title="Risk is calculated before, not after">
+If you only start counting your risk when the price has turned against you, step 5 has already been
+skipped. Every position-sizing decision must be locked in here.
+</Aside>
+
+## Why this order cannot be reversed
+
+Every step is an **input** to the next one:
+
+- No step 1 → step 2 is meaningless: a weekly box size differs from a daily one, and there is no
+  "standard parameter" that stands alone.
+- No step 3 → step 4 becomes self-confirmation of your bias: you only look for the display layer that
+  confirms what you already believe.
+- No step 4 → step 5 has no foundation: without a confirmed pattern, the invalidation level does not
+  exist yet.
+- No step 6 → you don't know whether the process works: an error repeated without review repeats
+  forever.
+
+## Checklist before you enter
+
+| # | Question | If the answer is "no" |
+| --- | --- | --- |
+| 1 | Timeframe, source and box size setup locked in? | Go back to steps 1–2 |
+| 2 | Do you know whether the last column is `X` or `O`, and what the latest breakout is? | No entry |
+| 3 | Pattern and context confirmed? | No entry |
+| 4 | Invalidation, stop distance and target all computed as numbers? | No entry |
+| 5 | Is the target larger than the stop distance? | Drop the setup |
+| 6 | Does position size match the stop distance? | Reduce the size |
+
+## Three common process mistakes
+
+- **Starting at step 4.** Open the chart, turn on every label, and trust whatever label you see.
+  Without a parameter set and your own reading, a label is just unverified information.
+- **Skipping step 5 because "I saw the pattern".** A pretty pattern does not replace an invalidation
+  level. With no structure to place the stop against, you don't have a trade — you have a wager.
+- **Never running step 6.** Trade without review and a step-2 error (box too sensitive) will follow
+  you all year without you noticing.
+
+## Frequently asked questions
+
+### How many charts should I run this workflow on?
+
+At least as many as you have time to read the five questions of step 3 on. Most people start with
+5–10 familiar symbols instead of scanning the whole market. When you want to expand, use
+[pattern filters and alerts](/en/guide/tools/pattern-screener-alerts/) to shorten step 1 — not to
+skip step 3.
+
+### How often should I repeat the workflow?
+
+On the daily timeframe, once after the market closes is one review (step 6) plus an update on new
+columns. On the weekly timeframe, that frequency is weekly. P&F automatically "stops" when price
+hasn't moved a full box, so you don't need to watch the chart constantly.
+
+### Is the default reversal of `3` always right?
+
+For most markets, `3` is the standard starting point. If columns reverse too often on a short
+timeframe, that is a signal to check the timeframe first, and only then the reversal. Details in
+[Box Size & Reversal](/en/guide/basics/box-size-and-reversal/).
+
+### Does this workflow also apply to crypto and forex?
+
+Yes, because the six steps are about **structure**, not about the market. Only step 1 differs: crypto
+trades 24/7 so columns have no "day", and the data source differs (Binance, Bybit instead of VN).
+Timeframe and box size are still chosen on the same logic.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Timeframes & Data Sources" icon="setting">
+    Step 1 of the workflow: choosing the input data for your chart.
+
+    [Read the article →](/en/guide/basics/timeframes-and-data-sources/)
+  </Card>
+  <Card title="Box Size & Reversal" icon="pencil">
+    Step 2: the five box size methods and how to set sensitivity.
+
+    [Read the article →](/en/guide/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="Breakout Patterns" icon="right-arrow">
+    Steps 3–4: reading structure and confirming it with patterns.
+
+    [Read the article →](/en/guide/patterns/breakout-patterns/)
+  </Card>
+  <Card title="Supply & Demand Zones" icon="up-arrow">
+    Step 4: adding the money-flow context to the structure you are reading.
+
+    [Read the article →](/en/guide/supply-demand/pnf-supply-demand/)
+  </Card>
+  <Card title="P&F stock screener" icon="magnifier">
+    Shorten step 1 by scanning the market against your conditions.
+
+    [Open the tool →](/tools/point-and-figure/)
+  </Card>
+  <Card title="P&F chart guide" icon="laptop">
+    Hands-on chart work in pnfTrading for each step of the workflow.
+
+    [Read the guide →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The workflow in this article is an analysis and risk
+> framework, not buy/sell signals.

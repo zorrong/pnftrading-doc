@@ -1,0 +1,290 @@
+---
+title: Point & Figure là gì?
+description: Point & Figure chỉ vẽ khi giá đã đi đủ xa. Vì sao biểu đồ X/O lọc nhiễu tốt hơn nến, bốn quy tắc dựng biểu đồ và cách đọc một biểu đồ P&F trong 5 bước.
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '2.1 Point & Figure là gì?'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Mở biểu đồ FPT khung 1 ngày trong một năm, bạn sẽ thấy khoảng 250 cây nến. Phần lớn
+trong số đó không mang thông tin gì mới: giá mở cửa, đóng cửa, đỉnh, đáy gần như trùng nhau.
+Biểu đồ Point & Figure bỏ hẳn trục thời gian và chỉ vẽ khi giá đã đi đủ xa để đáng vẽ.
+
+Đó là toàn bộ ý tưởng. Phần còn lại là hệ quả.
+
+## Vấn đề nằm ở trục thời gian
+
+Biểu đồ nến trả lời câu hỏi: *"trong khoảng thời gian này, giá đã đi thế nào?"*. Vì vậy nó buộc
+phải vẽ một cây nến cho mỗi phiên, kể cả khi phiên đó giá đi ngang và không có gì xảy ra.
+
+P&F trả lời câu hỏi khác: *"giá đã đi đủ xa để tạo ra một sự kiện mới chưa?"*.
+
+- Nếu giá chưa đi đủ xa, biểu đồ **không đổi** — dù đã qua mười phiên.
+- Nếu giá đi rất nhanh, biểu đồ có thể thêm nhiều ô trong **cùng một phiên**.
+
+Kết quả là một biểu đồ chỉ có sự kiện, không có khoảng lặng. Thị trường đi ngang ba tuần
+sẽ thu lại thành một cột hẹp thay vì mười lăm cây nến nhỏ khó đọc.
+
+## Từ băng giấy ticker đến biểu đồ hiện đại
+
+Point & Figure ra đời cuối thế kỷ 19, khi giá cổ phiếu còn được in ra băng giấy (*ticker tape*).
+Không có máy tính để vẽ theo từng khung giờ, các trader thời kỳ đầu — trong đó có Charles Dow —
+chỉ ghi lại những mốc giá đáng chú ý thành cột để theo dõi cung cầu. Sau này, A.W. Cohen hệ thống
+hóa phương pháp thành quy tắc chuẩn, rồi Thomas J. Dorsey phổ biến rộng rãi tới nhà đầu tư hiện đại.
+Hơn một thế kỷ trôi qua, công nghệ giao dịch đã thay đổi hoàn toàn, nhưng nguyên lý lọc nhiễu của
+P&F vẫn giữ nguyên giá trị.
+
+## Hai ký tự, hai tham số
+
+Biểu đồ chỉ có hai loại cột:
+
+- **Cột X** — giá đang đi lên. Cột X chỉ kéo dài thêm X, không bao giờ chứa O.
+- **Cột O** — giá đang đi xuống. Cột O chỉ kéo dài thêm O.
+
+Biểu đồ đổi chiều nhờ hai tham số:
+
+| Tham số | Ý nghĩa |
+| --- | --- |
+| **Box size** (kích thước ô) | Một ô là bao nhiêu giá. Giá phải đi thêm đúng một ô mới được vẽ thêm một dấu. |
+| **Reversal** (độ đảo chiều) | Phải đi ngược lại bao nhiêu ô thì mới được mở cột đối diện. |
+
+Với FPT khung 1 ngày, pnfTrading đang tính `Box: 1.46` theo `ATR(14)` và `Rev: 3`. Nghĩa là
+mỗi dấu X cách nhau 1.46 điểm giá, và phải hồi lại `3 × 1.46 = 4.38` điểm thì cột X mới kết thúc
+để mở cột O. Con số này hiện ngay trên thanh thông tin của biểu đồ.
+
+<Aside type="note" title="Hai tham số này không phải chi tiết nhỏ">
+Đổi box size là đổi toàn bộ biểu đồ: số cột, vị trí đỉnh/đáy, tín hiệu phá vỡ và cả mục tiêu giá.
+Bài [Box size & Reversal](/guide/basics/box-size-and-reversal/) đi sâu vào cách chọn.
+</Aside>
+
+## Một ô không phải một mức giá
+
+Đây là điểm dễ gây nhầm lẫn nhất khi so sánh P&F giữa hai nền tảng.
+
+Một ô trong P&F là một **khoảng giá**, không phải một mức giá. Với box size 1.0, ô ghi `58`
+bao trùm từ `58.00` đến `58.99`; ô ghi `59` bao trùm `59.00` đến `59.99`. Dấu X nằm ở ô nào
+chỉ cho biết giá đã từng chạm vào khoảng đó, chứ không cho biết mức giá chính xác.
+
+Vì vậy hai nền tảng cùng vẽ FPT có thể ra hai biểu đồ hơi khác nhau: khác nguồn giá,
+khác cách làm tròn, khác thang chia. Không có cái nào "sai" — chỉ là khác quy ước. Điều quan
+trọng là bạn dùng nhất quán một bộ quy ước, và biết rõ bộ quy ước đó là gì.
+
+## Bốn quy tắc dựng biểu đồ
+
+<Steps>
+
+1. **Một cột chỉ có một loại dấu.** Cột X toàn X, cột O toàn O. Không bao giờ trộn.
+2. **Chưa đủ một ô thì không vẽ.** Giá đi 0.9 ô cũng như không đi. Đây là bộ lọc nhiễu chính.
+3. **Sang cột đối diện phải đủ khoảng cách đảo chiều.** Với reversal 3, giá phải hồi đủ 3 ô
+   tính từ đỉnh cột X thì cột O mới bắt đầu.
+4. **Thời gian không dãn đều.** Một cột có thể là một phiên, cũng có thể là vài tuần. Trục ngang
+   không còn là trục thời gian nữa mà là trục sự kiện.
+
+</Steps>
+
+## Ví dụ dựng biểu đồ từng bước
+
+Giả sử ta đặt **Box size = 1 điểm** và **Reversal = 3** (nghĩa là giá phải đi ngược ít nhất
+`3 × 1 = 3` điểm mới được đổi cột). Xét chuỗi biến động giá của một mã đang ở cột tăng đầu tiên
+từ vùng `50`:
+
+| Diễn biến giá | So với ngưỡng | Hành động trên biểu đồ |
+| --- | --- | --- |
+| `50 → 51 → 52 → 53` | Mỗi nhịp tăng đủ `1` ô | Vẽ **Cột 1 (cột X)** từ ô `50` lên ô `53` |
+| Nhích lên `53.8` | Chưa chạm `54` (chưa đủ `1` ô mới) | **Không vẽ gì** |
+| Tăng lên `54` | Đủ thêm `1` ô theo chiều tăng | **Tiếp tục Cột 1**, thêm dấu `X` ở ô `54` |
+| Giảm về `52` | Mới giảm `2` ô từ đỉnh `54` (`< 3` ô) | **Bỏ qua**, không vẽ gì |
+| Giảm xuống `51` | Giảm đủ `3` ô từ đỉnh `54` (`54 − 51 = 3`) | **Đảo chiều**: mở **Cột 2 (cột O)** bên phải, vẽ 3 dấu `O` tại `53, 52, 51` |
+| Giảm tiếp xuống `50` | Đủ thêm `1` ô theo chiều giảm | **Tiếp tục Cột 2**, thêm dấu `O` ở ô `50` |
+| Hồi lên `52` | Mới tăng `2` ô từ đáy `50` (`< 3` ô) | **Bỏ qua**, không vẽ gì |
+| Tăng lên `53` | Tăng đủ `3` ô từ đáy `50` (`53 − 50 = 3`) | **Đảo chiều**: mở **Cột 3 (cột X)** bên phải, vẽ 3 dấu `X` tại `51, 52, 53` |
+
+Kết quả thu được 3 cột gọn gàng như sau:
+
+```text
+54 | X
+53 | X  O  X
+52 | X  O  X
+51 | X  O  X
+50 | X  O
+   +---------
+     1  2  3
+```
+
+Tóm lại chỉ có hai điều kiện khiến biểu đồ thay đổi:
+
+- **Cột tiếp tục:** giá đi **cùng chiều** đủ thêm ít nhất `1` box (`+1` điểm với cột X, `-1` điểm với cột O).
+- **Cột đảo chiều:** giá đi **ngược chiều** từ đỉnh/đáy hiện tại đủ `Reversal × Box size` (`3` điểm). Khi đó biểu đồ dịch sang cột mới bên phải và điền ngay `3` dấu ngược chiều, luôn bắt đầu lệch `1` ô vào trong so với cực trị cột cũ (ví dụ từ đỉnh `X = 54`, cột `O` mới bắt đầu từ `53`).
+
+Mọi nhịp rung lắc nhỏ hơn hai ngưỡng này — như `53.8`, `52` hay nhịp hồi từ `50` lên `52` — đều bị loại bỏ ngay từ đầu.
+
+## Ví dụ: cùng một mã, hai cách nhìn
+
+Hai biểu đồ dưới đây là **cùng một mã FPT, cùng khung 1 ngày, cùng khoảng 1 năm**. Chỉ khác
+cách hiển thị.
+
+<CardGrid>
+  <Card title="Biểu đồ nến">
+    <img
+      src="/assets/academy/fpt-1d-candlestick.png"
+      alt="Biểu đồ nến FPT khung 1 ngày trong 1 năm, khoảng 250 cây nến với nhiều nhịp hồi nhỏ"
+      width="1600"
+      height="900"
+    />
+  </Card>
+  <Card title="Biểu đồ Point & Figure">
+    <img
+      src="/assets/academy/fpt-1d-pnf.png"
+      alt="Biểu đồ Point &amp; Figure FPT khung 1 ngày, box ATR 1.46, reversal 3, vài chục cột X và O"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+</CardGrid>
+
+Trên biểu đồ nến, một năm FPT là 250 cây nến với rất nhiều nhịp hồi nhỏ. Trên biểu đồ P&F,
+cùng khoảng thời gian đó thu lại thành vài chục cột, và mỗi nhịp hồi nhỏ hơn 4.38 điểm đã biến mất.
+Cái bạn nhìn thấy còn lại là **cấu trúc**: đỉnh nào bị phá, đáy nào giữ được, xu hướng đang
+bị đe doạ ở đâu.
+
+Bật thêm lớp mẫu hình và trendline, biểu đồ hiện luôn các điểm phá vỡ mà pnfTrading tự nhận diện:
+
+<img
+  src="/assets/academy/fpt-1d-patterns.png"
+  alt="Biểu đồ P&amp;F FPT khung 1 ngày với lớp mẫu hình và trendline 45 độ được bật"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+## P&F làm tốt điều gì
+
+- **Làm hỗ trợ/kháng cự hiện ra rõ.** Mỗi đỉnh cột X và mỗi đáy cột O là một mức giá đã được
+  thị trường xác nhận, không phải một mức vẽ tay.
+- **Phá vỡ có nghĩa hơn.** Một điểm phá vỡ trong P&F đã bao gồm việc vượt qua ngưỡng nhiễu,
+  nên ít tín hiệu giả hơn so với phá vỡ trên nến.
+- **Đo được mục tiêu giá.** Cột có số ô xác định nên mục tiêu giá tính được bằng con số cụ thể —
+  xem [V-Count](/guide/price-targets/v-count/).
+- **Bớt giao dịch quá mức.** Khi biểu đồ không đổi, không có gì để giao dịch. Đó là một lợi thế
+  bị đánh giá thấp.
+
+## P&F không làm tốt điều gì
+
+Nói thẳng để bạn không dùng sai công cụ:
+
+- **Không có trục thời gian.** Một tín hiệu trên P&F không cho biết nó vừa xảy ra hay đã xảy ra
+  từ lâu, nếu bạn không nhìn thêm mốc tháng. Muốn biết "nhanh hay chậm" thì phải quay lại nến.
+- **Không có giá mở/đóng, không có gap.** Mọi phân tích dựa trên thân nến, gap, hay phiên
+  tăng/giảm đều không áp dụng được.
+- **Phụ thuộc hoàn toàn vào tham số.** Cùng một mã, đổi box size từ 1.46 sang 3 là bạn đang nhìn
+  một biểu đồ khác. Vì vậy khi so sánh hai thời điểm, phải giữ nguyên tham số.
+- **Không phải công cụ dự báo.** Mọi điểm trên biểu đồ đều là quá khứ. Mục tiêu giá là một
+  giả thuyết có điều kiện kích hoạt và điều kiện vô hiệu, không phải lời hứa.
+
+## Đọc một biểu đồ P&F trong 5 bước
+
+<Steps>
+
+1. **Cột cuối cùng là X hay O?** Đây là câu hỏi đầu tiên, luôn luôn.
+2. **Tìm mức cực trị gần nhất của cột cùng loại.** Đang ở cột O thì nhìn các đáy O trước đó;
+   đang ở cột X thì nhìn các đỉnh X trước đó.
+3. **Giá đã phá mức đó chưa?** Phá đỉnh X trước = tín hiệu mua; phá đáy O trước = tín hiệu bán.
+4. **Đặt hai đường 45°.** Đường hỗ trợ tăng (bullish support) và đường kháng cự giảm
+   (bearish resistance) cho biết xu hướng chính còn nguyên hay đã gãy.
+5. **Nếu có phá vỡ, đo mục tiêu.** Đếm số ô của cột vừa tạo điểm phá vỡ rồi nhân với box size
+   và reversal.
+
+</Steps>
+
+## Kiểm tra ngay trên pnfTrading
+
+Mở [biểu đồ](/chart/) với một mã bạn quen, rồi đối chiếu:
+
+- Thanh thông tin phía trên cho biết box size đang dùng, phương pháp (`ATR(14)`, `Fixed`, `%`…),
+  và reversal. Đây là ba con số quyết định mọi thứ bạn thấy.
+- Bấm **Chart Settings** để mở bảng cấu hình box size và các lớp hiển thị.
+- Rê chuột lên một cột để xem box của cột đó chiếm khoảng giá nào.
+
+Sau khi đọc xong, hãy thử đổi box size và tự trả lời: biểu đồ thay đổi ở đâu, cấu trúc nào còn,
+cấu trúc nào mất. Đó là bài tập rẻ nhất để hiểu P&F.
+
+## Câu hỏi thường gặp
+
+### P&F khác biểu đồ nến ở điểm nào quan trọng nhất?
+
+Ở chỗ dữ liệu đầu vào. Nến vẽ mọi phiên; P&F chỉ vẽ khi giá đã đi đủ xa (đủ một box, rồi đủ một
+reversal). Nhờ vậy một nhịp hồi nhỏ hơn `box size × reversal` không tạo ra cột — nhiễu bị loại ngay
+từ lúc dựng biểu đồ, không phải lúc bạn phân tích.
+
+### Vì sao biểu đồ P&F của tôi đứng im dù giá vẫn đang chạy?
+
+Vì giá chưa đi đủ ngưỡng. Biểu đồ chỉ đổi khi giá vẽ thêm được một ô theo hướng tiếp diễn, hoặc đi
+ngược đủ `box size × reversal` để đảo chiều. Với FPT và box `1.46`, ngưỡng đó là 4.38 điểm.
+
+### Tôi có thể chỉ dùng P&F, bỏ biểu đồ nến không?
+
+Được, nhưng bạn mất trục thời gian và mọi thông tin về gap hay thân nến. Cách dùng phổ biến là P&F để
+đọc cấu trúc và [box size](/guide/basics/box-size-and-reversal/), còn nến để nhìn nhịp và thanh khoản.
+
+### P&F có phù hợp với khung thời gian ngắn không?
+
+Có, nhưng bạn phải giảm box size tương ứng, và biểu đồ sẽ nhạy hơn hẳn. Với khung ngày, box theo
+`ATR(14)` thường là điểm bắt đầu tốt hơn một con số cố định.
+
+## Lộ trình Học viện Point & Figure
+
+Đây là bài mở đầu trong series **Học viện Point & Figure** trên pnfTrading. Kiến thức trong
+series được sắp xếp theo tầng — mỗi bài kế thừa trực tiếp khái niệm và quy ước của bài trước,
+nên cách hiệu quả nhất là đọc tuần tự thay vì nhảy cóc sang mẫu hình hay mục tiêu giá ngay:
+
+1. **[Box size & Reversal](/guide/basics/box-size-and-reversal/)** — Làm chủ hai tham số quyết
+   định độ nhạy của biểu đồ, 5 cách tính box size và cách chọn theo khung thời gian.
+2. **[Khung thời gian, nguồn dữ liệu](/guide/basics/timeframes-and-data-sources/) & [P&F và nến Nhật](/guide/basics/pnf-vs-candlesticks/)** —
+   Hiểu cách dữ liệu đầu vào tạo ra cột X/O và biết khi nào đọc P&F, khi nào kết hợp với nến.
+3. **[Mẫu hình bứt phá cơ bản](/guide/patterns/breakout-patterns/)** — Nhận diện các điểm
+   mua/bán nền tảng như Double Top/Bottom và Triple Top/Bottom ngay trên cấu trúc cột.
+4. **[Đường 45° và kênh xu hướng](/guide/trendlines/45-degree-lines/)** — Đặt từng tín hiệu
+   vào đúng bối cảnh xu hướng chính, trước khi đi tiếp sang phần đo mục tiêu giá với
+   [V-Count](/guide/price-targets/v-count/).
+
+Hoàn thành xong bài này, bước tiếp theo tự nhiên nhất là sang bài **Box size & Reversal** để hiểu
+vì sao cùng một cổ phiếu có thể cho ra hai biểu đồ hoàn toàn khác nhau.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Box size & Reversal" icon="setting">
+    Hai tham số quyết định độ nhạy của biểu đồ, năm phương pháp tính box size, và cách chọn
+    theo khung thời gian.
+
+    [Đọc bài →](/guide/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="V-Count" icon="right-arrow">
+    Cách đo mục tiêu giá từ độ cao của một cột.
+
+    [Đọc bài →](/guide/price-targets/v-count/)
+  </Card>
+  <Card title="Thuật ngữ P&F" icon="open-book">
+    Bảng tra nhanh các thuật ngữ gặp trên biểu đồ và trong báo cáo của pnfTrading.
+
+    [Xem bảng →](/guide/glossary/)
+  </Card>
+  <Card title="Công cụ lọc cổ phiếu P&F" icon="magnifier">
+    Lọc cổ phiếu theo cấu trúc Point & Figure thay vì đọc từng mã.
+
+    [Mở công cụ →](/tools/point-and-figure/)
+  </Card>
+  <Card title="Hướng dẫn dùng biểu đồ P&F" icon="laptop">
+    Thao tác trên chart pnfTrading: chọn mã, đổi box size, bật lớp hiển thị.
+
+    [Đọc hướng dẫn →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

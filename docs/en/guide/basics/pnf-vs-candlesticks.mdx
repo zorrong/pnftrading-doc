@@ -1,0 +1,160 @@
+---
+title: 'Point & Figure vs Candlesticks: Which One to Use'
+description: 'Point & Figure vs Japanese candlesticks: how they differ on time axis, noise filtering, volume and price targets — and when to use each one on pnfTrading.'
+date: 2026-10-18
+sidebar:
+  order: 4
+  label: '2.4 Point & Figure vs Japanese Candlesticks'
+lastUpdated: 2026-12-25
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Point & Figure and Japanese candlesticks are drawn from **the same data source**, but they answer
+two different questions. Candlesticks ask "what happened in the last session", while P&F asks
+"where has price actually been". This article compares the two charts exactly the way they are
+constructed — and ends with a very practical conclusion: most traders use both, each for a part of
+the job.
+
+## Same data, two constructions
+
+On pnfTrading you switch chart type from the top bar (`Point & Figure (PnF)`, `Candlestick`,
+`Footprint`, `TPO`) while keeping the same symbol, data source and timeframe. The difference lies
+in how each type uses that data:
+
+- **Candlesticks**: every timeframe (minute, daily, weekly…) produces exactly one candle, with
+  open, high, low, close and volume. No period is skipped.
+- **P&F**: it takes the same candles, but only records them once price has moved far enough — one
+  box is added when `box size` is met, and an opposite column only opens after a full `reversal`
+  (the 3-box standard). Candles that "didn't move far enough" leave no trace.
+
+This filtering step creates the entire difference: P&F discards every move smaller than one box,
+while candlesticks keep everything — including information P&F never sees (unusual volume, price
+gaps).
+
+<img
+  src="/assets/academy/fpt-1d-candlestick.png"
+  alt="Daily candlestick chart of FPT with volume and moving averages, same symbol and timeframe as the P&amp;F chart"
+  width="1600"
+  height="900"
+/>
+
+<img
+  src="/assets/academy/fpt-1d-pnf.png"
+  alt="Point & Figure chart of FPT on the daily timeframe, built from the same candle data, with X/O columns and marked patterns"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+The two images above are FPT on the daily timeframe from the same VN source: the first is
+candlesticks, the second is P&F. The same year of data, but the P&F chart holds only a few dozen
+columns — each column is a real trend, not one candle per day.
+
+## Comparison table
+
+| Criterion | Point & Figure | Japanese candlesticks |
+| --- | --- | --- |
+| Time axis | None — columns are born when price moves enough, not when a session ends | Yes — every timeframe produces exactly one candle |
+| Drawing unit | Box and X/O columns | Candle with OHLCV |
+| Noise filtering | By default: moves smaller than the box size are not drawn | No filtering; every move shows up |
+| Volume | Not by default; add the [Volume-by-Price](/en/guide/indicators/volume-by-price/) layer | Built in, per candle |
+| Patterns | Double Top/Bottom, Catapult, triangles, [Signal Reversed](/en/guide/patterns/signal-reversed/)… | Head and shoulders, engulfing candles… |
+| Price target | Structural formulas: [V-Count](/en/guide/price-targets/v-count/), [H-Count](/en/guide/price-targets/h-count/) | Usually Fib, gaps, resistance and support |
+| Stop loss | By structure: one box below the column bottom/base | By session range or by technical level |
+| Price gaps | Don't exist — every price passes through a box | Information of its own, and can be a trap |
+| Data points on screen | Few, each column with one meaning | Many, timeframe has to be chosen to fit |
+
+## Where P&F is strong
+
+- **Deliberate noise filtering.** A session whipsawing around its close doesn't create a new
+  column; only sufficient movement gets recorded. Shorter chart and clearer structure on daily to
+  weekly timeframes.
+- **Structure and patterns defined in numbers.** A breakout is "at least 1 box above the previous X
+  column top"; a reversal is "a full 3 boxes against the trend"; both can be checked by eye.
+- **Targets and stop losses come with the structure.** [V-Count](/en/guide/price-targets/v-count/)
+  and [H-Count](/en/guide/price-targets/h-count/) give you numbers, and the invalidation level
+  tells you when the hypothesis is wrong — all three are measured in boxes, not estimated.
+- **It scans the whole market.** Because patterns are numbers, the
+  [PnF screener and pattern filters](/en/guide/tools/pattern-screener-alerts/) can scan
+  hundreds of symbols in one run.
+
+## Where candlesticks are strong
+
+- **Time is information.** Three flat sessions and one sharp rally look different on candlesticks;
+  on P&F, if price traveled the same distance, the two periods look identical.
+- **Volume per session.** A volume spike signals unusual large money flow that P&F cannot see,
+  unless you turn on the volume layer.
+- **Getting in and out.** Picking an entry, a stop and managing a position intraday almost always
+  needs candlesticks — or a [footprint](/en/guide/indicators/footprint/) if you want to read down to
+  every price level.
+- **Price gaps.** An opening gap is information about supply and demand outside the session, and
+  candlesticks show it directly.
+
+## When to use which
+
+| Task | Open | Why |
+| --- | --- | --- |
+| Identify the medium- to long-term trend | P&F on the daily/weekly timeframe | X/O columns and 45° trendlines tell you whether the structure has changed |
+| Find patterns and targets | P&F | V/H Count formulas only exist on structural charts |
+| Pick a concrete entry / stop loss per session | Candlesticks (or footprint) | You need detailed price and time |
+| Follow news and events during the day | Candlesticks | You need to see volume and gaps per session |
+| Scan the whole market for structured symbols | [PnF screener](/en/guide/tools/pattern-screener-alerts/) | P&F patterns are numbers, so they can be scanned in bulk |
+| Read buying and selling pressure at each price level | [Footprint](/en/guide/indicators/footprint/) | Bid/ask by price level only exists on a footprint |
+
+<Aside type="tip" title="A two-screen workflow">
+Many people read structure on P&F first: identify the trend, find patterns, place the target and
+the invalidation level. Only then do they open the candlesticks (or footprint) of that same symbol
+to choose the entry moment — P&F decides **what**, candlesticks decide **when**.
+</Aside>
+
+## Some common misunderstandings
+
+- **"P&F loses information"** — true by design: it deliberately drops what isn't needed for reading
+  structure. In return, that information is fully intact on the candle chart, and you can switch
+  back and forth in two seconds.
+- **"P&F has no volume"** — the chart doesn't plot volume by default, but volume is still there to
+  see: [Volume-by-Price](/en/guide/indicators/volume-by-price/) arranges volume by price level; and
+  P&F patterns and targets rely on price alone.
+- **"P&F is the same whichever timeframe you use"** — it isn't. A box size computed from ATR on the
+  weekly timeframe will be much larger than on the daily one;
+  [changing the timeframe changes the sensitivity](/en/guide/basics/timeframes-and-data-sources/).
+
+## Frequently asked questions
+
+### Which chart should I start with?
+
+Start with daily P&F if your goal is reading trend and structure; start with candlesticks if you
+trade during the day. The safest way is to read P&F first and then cross-check the candlesticks,
+like the two-screen workflow above.
+
+### Can P&F be used on intraday timeframes?
+
+Yes, but pnfTrading only opens the intraday timeframes (M1–M15) for PRO/VIP accounts, and with a
+small box size you get more columns and more noise. `30m` and up works on every account.
+
+### Why do price targets on P&F and candlesticks come out different?
+
+Because the two use different measurements: P&F counts boxes and the structure's reversal, while
+candlestick methods (trendlines, Fib…) measure price ranges. Both are estimates, not forecasts.
+
+### Do the two charts ever disagree?
+
+Yes — and that is information. If P&F hasn't broken out yet but candlesticks have dropped sharply,
+it means the long-term structure hasn't changed while the short term is putting on pressure —
+usually a reason to wait for more confirmation rather than to conclude right away.
+
+## Further reading
+
+- [What is Point & Figure?](/en/guide/basics/what-is-pnf/) — the foundation if you're new to
+  X/O charts.
+- [Box Size & Reversal](/en/guide/basics/box-size-and-reversal/) — the two parameters that
+  determine P&F sensitivity.
+- [Trading playbook with P&F](/en/guide/workflow/trading-playbook/) — where the two charts are
+  used side by side in a fixed order.
+- [P&F pattern stock screener](/tools/stock-selector/) — scan structure across the whole market.
+- [P&F chart guide](/guide/point-and-figure/point-and-figure-chart-guide/) — hands-on with the
+  pnfTrading chart.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

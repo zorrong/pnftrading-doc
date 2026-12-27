@@ -1,0 +1,31 @@
+---
+title: Kết nối AI (MCP)
+description: Kết nối ứng dụng AI với pnfTrading để đọc dữ liệu và phân tích Point & Figure.
+sidebar:
+  order: 1
+  label: 6.1 Tổng quan
+lastUpdated: 2026-12-18
+---
+
+MCP (Model Context Protocol) là giao thức để ứng dụng AI gọi công cụ và đọc dữ liệu từ dịch vụ bên ngoài. Máy chủ MCP của pnfTrading cung cấp công cụ tra cứu thị trường và phân tích Point & Figure. Các công cụ chỉ đọc: chúng không thay đổi biểu đồ hoặc cài đặt của bạn. Kết quả phân tích có thể kèm liên kết mở biểu đồ trên pnftrading.com.
+
+## Ai có thể dùng
+
+Tài khoản cần gói có quyền `apiAccess`: hiện tại là gói VIP (Premium). Free và Basic không có quyền này.
+
+## Cách xác thực
+
+- **OAuth**: đăng nhập pnfTrading và duyệt quyền trong trang đồng ý; không cần tạo API key.
+- **API key**: tạo khoá tại [trang API Key](/guide/account/api-key/), rồi gửi dưới dạng `Authorization: Bearer pnf_…`.
+
+URL máy chủ: `https://mcp.pnftrading.com/mcp`.
+
+## Các trang hướng dẫn
+
+- [Kết nối Claude](/guide/ai/connect-claude/)
+- [Kết nối ChatGPT](/guide/ai/connect-chatgpt/)
+- [Kết nối Cursor và ứng dụng khác](/guide/ai/connect-other-apps/)
+- [Danh sách công cụ](/guide/ai/tools/)
+- [Dữ liệu và hạn mức](/guide/ai/data-and-limits/)
+- [Hỏi AI thế nào](/guide/ai/example-questions/)
+- [Lỗi thường gặp](/guide/ai/troubleshooting/)

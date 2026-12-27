@@ -1,0 +1,328 @@
+---
+/**
+ * Sơ đồ hai mẫu hình nâng cao: Bullish Catapult (phá vỡ – hồi – phá vỡ lần hai)
+ * và tam giác đối xứng (nén hội tụ rồi phá vỡ). Thuần SVG, màu lấy từ token
+ * của Starlight nên khớp theme Học viện.
+ */
+import { academyLang } from './i18n';
+
+// Bản địa hoá theo locale — không nhân bản component.
+const T = {
+  vi: {
+    title: 'Sơ đồ Bullish Catapult và tam giác đối xứng trên biểu đồ Point and Figure',
+    catapultTitle: 'Bullish Catapult — phá, hồi, phá lần nữa',
+    resistance: 'kháng cự — 2 đỉnh X trước',
+    step1: '1. phá vỡ lần 1',
+    step2: '2. hồi 1 cột O',
+    step3: '3. phá vỡ lần 2 — xác nhận',
+    stop: 'dừng lỗ: 1 ô dưới kháng cự',
+    minStruct1: 'Cấu trúc tối thiểu 7 cột: mẫu hình chỉ được xác nhận ở cột X thứ hai',
+    minStruct2: 'vượt đỉnh cột phá vỡ đầu tiên — không phải ở lần phá đầu tiên.',
+    triangleTitle: 'Tam giác đối xứng — nén rồi bùng nổ',
+    topsDown: 'đỉnh hạ 2 ô',
+    bottomsUp: 'đáy nâng 2 ô',
+    breakColumn: 'cột phá vỡ',
+    triNote1: 'Hai cạnh hội tụ đúng bằng số ô: đỉnh hạ 2 ô, đáy nâng 2 ô.',
+    triNote2: 'Hướng đi do cột phá vỡ quyết định — tam giác không tự cho biết hướng.',
+    caption:
+      '<strong>Bullish Catapult</strong> là Double Top được “bắn” thêm một lần: hai đỉnh X chạm cùng mức kháng cự, cột X phá lên, cột O hồi nhẹ, rồi cột X thứ hai vượt luôn đỉnh của cột phá vỡ đầu tiên — đó mới là điểm xác nhận. <strong>Tam giác đối xứng</strong> yêu cầu đỉnh hạ dần và đáy nâng dần; mẫu hình chỉ được xác nhận khi cột phá vỡ thoát khỏi vùng nén.',
+  },
+  en: {
+    title: 'Bullish Catapult and symmetrical triangle on a Point and Figure chart',
+    catapultTitle: 'Bullish Catapult — break, pullback, break again',
+    resistance: 'resistance — the prior two X tops',
+    step1: '1. first breakout',
+    step2: '2. pullback of one O column',
+    step3: '3. second breakout — the confirmation',
+    stop: 'stop loss: 1 box below resistance',
+    minStruct1: 'Minimum 7-column structure: the pattern is confirmed only at the second X column',
+    minStruct2: 'above the top of the first breakout column — not at the first break.',
+    triangleTitle: 'Symmetrical triangle — squeeze, then expansion',
+    topsDown: 'tops down 2 boxes',
+    bottomsUp: 'bottoms up 2 boxes',
+    breakColumn: 'breakout column',
+    triNote1: 'The two sides converge by exactly the same number of boxes: tops down 2, bottoms up 2.',
+    triNote2: 'Direction is set by the breakout column — the triangle itself gives no direction.',
+    caption:
+      '<strong>Bullish Catapult</strong> is a Double Top that gets “fired” one more time: two X tops touch the same resistance, the X column breaks up, the O column pulls back slightly, then a second X column clears the top of the very first breakout column — that is the confirmation point. <strong>A symmetrical triangle</strong> requires falling tops and rising bottoms; the pattern is confirmed only when the breakout column leaves the consolidation.',
+  },
+}[academyLang(Astro)];
+
+const BOX = 24;
+const BASE = 370; // đáy của ô hàng 0
+const yTop = (row: number) => BASE - (row + 1) * BOX;
+
+interface Col {
+  x: number;
+  type: 'X' | 'O';
+  from: number;
+  to: number;
+}
+
+// Panel 1 — Bullish Catapult (8 cột, hàng 0..8)
+const CAT_X = 58;
+const catCols: Col[] = [
+  { x: CAT_X + 0 * 32, type: 'O', from: 0, to: 1 }, // đáy cấu trúc
+  { x: CAT_X + 1 * 32, type: 'X', from: 2, to: 4 }, // đỉnh cơ sở 1
+  { x: CAT_X + 2 * 32, type: 'O', from: 2, to: 3 },
+  { x: CAT_X + 3 * 32, type: 'X', from: 2, to: 4 }, // đỉnh cơ sở 2
+  { x: CAT_X + 4 * 32, type: 'O', from: 2, to: 3 },
+  { x: CAT_X + 5 * 32, type: 'X', from: 3, to: 6 }, // phá vỡ lần 1
+  { x: CAT_X + 6 * 32, type: 'O', from: 4, to: 5 }, // hồi
+  { x: CAT_X + 7 * 32, type: 'X', from: 5, to: 8 }, // phá vỡ lần 2 — xác nhận
+];
+const CAT_RES = 4; // hàng mức kháng cự
+const CAT_RIGHT = CAT_X + 8 * 32 + 40; // mép phải của các đường ngang
+const C5 = catCols[5].x;
+const C6 = catCols[6].x;
+const C7 = catCols[7].x;
+
+// Panel 2 — Tam giác đối xứng (5 cột, hàng 0..7)
+const TRI_X = 560;
+const triCols: Col[] = [
+  { x: TRI_X + 0 * 32, type: 'X', from: 4, to: 6 }, // đỉnh cao nhất
+  { x: TRI_X + 1 * 32, type: 'O', from: 1, to: 3 }, // đáy thấp nhất
+  { x: TRI_X + 2 * 32, type: 'X', from: 3, to: 4 }, // đỉnh hạ 2 ô
+  { x: TRI_X + 3 * 32, type: 'O', from: 3, to: 5 }, // đáy nâng 2 ô
+  { x: TRI_X + 4 * 32, type: 'X', from: 4, to: 6 }, // cột phá vỡ
+];
+// Hai cạnh gặp nhau tại đỉnh nhọn (apex) ngay trước cột phá vỡ
+const APEX_X = 684;
+const APEX_Y = yTop(3) + BOX / 2 - 6;
+---
+
+<figure class="ct-diagram not-content">
+  <svg
+    viewBox="0 0 940 450"
+    role="img"
+    aria-labelledby="ct-diagram-title"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="ct-diagram-title">
+      {T.title}
+    </title>
+
+    <!-- ============ PANEL 1: BULLISH CATAPULT ============ -->
+    <text x="58" y="30" fill="var(--sl-color-text)" font-size="15" font-weight="600">
+      {T.catapultTitle}
+    </text>
+
+    <!-- mức kháng cự đi qua 2 đỉnh X cơ sở -->
+    <line
+      x1={CAT_X - 16}
+      y1={yTop(CAT_RES)}
+      x2={CAT_RIGHT}
+      y2={yTop(CAT_RES)}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text x={CAT_X - 16} y={yTop(CAT_RES) - 9} fill="var(--sl-color-orange-high)" font-size="12">
+      {T.resistance}
+    </text>
+
+    {
+      catCols.map((c) => (
+        <g>
+          {Array.from({ length: c.to - c.from + 1 }, (_, i) => {
+            const row = c.from + i;
+            const isX = c.type === 'X';
+            return (
+              <g>
+                <rect
+                  x={c.x}
+                  y={yTop(row)}
+                  width={BOX}
+                  height={BOX}
+                  fill="var(--sl-color-bg-inline-code)"
+                  stroke="var(--sl-color-hairline)"
+                  stroke-width="1"
+                />
+                {isX ? (
+                  <g stroke="var(--sl-color-accent-high)" stroke-width="2.2" stroke-linecap="round">
+                    <line
+                      x1={c.x + 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + BOX - 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                    <line
+                      x1={c.x + BOX - 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                  </g>
+                ) : (
+                  <circle
+                    cx={c.x + BOX / 2}
+                    cy={yTop(row) + BOX / 2}
+                    r={BOX / 2 - 5}
+                    fill="none"
+                    stroke="var(--sl-color-red-high, #f87171)"
+                    stroke-width="2.2"
+                  />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+
+    <!-- nhãn 1: phá vỡ lần 1 (trái, không đè cột) -->
+    <text x={C5 - 6} y={yTop(6) - 8} fill="var(--sl-color-gray-3)" font-size="12" text-anchor="end">
+      {T.step1}
+    </text>
+
+    <!-- nhãn 2: hồi (phải cột xác nhận) -->
+    <text x={C7 + BOX + 8} y={yTop(5) + 14} fill="var(--sl-color-gray-3)" font-size="12">
+      {T.step2}
+    </text>
+
+    <!-- nhãn 3: xác nhận -->
+    <text x={C7 + BOX + 8} y={yTop(8) - 8} fill="var(--sl-color-green-high, #22c55e)" font-size="12">
+      {T.step3}
+    </text>
+
+    <!-- dừng lỗ: 1 ô dưới kháng cự -->
+    <line
+      x1={CAT_X - 16}
+      y1={yTop(CAT_RES - 1)}
+      x2={CAT_RIGHT}
+      y2={yTop(CAT_RES - 1)}
+      stroke="var(--sl-color-red-high, #f87171)"
+      stroke-width="1.2"
+      stroke-dasharray="3 4"
+    />
+    <text x={CAT_RIGHT + 6} y={yTop(CAT_RES - 1) + 4} fill="var(--sl-color-red-high, #f87171)" font-size="12">
+      {T.stop}
+    </text>
+
+    <text x="58" y={BASE + 40} fill="var(--sl-color-gray-3)" font-size="12">
+      {T.minStruct1}
+    </text>
+    <text x="58" y={BASE + 58} fill="var(--sl-color-gray-3)" font-size="12">
+      {T.minStruct2}
+    </text>
+
+    <!-- ============ PANEL 2: TAM GIÁC ĐỐI XỨNG ============ -->
+    <text x="560" y="30" fill="var(--sl-color-text)" font-size="15" font-weight="600">
+      {T.triangleTitle}
+    </text>
+
+    {
+      triCols.map((c) => (
+        <g>
+          {Array.from({ length: c.to - c.from + 1 }, (_, i) => {
+            const row = c.from + i;
+            const isX = c.type === 'X';
+            return (
+              <g>
+                <rect
+                  x={c.x}
+                  y={yTop(row)}
+                  width={BOX}
+                  height={BOX}
+                  fill="var(--sl-color-bg-inline-code)"
+                  stroke="var(--sl-color-hairline)"
+                  stroke-width="1"
+                />
+                {isX ? (
+                  <g stroke="var(--sl-color-accent-high)" stroke-width="2.2" stroke-linecap="round">
+                    <line
+                      x1={c.x + 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + BOX - 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                    <line
+                      x1={c.x + BOX - 5}
+                      y1={yTop(row) + 5}
+                      x2={c.x + 5}
+                      y2={yTop(row) + BOX - 5}
+                    />
+                  </g>
+                ) : (
+                  <circle
+                    cx={c.x + BOX / 2}
+                    cy={yTop(row) + BOX / 2}
+                    r={BOX / 2 - 5}
+                    fill="none"
+                    stroke="var(--sl-color-red-high, #f87171)"
+                    stroke-width="2.2"
+                  />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+
+    <!-- cạnh trên: đỉnh 6 → đỉnh 4, hội tụ tới đỉnh nhọn -->
+    <line
+      x1={TRI_X + BOX / 2}
+      y1={yTop(6)}
+      x2={APEX_X}
+      y2={APEX_Y}
+      stroke="var(--sl-color-orange-high)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text x={TRI_X + BOX / 2} y={yTop(8) + 2} fill="var(--sl-color-orange-high)" font-size="12">
+      {T.topsDown}
+    </text>
+
+    <!-- cạnh dưới: đáy 1 → đáy 3, hội tụ tới đỉnh nhọn -->
+    <line
+      x1={TRI_X + 32 + BOX / 2}
+      y1={yTop(1) + BOX}
+      x2={APEX_X}
+      y2={APEX_Y}
+      stroke="var(--sl-color-green-high, #22c55e)"
+      stroke-width="1.5"
+      stroke-dasharray="6 5"
+    />
+    <text x={TRI_X + 6} y={BASE + 16} fill="var(--sl-color-green-high, #22c55e)" font-size="12">
+      {T.bottomsUp}
+    </text>
+
+    <!-- nhãn cột phá vỡ -->
+    <text x={TRI_X + 4 * 32 + BOX + 6} y={yTop(6) + 8} fill="var(--sl-color-green-high, #22c55e)" font-size="12">
+      {T.breakColumn}
+    </text>
+
+    <text x="560" y={BASE + 40} fill="var(--sl-color-gray-3)" font-size="12">
+      {T.triNote1}
+    </text>
+    <text x="560" y={BASE + 58} fill="var(--sl-color-gray-3)" font-size="12">
+      {T.triNote2}
+    </text>
+  </svg>
+  <figcaption set:html={T.caption} />
+</figure>
+
+<style>
+  .ct-diagram {
+    margin: 1.5rem 0;
+    padding: 1rem 0.5rem 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 12px;
+    background: var(--sl-color-bg-inline-code);
+  }
+  .ct-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .ct-diagram figcaption {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm, 0.875rem);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>

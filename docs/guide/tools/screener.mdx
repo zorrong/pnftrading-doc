@@ -1,0 +1,629 @@
+---
+title: Bộ lọc (Screener)
+description: Lọc cổ phiếu theo giá, động lượng, đường MA, mẫu nến, Point & Figure, cung cầu, chỉ báo, CPR và sức mạnh tương đối RS P&F; xem điểm Hình thái, độ rộng thị trường BPI, dùng bộ lọc mẫu, lưu bộ lọc riêng và mở chart từ từng mã.
+sidebar:
+  order: 3
+  label: 4.3 Bộ lọc (Screener)
+lastUpdated: 2026-12-17
+---
+
+## Giới thiệu
+
+**Bộ lọc cổ phiếu** quét một danh sách mã theo các điều kiện bạn chọn, rồi xếp kết quả để bạn biết mã nào khớp đủ, mã nào khớp một phần. Mỗi bộ lọc gồm:
+
+- **Danh sách mã** và **khung thời gian** cần quét;
+- một hoặc nhiều **điều kiện** (giá, động lượng, đường MA, mẫu nến, Point & Figure, cung cầu, chỉ báo, CPR, ngành và so sánh);
+- **cách khớp**: phải đạt tất cả điều kiện, hay chỉ cần một điều kiện bất kỳ.
+
+Bạn có thể bắt đầu từ 21 **bộ lọc mẫu**, chỉnh lại theo ý mình, lưu thành **bộ lọc của tôi**, xuất kết quả ra CSV và bấm vào một mã để mở chart đúng loại.
+
+![Trang Bộ lọc cổ phiếu với bộ lọc mẫu Mẫu hình P&F, rổ VN30, khung Ngày (D1) và bảng kết quả 12 mã khớp đủ, ngày 03/12/2026](/assets/guide/tools/screener/screener-overview.webp)
+
+## Mở Bộ lọc cổ phiếu
+
+Có ba cách:
+
+1. **Từ menu:** sau khi đăng nhập, mở menu người dùng trong app chart và chọn `Bộ lọc cổ phiếu`.
+2. **Từ thanh tab dưới cùng:** bấm `+` rồi chọn `Screener`.
+3. **Từ đường dẫn:** vào [pnftrading.com/chart/app/screener](https://pnftrading.com/chart/app/screener).
+
+Trang mở trong một tab của app chart. Bấm `Đóng` ở góc trên phải để quay về tab trước.
+
+### Tham số trên đường dẫn
+
+| Tham số | Tác dụng | Ví dụ |
+| --- | --- | --- |
+| `?mode=cpr` | Mở thẳng tab `CPR Scanner` | `/chart/app/screener?mode=cpr` |
+| `?mode=filter` hoặc không có `mode` | Mở tab `Bộ lọc` | `/chart/app/screener` |
+| `?preset=<mã bộ lọc mẫu>` | Chọn sẵn một bộ lọc mẫu (chưa quét, bạn vẫn phải bấm `Quét`) | `/chart/app/screener?preset=cpr-day-trending-up` |
+
+Khi bạn chọn một bộ lọc mẫu, đường dẫn tự cập nhật `?preset=`, nên có thể đánh dấu trang hoặc gửi đường dẫn cho người khác. Khi bạn sửa điều kiện, bộ lọc thành bộ lọc tuỳ chỉnh và tham số `preset` bị bỏ khỏi đường dẫn. Mã của từng bộ lọc mẫu nằm trong bảng [Bộ lọc mẫu](#bộ-lọc-mẫu).
+
+Các đường dẫn cũ có `?mode=legacy` (tab "Giao diện cũ" đã bỏ) giờ mở tab `Bộ lọc`.
+
+## Hai tab: Bộ lọc và CPR Scanner
+
+Cạnh tiêu đề `Bộ lọc cổ phiếu` có hai tab:
+
+- **`Bộ lọc`** (mặc định): bộ lọc nhiều điều kiện mà trang này hướng dẫn.
+- **`CPR Scanner`**: quét CPR của cả rổ theo một chu kỳ, xem dạng thẻ hoặc dạng danh sách, có chip lọc nhanh và thanh thống kê thị trường. Xem [CPR Scanner](/guide/tools/cpr-scanner/).
+
+- **`Độ rộng (BPI)`**: đo xem bao nhiêu phần trăm mã trong một rổ đang ở tín hiệu mua P&F. Xem [Tab Độ rộng (BPI)](#tab-độ-rộng-bpi).
+
+Hai tab `Bộ lọc` và `CPR Scanner` dùng cùng cách tính CPR. Muốn kết hợp CPR với điều kiện khác (ví dụ CPR trending và giá trên SMA50), dùng các [điều kiện CPR](#nhóm-cpr) trong tab `Bộ lọc`.
+
+## Các bước quét nhanh
+
+1. Chọn một ô trong `Bộ lọc mẫu`, hoặc mở một bộ lọc trong `Bộ lọc của tôi`.
+2. Chọn `Danh sách mã` và `Khung thời gian`.
+3. Xem lại phần `Điều kiện`; thêm, sửa hoặc xoá điều kiện nếu cần.
+4. Chọn `Tất cả điều kiện` hoặc `Bất kỳ điều kiện`.
+5. Bấm `Quét`. Thanh tiến trình hiện `Đang quét x/y`; bấm `Dừng` nếu muốn dừng giữa chừng (các mã đã quét xong vẫn được giữ lại).
+6. Đọc bảng kết quả bên phải, rồi bấm vào một dòng để mở chart.
+
+Ở cuối khung bên trái, dòng `Đã quét n mã · lần chạy lúc hh:mm:ss` cho biết lần quét gần nhất. Nếu bạn đã bấm `Dừng`, dòng này có thêm `(đã dừng)`.
+
+## Bộ lọc mẫu
+
+Bấm một ô để nạp bộ lọc mẫu vào khung chỉnh sửa. Ô đang chọn có viền xanh. Khi chuyển bộ lọc mẫu, app giữ nguyên `Danh sách mã`, `Khung thời gian` và `Quét lùi N phiên` bạn đang chọn; điều kiện, cách khớp và cài đặt hộp P&F lấy theo bộ lọc mẫu.
+
+Mặc định khi mở trang là `Mẫu hình P&F`, rổ `VN100`, khung `Ngày (D1)`.
+
+| Bộ lọc mẫu | Mã (`?preset=`) | Tìm mã nào | Điều kiện | Khớp |
+| --- | --- | --- | --- | --- |
+| `Mẫu hình P&F` | `pnf-patterns` | Mẫu hình P&F vừa hình thành ở cột hiện tại, mọi loại, cả tăng và giảm | `Mẫu hình P&F theo tên` (trong 1 cột gần nhất, mọi mẫu, xu hướng tất cả) | Tất cả |
+| `Vùng cung cầu` | `supply-demand` | Giá trong vùng cung cầu chưa bị phá, hoặc vừa phá vỡ cấu trúc (BoS) | `Giá trong vùng cung cầu chưa bị phá`; `Phá vỡ cấu trúc (BoS) gần đây` (3 cột) | Bất kỳ |
+| `Mẫu nến` | `candle-patterns` | Mẫu nến nhận diện gần nhất, mọi loại | `Mẫu nến nhận diện` (3 nến, mọi mẫu) | Tất cả |
+| `Chỉ báo` | `indicators` | Ichimoku, RSI, EMA 9/21 hoặc Bollinger có tín hiệu ở phiên cuối | 4 điều kiện nhóm `Chỉ báo` | Bất kỳ |
+| `CPR Daily — Trending tăng` | `cpr-day-trending-up` | CPR ngày đang trending, giá đóng cửa trên CPR | `CPR xu hướng (trending)`, chu kỳ Ngày, Tăng | Tất cả |
+| `CPR Weekly — Trending tăng` | `cpr-week-trending-up` | CPR tuần đang trending, giá đóng cửa trên CPR | Như trên, chu kỳ Tuần | Tất cả |
+| `CPR Monthly — Trending tăng` | `cpr-month-trending-up` | CPR tháng đang trending, giá đóng cửa trên CPR | Như trên, chu kỳ Tháng | Tất cả |
+| `CPR hẹp + gần CPR chưa chạm` | `cpr-narrow-virgin` | CPR ngày hẹp và giá cách một CPR chưa chạm (virgin) không quá 2% | `CPR hẹp`; `Gần CPR chưa chạm (virgin)` | Tất cả |
+| `CPR nén (Compression)` | `cpr-compression` | CPR ngày hẹp, co lại và Camarilla co hai đầu: chờ phá vỡ qua `H4` / `L4` | `CPR nén (compression)` | Tất cả |
+| `Mạnh hơn VNINDEX` | `rs-vnindex` | Tăng hơn VNINDEX ít nhất 5% trong 50 phiên, giá trên SMA50 | `Mạnh hơn VNINDEX` (50 phiên, 5%); `Giá đóng cửa trên SMA` (50) | Tất cả |
+| `Vượt MA` | `ma-breakout` | Giá trên SMA50, SMA20 cắt lên SMA50, khối lượng xác nhận | SMA50; SMA20 cắt lên SMA50 trong 5 phiên; KL > 1,3 × TB | Tất cả |
+| `RSI vùng thấp` | `rsi-oversold` | Điều chỉnh trong xu hướng tăng: RSI < 35 khi giá trên SMA200 | `RSI dưới` 35; giá trên SMA200 | Tất cả |
+| `Động lượng` | `momentum` | Phiên tăng, giá trên SMA20, gần đỉnh 52 tuần | Tăng trong phiên > 0,5%; giá trên SMA20; cách đỉnh ≤ 2% | Tất cả |
+| `Khối lượng đột biến` | `volume-surge` | Khối lượng gấp 2 lần trung bình và đóng cửa tăng | KL > 2 × TB; tăng trong phiên > 0,5% | Tất cả |
+| `P&F phá đỉnh` | `pnf-breakout` | P&F vừa phá đỉnh, giá trên SMA50, khối lượng xác nhận | P&F phá đỉnh trong 3 cột; giá trên SMA50; KL > 1,2 × TB | Tất cả |
+| `Vượt đỉnh 52 tuần` | `high-52-week` | Đỉnh mới 250 phiên với khối lượng trên trung bình | Đỉnh mới 250 phiên (theo giá cao); KL > 1,5 × TB; đã tăng > 15% trong 60 phiên | Tất cả |
+| `Nến đảo chiều` | `reversal-bar` | Nến búa hoặc nhấn chìm tăng sau khi giảm 5% | Nến búa; nhấn chìm tăng; đã giảm > 5% trong 10 phiên | Bất kỳ |
+| `Điều chỉnh về SMA50` | `pullback-50d` | RSI dưới 45 khi giá trên SMA200 và SMA50 trên SMA200 | `RSI dưới` 45; giá trên SMA200; SMA50 trên SMA200 | Tất cả |
+| `Gap bứt phá` | `breakaway-gap` | Gap tăng kèm khối lượng, đóng cửa tăng | Gap tăng ≥ 0,5%; KL > 1,5 × TB; tăng trong phiên > 0% | Tất cả |
+| `Phá vỡ biên độ` | `range-breakout` | Đỉnh mới 20 phiên với khối lượng tăng | Đỉnh mới 20 phiên (theo giá cao); KL > 1,3 × TB | Tất cả |
+| `Cổ phiếu dẫn dắt` | `leaders` | Tăng 20% trong 20 phiên, gần đỉnh, giá trên SMA20 | Đã tăng > 20% trong 20 phiên; cách đỉnh ≤ 3%; giá trên SMA20 | Tất cả |
+| `Phục hồi chất lượng` | `repairing-quality` | Mã vừa có breakout P&F, đang trên đường hỗ trợ tăng 45° và có sức mạnh tương đối RS P&F ở cột X so với VNINDEX | `P&F phá đỉnh trong N cột gần nhất` (5 cột); `Xu hướng P&F hiện tại` (`Tăng`); `Cột RS P&F` (`X`) | Tất cả |
+
+Bộ lọc mẫu là điểm khởi đầu để quét nhanh, không phải khuyến nghị đầu tư. Tên và mô tả chỉ mô tả điều kiện kỹ thuật mà bộ lọc kiểm tra.
+
+## Danh sách mã, khung thời gian và hộp P&F
+
+### `Danh sách mã`
+
+| Lựa chọn | Nội dung | Nguồn dữ liệu |
+| --- | --- | --- |
+| `VN30`, `VN100`, `HNX30` | Các rổ chỉ số Việt Nam | Cổ phiếu VN |
+| `VN · Ngân hàng`, `VN · Chứng khoán`, `VN · Bất động sản`, `VN · Xây dựng & Vật liệu`, `VN · Tài nguyên & Thép`, `VN · Dầu khí`, `VN · Thực phẩm & Đồ uống` | 7 rổ ngành Việt Nam | Cổ phiếu VN |
+| `Toàn thị trường VN` | Toàn bộ cổ phiếu Việt Nam (quét lâu hơn nhiều) | Cổ phiếu VN |
+| `US Large Cap` | 30 cổ phiếu Mỹ vốn hoá lớn | Cổ phiếu Mỹ |
+| `Crypto Majors` | 10 cặp crypto lớn (`BTCUSDT`, `ETHUSDT`, …) | Crypto |
+| `Danh sách tuỳ chọn` | Mã bạn tự nhập vào ô `Mã (cách nhau dấu phẩy)`, ví dụ `FPT, VCB, HPG` | Cổ phiếu VN |
+
+### `Khung thời gian`
+
+| Lựa chọn | Dữ liệu tải về |
+| --- | --- |
+| `Ngày (D1)` | Khoảng 3 năm nến ngày (đủ cho SMA200 và đỉnh 250 phiên) |
+| `Tuần (W1)` | Khoảng 10 năm nến tuần |
+| `Giờ (H1)` | Khoảng 6 tháng nến giờ |
+
+Trong mọi điều kiện, chữ **"phiên"** nghĩa là **một nến của khung đang quét**: một ngày trên `D1`, một tuần trên `W1`, một giờ trên `H1`. Mã có ít hơn 30 nến bị bỏ qua.
+
+Khi bộ lọc có ít nhất một điều kiện CPR, ô `Khung thời gian` khoá ở `Ngày (D1)` và hiện dòng `Điều kiện CPR dùng dữ liệu ngày (D1)`. Bỏ hết điều kiện CPR thì khung bạn chọn trước đó quay lại.
+
+### Hộp P&F
+
+Khi bộ lọc có điều kiện nhóm `Point & Figure` hoặc `Cung cầu`, app hiện thêm phần cài đặt dựng chart P&F dùng cho mọi điều kiện đó:
+
+| Ô | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Hộp P&F` | Cách tính ô: `Traditional`, `Chartcraft`, `ATR`, `Percentage`, `Fixed` | `Traditional` |
+| `ATR period` / `Percent` / `Box size` | Tham số của cách tính (chỉ hiện với `ATR`, `Percentage`, `Fixed`) | `14` / `1` / `1` |
+| `Đảo chiều` | Số ô đảo chiều (tối thiểu 1) | `3` |
+
+P&F trong bộ lọc dựng theo giá cao / thấp của nến. Khi bạn mở chart P&F từ kết quả, chart dùng đúng các cài đặt này. Xem thêm [Cài đặt P&F](/guide/point-and-figure/pnf-settings/).
+
+## `Tất cả điều kiện` và `Bất kỳ điều kiện`
+
+Nút `Khớp` có hai lựa chọn:
+
+- **`Tất cả điều kiện`**: mã chỉ được tính là khớp khi đạt **mọi** điều kiện.
+- **`Bất kỳ điều kiện`**: mã được tính là khớp khi đạt **ít nhất một** điều kiện.
+
+Cách khớp không đổi cách tính `Điểm`: điểm luôn là số điều kiện đạt chia cho tổng số điều kiện. Ví dụ bộ lọc có 3 điều kiện, mã đạt 2 thì `Khớp = 2/3`, `Điểm = 67%`; với `Tất cả điều kiện` mã này không khớp, với `Bất kỳ điều kiện` mã này khớp.
+
+## Điều kiện
+
+![Phần chỉnh sửa điều kiện của một bộ lọc tuỳ chỉnh gồm P&F phá đỉnh, giá đóng cửa trên SMA, khối lượng đột biến và giá đóng cửa so với mức CPR, ngày 03/12/2026](/assets/guide/tools/screener/screener-condition-editor.webp)
+
+- **Thêm:** bấm `+ Thêm điều kiện`. Điều kiện mới mặc định là `Giá đóng cửa trên SMA`.
+- **Đổi loại:** chọn trong ô thả xuống của điều kiện. Danh sách chia theo nhóm. Khi đổi loại, các trường về lại giá trị mặc định của loại mới.
+- **Sửa trường:** ô số nhận số thập phân; ô chọn liệt kê sẵn các giá trị hợp lệ.
+- **Xoá:** bấm `×` ở bên phải điều kiện.
+- Bộ lọc cần ít nhất một điều kiện. Bấm `Quét` khi chưa có điều kiện nào sẽ hiện `Thêm ít nhất một điều kiện.`
+
+Mọi điều kiện đều xét **nến cuối cùng** của dữ liệu (hoặc nến cuối sau khi lùi, xem [Quét lùi N phiên](#quét-lùi-n-phiên)), trừ khi điều kiện có trường "trong N phiên / cột / nến gần nhất".
+
+Các trường `Xu hướng` có lựa chọn `Tất cả`, `Tăng`, `Giảm` (một số điều kiện chỉ có `Tăng`, `Giảm`). `Tăng` / `Giảm` là chiều của mẫu hình hay tín hiệu theo cách app phân loại, không phải gợi ý giao dịch.
+
+### Nhóm `Giá`
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `Giá đóng cửa trên SMA` | `Chu kỳ SMA` (50) | Giá đóng cửa > SMA(N) |
+| `Giá đóng cửa dưới SMA` | `Chu kỳ SMA` (50) | Giá đóng cửa < SMA(N) |
+| `Giá đóng cửa cắt SMA` | `Chu kỳ SMA` (50), `Trong số phiên` (3) | Giá đóng cửa cắt lên **hoặc** cắt xuống SMA(N) trong số phiên gần nhất |
+| `Giá trên mức` | `Mức giá` (20) | Giá đóng cửa > mức giá |
+| `Giá dưới mức` | `Mức giá` (20) | Giá đóng cửa < mức giá |
+| `Giá trong khoảng` | `Thấp` (15), `Cao` (30) | Thấp ≤ giá đóng cửa ≤ cao |
+| `Giá cắt mức` | `Mức giá` (20), `Trong số phiên` (3) | Giá đóng cửa cắt lên hoặc cắt xuống mức giá trong số phiên gần nhất |
+
+Mức giá nhập theo cùng đơn vị giá hiển thị trên chart của mã đó.
+
+### Nhóm `Động lượng`
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `RSI dưới` | `Mức` (35) | RSI(14) < mức |
+| `RSI trên` | `Mức` (65) | RSI(14) > mức |
+| `Khối lượng đột biến` | `× TB 20 phiên` (1,5) | Khối lượng phiên cuối > hệ số × khối lượng trung bình 20 phiên trước đó |
+| `Tăng trong phiên trên` | `%` (1) | % thay đổi của phiên cuối > mức |
+| `Gap tăng trên đỉnh phiên trước` | `Gap %` (0,5) | (Giá mở cửa − đỉnh phiên trước) / giá đóng cửa phiên trước ≥ mức |
+| `Gap giảm dưới đáy phiên trước` | `Gap %` (0,5) | (Đáy phiên trước − giá mở cửa) / giá đóng cửa phiên trước ≥ mức |
+| `Cách đỉnh kỳ không quá` | `% dưới đỉnh` (3) | Giá đóng cửa thấp hơn giá cao nhất của 260 phiên gần nhất không quá mức % |
+
+### Nhóm `Đường MA`
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `MA nhanh trên MA chậm` | `Nhanh` (20), `Chậm` (50) | SMA nhanh > SMA chậm |
+| `MA nhanh dưới MA chậm` | `Nhanh` (20), `Chậm` (50) | SMA nhanh < SMA chậm |
+| `MA nhanh cắt lên MA chậm` | `Nhanh` (20), `Chậm` (50), `Trong số phiên` (5) | SMA nhanh cắt lên SMA chậm trong số phiên gần nhất |
+| `MA nhanh cắt xuống MA chậm` | `Nhanh` (20), `Chậm` (50), `Trong số phiên` (5) | SMA nhanh cắt xuống SMA chậm trong số phiên gần nhất |
+
+Mọi đường MA trong bộ lọc là SMA (trung bình cộng giá đóng cửa).
+
+### Nhóm `Tăng / giảm`
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `Đã tăng hơn` | `%` (5), `Số phiên` (10) | Giá đóng cửa tăng hơn mức % so với N phiên trước |
+| `Đã tăng trong khoảng` | `Tối thiểu %` (3), `Tối đa %` (8), `Số phiên` (10) | Mức tăng so với N phiên trước nằm giữa tối thiểu và tối đa |
+| `Đã giảm hơn` | `%` (5), `Số phiên` (10) | Giá đóng cửa giảm hơn mức % so với N phiên trước |
+| `Đã giảm trong khoảng` | `Tối thiểu %` (3), `Tối đa %` (8), `Số phiên` (10) | Mức giảm so với N phiên trước nằm giữa tối thiểu và tối đa |
+
+### Nhóm `Đỉnh / đáy`
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `Lập đỉnh mới` | `Số phiên` (250), `Theo` (`Giá đóng cửa` hoặc `Giá cao / thấp`) | Phiên cuối bằng hoặc vượt mức cao nhất của N phiên gần nhất |
+| `Lập đáy mới` | `Số phiên` (250), `Theo` (`Giá đóng cửa` hoặc `Giá cao / thấp`) | Phiên cuối bằng hoặc thấp hơn mức thấp nhất của N phiên gần nhất |
+
+`Theo = Giá đóng cửa` so giá đóng cửa với giá đóng cửa; `Theo = Giá cao / thấp` so giá cao (hoặc thấp) của phiên cuối với giá cao (hoặc thấp) của cả giai đoạn.
+
+### Nhóm `Mẫu nến`
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `Mẫu nến cơ bản` | `Mẫu nến`: `Nến nằm trong (inside)`, `Nến bao trùm (outside)`, `Doji`, `Nến búa (hammer)`, `Sao băng (shooting star)`, `Nhấn chìm tăng`, `Nhấn chìm giảm`, `Ba phiên đóng cửa tăng`, `Ba phiên đóng cửa giảm` (mặc định `Nến nằm trong (inside)`) | Nến cuối có hình dạng đã chọn |
+| `Mẫu nến nhận diện` | `Trong N nến gần nhất` (3), `Xu hướng` (`Tất cả`), `Tên mẫu` (`Mọi mẫu`) | Mẫu nến nhận diện gần nhất nằm trong N nến cuối, đúng chiều và đúng tên đã chọn |
+
+Ô `Tên mẫu` của `Mẫu nến nhận diện` mở danh sách có ô đánh dấu, chia nhóm `Mẫu đảo chiều`, `Doji`, `Mẫu một nến`: `Nhấn chìm tăng`, `Nhấn chìm giảm`, `Nến búa`, `Người treo cổ`, `Búa ngược`, `Sao băng`, `Doji chuồn chuồn`, `Doji bia mộ`, `Đường xuyên`, `Mây đen che phủ`, `Sao mai`, `Sao hôm`. Không đánh dấu mẫu nào nghĩa là `Mọi mẫu`; bấm `Bỏ chọn (mọi mẫu)` để xoá các mẫu đã chọn.
+
+### Nhóm `Point & Figure`
+
+Các điều kiện này dựng chart P&F theo phần [Hộp P&F](#hộp-pf).
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `P&F phá đỉnh trong N cột gần nhất` | `Số cột` (3) | Tín hiệu P&F mới nhất là phá đỉnh (cột X vượt đỉnh cột X trước ít nhất một ô) và nằm trong N cột cuối |
+| `P&F thủng đáy trong N cột gần nhất` | `Số cột` (3) | Tín hiệu P&F mới nhất là thủng đáy và nằm trong N cột cuối |
+| `Mẫu hình P&F gần nhất` | `Số cột tối thiểu` (3), `Xu hướng` (`Tăng`) | Mẫu hình P&F gần nhất có chiều đã chọn và rộng ít nhất N cột |
+| `Mẫu hình P&F theo tên` | `Trong N cột gần nhất` (1), `Xu hướng` (`Tất cả`), `Tên mẫu` (`Mọi mẫu`) | Mẫu hình P&F gần nhất (trong các tên đã chọn) nằm trong N cột cuối và đúng chiều. `1` nghĩa là chỉ cột hiện tại |
+| `Cột X phá đỉnh gần nhất` | `Trong số cột` (2), `Số ô tối thiểu` (2) | Tín hiệu mới nhất là phá đỉnh, trong N cột cuối, và cột phá đỉnh cao ít nhất số ô tối thiểu |
+| `Cột O thủng đáy gần nhất` | `Trong số cột` (2), `Số ô tối thiểu` (2) | Như trên, cho chiều thủng đáy |
+| `Xu hướng P&F hiện tại` | `Xu hướng` (`Tăng` hoặc `Giảm`) | Đường xu hướng 45° gần nhất là hỗ trợ tăng (`Tăng`) hoặc kháng cự giảm (`Giảm`) |
+| `% đến mục tiêu P&F trong khoảng` | `Tối thiểu %` (0), `Tối đa %` (5) | Khoảng cách từ giá đóng cửa đến mục tiêu P&F (tính theo giá trị tuyệt đối, %) nằm trong khoảng |
+| `R:R P&F trong khoảng` | `R:R tối thiểu` (1,5), `R:R tối đa` (10) | Tỷ lệ R:R của phép đếm P&F nằm trong khoảng |
+
+Ô `Tên mẫu` của `Mẫu hình P&F theo tên` chia nhóm `Đảo chiều`, `Tín hiệu cơ bản`, `Phá đỉnh`, `Thủng đáy`, `Mẫu giãn`, `Catapult`, `Tam giác`, gồm: `Đảo ngược tín hiệu giảm`, `Đảo ngược tín hiệu tăng`, `Phá hai đỉnh`, `Thủng hai đáy`, `Phá ba đỉnh`, `Thủng ba đáy`, `Phá hai đỉnh giãn`, `Thủng hai đáy giãn`, `Phá ba đỉnh giãn`, `Thủng ba đáy giãn`, `Catapult tăng`, `Catapult giảm`, `Tam giác tăng`, `Tam giác giảm`, `Tam giác đi lên`, `Tam giác đi xuống`. Khi để `Mọi mẫu`, bộ lọc nhận thêm các mẫu khác mà app nhận diện được, ví dụ `Cột thấp (low pole)`, `Vượt đường kháng cự`, `Bị chặn ở đường kháng cự`.
+
+**Mục tiêu dùng cho `% đến mục tiêu P&F`:** mục tiêu của phép đếm dọc theo tín hiệu P&F mới nhất (khi tín hiệu đó nằm trong 12 cột cuối); nếu không có, app dùng mục tiêu của mẫu hình P&F gần nhất. Mã không có mục tiêu thì không khớp và hiện `Chưa có mục tiêu`. `R:R P&F` cũng dùng phép đếm này; không có thì hiện `Chưa có đếm`. Cách tính mục tiêu và R:R xem ở [Cột P&F](#cột-pf-giá-vào--mục-tiêu-và-rr).
+
+Xem thêm về các mẫu hình tại [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/).
+
+### Nhóm `Cung cầu`
+
+Vùng cung cầu được nhận diện trên các cột P&F (cùng cài đặt hộp P&F).
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `Giá trong vùng cung cầu chưa bị phá` | `Xu hướng` (`Tất cả`) | Giá đóng cửa nằm trong một vùng cầu (`Tăng`) hoặc vùng cung (`Giảm`) chưa bị phá |
+| `Phá vỡ cấu trúc (BoS) gần đây` | `Trong số cột` (3), `Xu hướng` (`Tất cả`) | Có điểm phá vỡ cấu trúc (BoS) đúng chiều trong N cột gần nhất |
+
+Mã khớp hiện nhãn như `Vùng cầu @ giá`, `Vùng cung @ giá`, `BoS tăng @ giá` hoặc `BoS giảm @ giá`.
+
+### Nhóm `Chỉ báo`
+
+Các điều kiện này chỉ khớp khi tín hiệu nằm đúng ở **nến cuối**.
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `Tín hiệu Ichimoku` | `Xu hướng` (`Tất cả`) | Ichimoku TK cắt lên / cắt xuống, hoặc giá vượt lên / thủng xuống mây |
+| `RSI(14) vượt ngưỡng 30 / 70` | `Xu hướng` (`Tất cả`) | RSI(14) dưới 30 (`Tăng`) hoặc trên 70 (`Giảm`) |
+| `EMA 9/21 cắt nhau` | `Xu hướng` (`Tất cả`) | EMA 9 cắt lên (`Tăng`) hoặc cắt xuống (`Giảm`) EMA 21 |
+| `Chạm dải Bollinger` | `Xu hướng` (`Tất cả`) | Giá chạm dải Bollinger dưới (`Tăng`) hoặc dải trên (`Giảm`) |
+
+### Nhóm `CPR`
+
+Mỗi điều kiện CPR có trường `Chu kỳ CPR`: `Ngày`, `Tuần` hoặc `Tháng`. Cách tính CPR, độ rộng, Virgin CPR, nén giá và setup giống hệt tab [CPR Scanner](/guide/tools/cpr-scanner/#các-khái-niệm-cpr-dùng-trong-scanner).
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `CPR xu hướng (trending)` | `Chu kỳ CPR` (`Ngày`), `Xu hướng` (`Tất cả`) | CPR đang `Trending`. `Tăng`: giá đóng cửa trên CPR; `Giảm`: dưới CPR; `Tất cả`: mọi vị trí, kể cả trong CPR |
+| `CPR đi ngang (sideways)` | `Chu kỳ CPR` (`Ngày`) | CPR đang `Sideways` |
+| `CPR hẹp` | `Chu kỳ CPR` (`Ngày`) | Độ rộng CPR xếp loại hẹp so với lịch sử của chính mã đó |
+| `Gần CPR chưa chạm (virgin)` | `Chu kỳ CPR` (`Ngày`) | Vùng Virgin CPR gần nhất cách giá đóng cửa không quá 2% |
+| `CPR nén (compression)` | `Chu kỳ CPR` (`Ngày`) | Đạt đủ 5 điều kiện nén giá như chip `Nén giá (chờ breakout)` |
+| `Có setup CPR` | `Chu kỳ CPR` (`Ngày`), `Xu hướng` (`Tất cả`) | Có setup CPR (giá đóng cửa ngoài dải CPR). `Tăng` = `Setup tăng`, `Giảm` = `Setup giảm` |
+| `Giá đóng cửa so với mức CPR` | `Chu kỳ CPR` (`Ngày`), `Vị trí` (`Trên` / `Dưới`), `Mức` (`TC`, `P (pivot)`, `BC`, `R1`, `S1`, `H3`, `L3`, `H4`, `L4`; mặc định `TC`) | Giá đóng cửa nằm trên (hoặc dưới) mức đã chọn của kỳ hiện tại |
+| `Độ mạnh CPR tối thiểu` | `Chu kỳ CPR` (`Ngày`), `Điểm (0–3)` (2) | Điểm độ mạnh CPR ≥ mức |
+
+**Quy tắc D1:** điều kiện CPR luôn tính trên nến ngày. Khi bộ lọc có điều kiện CPR, cả bộ lọc (kể cả các điều kiện khác) được quét trên `Ngày (D1)`, và ô `Khung thời gian` bị khoá. CPR tuần và tháng được ghép từ nến ngày. Ranh giới ngày, tuần, tháng giống tab CPR Scanner (giờ Việt Nam cho cổ phiếu VN, tuần bắt đầu từ thứ Hai).
+
+Nếu một mã không đủ dữ liệu để tính CPR, điều kiện hiện `CPR ngày: thiếu dữ liệu` (hoặc tuần / tháng) và không khớp.
+
+### Nhóm `Ngành / so sánh`
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `Thuộc ngành` | `Ngành`: `Ngân hàng`, `Chứng khoán`, `Bất động sản`, `Xây dựng & Vật liệu`, `Tài nguyên & Thép`, `Dầu khí`, `Thực phẩm & Đồ uống` (mặc định `Ngân hàng`) | Mã nằm trong rổ ngành đã chọn (cùng danh sách với các rổ `VN · …`) |
+| `Mạnh hơn VNINDEX` | `Số phiên` (50), `Hơn ít nhất %` (5) | % thay đổi của mã trong N phiên trừ % thay đổi của VNINDEX trong cùng giai đoạn lớn hơn mức |
+| `Tín hiệu RS P&F` | `Tín hiệu RS` (`Breakout tăng` hoặc `Breakdown giảm`) | Biểu đồ P&F của tỷ lệ giá mã / VNINDEX có tín hiệu gần nhất đúng chiều đã chọn |
+| `Cột RS P&F` | `Cột RS` (`Cột X (vượt trội)` hoặc `Cột O (yếu hơn)`) | Cột hiện tại của biểu đồ tỷ lệ giá mã / VNINDEX là X (mã đang mạnh hơn VNINDEX) hoặc O (đang yếu hơn) |
+| `Trạng thái RS P&F` | `Trạng thái RS`: `Dẫn dắt (Leader)`, `Dẫn dắt điều chỉnh (Leader pausing)`, `Tụt hậu hồi phục (Laggard bouncing)` hoặc `Tụt hậu (Laggard)` (mặc định `Dẫn dắt`) | Mã đang ở đúng một trong bốn trạng thái RS theo Dorsey Wright, xem bên dưới |
+| `Tương quan với mã trên` | `Số phiên` (60), `Hệ số tối thiểu` (0,7), `Mã so sánh` (`VNINDEX`) | Hệ số tương quan của biến động giá giữa mã và mã so sánh ≥ mức |
+| `Tương quan với mã dưới` | `Số phiên` (60), `Hệ số tối đa` (0,3), `Mã so sánh` (`VNINDEX`) | Hệ số tương quan ≤ mức |
+
+- **Ba điều kiện RS P&F** (`Tín hiệu RS P&F`, `Cột RS P&F`, `Trạng thái RS P&F`) vẽ biểu đồ P&F của **tỷ lệ giá mã / VNINDEX** theo thang log %: mỗi ô là 2%, đảo chiều 3 ô, khung theo bộ lọc. Cột `X` nghĩa là tỷ lệ đang tăng (mã mạnh hơn VNINDEX), cột `O` là tỷ lệ đang giảm. Tín hiệu RS mua / bán cho biết xu hướng sức mạnh tương đối dài hơn; cột X / O cho biết nhịp ngắn hạn. Ghép hai thứ này ra bốn trạng thái:
+
+  | Trạng thái | Tín hiệu RS | Cột hiện tại | Hiểu nôm na |
+  | --- | --- | --- | --- |
+  | `Dẫn dắt (Leader)` | Mua | X | Mạnh hơn VNINDEX cả dài hạn lẫn ngắn hạn |
+  | `Dẫn dắt điều chỉnh (Leader pausing)` | Mua | O | Vẫn dẫn dắt dài hạn, nhưng đang yếu đi ngắn hạn |
+  | `Tụt hậu hồi phục (Laggard bouncing)` | Bán | X | Đang yếu dài hạn, chỉ nảy ngắn hạn |
+  | `Tụt hậu (Laggard)` | Bán | O | Yếu hơn VNINDEX cả dài hạn lẫn ngắn hạn |
+
+  Giống `Mạnh hơn VNINDEX`, ba điều kiện này chỉ dùng được với danh sách mã Việt Nam. Mã chưa đủ dữ liệu để dựng biểu đồ tỷ lệ hiện `RS: không đủ dữ liệu` và không khớp. Muốn chỉnh ô và đảo chiều hoặc xem biểu đồ tỷ lệ, dùng công cụ [Sức mạnh tương đối](/guide/tools/relative-strength/).
+- **`Mạnh hơn VNINDEX`** chỉ dùng được với danh sách mã Việt Nam. Với `US Large Cap` hay `Crypto Majors`, điều kiện này không khớp và dòng tóm tắt hiện `Không có chỉ số so sánh`.
+- **Tương quan** tính trên biến động từng nến của khung đang quét (theo ngày trên `D1`, theo tuần trên `W1`, theo giờ trên `H1`) và cần ít nhất 10 cặp dữ liệu. `Mã so sánh` phải cùng thị trường với danh sách mã đang quét; với crypto hoặc cổ phiếu Mỹ, hãy nhập một mã của thị trường đó thay cho `VNINDEX`.
+- Chuỗi dữ liệu của VNINDEX hoặc mã so sánh được tải một lần cho mỗi lần quét. Nếu tải lỗi, dòng tóm tắt hiện `Không tải được <mã>` và chỉ các điều kiện dùng chuỗi đó không khớp; các điều kiện khác vẫn quét bình thường.
+
+## Trong N cột / nến / phiên gần nhất
+
+Nhiều điều kiện có trường giới hạn độ "mới" của tín hiệu:
+
+| Trường | Ở điều kiện | Ý nghĩa |
+| --- | --- | --- |
+| `Trong N cột gần nhất` | `Mẫu hình P&F theo tên` | Mẫu hình phải kết thúc ở một trong N cột P&F cuối. `1` = chỉ cột đang chạy |
+| `Số cột`, `Trong số cột` | `P&F phá đỉnh / thủng đáy trong N cột gần nhất`, `Cột X phá đỉnh / Cột O thủng đáy gần nhất`, `Phá vỡ cấu trúc (BoS) gần đây` | Tín hiệu phải nằm trong N cột P&F cuối |
+| `Trong N nến gần nhất` | `Mẫu nến nhận diện` | Mẫu nến phải nằm trong N nến cuối. `1` = chỉ nến cuối |
+| `Trong số phiên` | `Giá đóng cửa cắt SMA`, `Giá cắt mức`, `MA nhanh cắt lên / xuống MA chậm` | Điểm cắt phải xảy ra trong N phiên cuối |
+
+Số càng nhỏ thì kết quả càng ít nhưng tín hiệu càng mới. Ví dụ bộ lọc mẫu `Mẫu hình P&F` dùng `1` cột để chỉ lấy mẫu hình vừa hình thành ở cột hiện tại; tăng lên `3` để xem cả mẫu hình của vài cột trước.
+
+## Quét lùi N phiên
+
+Ô `Quét lùi N phiên` (0 đến 250, mặc định 0) cho phép chạy bộ lọc **như thể đang ở N phiên trước**: app bỏ N nến cuối của mỗi mã rồi mới xét điều kiện. Dùng để xem một bộ lọc đã cho ra mã nào vài phiên trước.
+
+- `0` = dữ liệu mới nhất.
+- Phiên là nến của khung đang quét (ngày, tuần hoặc giờ).
+- App luôn giữ ít nhất 30 nến cho mỗi mã, nên với mã có ít dữ liệu, lùi quá xa sẽ dừng ở 30 nến đầu tiên.
+- Khi N > 0, dòng tóm tắt có thêm `Lùi N phiên`.
+- Kết quả quét lùi chỉ để tham khảo lại quá khứ, không phải kết quả kiểm thử chiến lược.
+
+## Đọc kết quả
+
+![Bảng kết quả bộ lọc mẫu P&F phá đỉnh trên rổ VN100, đã tắt Chỉ hiện mã khớp, với các cột Khớp, Điểm, Trạng thái, Điều kiện khớp và P&F, ngày 03/12/2026](/assets/guide/tools/screener/screener-results-pnf.webp)
+
+### Dòng tóm tắt
+
+Dòng trên cùng của kết quả có dạng:
+
+`Khớp đủ 3 · Khớp một phần 40 · Đã quét 100 mã · 0 lỗi`
+
+kèm theo, tuỳ trường hợp: `Lùi N phiên`, `Lần quét đầu của bộ lọc này: chưa đánh dấu mã mới` hoặc `n mã mới so với lần quét trước`, và các ghi chú về VNINDEX / mã so sánh. `Đã quét` đếm số mã đã tính xong; mã lỗi tải dữ liệu nằm ở số `lỗi`; mã có ít hơn 30 nến bị bỏ qua và không nằm trong hai số này.
+
+### Các cột của bảng
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| `Mã` | Mã chứng khoán. Nhãn `Mới` cạnh mã nghĩa là mã này khớp lần này nhưng không khớp ở lần quét trước của cùng bộ lọc |
+| `Giá`, `%` | Giá đóng cửa và % thay đổi của nến cuối |
+| `Khớp` | Số điều kiện đạt / tổng số điều kiện, ví dụ `2/3` |
+| `Điểm` | `Khớp` quy ra %, kèm thanh ngang: `2/3` = `67%` |
+| `Trạng thái` | `Khớp đủ` (đạt mọi điều kiện), `Khớp một phần` (đạt ít nhất một), `Không khớp` (không đạt điều kiện nào). Viền trái của dòng có màu tương ứng |
+| `Điều kiện khớp` | Nhãn của từng điều kiện đạt, kèm số liệu, ví dụ `Phá ba đỉnh @ 73`, `Đóng cửa > SMA50`, `KL > 1.2× TB`, `RS +6.2% so với VNINDEX` |
+| `P&F` | Chỉ hiện khi bộ lọc có điều kiện P&F hoặc cung cầu. Xem bên dưới |
+| `Hình thái` | Chỉ hiện khi bộ lọc có điều kiện P&F hoặc cung cầu: điểm Chart Shape Score từ 0 đến 100. Rê chuột vào điểm để xem `Đáy sau cao hơn` và `Đảo chiều (2Y)`. Xem [Điểm Hình thái](#điểm-hình-thái-chart-shape-score) |
+| `Cung cầu` | Chỉ hiện khi có điều kiện cung cầu: `giá vào / giá dừng` của vùng hoặc BoS đã khớp |
+| `CPR (ngày / tuần / tháng)` | Chỉ hiện khi có điều kiện CPR: `TC · P · BC` và độ rộng CPR (%) của chu kỳ dùng ở điều kiện CPR đầu tiên |
+| `Ngành` | Chỉ hiện khi có điều kiện `Thuộc ngành`: ngành của mã |
+| `RS` | Chỉ hiện khi có điều kiện `Mạnh hơn VNINDEX`: chênh lệch % thay đổi so với VNINDEX (theo số phiên của điều kiện) |
+| `Tương quan` | Chỉ hiện khi có điều kiện tương quan: hệ số tương quan với mã so sánh |
+| `Xu hướng` | Đường giá đóng cửa của 26 nến gần nhất; xanh nếu nến cuối cao hơn nến đầu, đỏ nếu thấp hơn |
+
+**Thứ tự dòng:** mã khớp bộ lọc xếp trước, sau đó theo `Điểm` giảm dần, rồi theo `%` giảm dần. Khi có cột `Hình thái`, ô chọn thứ tự cho phép đổi giữa `Xếp: Khớp` (cách trên) và `Xếp: Hình thái (0–100)` (điểm Hình thái cao xếp trước).
+
+### Điểm Hình thái (Chart Shape Score)
+
+`Hình thái` cho biết biểu đồ P&F của mã có "đẹp" về cấu trúc hay không, độc lập với việc mã có khớp điều kiện. Điểm được tính cơ học từ cột X / O trên thang chuẩn (thang StockCharts cho cổ phiếu, thang log 2% cho crypto, đảo chiều 3 ô, theo giá cao / thấp) nên không thay đổi khi bạn đổi kiểu `Hộp P&F` của bộ lọc; tối đa 100, gồm các phần:
+
+| Phần | Tối đa | Được điểm khi |
+| --- | --- | --- |
+| Xu hướng tăng | 20 | Tín hiệu P&F gần nhất là mua |
+| Trên đường hỗ trợ | 15 | Đáy cột hiện tại nằm trên đường hỗ trợ tăng 45° đang hoạt động |
+| Tuổi đường hỗ trợ | 10 | Đường hỗ trợ càng lâu càng cao điểm, đủ điểm từ 3 năm |
+| Bậc thang đáy cao dần | 15 | Số cột O liên tiếp có đáy cao hơn đáy trước, đủ điểm từ 4 cột |
+| Tỷ lệ tín hiệu mua | 10 | Hơn một nửa số tín hiệu trong lịch sử là tín hiệu mua |
+| Ít đảo chiều | 10 | Ít lần đổi giữa tín hiệu mua và bán trong 2 năm gần nhất |
+| Gần đỉnh | 10 | Giá đóng cửa cách đỉnh cao nhất của biểu đồ càng ít càng cao điểm, hết điểm khi thấp hơn đỉnh từ 20% |
+| RS ngành | 7 | Hiện chưa tính trong `Bộ lọc` |
+| RS thị trường | 3 | Mã đang mạnh hơn VNINDEX theo RS P&F (chỉ với danh sách mã Việt Nam) |
+
+Vì `RS ngành` chưa được tính trong `Bộ lọc`, điểm thực tế tối đa là 93 với danh sách Việt Nam và 90 với danh sách khác. Điểm cao không có nghĩa nên mua; nó chỉ giúp xếp các mã đã khớp để xem mã có cấu trúc đẹp trước.
+
+### Cột P&F: giá vào → mục tiêu và R:R
+
+Cột `P&F` có dạng `Nhãn giá vào → mục tiêu · R:R x.xx`, ví dụ `Phá ba đỉnh 73.00 → 87.00 · R:R 2.33`. Nhãn màu xanh là chiều tăng, màu đỏ là chiều giảm.
+
+- **Nhãn và giá vào:**
+  - Nếu bộ lọc có điều kiện `Mẫu hình P&F theo tên` và điều kiện đó khớp, cột mô tả mẫu hình đó: nhãn là tên mẫu hình, giá vào là giá phá vỡ của mẫu hình.
+  - Nếu không, cột mô tả tín hiệu P&F mới nhất trong 4 cột cuối (`Phá đỉnh`, `Phá hai đỉnh`, `Phá ba đỉnh`, `Phá nhiều đỉnh`, `Thủng đáy`, `Thủng hai đáy`, …). Giá vào là ô phá vỡ: cao hơn đỉnh bị phá một ô (hoặc thấp hơn đáy bị thủng một ô). Không có tín hiệu nào trong 4 cột cuối thì cột hiện `-`.
+- **Mục tiêu (đếm dọc):** số ô của cột phá vỡ × số ô đảo chiều, tính từ chân cột (đáy cột X, hoặc đỉnh cột O). Với mẫu hình theo tên, nếu phép đếm không có mục tiêu thì app dùng mục tiêu riêng của mẫu hình.
+- **Giá dừng (dùng cho R:R):** cách cực trị của cột ngược chiều liền trước một ô (dưới đáy cột O trước đó với chiều tăng, trên đỉnh cột X trước đó với chiều giảm).
+- **R:R** = |mục tiêu − giá vào| / |giá vào − giá dừng|.
+- Mục tiêu nằm sai phía (thấp hơn hoặc bằng giá vào với chiều tăng, cao hơn hoặc bằng với chiều giảm, hoặc ≤ 0) bị bỏ: cột hiện `giá vào → -` và không có R:R.
+
+Mục tiêu và R:R là phép tính cơ học trên chart P&F, không bảo đảm giá sẽ đạt tới. Xem thêm [Trendline, mục tiêu giá, vùng cung cầu](/guide/point-and-figure/trendlines-targets-supply-demand/).
+
+### Chỉ hiện mã khớp và chỉ hiện mã mới
+
+- **`Chỉ hiện mã khớp`** (bật sẵn): chỉ hiện mã khớp bộ lọc theo cách khớp đang chọn. Tắt đi để xem cả mã `Khớp một phần` và `Không khớp` (có ích để xem mã nào chỉ thiếu một điều kiện).
+- **`Chỉ hiện mã mới so với lần quét trước`**: chỉ hiện mã khớp lần này mà **không** khớp ở lần quét trước của **cùng bộ lọc**.
+  - App nhớ danh sách mã khớp của lần quét gần nhất cho từng bộ lọc mẫu và từng bộ lọc đã lưu. Mọi bộ lọc tuỳ chỉnh chưa lưu dùng chung một danh sách.
+  - Lần quét đầu tiên của một bộ lọc chưa có gì để so sánh: dòng tóm tắt hiện `Lần quét đầu của bộ lọc này: chưa đánh dấu mã mới`, và khi bật công tắc này bảng hiện `Lần quét đầu của bộ lọc này: chưa có mã mới để so sánh.`
+  - Lần quét bị `Dừng` giữa chừng không ghi đè danh sách đã nhớ.
+  - Danh sách này lưu trong trình duyệt, giống bộ lọc đã lưu.
+
+### Dạng bảng và dạng thẻ
+
+![Kết quả bộ lọc mẫu CPR Daily — Trending tăng trên rổ VN30 ở dạng Thẻ, ba thẻ ACB, CTG, STB có dòng Setup tăng, ngày 03/12/2026](/assets/guide/tools/screener/screener-cpr-cards.webp)
+
+Khi kết quả có dữ liệu CPR (bộ lọc có điều kiện CPR), cạnh các công tắc hiện nút `Bảng` / `Thẻ`:
+
+- **`Bảng`**: bảng kết quả như trên, có thêm cột CPR.
+- **`Thẻ`**: mỗi mã một thẻ giống thẻ của tab CPR Scanner: độ mạnh, nhãn `Trending` / `Sideways`, `Bullish` / `Bearish` / `Trong CPR`, `Hẹp` / `Rộng`, `Virgin`, `Nén`; các mốc `R1`, `TC`, `P`, `BC`, `S1`, `H4 / L4`; độ rộng; dòng Virgin; và khối setup `Setup tăng` / `Setup giảm` với `TGT-1`, `TGT-2`, `SL` và trạng thái. Thẻ dùng chu kỳ của điều kiện CPR đầu tiên. Nhãn `Mới` cũng hiện trên thẻ. Cách đọc từng trường xem ở [Đọc thẻ kết quả](/guide/tools/cpr-scanner/#đọc-thẻ-kết-quả-dạng-thẻ).
+
+Thẻ chỉ hiện cho mã có dữ liệu CPR. Khi bạn quét lại bằng một bộ lọc không có điều kiện CPR, kết quả tự trở về dạng `Bảng`.
+
+### Mở chart từ kết quả
+
+Bấm vào một dòng (hoặc một thẻ) để mở chart của mã đó trong tab mới. Có thể dùng bàn phím: chọn dòng bằng `Tab` rồi bấm `Enter` hoặc phím cách. Loại chart phụ thuộc vào điều kiện của bộ lọc đã quét:
+
+| Bộ lọc có | Chart mở ra |
+| --- | --- |
+| Ít nhất một điều kiện CPR (kể cả khi có thêm điều kiện P&F) | Chart nến có lớp CPR của chu kỳ dùng ở điều kiện CPR đầu tiên: khung `H1` cho CPR ngày, `D1` cho CPR tuần và tháng; bật sẵn CPR, `S&R`, `Camarilla` và `Setup` (giống khi bấm thẻ trong CPR Scanner) |
+| Điều kiện P&F hoặc cung cầu, không có điều kiện CPR | Chart P&F với đúng `Hộp P&F`, giá trị hộp và `Đảo chiều` đã dùng khi quét, theo khung thời gian của lần quét |
+| Các trường hợp còn lại | Chart nến theo khung thời gian của lần quét |
+
+Chart mở với nguồn dữ liệu của danh sách mã đã quét.
+
+## Xuất CSV
+
+Bấm `Xuất CSV` để tải các dòng **đang hiện** trong bảng (đã áp dụng `Chỉ hiện mã khớp` và `Chỉ hiện mã mới…`). Tệp tên `bo-loc-YYYYMMDDHHMM.csv`, mã hoá UTF-8 nên mở bằng Excel vẫn đọc đúng tiếng Việt.
+
+| Nhóm cột | Cột | Khi nào có |
+| --- | --- | --- |
+| Cơ bản | `Mã`, `Giá`, `%`, `Khớp`, `Điểm`, `Trạng thái`, `Điều kiện khớp` | Luôn có; các điều kiện khớp nối bằng dấu `;` |
+| P&F | `P&F`, `Giá P&F`, `Mục tiêu`, `R:R` | Khi bảng có cột P&F |
+| Cung cầu | `Cung cầu vào`, `Cung cầu dừng` | Khi có điều kiện cung cầu |
+| CPR | `CPR kỳ`, `TC`, `P`, `BC`, `CPR rộng %` | Khi bảng có cột CPR |
+| Ngành | `Ngành` | Khi có điều kiện `Thuộc ngành` |
+| RS | `RS %` | Khi có điều kiện `Mạnh hơn VNINDEX` |
+| Tương quan | `Mã tương quan`, `Tương quan` | Khi có điều kiện tương quan |
+
+Nút `Xuất CSV` bị mờ khi không có dòng nào để xuất.
+
+## Bộ lọc của tôi (bộ lọc đã lưu)
+
+![Mục Bộ lọc của tôi với ba bộ lọc đã lưu, các nút Đổi tên, Nhân bản, Xoá, và bộ lọc đang mở có đánh dấu Chưa lưu cùng các nút Lưu, Lưu bản mới, Xuất JSON, ngày 03/12/2026](/assets/guide/tools/screener/screener-saved-filters.webp)
+
+### Bộ lọc tuỳ chỉnh và đánh dấu "Chưa lưu"
+
+- Khi bạn sửa **điều kiện**, **cách khớp** hoặc **hộp P&F** của một bộ lọc mẫu, tên bộ lọc đổi thành `Bộ lọc tuỳ chỉnh` kèm `• Chưa lưu`, và ô tên được điền sẵn `<tên bộ lọc mẫu> (của tôi)`.
+- Đổi `Danh sách mã`, `Khung thời gian` hoặc `Quét lùi N phiên` **không** biến bộ lọc mẫu thành bộ lọc tuỳ chỉnh.
+- Khi đang mở một bộ lọc đã lưu, mọi thay đổi (kể cả danh sách mã, khung thời gian, tên) hiện `• Chưa lưu` cho đến khi bạn bấm `Lưu`.
+- Nếu bạn chuyển sang bộ lọc khác khi còn thay đổi chưa lưu, app hỏi `Bộ lọc hiện tại có thay đổi chưa lưu. Bỏ các thay đổi này?`.
+
+### Lưu, đổi tên, nhân bản, xoá
+
+| Thao tác | Cách làm |
+| --- | --- |
+| Lưu bộ lọc mới | Nhập tên vào ô `Tên bộ lọc` (hoặc để tên gợi ý), bấm `Lưu`. Bộ lọc mẫu hay bộ lọc tuỳ chỉnh đều được lưu thành một bản riêng trong `Bộ lọc của tôi` |
+| Lưu thay đổi | Khi đang mở bộ lọc đã lưu, bấm `Lưu` để ghi đè; bấm `Lưu bản mới` để giữ bản cũ và tạo thêm một bản |
+| Mở | Bấm tên bộ lọc trong danh sách `Bộ lọc của tôi` |
+| `Đổi tên` | Sửa tên ngay trong danh sách; `Enter` để lưu, `Esc` để huỷ |
+| `Nhân bản` | Tạo bản sao tên `<tên> (bản sao)` |
+| `Xoá` | App hỏi `Xoá bộ lọc “<tên>”?`. Nếu xoá bộ lọc đang mở, nội dung vẫn giữ trong khung chỉnh sửa dưới dạng bộ lọc tuỳ chỉnh chưa lưu |
+
+Giới hạn: tối đa **50** bộ lọc đã lưu (quá số này app báo `Đã đủ 50 bộ lọc. Xoá bớt để lưu bộ lọc mới.`), tên dài tối đa 80 ký tự.
+
+### Bộ lọc lưu ở đâu
+
+Bộ lọc đã lưu và danh sách "mã khớp lần trước" được lưu **trong trình duyệt bạn đang dùng**, không lưu trên tài khoản:
+
+- Không tự đồng bộ sang máy hoặc trình duyệt khác.
+- Mất nếu bạn xoá dữ liệu trang web của trình duyệt, hoặc dùng cửa sổ ẩn danh.
+- Nếu trình duyệt chặn lưu trữ, app báo `Không lưu được vào bộ nhớ trình duyệt.`
+
+Muốn chuyển bộ lọc sang máy khác hoặc gửi cho người khác, dùng JSON.
+
+### Xuất và nhập JSON
+
+- **`Xuất JSON`** (cạnh nút `Lưu`): tải bộ lọc đang mở thành tệp `.json`, tên tệp lấy theo tên bộ lọc (bỏ dấu, ví dụ `vuot-ma-ro-vn30.json`). Tệp gồm tên, mô tả, danh sách mã, khung thời gian, cách khớp, quét lùi, hộp P&F và các điều kiện.
+- **`Nhập JSON`** (góc phải mục `Bộ lọc của tôi`): chọn một tệp đã xuất. Bộ lọc được thêm vào `Bộ lọc của tôi` như một bộ lọc mới và mở ngay, app báo `Đã nhập “<tên>”.`
+- Tệp lỗi sẽ không được nhập, app báo lý do, ví dụ `Không nhập được: Tệp không phải JSON hợp lệ.`, `Bộ lọc thiếu tên.` hoặc `Loại điều kiện không hỗ trợ: …`. Trường số bị thiếu được điền giá trị mặc định.
+
+## Trên điện thoại
+
+![Bộ lọc cổ phiếu trên màn hình rộng 390 px: hai tab, Bộ lọc của tôi, Bộ lọc mẫu dạng hai cột và phần cài đặt bộ lọc, ngày 03/12/2026](/assets/guide/tools/screener/screener-mobile-panel.webp)
+
+Trên màn hình hẹp (từ 760 px trở xuống):
+
+- Khung cài đặt bộ lọc nằm trên, kết quả nằm dưới; cuộn trang xuống để xem kết quả sau khi bấm `Quét`.
+- Ô `Bộ lọc mẫu` xếp hai cột trong một vùng cuộn riêng.
+- Bảng kết quả cuộn ngang trong khung của nó; trang không bị tràn ngang.
+- Ở dạng `Thẻ`, các thẻ xếp một cột.
+
+![Bảng kết quả trên điện thoại rộng 390 px, bảng cuộn ngang để xem thêm cột, ngày 03/12/2026](/assets/guide/tools/screener/screener-mobile-results.webp)
+
+## Tab Độ rộng (BPI)
+
+**BPI (Bullish Percent Index)** là chỉ số độ rộng thị trường theo Dorsey Wright: trong một rổ, bao nhiêu phần trăm mã đang ở tín hiệu mua P&F gần nhất. BPI cao nghĩa là phần lớn mã trong rổ đang tăng; BPI thấp nghĩa là phần lớn đang giảm.
+
+### Các bước tính BPI
+
+1. Mở tab `Độ rộng (BPI)` cạnh tab `Bộ lọc`, hoặc dùng đường dẫn `?mode=breadth`.
+2. Chọn `Nhóm cổ phiếu` (VN30, VN100, HNX30, các rổ ngành Việt Nam, US Large Cap hoặc Crypto Majors).
+3. Bấm `Tính chỉ số BPI`. Thanh trạng thái hiện `Đang quét (x/y)...`.
+4. Đọc kết quả: bốn thẻ số liệu, biểu đồ P&F của chính chỉ số BPI và bảng tín hiệu từng mã.
+
+### Đọc kết quả
+
+| Mục | Ý nghĩa |
+| --- | --- |
+| `Chỉ số BPI` | % mã trong rổ có tín hiệu P&F gần nhất là mua |
+| `Trạng thái thị trường` | Một trong sáu trạng thái bên dưới |
+| `Mã tăng / Tổng số` | Số mã đang ở tín hiệu mua trên tổng số mã đã tính |
+| `Biến động 1 tuần` | BPI hiện tại trừ BPI một tuần trước, tính bằng điểm % |
+
+Biểu đồ P&F của BPI dùng ô 2 điểm và đảo chiều 3 ô, thang từ 0 đến 100. Hai vùng cực trị là `Quá bán ≤ 30%` và `Quá mua ≥ 70%`. Dưới biểu đồ, bảng liệt kê từng mã với `Tín hiệu` `Mua` hoặc `Bán`; bấm vào một mã để mở chart.
+
+Sáu trạng thái được phân loại từ cột cuối của biểu đồ BPI:
+
+| Trạng thái | Khi nào |
+| --- | --- |
+| `Xác nhận tăng (Bull Confirmed)` | Cột X và tín hiệu BPI gần nhất là mua |
+| `Cảnh báo tạo đáy (Bull Alert)` | Cột X nhưng chưa có tín hiệu mua, và đáy cột này ở vùng quá bán (≤ 30%) |
+| `Hồi trong xu hướng giảm (Bear Correction)` | Cột X nhưng chưa có tín hiệu mua, và đáy cột chưa xuống vùng quá bán |
+| `Xác nhận giảm (Bear Confirmed)` | Cột O và tín hiệu BPI gần nhất là bán |
+| `Cảnh báo tạo đỉnh (Bear Alert)` | Cột O nhưng chưa có tín hiệu bán, và đỉnh cột này ở vùng quá mua (≥ 70%) |
+| `Điều chỉnh trong xu hướng tăng (Bull Correction)` | Cột O nhưng chưa có tín hiệu bán, và đỉnh cột chưa lên vùng quá mua |
+
+### Lưu ý khi dùng BPI
+
+- Biểu đồ P&F của từng mã thành viên được dựng theo **giá cao / thấp (High/Low)**, đảo chiều 3 ô (thang StockCharts cho cổ phiếu, thang log 2% cho crypto).
+- BPI tính trên danh sách thành viên **hiện tại** của rổ, không phải danh sách tại từng thời điểm trong quá khứ. Mã đã rời rổ không được tính, nên lịch sử BPI có thể lạc quan hơn thực tế (thiên lệch sống sót).
+- Kết quả của mỗi rổ được lưu tạm khoảng 5 phút; bấm tính lại sau thời gian đó để lấy dữ liệu mới.
+- Những mã tải lỗi hoặc không có lịch sử tín hiệu P&F bị bỏ qua. Nếu cả rổ không có dữ liệu, trang hiện `Không có lịch sử tín hiệu P&F cho nhóm cổ phiếu này.`
+- Những tín hiệu đầu tiên của lịch sử chưa được tính cho tới khi đủ một nửa số mã đã có tín hiệu, để chỉ số không nhảy 0% hoặc 100% chỉ vì một mã.
+
+## Gói cần có
+
+Bộ lọc cổ phiếu, cả hai tab `Bộ lọc` và `CPR Scanner`, có ở mọi gói. Hiện app chưa chặn số dòng kết quả hay số mã mỗi lần quét theo gói; bảng hạn mức ở [Các gói & quyền](/guide/getting-started/plans-and-features/) là mức dự kiến. Mở chart từ kết quả vẫn tuân theo hạn mức xem chart của gói bạn đang dùng.
+
+## Câu hỏi thường gặp
+
+### 1. Dữ liệu trong bộ lọc là dữ liệu lúc nào?
+
+Bộ lọc tính trên dữ liệu cuối ngày (end of day) của nguồn dữ liệu. Nên quét sau khi phiên đóng cửa. Nếu quét khi phiên chưa kết thúc, nến cuối có thể chưa hoàn chỉnh, nên kết quả có thể khác khi bạn quét lại sau giờ đóng cửa.
+
+### 2. Bộ lọc đã lưu có theo tài khoản sang máy khác không?
+
+Không. Bộ lọc đã lưu chỉ nằm trong trình duyệt nơi bạn lưu. Dùng `Xuất JSON` ở máy cũ rồi `Nhập JSON` ở máy mới.
+
+### 3. Vì sao `Mạnh hơn VNINDEX` không khớp mã nào trên `US Large Cap` hay `Crypto Majors`?
+
+VNINDEX chỉ dùng làm chỉ số so sánh cho danh sách mã Việt Nam. Với danh sách khác, điều kiện này không khớp và dòng tóm tắt hiện `Không có chỉ số so sánh`.
+
+### 4. Vì sao không chọn được khung `Tuần (W1)` hay `Giờ (H1)`?
+
+Bộ lọc đang có điều kiện CPR. Điều kiện CPR luôn dùng nến ngày, nên cả bộ lọc quét trên `Ngày (D1)`. Xoá điều kiện CPR để chọn lại khung khác; muốn xem CPR tuần hay tháng, đổi `Chu kỳ CPR` của điều kiện.
+
+### 5. `Khớp một phần` có nghĩa là mã khớp bộ lọc không?
+
+Tuỳ cách khớp. Với `Tất cả điều kiện`, mã `Khớp một phần` không khớp bộ lọc và bị ẩn khi `Chỉ hiện mã khớp` đang bật. Với `Bất kỳ điều kiện`, mọi mã `Khớp một phần` đều khớp bộ lọc.
+
+### 6. Vì sao cột P&F hiện `-` hoặc `→ -`?
+
+`-` nghĩa là không có tín hiệu P&F nào trong 4 cột cuối (và không có mẫu hình theo tên khớp). `giá → -` nghĩa là mục tiêu đếm dọc nằm sai phía giá vào nên bị bỏ, khi đó cũng không có R:R.
+
+### 7. Vì sao nhãn `Mới` không hiện ở lần quét đầu?
+
+Lần quét đầu của một bộ lọc chưa có danh sách trước để so sánh. Từ lần quét thứ hai của cùng bộ lọc, mã khớp mới sẽ có nhãn `Mới`.
+
+### 8. Tab "Signal scanner" và "Giao diện cũ" đâu rồi?
+
+Hai tab này đã được thay bằng tab `Bộ lọc`. Các nguồn tín hiệu cũ (mẫu hình P&F, vùng cung cầu, BoS, mẫu nến, chỉ báo) giờ là các điều kiện và bộ lọc mẫu `Mẫu hình P&F`, `Vùng cung cầu`, `Mẫu nến`, `Chỉ báo`. Đường dẫn cũ `?mode=legacy` mở tab `Bộ lọc`.
+
+### 9. CPR trong `Bộ lọc` có khác tab `CPR Scanner` không?
+
+Không về cách tính: cùng mốc, cùng phân loại, cùng setup. Khác biệt là `Bộ lọc` cho phép kết hợp CPR với điều kiện khác, lưu bộ lọc, xuất CSV và đánh dấu mã mới; `CPR Scanner` có chip lọc nhanh, sắp xếp và thanh thống kê thị trường.
+
+### 10. Quét lùi có phải là kiểm thử chiến lược không?
+
+Không. `Quét lùi N phiên` chỉ cho biết bộ lọc khớp mã nào vào thời điểm N phiên trước. App không tính lãi lỗ hay hiệu quả của bộ lọc.
+
+### 11. Vì sao điều kiện RS P&F không khớp mã nào trên `US Large Cap` hay `Crypto Majors`?
+
+Ba điều kiện RS P&F so với VNINDEX nên chỉ dùng được với danh sách mã Việt Nam, giống `Mạnh hơn VNINDEX`. Với danh sách khác, dòng tóm tắt hiện `Không có chỉ số tham chiếu`. Muốn xem RS của một mã ngoài thị trường Việt Nam, dùng công cụ [Sức mạnh tương đối](/guide/tools/relative-strength/) và chọn mã so sánh phù hợp.
+
+### 12. Cột `Hình thái` không hiện, hoặc điểm không bao giờ đạt 100?
+
+Cột chỉ hiện khi bộ lọc có điều kiện P&F hoặc cung cầu, vì điểm tính từ biểu đồ P&F. Điểm tối đa thực tế là 93 vì phần RS ngành (7 điểm) chưa được tính trong `Bộ lọc`; xem [Điểm Hình thái](#điểm-hình-thái-chart-shape-score).
+
+### 13. BPI khác gì với `Mạnh hơn VNINDEX` hay điểm Hình thái?
+
+BPI nhìn **cả rổ**: bao nhiêu phần trăm mã đang ở tín hiệu mua. `Mạnh hơn VNINDEX` và RS P&F nhìn **một mã** so với chỉ số. Hình thái chấm **cấu trúc biểu đồ** của một mã. Ba thứ trả lời ba câu hỏi khác nhau và nên đọc cùng nhau.
+
+## Lỗi thường gặp
+
+| Hiện tượng | Nguyên nhân | Cách khắc phục |
+| --- | --- | --- |
+| `Thêm ít nhất một điều kiện.` | Bộ lọc không còn điều kiện nào | Bấm `+ Thêm điều kiện` hoặc chọn một bộ lọc mẫu |
+| `Không có mã nào khớp bộ lọc.` | Điều kiện quá chặt, hoặc `Tất cả điều kiện` với nhiều điều kiện | Tắt `Chỉ hiện mã khớp` để xem mã thiếu điều kiện nào, nới trường "trong N…", hoặc chuyển sang `Bất kỳ điều kiện` |
+| `Không tải được dữ liệu, thử lại sau.` | Mọi mã đều lỗi tải dữ liệu | Kiểm tra kết nối mạng rồi quét lại |
+| `Đã quét` ít hơn số mã trong rổ | Một số mã lỗi tải dữ liệu, hoặc có ít hơn 30 nến | Quét lại; mã mới niêm yết có thể chưa đủ dữ liệu |
+| `Không tải được VNINDEX` | Lỗi tải chỉ số so sánh | Quét lại; các điều kiện khác vẫn được tính |
+| `Không lưu được vào bộ nhớ trình duyệt.` | Trình duyệt chặn lưu trữ (ẩn danh, chặn dữ liệu trang) | Dùng cửa sổ thường, cho phép lưu dữ liệu trang, hoặc dùng `Xuất JSON` |
+| Quét rất lâu | Rổ lớn (`Toàn thị trường VN`) hoặc khung `H1` | Chọn rổ nhỏ hơn; bấm `Dừng` để giữ kết quả đã quét |
+
+## Mẹo
+
+- Chạy một bộ lọc mẫu trên `VN30` trước để xem kết quả trông thế nào, rồi mới mở rộng sang `VN100` hoặc `Toàn thị trường VN`.
+- Tắt `Chỉ hiện mã khớp` để thấy mã nào "suýt khớp"; cột `Điều kiện khớp` cho biết điều kiện nào đã đạt.
+- Lưu các bộ lọc bạn dùng hằng ngày, rồi bật `Chỉ hiện mã mới so với lần quét trước` để chỉ xem mã vừa xuất hiện.
+- Sau khi mở chart từ kết quả, thêm mã đáng theo dõi vào [Watchlist](/guide/tools/watchlist/) hoặc đặt [Cảnh báo](/guide/tools/alerts/).
+
+## Xem thêm
+
+- [CPR Scanner](/guide/tools/cpr-scanner/)
+- [Sức mạnh tương đối](/guide/tools/relative-strength/)
+- [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/)
+- [Trendline, mục tiêu giá, vùng cung cầu](/guide/point-and-figure/trendlines-targets-supply-demand/)
+- [Cài đặt P&F](/guide/point-and-figure/pnf-settings/)
+- [Chỉ báo](/guide/charts/indicators/)
+- [Cảnh báo](/guide/tools/alerts/)
+
+*Lưu ý rủi ro: Kết quả lọc, mẫu hình, mục tiêu P&F, R:R và các mốc CPR được tính cơ học từ dữ liệu giá quá khứ để hỗ trợ tìm mã cần xem kỹ hơn, không phải khuyến nghị đầu tư hay cam kết lợi nhuận. Luôn tự kiểm tra chart, thanh khoản và quản trị rủi ro trước mọi quyết định giao dịch.*

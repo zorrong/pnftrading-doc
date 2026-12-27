@@ -1,0 +1,207 @@
+---
+title: 'Price Targets (V/H Count) on the pnfTrading Chart'
+description: "How to enable and read the Price Targets (V/H Count) layer: live, achieved and negated target states, the Show target history toggle, and Min H-Count width."
+date: 2026-10-18
+sidebar:
+  order: 3
+  label: '5.3 Price Targets (V/H Count) on the Chart'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+The `Price Targets (V/H Count)` layer draws the targets that [V-Count](/en/guide/price-targets/v-count/)
+and [H-Count](/en/guide/price-targets/h-count/) produce straight onto the chart, along with each
+target's status. The current design of the layer follows one principle: **few, but correct** — by
+default it only draws targets that are still "live", while achieved or negated targets only appear
+when you turn on the history toggle.
+
+## Turn on the Price Targets layer
+
+Open `Chart Settings` (the panel with the `Settings` and `Indicators` tabs), go to the `Settings`
+tab, find the `Display` section and flip the `Price Targets (V/H Count)` toggle. This belongs to the
+advanced patterns and V/H counts feature group, which is shown for PRO/VIP accounts; on a FREE
+account you'll see a locked row with the feature name `Advanced patterns & V/H counts`.
+
+When enabled, the toggle shows a collapse arrow: click it to fold or unfold the two sub-options
+below.
+
+<img
+  src="/assets/academy/pnf-targets-settings.png"
+  alt="Price Targets (V/H Count) toggle in Chart Settings with the Show target history toggle and the Min H-Count width (columns) input"
+  width="360"
+  height="149"
+/>
+
+## Reading the labels on the chart
+
+Every target is drawn as a dashed line with a price label:
+
+| Label | Meaning |
+| --- | --- |
+| `V: 74,000` | A V-Count target (vertical count) with its price target |
+| `H:5` | The horizontal segment of an H-Count target: 5 columns counted |
+| `H: 76,000` | The price target of the H-Count |
+
+A V target is drawn as a vertical segment starting from the count column; an H target has two
+segments: horizontal (the width of the accumulation zone), then vertical (up to the target level).
+Prices are formatted to match the precision of the price axis — BTC with a box of 1000 shows
+`74,000`, not `74000.00`. When two labels sit close together, the app keeps the label of the live
+target and drops the overlapping one; the line and its tick mark are still drawn.
+
+<img
+  src="/assets/academy/pnf-targets-live-only.png"
+  alt="BTCUSDT P&F chart with Price Targets enabled, drawing only two live V targets: V 74,000 and V 68,000"
+  width="1600"
+  height="1000"
+/>
+
+The image above is BTCUSDT on the daily timeframe (box 1000, reversal 3) with the Price Targets layer
+on: only **two live targets** are drawn. That is the default behavior — no old targets, no negated
+targets.
+
+## The four states of a target
+
+Every target moves through a lifecycle, and its state decides whether it gets drawn:
+
+| State | Condition | Drawn when |
+| --- | --- | --- |
+| **Pending** | Target calculated, price hasn't crossed the trigger level | Not drawn |
+| **Live** | Price has crossed the trigger level | **Always drawn** |
+| **Achieved** | Price has touched the target level | Only with history on |
+| **Negated** | Triggered, then price crossed the negation level | Only with history on, drawn faded |
+
+Two easy-to-miss details worth remembering:
+
+- **H targets are live from birth.** As soon as the accumulation zone and the breakout column are
+  valid, the target counts as effective — there is no pending trigger phase.
+- **V targets must wait for price to cross the trigger level** (one box above/below the top/bottom of
+  the count column). If price turns down through the negation level before triggering, the target is
+  discarded entirely and doesn't even appear in the history.
+
+Hover the crosshair over a column that has a pattern with a target and the tooltip shows a
+`Vert Target` / `Horiz Target` row with the price and status (`live`, `achieved`, `negated`,
+`pending`) — a quick cross-check that doesn't rely on guessing from colors.
+
+## Show target history: bringing the past back
+
+The `Show target history` sub-toggle (off by default) extends the layer to the two remaining states:
+achieved targets are drawn normally, while negated targets are drawn **faded** — just enough to see
+"this level was once promised and failed", not enough to compete with live targets.
+
+<img
+  src="/assets/academy/pnf-targets-history-on.png"
+  alt="The same BTCUSDT chart with Show target history on: old targets and faded negated targets back on the chart"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+Compared with the previous image, the number of lines on the chart jumps: the same BTCUSDT daily
+dataset of 1000 columns draws 2 targets by default; with history on it's up to 69 targets (2 live, 20
+achieved, 47 negated). Drawing every target possible (up to 99) makes the chart very hard to read —
+which is exactly why only live targets are drawn by default.
+
+<Aside type="note" title="History is for learning, not for trading">
+Negated targets tell you where a structure once failed — useful when you're reviewing. But trading
+decisions should be based on the live targets of the current structure.
+</Aside>
+
+## Min H-Count width (columns): the H target threshold
+
+The `Min H-Count width (columns)` input sets the minimum number of columns for a zone to count as
+wide enough to measure an H-Count. Default **5**, adjustable between **2 and 20**. This threshold
+applies both to automatic H targets and to H targets generated from pattern signals — they share one
+rule.
+
+<img
+  src="/assets/academy/pnf-targets-example-3.png"
+  alt="BTCUSDT chart after lowering Min H-Count width to 3: an H target of 76,000 appears next to the two V targets"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+The image above is the same chart with the threshold lowered to `3`: a bearish `H: 76,000` target
+(horizontal label `H:4`) appears next to the two V targets. It comes from an accumulation zone of 4
+columns — wide enough for a threshold of 3, but not past the default of 5. That's how this input is
+meant to be used:
+
+- **Lower it** when you trade on large timeframes, where a 3–4 column zone is already significant.
+- **Keep it at 5 (or raise it)** on small timeframes, because short columns appear constantly and H
+  targets will flood the chart.
+- Recount the targets after changing it: on BTCUSDT daily with 1000 columns, dropping to `3` takes
+  the total from 69 to 79 targets (3 live); raising it to `8` drops the total to 56 (still 2 live).
+
+## The formula is still the formula
+
+The options above change **how targets are filtered and drawn**, not how they are calculated:
+
+```
+V-Count:  target = bottom/top of the count column ± (boxes × reversal × box size)
+H-Count:  target = bottom/top of the accumulation zone ± (columns × reversal − 1) boxes
+```
+
+The `− 1` in the H formula is how pnfTrading lands on the last box the measurement reaches; compared
+with a textbook hand calculation (adding a flat `columns × reversal` boxes to the bottom of the zone)
+it can differ by one box. Another convention difference: some Dorsey, Wright & Associates material
+multiplies by 2 instead of 3 for bearish targets, while pnfTrading uses the same `reversal` for both
+directions.
+
+The step-by-step counting details live in the [V-Count article](/en/guide/price-targets/v-count/)
+and the [H-Count article](/en/guide/price-targets/h-count/); the Price Targets layer is just a way
+to display the results of those two measurements on the chart.
+
+## Limits you should know
+
+- **A target is still a hypothesis.** The layer draws structural results, not forecasts; a target may
+  or may not be hit, and the negation level always comes with it.
+- **The risk-reward filter still applies.** H targets outside the 0.3–4.0 range are dropped before
+  they reach the chart — changing `Min H-Count width` doesn't remove this filter.
+- **The 99 most recent targets cap** stays in place; a chart crowded with targets signals a box size
+  that's too small, not a wealth of opportunity.
+- **Settings are saved per account/device**, not carried in the share link — whoever opens your link
+  sees the chart with their own target configuration.
+
+## Frequently asked questions
+
+### Why does my chart only show a few target lines?
+
+Because only live targets are drawn by default. To see achieved and negated targets, turn on
+`Show target history` in the sub-options of `Price Targets (V/H Count)`.
+
+### How do V and H targets differ in when they appear?
+
+A V target needs a count column tall enough and starting from a confirmed extreme, then waits for
+price to cross the trigger level; an H target needs the accumulation zone to be wide enough per
+`Min H-Count width` and is live from birth. Details are in the
+[V-Count article](/en/guide/price-targets/v-count/) and the [H-Count article](/en/guide/price-targets/h-count/).
+
+### Does lowering Min H-Count width make targets "easier to hit"?
+
+Possibly, and that's a price worth knowing. A narrower zone gives a nearer target (with reversal 3,
+width 5 yields 14 boxes, width 3 only 8), so the target is easier to reach — but it also rests on a
+base with less evidence behind it. The threshold only changes which zones get measured, not the
+formula or the risk-reward filter.
+
+### Will someone opening my chart link see the same target display?
+
+The data part (symbol, timeframe, box size, reversal) — yes. But turning targets on or off, the
+history, and the width threshold are each user's local settings.
+
+## Further reading
+
+- [V-Count: Price Targets from the Vertical Column](/en/guide/price-targets/v-count/) — the formula
+  and conditions behind vertical targets.
+- [H-Count: Price Targets from Accumulation Width](/en/guide/price-targets/h-count/) — how width is
+  counted and how the risk-reward filter works.
+- [P&F trading playbook](/en/guide/workflow/trading-playbook/) — where targets and stop losses go
+  in the six-step workflow.
+- [P&F pattern stock screener](/tools/stock-selector/) — find symbols with V/H targets before opening
+  the chart.
+- [P&F pattern filters and alerts](/en/guide/tools/pattern-screener-alerts/) — find patterns with
+  targets across the whole market.
+- [Open the P&F chart](/chart/) — turn on `Price Targets (V/H Count)` for the symbol you're watching.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

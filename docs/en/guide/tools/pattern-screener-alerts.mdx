@@ -1,0 +1,200 @@
+---
+title: Point & Figure Pattern Filters and Alerts
+description: 'Stop checking symbols one by one: scan P&F patterns on the homepage, configure the PnF Screener, and set per-symbol pattern or breakout alerts in the app.'
+date: 2026-10-18
+sidebar:
+  order: 1
+  label: '9.1 Pattern Filters and Alerts'
+lastUpdated: 2026-12-24
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Checking symbols by hand can never keep up with several hundred tickers on HOSE, HNX, crypto and
+forex. The pnfTrading answer is to **reverse the process**: instead of hunting for patterns yourself,
+describe your conditions once and let the scanner look for them. There are three tiers, running from
+coarse to detailed: **pattern scan on the homepage → PnF Screener with your own configuration →
+per-symbol alerts inside the app**.
+
+## Tier 1: automatic P&F pattern recognition
+
+Open the [homepage](/#patterns), scroll down to *Automated P&F Pattern Recognition* and hit `Scan
+now`. The result is a table: each row is a pattern just found, with its buy/sell signal and entry
+level.
+
+<img
+  src="/assets/academy/pnf-home-automated-patterns.png"
+  alt="Automated P&F Pattern Recognition table on the pnfTrading homepage with pattern-group, buy/sell filters and columns for Symbol, Pattern, Signal, Entry, Status"
+  width="1600"
+  height="1000"
+/>
+
+How the table is built:
+
+| Column | Meaning |
+| --- | --- |
+| `Symbol` | Ticker and company name |
+| `Pattern`, `Signal` | Pattern name and direction: ▲ BUY / ▼ SELL |
+| `Price`, `Entry` | Current price and the structural trigger level |
+| `Target`, `R:R` | Price target and risk-reward ratio where available |
+| `Column`, `Status` | The running column (`X`/`O`) and whether the signal is new (`NEW`) or still active |
+
+The filters above the table cover pattern groups (with counts), Buy/Sell direction, the `New signals
+only` button and market filtering. On a FREE account the table only shows basic patterns
+(Double Top/Bottom and Buy/Sell signals); the advanced groups and the V/H Count targets require the
+PRO plan.
+
+## Tier 2: the PnF Screener with your own configuration
+
+The *Technical Filters* section on the [homepage](/#screener) has three tabs: `Candle Screener`,
+`Screener PnF (v22)` and `Supply/Demand`. The PnF tab is the strongest scanning tier, because it
+lets **you set the parameter set**:
+
+<img
+  src="/assets/academy/pnf-home-screener-pnf-config.png"
+  alt="P&F scan configuration panel on the pnfTrading homepage with symbol list, timeframe, box method, box value, plotting price, reversal and scan options"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+Inside `P&F scan configuration` you can choose:
+
+- **Symbol list**: all markets, VN30, Vietnamese stocks only, US stocks, major crypto, major forex.
+- **Timeframe**: `5m` up to `1 week` — a subset of the timeframes you chart on.
+- **Box method** and box value: `Traditional`, `Percentage`, `ATR`, `Fixed`, `Chartcraft`.
+- **Price used to plot**: `Close` price or the high – low range.
+- **Reversal (boxes)**: from `1` to `9`.
+- Three scan layers: `Scan Patterns`, `SDZ Zone` (supply and demand zones), `SDZ BoS` (structure
+  break).
+
+Hit `Apply & scan` (it takes about 20 seconds) and the results table appears with the columns
+`SYMBOL & MARKET`, `CURRENT PRICE`, `COLUMN`, `BIAS`, `PATTERN`, `BREAKOUT`, `TARGET`, `SCORE`:
+
+<img
+  src="/assets/academy/pnf-home-screener-pnf.png"
+  alt="PnF Screener (v22) results on the pnfTrading homepage with X/O column, trend and bias filters and a table of patterns with breakout, target and score"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+The status line on the left of each symbol reads on four levels: `fresh` (the signal just formed),
+`active` (still in effect), `stale` (getting old) and `invalidated` (voided). The `SCORE` column adds
+points for new signals and subtracts for stale or invalidated ones, which makes it the most useful
+default sort column.
+
+<Aside type="note" title="Scan once, read one parameter set">
+The summary line above the table states the parameter set you just used — for example *1 day scan ·
+traditional · reversal 3*. Compare that line with the info bar on your own chart: two different
+parameter sets mean the two results cannot be compared.
+</Aside>
+
+## Tier 3: per-symbol alerts inside the app
+
+A scan answers *"what is in the market right now"*. Alerts answer a different question: *"when will
+something happen to my symbol"*. On the top chart toolbar, click `Alerts` to open the floating alerts
+popup docked beside the chart and hit `New` — or hover the P&F price scale and click `+` to open the
+create form with the price prefilled:
+
+<img
+  src="/assets/academy/pnf-alerts-tab.png"
+  alt="Floating Alerts popup docked on the right side of the P&F chart in the pnfTrading app with the toolbar Alerts button, price alert line on the chart and rule list"
+  width="1440"
+  height="900"
+  loading="lazy"
+/>
+
+Every rule has four parts:
+
+1. **Scope**: symbol (`Symbol`), data source (`Source`), timeframe (`Timeframe`, supporting 7 timeframes:
+   `5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W`).
+2. **Condition**: `Pattern contains` — a pattern whose name contains the string you type (for example
+   `Double Top`), or `Price breaks` (`above ≥` / `below <`) — price moving above or below the level you
+   set (price lines can be dragged directly on the chart to adjust).
+3. **Cooldown**: `Cooldown (min)` so the same rule doesn't fire over and over.
+4. **Delivery channel**: `In-App` (FREE plan), `Telegram` (PRO), `Email` and `Webhook` (VIP).
+
+When the condition is met, the app shows an in-app toast on the chart tab, updates the `Last:`
+timestamp on the rule row in the popup, and dispatches any external channels you enabled (Telegram,
+Email, Webhook) — you inspect the chart structure before acting, rather than placing an order straight
+from the notification.
+
+<Aside type="caution" title="An alert is an analysis event, not an order">
+An alert says "a Double Top pattern appeared", not "buy now". The trigger price can sit inside noise,
+the pattern may not have closed its column, and the structure can be wrong on the very next swing.
+Every decision still has to go through the six-step [trading playbook](/en/guide/workflow/trading-playbook/).
+</Aside>
+
+## Four rules for scanning without fooling yourself
+
+- **Keep the parameter set identical between scan and chart.** If the screener scans with
+  `Traditional` and reversal `3` while you look at an `ATR` chart with reversal `2`, the two sides are
+  speaking different languages.
+- **Always open the chart before deciding.** The scan table tells you the magnitude; only the chart
+  tells you whether the structure is clean — is the column closed, are you in the middle of a
+  pullback, is a supply or demand zone sitting right above.
+- **Don't count `fresh` as an achievement.** Many new signals at once usually means a volatile
+  market, not many opportunities.
+- **Scan less, read deeper.** A list of 144 symbols after filtering is still 144 decisions to read.
+  Narrow it down by timeframe, market and bias first, and only then look at the `SCORE`.
+
+## Frequently asked questions
+
+### How is the PnF Screener different from the pattern recognition section above?
+
+The section above is the **default** pattern scan: fast, runs for everyone, and good for a broad read
+of the market. The PnF Screener is a **configured** scan: you pick the timeframe, box method,
+reversal and scan layers (patterns, supply and demand zones, structure breaks) yourself. If you want
+results that match the chart you are reading, this is the tier to use.
+
+### Do alerts make decisions for me?
+
+No. An alert only reports that an **analysis event** has occurred on a chart you follow. Checking the
+structure, placing the stop loss and deciding the position size are still yours.
+
+### Why do I see no patterns after a scan?
+
+Two usual causes: the parameter set is too tight (a large box size and large reversal turn the chart
+into long columns) or the wrong symbol list was scanned (for example `Vietnamese stocks only` while
+you were looking for crypto). Check `Symbol list`, `Timeframe` and `Reversal` before concluding "the
+market has nothing".
+
+### How many times a day should I scan?
+
+On the daily timeframe, once after the market closes is enough; add one mid-session scan if you trade
+intraday. Scanning continuously only produces more `fresh` rows, not more information — so if you need
+reminders, set [alerts](/chart/) per symbol instead of scanning by hand.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Trading Playbook for P&F" icon="list-format">
+    The next step once you have a symbol list: check the structure and place the risk.
+
+    [Read the article →](/en/guide/workflow/trading-playbook/)
+  </Card>
+  <Card title="Breakout Patterns" icon="right-arrow">
+    The pattern names that show up most often in the scan table.
+
+    [Read the article →](/en/guide/patterns/breakout-patterns/)
+  </Card>
+  <Card title="Supply & Demand Zones" icon="up-arrow">
+    What the `SDZ Zone` and `SDZ BoS` layers in the PnF scan configuration mean.
+
+    [Read the article →](/en/guide/supply-demand/pnf-supply-demand/)
+  </Card>
+  <Card title="P&F stock screener" icon="magnifier">
+    Filter stocks by Point & Figure structure in a dedicated interface.
+
+    [Open the tool →](/tools/stock-selector/)
+  </Card>
+  <Card title="Open the pnfTrading chart" icon="laptop">
+    Check scan results right on the interactive chart.
+
+    [Open the chart →](/chart/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. Scan results and alerts are analysis data, not
+> buy/sell signals.

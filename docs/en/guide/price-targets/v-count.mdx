@@ -1,0 +1,247 @@
+---
+title: 'V-Count: Price Targets from the Vertical Column'
+description: "How pnfTrading calculates V-Count price targets: count the boxes in the signal column, multiply by box size and reversal, and know when a target expires."
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '5.1 V-Count: Target from the Vertical Column'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import VCountDiagram from '../../../../../components/academy/VCountDiagram.astro';
+
+This is the most practical question once you can read the chart: **where does the move end?**.
+
+The vertical count (V-Count) answers with a simple calculation: measure the height of the column that
+produced the signal, then project that distance forward. "The taller the column, the longer the road
+ahead" — that is the entire assumption behind the method.
+
+## The formula
+
+<figure class="vc-formula">
+  <div class="line">
+    <span class="tag tag-up">Bullish target</span>
+    <code>target = bottom of X column + (boxes × box size × reversal)</code>
+  </div>
+  <div class="line">
+    <span class="tag tag-down">Bearish target</span>
+    <code>target = top of O column − (boxes × box size × reversal)</code>
+  </div>
+</figure>
+
+Three components:
+
+- **Boxes in the column** — the number of X marks (or O marks) in the column that produced the
+  signal.
+- **Box size** — how many price points one box is worth.
+- **Reversal** — with the standard of 3 boxes, the distance is multiplied three times.
+
+Reversal appears in the formula because the target is measured in **structural units**, not in a
+single box. A box is just the smallest step the chart records; three boxes are the threshold for the
+market to count as genuinely changing direction.
+
+## How to count the boxes
+
+<VCountDiagram boxes={8} label="Breakout X column" />
+
+Count from the bottom of the column to the top — each X is one box. In the example above, the column
+has 8 boxes. The starting point of the target is **the bottom of the column** — not the current
+price, and not your entry price.
+
+A worked example, for a symbol with a box size of 1.0 and a reversal of 3:
+
+| Component | Value |
+| --- | --- |
+| Bottom of the X column | 50.0 |
+| Boxes in the column | 8 |
+| Box size | 1.0 |
+| Reversal | 3 |
+| **Target** | **50 + (8 × 1.0 × 3) = 74.0** |
+
+The expected distance is 24 points, roughly 48% above the starting point. This is why V-Count targets
+often look quite ambitious — and also why you must read them together with their conditions.
+
+## Which columns count
+
+Not every column produces a target. pnfTrading applies three conditions first:
+
+<Steps>
+
+1. **The column must be tall enough.** At least **3 boxes**. One- and two-box columns are skipped
+   because they are far too common in sideways zones and carry no information about money flow.
+2. **The column must start from a confirmed extreme.** For an X column, the bottom before it must be
+   clearly lower than the comparable bottoms 2, 4 and 6 columns earlier. In other words: it must be a
+   real bottom, not a pullback inside an uptrend.
+3. **The reversal column right after it must already have started.** This forces the column to be
+   completely finished before it is used as a reference — so a half-drawn column never gets a target
+   projected from it.
+
+</Steps>
+
+The system also caps how many targets it keeps (the 99 most recent). Older targets are dropped so
+they don't clutter the chart.
+
+## A target has three price levels, not one
+
+This is the most important part, and the one most often skipped. Every V-Count target is stored with
+three price levels:
+
+| Level | Meaning | For a bullish target |
+| --- | --- | --- |
+| **Starting point** | Where the calculation begins | The bottom of the X column |
+| **Trigger level** | The price that must be exceeded for the target to go "live" | One box above the top of the X column |
+| **Negation level** | If price closes below this level, the target is void | One box below the bottom of the counted X column (bearish: one box above the top of the counted O column) |
+
+The lifecycle of a target follows this order:
+
+1. **Pending** — the number is calculated, but price hasn't crossed the trigger level yet.
+2. **Live** — price has crossed the trigger level; the target becomes a take-profit reference.
+3. **Achieved** — price touched the target. The structure has completed, so attention moves to the
+   new column/pattern.
+4. **Negated** — price turned and crossed the negation level after the target was triggered.
+
+<Aside type="note" title="Key point to remember">
+The negation level works like a **trailing stop** that follows the structure, not a fixed level. So a
+V-Count target is not "one number to pin your take-profit at", but a hypothesis with a trigger
+condition and an invalidation condition.
+</Aside>
+
+## See it on the pnfTrading chart
+
+Turn on the **Price Targets (V/H Count)** layer in Chart Settings and the chart draws the target
+lines with `V` (vertical count) and `H` (horizontal count) labels plus each target's status:
+
+<img
+  src="/assets/academy/price-targets-app.png"
+  alt="P&F chart of BTCUSDT on BINANCE with the Price Targets (V/H Count) layer enabled, showing H and V target lines with values"
+  width="1600"
+  height="900"
+/>
+
+How to read it: a target still marked `live` means the structure is "promising" that level; when a
+target turns `achieved`, that structure has done its job. A chart with far too many targets at once
+means the box size is too small. How to enable the layer, what each status means, and the layer's two
+sub-options (target history, H-Count width threshold) are covered in the
+[Price Targets on charts article](/en/guide/price-targets/price-targets-on-charts/).
+
+<img
+  src="/assets/academy/v-count-column.png"
+  alt="Daily P&F chart of FPT with X/O columns for counting boxes by hand with the V-Count method"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+The image above is a daily FPT chart with a fixed box size of 1.0 and a reversal of 3. Try counting a
+breakout X column yourself, apply the formula, then compare with the number the app shows — it's the
+fastest way to check whether you've understood the method correctly.
+
+Repeat the exact same process with a banking symbol and a smaller box size (VCB on the daily
+timeframe, fixed box 0.5, reversal 3). A smaller box means each column holds more boxes and the chart
+is more detailed — but each box is also worth less, so the calculated target lands closer in point
+terms. Only the box size changed, yet both the box count and the value per box changed with it:
+
+<img
+  src="/assets/academy/v-count-vcb.png"
+  alt="Daily P&F chart of VCB with a fixed box size of 0.5 and reversal 3"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+## V-Count or H-Count?
+
+The two methods answer two different questions:
+
+<Tabs>
+  <TabItem label="V-Count — vertical count">
+    Measures the **height** of a column. Best when the market moves hard and decisively, with money
+    flow pushing price quickly. Targets tend to be far away and show up after breakout moves.
+  </TabItem>
+  <TabItem label="H-Count — horizontal count">
+    Measures the **width** of an accumulation zone before the breakout. Best for long bases, where
+    time spent accumulating matters more than one tall column.
+  </TabItem>
+</Tabs>
+
+H-Count gets its own article. The general rule when both appear: **prefer the nearer target**, and
+always check the target against real support/resistance on the chart.
+
+## Limits you should know
+
+- **The target depends entirely on the box size.** Same symbol, but change the box size from 1.0 to
+  3.0 and the box count drops, so the target changes with it. A V-Count target only means something
+  alongside the parameter set used to produce it.
+- **The starting point is the column bottom, not your entry price.** If you enter late, the remaining
+  distance is smaller than the number on the chart.
+- **A target is not a forecast.** It is a structural measurement built on the assumption "height
+  leads to height". That assumption holds often, not always.
+- **Too many targets is a bad sign.** If every column generates a target, the chart is noisy —
+  increase the box size.
+
+## V-Count checklist
+
+- Confirm the column has at least 3 boxes and starts from a real extreme.
+- Count the boxes by eye before trusting the app's number.
+- Write down the starting point, the trigger level and the negation level — not just the target.
+- Compare the target with the nearest resistance/support. If the target sits beyond a major
+  resistance, treat it as two legs instead of one.
+- Re-check when the box size changes: the old target is no longer valid.
+
+## Frequently asked questions
+
+### What does V-Count measure from?
+
+From **the bottom of the structure** (for a bullish target) or **the top of the structure** (for a
+bearish target), not from the current price. This is the most common mistake when calculating
+targets by hand.
+
+### Why doesn't the app show a target for the column I just saw break out?
+
+Either the column hasn't reached the minimum threshold (3 boxes with the default configuration), or
+the target was dropped by the risk-reward filter. That filter only keeps targets whose ratio falls in
+a reasonable range, so some structures get no target at all.
+
+### How many price levels does a target have?
+
+Three: the starting point, the trigger level and the negation level. Looking at the target number
+alone isn't enough — the negation level is what tells you the hypothesis has failed.
+
+### When does a target expire?
+
+When price comes back and breaks the negation level, or when you change the box size/reversal. A
+price target is a conditional hypothesis, not a fixed level.
+
+## Further reading
+
+<CardGrid>
+  <Card title="H-Count" icon="right-arrow">
+    Measure a target by the width of the accumulation zone instead of the height of the column.
+
+    [Read the article →](/en/guide/price-targets/h-count/)
+  </Card>
+  <Card title="Box size & Reversal" icon="setting">
+    Understand why changing the box size changes every price target.
+
+    [Read the article →](/en/guide/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="P&F Glossary" icon="open-book">
+    Quick lookup: V-Count, H-Count, thrust column, trigger, negation, swing.
+
+    [View the table →](/en/guide/glossary/)
+  </Card>
+  <Card title="P&F stock screener" icon="magnifier">
+    Filter stocks by Point & Figure structure and price targets.
+
+    [Open the tool →](/tools/point-and-figure/)
+  </Card>
+  <Card title="Open the P&F chart" icon="laptop">
+    Turn on `Price Targets (V/H Count)` for a symbol you follow and check the levels yourself.
+
+    [Open the chart →](/chart/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

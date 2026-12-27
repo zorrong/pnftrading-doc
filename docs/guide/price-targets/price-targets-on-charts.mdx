@@ -1,0 +1,196 @@
+---
+title: 'Price Targets (V/H Count) trên biểu đồ pnfTrading'
+description: 'Cách bật và đọc lớp Price Targets (V/H Count): trạng thái live, achieved, negated của từng mục tiêu, công tắc Show target history và ô Min H-Count width.'
+date: 2026-10-18
+sidebar:
+  order: 3
+  label: '5.3 Price Targets (V/H Count) trên chart'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Lớp `Price Targets (V/H Count)` vẽ thẳng lên chart những mục tiêu mà [V-Count](/guide/price-targets/v-count/)
+và [H-Count](/guide/price-targets/h-count/) tính được, kèm trạng thái của từng mục tiêu. Thiết kế
+mới nhất của lớp này đi theo nguyên tắc **ít nhưng đúng**: mặc định chỉ vẽ các mục tiêu đang "sống",
+còn mục tiêu đã đạt hay đã vô hiệu chỉ hiện khi bạn mở công tắc lịch sử.
+
+## Bật lớp Price Targets
+
+Mở `Chart Settings` (panel có hai tab `Settings` và `Indicators`), tab `Settings`, mục `Display`, bật công tắc `Price Targets (V/H Count)`. Đây thuộc nhóm tính
+năng mẫu hình nâng cao và mục tiêu V/H — hiển thị với tài khoản PRO/VIP; trên tài khoản FREE bạn sẽ
+thấy dòng khoá kèm tên tính năng `Advanced patterns & V/H counts`.
+
+Khi bật, công tắc hiện một mũi tên thu gọn: bấm vào đó để gộp lại hoặc mở ra hai tuỳ chọn con phía
+dưới.
+
+<img
+  src="/assets/academy/pnf-targets-settings.png"
+  alt="Công tắc Price Targets (V/H Count) trong Chart Settings kèm công tắc Show target history và ô nhập Min H-Count width (columns)"
+  width="360"
+  height="149"
+/>
+
+## Đọc nhãn trên chart
+
+Mỗi mục tiêu được vẽ bằng nét đứt kèm nhãn giá:
+
+| Nhãn | Nghĩa |
+| --- | --- |
+| `V: 74,000` | Mục tiêu V-Count (đếm dọc) với mức giá mục tiêu |
+| `H:5` | Đoạn ngang của mục tiêu H-Count: 5 cột đã đếm |
+| `H: 76,000` | Mức giá mục tiêu H-Count |
+
+Mục tiêu V vẽ bằng một đoạn dọc xuất phát từ cột đếm; mục tiêu H có hai đoạn: ngang (chiều rộng vùng
+tích lũy) rồi dọc (lên tới mức mục tiêu). Giá được định dạng theo đúng độ chính xác của trục giá —
+BTC với box 1000 hiển thị `74,000`, không phải `74000.00`. Khi hai nhãn gần nhau, app giữ nhãn của
+mục tiêu đang sống và bỏ nhãn bị chồng; đường và vạch ký hiệu vẫn được vẽ.
+
+<img
+  src="/assets/academy/pnf-targets-live-only.png"
+  alt="Biểu đồ P&amp;F BTCUSDT với Price Targets bật, chỉ hai mục tiêu V đang sống được vẽ: V 74,000 và V 68,000"
+  width="1600"
+  height="1000"
+/>
+
+Ảnh trên là BTCUSDT khung ngày (box 1000, reversal 3) với lớp Price Targets bật: chỉ **hai mục tiêu
+đang sống** được vẽ. Đây là hành vi mặc định — không có mục tiêu cũ, không có mục tiêu đã vô hiệu.
+
+## Bốn trạng thái của một mục tiêu
+
+Mỗi mục tiêu đi qua một vòng đời, và trạng thái quyết định nó có được vẽ hay không:
+
+| Trạng thái | Điều kiện | Vẽ khi nào |
+| --- | --- | --- |
+| **Chưa kích hoạt** (pending) | Đã tính ra mục tiêu, giá chưa vượt mức kích hoạt | Không vẽ |
+| **Đang sống** (live) | Giá đã vượt mức kích hoạt | **Luôn vẽ** |
+| **Đã đạt** (achieved) | Giá đã chạm mức mục tiêu | Chỉ khi bật lịch sử |
+| **Bị vô hiệu** (negated) | Đã kích hoạt rồi giá vượt mức vô hiệu | Chỉ khi bật lịch sử, vẽ mờ |
+
+Hai điểm dễ gây nhầm cần nhớ:
+
+- **Mục tiêu H sinh ra là đã sống.** Ngay khi vùng tích lũy và cột phá vỡ hợp lệ, mục tiêu được coi
+  là đang hiệu lực — không có giai đoạn chờ kích hoạt.
+- **Mục tiêu V phải chờ giá vượt mức kích hoạt** (một ô vượt đỉnh/đáy của cột đếm). Nếu giá quay
+  xuống phá mức vô hiệu trước khi kích hoạt, mục tiêu bị loại bỏ hẳn, không nằm trong lịch sử.
+
+Rê crosshair lên cột có mẫu hình đi kèm mục tiêu, tooltip hiển thị dòng `Vert Target` / `Horiz Target`
+kèm mức giá và trạng thái (`live`, `achieved`, `negated`, `pending`) — đối chiếu nhanh mà không cần
+đoán theo màu.
+
+## Show target history: mở lại quá khứ
+
+Công tắc con `Show target history` (mặc định tắt) mở rộng lớp vẽ ra hai trạng thái còn lại: mục tiêu
+đã đạt được vẽ bình thường, còn mục tiêu đã bị vô hiệu được vẽ **mờ** — vừa đủ để thấy "mức này
+từng được hẹn nhưng đã thất bại", không đủ để cạnh tranh với mục tiêu đang sống.
+
+<img
+  src="/assets/academy/pnf-targets-history-on.png"
+  alt="Cùng biểu đồ BTCUSDT với Show target history bật: các mục tiêu cũ và mục tiêu bị vô hiệu mờ trở lại trên chart"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+So với ảnh trước đó, số đường trên chart tăng vọt: cùng dữ liệu BTCUSDT khung ngày 1000 cột, mặc
+định chỉ 2 mục tiêu được vẽ; bật lịch sử lên tới 69 mục tiêu (2 đang sống, 20 đã đạt, 47 bị vô
+hiệu). Nếu vẽ hết mọi mục tiêu (tối đa 99), chart rất khó đọc — đó là lý do mặc định chỉ vẽ mục tiêu
+đang sống.
+
+<Aside type="note" title="Lịch sử là để học, không phải để giao dịch">
+Mục tiêu đã vô hiệu cho biết cấu trúc từng thất bại ở mức nào — hữu ích khi rà soát. Nhưng quyết
+định giao dịch nên dựa trên mục tiêu đang sống của cấu trúc hiện tại.
+</Aside>
+
+## Min H-Count width (columns): ngưỡng của mục tiêu H
+
+Ô nhập `Min H-Count width (columns)` đặt số cột tối thiểu để một vùng tích lũy được coi là đủ rộng
+để đo H-Count. Mặc định **5**, chỉnh được trong khoảng **2–20**. Đây là ngưỡng áp dụng cho cả mục
+tiêu H tự động lẫn mục tiêu H sinh ra từ tín hiệu mẫu hình — chúng dùng chung một quy tắc.
+
+<img
+  src="/assets/academy/pnf-targets-example-3.png"
+  alt="Biểu đồ BTCUSDT sau khi hạ Min H-Count width xuống 3: một mục tiêu H 76,000 xuất hiện bên cạnh hai mục tiêu V"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+Ảnh trên là cùng một chart, sau khi hạ ngưỡng xuống `3`: một mục tiêu giảm `H: 76,000` (nhãn đoạn
+ngang `H:4`) xuất hiện bên cạnh hai mục tiêu V. Mục tiêu này đến từ một vùng tích lũy 4 cột — đủ
+rộng với ngưỡng 3 nhưng không qua được ngưỡng mặc định 5. Đây là cách dùng thực tế của ô này:
+
+- **Hạ xuống** khi bạn giao dịch trên khung lớn, nơi vùng tích lũy 3–4 cột đã là đáng kể.
+- **Giữ 5 (hoặc nâng lên)** khi khung nhỏ, vì cột ngắn xuất hiện dày và mục tiêu H sẽ tràn chart.
+- Đo lại số mục tiêu sau khi đổi: trên BTCUSDT khung ngày 1000 cột, hạ xuống `3` làm tổng số mục
+  tiêu tăng từ 69 lên 79 (3 đang sống), nâng lên `8` thì giảm còn 56 (vẫn 2 đang sống).
+
+## Công thức vẫn là công thức cũ
+
+Các tuỳ chọn trên chỉ đổi **cách lọc và cách vẽ**, không đổi cách tính:
+
+```
+V-Count:  mục tiêu = đáy/đỉnh của cột đếm ± (số ô × reversal × box size)
+H-Count:  mục tiêu = đáy/đỉnh vùng tích lũy ± (số cột × reversal − 1) ô
+```
+
+Dấu `− 1` trong công thức H là cách pnfTrading tính tới ô cuối cùng mà phép đo chạm tới; so với phép
+tính tay theo sách (cộng thẳng `số cột × reversal` ô vào đáy vùng) có thể lệch 1 ô. Một khác biệt
+quy ước nữa: một số tài liệu của Dorsey, Wright & Associates nhân với 2 thay vì 3 cho mục tiêu giảm,
+còn pnfTrading dùng cùng `reversal` cho cả hai hướng.
+
+Chi tiết từng bước đếm vẫn nằm ở [bài V-Count](/guide/price-targets/v-count/) và
+[bài H-Count](/guide/price-targets/h-count/); lớp Price Targets chỉ là cách hiển thị kết quả của
+hai phép đo đó lên chart.
+
+## Những giới hạn phải biết
+
+- **Mục tiêu vẫn là giả thuyết.** Lớp vẽ kết quả cấu trúc, không phải dự báo; mục tiêu có thể đạt
+  hoặc không, và mức vô hiệu luôn đi kèm.
+- **Bộ lọc tỉ lệ lãi/rủi vẫn áp dụng.** Mục tiêu H ngoài khoảng 0.3–4.0 bị loại trước khi tới chart
+  — đổi `Min H-Count width` không gỡ bộ lọc này.
+- **Giới hạn 99 mục tiêu gần nhất** vẫn giữ nguyên; chart đông mục tiêu là dấu hiệu box size quá
+  nhỏ, không phải dấu hiệu nhiều cơ hội.
+- **Thiết lập được lưu theo tài khoản/thiết bị**, không nằm trong link chia sẻ — người nhận link mở
+  ra với cấu hình mục tiêu của chính họ.
+
+## Câu hỏi thường gặp
+
+### Vì sao chart tôi chỉ có vài đường mục tiêu?
+
+Vì mặc định chỉ vẽ mục tiêu đang sống. Muốn xem mục tiêu đã đạt và đã vô hiệu, bật `Show target
+history` trong nhóm tuỳ chọn con của `Price Targets (V/H Count)`.
+
+### Mục tiêu V và H xuất hiện khác nhau thế nào?
+
+Mục tiêu V cần cột đếm đủ cao và xuất phát từ cực trị đã xác nhận, rồi chờ giá vượt mức kích hoạt;
+mục tiêu H cần vùng tích lũy đủ rộng theo `Min H-Count width` và sinh ra là đã sống. Chi tiết ở
+[bài V-Count](/guide/price-targets/v-count/) và [bài H-Count](/guide/price-targets/h-count/).
+
+### Hạ Min H-Count width có làm mục tiêu "dễ đạt" hơn không?
+
+Có thể, và đó là cái giá phải biết. Vùng tích lũy hẹp hơn cho mục tiêu gần hơn (với reversal 3, width 5
+cho 14 ô, width 3 chỉ 8 ô), nên mục tiêu dễ chạm hơn nhưng cũng dựa trên một nền ít bằng chứng hơn.
+Ngưỡng này chỉ đổi những vùng nào được đo, không đổi công thức hay bộ lọc tỉ lệ lãi/rủi.
+
+### Người cùng xem link chart với tôi có thấy đúng biểu đồ mục tiêu này không?
+
+Phần dữ liệu (mã, khung, box size, reversal) thì có; còn bật/tắt mục tiêu, lịch sử và ngưỡng width
+là thiết lập cục bộ của từng người.
+
+## Xem thêm
+
+- [V-Count: mục tiêu giá từ cột dọc](/guide/price-targets/v-count/) — công thức và điều kiện của
+  mục tiêu dọc.
+- [H-Count: mục tiêu giá từ chiều rộng vùng tích lũy](/guide/price-targets/h-count/) — cách đếm
+  width và bộ lọc tỉ lệ lãi/rủi.
+- [Quy trình giao dịch với P&F](/guide/workflow/trading-playbook/) — chỗ đặt mục tiêu và dừng
+  lỗ trong sáu bước.
+- [Công cụ lọc cổ phiếu theo mẫu hình P&F](/tools/stock-selector/) — tìm mã có mục tiêu V/H trước khi
+  mở chart.
+- [Bộ lọc và cảnh báo mẫu hình P&F](/guide/tools/pattern-screener-alerts/) — tìm mẫu hình kèm
+  mục tiêu trên toàn thị trường.
+- [Mở biểu đồ P&F](/chart/) — bật `Price Targets (V/H Count)` trên mã bạn đang theo dõi.
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

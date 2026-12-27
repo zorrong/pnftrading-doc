@@ -1,0 +1,73 @@
+---
+title: Kết nối Telegram
+description: Dùng bot Telegram pnfTrading để tra biểu đồ Point & Figure bằng lệnh, và bật kênh Telegram cho quy tắc cảnh báo trong app.
+sidebar:
+  order: 4
+  label: 5.4 Kết nối Telegram
+lastUpdated: 2026-12-24
+---
+
+pnfTrading có hai chạm tới Telegram: bot `@pnfTradingAI_bot` trả biểu đồ Point & Figure theo lệnh, và ô chọn kênh `Telegram` trong biểu mẫu tạo cảnh báo của app.
+
+## Mở tính năng
+
+- Bot: mở [t.me/pnfTradingAI_bot](https://t.me/pnfTradingAI_bot) trong Telegram rồi bấm `Start`.
+- Kênh cảnh báo: mở biểu đồ trong app, bấm nút `Alerts` (`Cảnh báo`) trên thanh công cụ phía trên rồi bấm `New` (`Mới`). Ô `Telegram` nằm trong mục `Notify via:` (`Thông báo qua:`).
+
+## Các bước dùng bot Telegram
+
+1. Mở [t.me/pnfTradingAI_bot](https://t.me/pnfTradingAI_bot) và bấm `Start`. Bot trả về hướng dẫn dùng.
+2. Gõ lệnh theo mã, ví dụ `/ACB` cho cổ phiếu Việt Nam, `/BTC` cho crypto, `/$AAPL` cho cổ phiếu Mỹ.
+3. Bot gửi ảnh biểu đồ Point & Figure kèm chú thích `1H ATR`.
+4. Gõ `/premium` để nhận liên kết nâng cấp gói dùng bot không giới hạn.
+5. Gõ `/signal` để kiểm tra tín hiệu Long/Short mới cho `VN30F1M`.
+
+Bot giới hạn số lần tra theo từng tài khoản Telegram. Khi hết hạn mức, bot trả thông báo thay vì biểu đồ.
+
+## Các bước bật kênh Telegram cho cảnh báo
+
+Trước khi kênh `Telegram` gửi được tin, tài khoản pnfTrading phải liên kết sẵn với bot:
+
+1. Mở trang tài khoản `/account`, vào tab `Thông báo`.
+2. Trong thẻ `Telegram`, bấm `Tạo liên kết Telegram`. Trang hiện một liên kết `t.me/pnfTradingAI_bot?start=<MÃ>` dùng một lần, hiệu lực **15 phút**.
+3. Mở liên kết đó trong ứng dụng Telegram (hoặc gửi `/start <MÃ>` cho bot). Bot xác nhận và tài khoản được liên kết; thẻ `Telegram` hiển thị `Đã liên kết @<username>`.
+4. Sau đó, trên thanh công cụ biểu đồ trong app: bấm nút `Alerts` (`Cảnh báo`) → `New` (`Mới`), chọn mã, khung thời gian hỗ trợ (`5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W`) và điều kiện kích hoạt.
+5. Trong nhóm kênh gửi, tích `Telegram`; gói chưa có quyền sẽ thấy khoá `PRO` và hộp thoại `Personal Telegram alerts require the PRO or VIP plan.`
+6. Bấm `Create Alert` để lưu quy tắc. Nếu quy tắc có tích `Telegram` mà tài khoản chưa liên kết, biểu mẫu hiện dòng nhắc `Liên kết Telegram trong Tài khoản → Thông báo` kèm liên kết tới trang tài khoản.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| Kênh `Telegram` trong cảnh báo | Đánh dấu quy tắc sẽ gửi qua Telegram | Không tích |
+| `Tạo liên kết Telegram` (tab `Thông báo`) | Phát liên kết `t.me/pnfTradingAI_bot?start=<MÃ>` dùng một lần, 15 phút | – |
+| `/start <MÃ>` gửi cho bot | Hoàn tất liên kết tài khoản với bot | – |
+| `/stop` gửi cho bot | Hủy liên kết (tương đương `Hủy liên kết` trong trang tài khoản) | – |
+| `/ACB`, `/BTC`, `/$AAPL` | Lệnh tra biểu đồ theo mã | – |
+| `/premium` | Nhận liên kết nâng cấp gói cho bot | – |
+| `/signal` | Kiểm tra tín hiệu `VN30F1M` | – |
+| `/help` | Xem lại hướng dẫn | – |
+
+## Gói cần có
+
+Bot Telegram dùng được không cần đăng nhập website, nhưng có hạn mức tra cứu riêng. Kênh `Telegram` trong cảnh báo dành cho gói `PRO` hoặc `VIP` và **cần liên kết trước** với bot qua tab `Thông báo`: máy chủ gửi cảnh báo vào đúng chat đã liên kết đó. Khi bạn chặn bot (bấm `Block` trong Telegram), kênh tự hủy liên kết và không gửi tới khi liên kết lại.
+
+## Mẹo
+
+- Gõ mã không dấu và không có khoảng trắng, ví dụ `/FPT` thay vì `/fpt corp`.
+- Bot trả biểu đồ khung `1H ATR`; cần khung khác thì mở chart trong app.
+- Nếu bot không trả lời, kiểm tra bạn đã bấm `Start` chưa.
+
+## Lỗi thường gặp
+
+- **`Personal Telegram alerts require the PRO or VIP plan.`**: gói hiện tại chưa có quyền dùng kênh Telegram.
+- **Đã tạo quy tắc có kênh `Telegram` nhưng không nhận tin:** kiểm tra đã liên kết bot chưa trong `/account#notifications` (thẻ `Telegram` phải hiện `Đã liên kết @<username>`); nếu liên kết bị hủy vì chặn bot thì liên kết lại.
+- **Bot báo `Failed to generate chart for <MÃ>`**: mã không có dữ liệu ở nguồn tương ứng. Thử lại với mã khác.
+- **Bot báo hết hạn mức**: dùng `/premium` để nâng cấp, hoặc chờ hạn mức được làm mới.
+- **Không thấy ô `Telegram`**: bạn đang ở biểu mẫu tạo cảnh báo cũ; tải lại app.
+
+## Xem thêm
+
+- [Cảnh báo](/guide/tools/alerts/)
+- [Tìm mã & nguồn dữ liệu](/guide/charts/symbol-search-and-data-sources/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)

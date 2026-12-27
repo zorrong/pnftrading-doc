@@ -1,0 +1,62 @@
+---
+title: Watchlist
+description: Tạo danh sách theo dõi mã, ghim mã quan trọng và mở nhanh chart từ Watchlist trong pnfTrading.
+sidebar:
+  order: 1
+  label: 4.1 Watchlist
+lastUpdated: 2026-10-28
+---
+
+Watchlist là danh sách mã bạn hay xem, mỗi mã gắn với một nguồn dữ liệu và khung thời gian để mở chart đúng cấu hình chỉ bằng một cú bấm.
+
+![Trang Watchlist với ba mã BTCUSDT, ETHUSDT, SOLUSDT và hạn mức 3/3](/assets/guide/tools/watchlist.webp)
+
+## Mở tính năng
+
+Bấm dấu `+` ở thanh tab dưới cùng, chọn `Watchlist`. Trang cũng mở trực tiếp tại `/chart/app/watchlist`.
+
+## Các bước dùng Watchlist
+
+1. Nhập mã vào ô `Symbol`. Danh sách gợi ý hiện dạng `MÃ | NGUỒN`; chọn một dòng để app tự điền nguồn.
+2. Kiểm tra ô `Source`. Với mã có nhiều nguồn, chọn đúng nguồn bạn muốn dùng.
+3. Chọn `Timeframe` cho mã đó.
+4. Bấm `Add`. Dòng mới xuất hiện trong bảng và số đếm `n / max symbols used` tăng lên.
+5. Bấm biểu tượng mở chart ở cột `Actions` để mở mã với đúng nguồn và khung thời gian.
+6. Bấm biểu tượng ghim để đưa mã lên đầu danh sách, hoặc biểu tượng thùng rác để xoá.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Symbol` | Mã cần thêm; nhập tay hoặc chọn từ gợi ý | Trống |
+| `Source` | Nguồn dữ liệu của mã | `BINANCE` |
+| `Timeframe` | Khung thời gian dùng khi mở chart từ Watchlist | `D1` |
+| `Add` | Thêm mã vào danh sách | – |
+| `Pin` / `Unpin` | Ghim mã lên đầu danh sách | Không ghim |
+| `Open Chart` | Mở chart của mã | – |
+| `Remove` | Xoá mã khỏi danh sách | – |
+
+Danh sách hiển thị các cột `Pin`, `Symbol`, `Name`, `Source/Exchange`, `Timeframe`, `Tags`, `Note`, `Actions`. Trên màn hình hẹp, mỗi mã chuyển thành một thẻ.
+
+## Gói cần có
+
+Watchlist có ở mọi gói. Số mã tối đa: FREE 3, PRO 20, VIP 1.000.
+
+## Mẹo
+
+- Thêm cùng lúc nhiều khung thời gian cho một mã bằng cách thêm lại mã đó với `Timeframe` khác. App xem đây là hai mục khác nhau.
+- Watchlist lưu trong trình duyệt. Khi bật đồng bộ đám mây, thay đổi được đẩy lên tài khoản để dùng trên thiết bị khác.
+- Cột `Name`, `Tags`, `Note` chỉ hiển thị dữ liệu đã có; app chưa có ô nhập cho các cột này.
+
+## Lỗi thường gặp
+
+- **`Enter a valid symbol before adding it to the watchlist.`**: ô `Symbol` đang trống.
+- **`Select or enter a data source before adding this symbol.`**: ô `Source` đang trống.
+- **`<MÃ> from <NGUỒN> is already in your watchlist.`**: mã và nguồn này đã có trong danh sách.
+- **`Watchlist quota reached: n / max symbols used.`**: đã đạt hạn mức của gói; xoá bớt mã hoặc nâng cấp.
+
+## Xem thêm
+
+- [Tìm mã & nguồn dữ liệu](/guide/charts/symbol-search-and-data-sources/)
+- [Khung thời gian & vùng dữ liệu](/guide/charts/timeframes-and-ranges/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)

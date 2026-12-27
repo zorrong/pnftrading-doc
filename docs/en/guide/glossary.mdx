@@ -1,0 +1,150 @@
+---
+title: Point & Figure Glossary
+description: Quick reference for Point & Figure terms — box, box size, reversal, X/O columns, structures, patterns, price targets and the parameters on pnfTrading.
+date: 2026-10-17
+sidebar:
+  order: 1
+  label: '10.1 P&F Glossary'
+lastUpdated: 2026-12-20
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+This page is a quick lookup table. Each term comes with a short definition and where you meet it in
+pnfTrading. If this is your first read, start with
+[What is Point & Figure?](/en/guide/basics/what-is-pnf/) and come back here when you need to.
+
+## Building the chart
+
+| Term | Meaning | Where you see it |
+| --- | --- | --- |
+| **Box** | A grid cell standing for a **price range**, not a price level. With a box size of 1.0, box `58` covers 58.00–58.99. | Every X or O mark on the chart |
+| **Box size** | How much price one box is worth. The parameter that sets the chart's resolution. | `Chart Settings → Box Size`, the info bar (`Box: 1.46`) |
+| **Reversal** | How many boxes price must move back before the chart opens an opposite column. The classic standard is 3. | `Chart Settings → Reversal`, the info bar (`Rev: 3`) |
+| **Reversal distance** | `box size × reversal`. For example, box 1.46 with reversal 3 gives a distance of 4.38 points. | Not shown directly — you multiply it yourself |
+| **X column** | A rising column. Contains only X marks. | The chart |
+| **O column** | A falling column. Contains only O marks. | The chart |
+| **Price source** | Which price is used to decide a plot: `Close` (the close) or `H/L` (the session range, more sensitive). | `Chart Settings → Type` |
+| **ATR** | Average True Range — the average swing range, used to derive a box size automatically. | `Chart Settings → Method: ATR`, `Value` is the period (default 14) |
+| **Magnitude** | `10^floor(log10(price))`. The basis for scaling box size by price magnitude in the Traditional method. | Not displayed — it stays inside the calculation |
+
+## Structures on the chart
+
+| Term | Meaning | Where you see it |
+| --- | --- | --- |
+| **Resistance** | A price level earlier X columns could not get past. Built from repeated X tops. | The tops of the X columns |
+| **Support** | A price level earlier O columns could not break through. Built from repeated O bottoms. | The bottoms of the O columns |
+| **Swing high / swing low** | A local top or bottom confirmed by neighbouring columns of the same type. The condition for counting a column toward a target. | The base of V-Count |
+| **Congestion zone** | An area where price moves sideways, X and O columns interlocking inside a narrow range. | The base of H-Count |
+| **Wall** | Many X (or O) columns side by side at the same price, forming a thick support/resistance level. | Prolonged ranging areas |
+| **45° trendline** | A trendline drawn at 45° on the P&F chart, independent of time. | `Chart Settings → Show Trendlines` |
+| **Bullish Support Line** | The 45° line carrying an uptrend. Breaking it warns the trend is weakening. | The dashed green line on the chart |
+| **Bearish Resistance Line** | The 45° line pressing on a downtrend. Crossing it signals a reversal. | The dashed red line on the chart |
+
+## Patterns and signals
+
+| Term | Meaning |
+| --- | --- |
+| **Double Top** | An X column rising above the top of a previous X column. The most basic buy signal. |
+| **Double Bottom** | An O column breaking below the bottom of a previous O column. The most basic sell signal. |
+| **Triple Top / Triple Bottom** | Three tops (or three bottoms) at the same level that then get broken. Stronger than a Double Top because the accumulation zone is longer. |
+| **Catapult** | A breakout leg, then price pulls back to retest the level it just broke, then continues in the original direction. |
+| **Triangle** | An accumulation zone whose range narrows over time. Breaking a triangle usually comes with a clear H-Count price target. |
+| **Flag / Pennant** | A short pause after a strongly moving column. |
+| **Shakeout** | A fake downside break to shake out weak hands, after which price turns around and moves up. |
+| **Bull trap / Bear trap** | A false breakout: price crosses an important level then immediately turns back, trapping buyers or sellers. |
+| **Signal Reversed** | A reversed pattern — the earlier signal has been invalidated by what happened next. |
+| **Breakout / Breakdown** | An upside break (through resistance) or a downside break (through support). |
+
+These pattern labels appear on the chart when `Chart Settings → Show Patterns` is on.
+
+## Price targets
+
+| Term | Meaning |
+| --- | --- |
+| **V-Count (vertical count)** | A target calculated from the **height** of a column: `column bottom + boxes × box size × reversal`. |
+| **H-Count (horizontal count)** | A target calculated from the **width** of the accumulation zone before the breakout. |
+| **Thrust column** | A column tall enough (at least 3 boxes) and starting from a confirmed extreme, which qualifies it for a target calculation. |
+| **Origin** | Where the target is measured from. For a bullish V-Count, that is the bottom of the X column — not the price you entered at. |
+| **Activation level** | Price must cross this level before the target becomes a live reference. |
+| **Negation level** | If price crosses this level in the opposite direction, the target is void. It works like a trailing stop that follows the structure. |
+
+Statuses of a price target in pnfTrading:
+
+| Status | Meaning |
+| --- | --- |
+| **Not activated** | The number is already calculated, but price has not crossed the activation level. |
+| **Live** | Price has crossed the activation level; the target is in effect. |
+| **Achieved** | Price reached the target. The structure has completed. |
+| **Negated** | It was activated, then price reversed back through the negation level. |
+
+## Data and indicators
+
+| Term | Meaning | Where you see it |
+| --- | --- | --- |
+| **Footprint** | A chart that opens each candle into boxes by price level, showing buy (ask) and sell (bid) volume. | The `Footprint (Order Flow)` chart type — [the Footprint article](/en/guide/indicators/footprint/) |
+| **Delta** | Buy volume minus sell volume, calculated per box or across a whole candle. | Footprint, the `Delta`/`Cum. Delta` table under the chart |
+| **POC (Point of Control)** | The price level where activity concentrates most — by volume (footprint) or by time (TPO). | Footprint, TPO, `Volume Profile` — [the TPO article](/en/guide/indicators/tpo-market-profile/) |
+| **Value Area (VAH / VAL)** | The zone holding about 70% of volume or letters around the POC; `VAH`/`VAL` are its two edges. | Footprint, TPO — [the TPO article](/en/guide/indicators/tpo-market-profile/) |
+| **Imbalance** | A buy (or sell) box heavily skewed against the level diagonally opposite it; the default is 3×. | Footprint — [the Footprint article](/en/guide/indicators/footprint/) |
+| **TPO (Time Price Opportunity)** | One letter for each time block in which price passed through a price level; stacked, they form a profile. | The `TPO (Market Profile)` chart type — [the TPO article](/en/guide/indicators/tpo-market-profile/) |
+| **Initial Balance (IB)** | The range of the session's first blocks (2 blocks by default). | TPO — [the TPO article](/en/guide/indicators/tpo-market-profile/) |
+| **Single prints** | A row with only one letter — a price zone traded through in a hurry, usually filled in later. | TPO, drawn extending outside the profile |
+| **Volume-by-Price** | P&F column volume allocated across price levels, drawn as horizontal bars on the right of the chart. | `Indicators → Volume` — [the Volume-by-Price article](/en/guide/indicators/volume-by-price/) |
+
+## pnfTrading interface components
+
+| Component | Where | What it tells you |
+| --- | --- | --- |
+| Chart info bar | Top of the chart | Symbol, exchange, box size, method, reversal, current price |
+| `Chart Settings` | Gear button on the toolbar | Box size method, value, reversal, price source, display layers |
+| `Show Patterns` | `Chart Settings` | Automatically detected P&F pattern labels |
+| `Show Trendlines` | `Chart Settings` | The 45° lines and secondary trends |
+| `Price Targets (V/H Count)` | `Chart Settings` | The V and H target lines, with their status |
+| Column tooltip | Hovering over a column | The column's price range, box count and timestamp |
+
+<Aside type="tip" title="Meeting a term that isn't in the table?">
+Just open the chart and look it up directly — every parameter in the table above is displayed right
+inside `Chart Settings`, and the effect of each one is visible on the chart immediately.
+</Aside>
+
+## Frequently asked questions
+
+### How do box size and reversal differ?
+
+Box size is **the size of one box** (how many points one box is worth). Reversal is **how many boxes
+price must move back** before the chart changes direction. One decides how detailed the chart is; the
+other decides how easy it is for the chart to turn around.
+
+### What is a thrust column?
+
+A column that moves strongly and continuously in one direction, commonly used as the column measured
+for a V-Count target. The more boxes a column has, the farther the target computed from it — see
+[how V-Count is calculated](/en/guide/price-targets/v-count/).
+
+### What is the difference between a continuation signal and a reversal signal?
+
+A continuation signal confirms the trend is still intact (breaking the previous X top in an uptrend).
+A reversal signal marks the trend as broken. Both are measured in boxes, never in percentages.
+
+### How does a negation level differ from a stop loss?
+
+The negation level is the price that makes the **structural hypothesis** wrong. Your stop loss may sit
+there, but it can be closer depending on your risk appetite — the negation level is an analysis marker,
+not a mandatory order level.
+
+## Further reading
+
+- [What is Point & Figure?](/en/guide/basics/what-is-pnf/) — the idea behind it and the four
+  chart-building rules.
+- [Box Size & Reversal](/en/guide/basics/box-size-and-reversal/) — the two parameters in this
+  table.
+- [Point & Figure vs Japanese Candlesticks](/en/guide/basics/pnf-vs-candlesticks/) — two charts
+  looking at the same data.
+- [Breakout Patterns](/en/guide/patterns/breakout-patterns/) — the group of terms about patterns.
+- [P&F stock screener](/tools/point-and-figure/) — screen symbols with exactly these terms.
+- [P&F chart guide](/guide/point-and-figure/point-and-figure-chart-guide/) — how to open the chart and
+  find each interface component listed above.
+
+> Educational content, not investment advice. The symbols and figures in this article are purely for
+> illustrating how to read charts.

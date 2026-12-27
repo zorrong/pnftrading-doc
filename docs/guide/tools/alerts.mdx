@@ -1,0 +1,138 @@
+---
+title: Cảnh báo
+description: Tạo, chỉnh sửa và theo dõi quy tắc cảnh báo theo mẫu hình hoặc mức giá ngay trên popup nổi cạnh biểu đồ P&F, kéo đường giá trực tiếp và chọn kênh nhận thông báo.
+sidebar:
+  order: 2
+  label: 4.2 Cảnh báo
+lastUpdated: 2026-12-24
+---
+
+Cảnh báo theo dõi tín hiệu P&F của một mã và báo cho bạn khi mẫu hình hoặc mức giá điều kiện xuất hiện. Mọi thao tác quản lý cảnh báo nằm ngay trong popup nổi trên biểu đồ, không cần rời chart sang tab riêng.
+
+![Popup Alerts nổi cạnh phải biểu đồ P&F FPT 30m với nút Alerts trên thanh công cụ, đường cảnh báo giá 58.92 trên chart và danh sách quy tắc](/assets/guide/tools/alerts.webp)
+
+## Mở tính năng
+
+Bấm nút `Alerts` (`Cảnh báo`, biểu tượng chuông kèm số lượng cảnh báo của mã đang xem) trên thanh công cụ phía trên biểu đồ:
+
+- **Trên máy tính:** popup dọc nổi mở ở cạnh phải biểu đồ (không che nhãn trục giá). Kéo thanh tiêu đề của popup để dời vị trí trong khung chart; bấm `×` hoặc nhấn `Esc` để đóng.
+- **Trên điện thoại:** ở màn hình hẹp (dưới `640px`), popup trượt lên từ cạnh dưới dạng bottom sheet (tối đa khoảng 75% chiều cao chart, không kéo dời).
+- **Đường dẫn cũ & tab đã lưu:** truy cập `/chart/app/alerts` (hoặc chọn `Cảnh báo` trong menu người dùng) sẽ mở tab biểu đồ và bật sẵn popup `Alerts`. Nếu trước đây bạn có lưu tab `Alerts` trong workspace, app tự thay bằng tab biểu đồ và mở popup. Mục `Alerts` không còn nằm trong nút `+` ở thanh tab dưới cùng.
+
+Popup `Alerts` chỉ có trên trang biểu đồ chính (`/chart`), không hiển thị trong chế độ `Replay`, bản nhúng hoặc xuất ảnh.
+
+## Danh sách quy tắc và bộ lọc
+
+- Khi mở lên, popup luôn hiển thị quy tắc của **tất cả mã** (`All symbols` / `Tất cả mã`). Bấm nút tên mã đang xem ngay cạnh (ví dụ `FPT`) để lọc riêng các quy tắc của mã đó.
+- Mỗi dòng hiển thị: mã, khung thời gian, điều kiện (`Price ≥ ...` / `Giá ≥ ...`, `Price < ...` / `Giá < ...`, hoặc `Pattern ...` / `Mẫu ...`), trạng thái (`Active` / `Đang chạy`, `Paused` / `Tạm dừng`, hoặc `Not running` / `Không chạy`) và thời điểm kích hoạt gần nhất (`Last: ...` / `Lần cuối: ...`). Nếu chưa từng kích hoạt (hoặc thông báo máy chủ không thể gán riêng khi có nhiều quy tắc trùng mã và khung), mục này hiện `—`. Lưu ý: lần kích hoạt do app tự tính trong phiên chỉ giữ trong bộ nhớ tạm nên sẽ quay về `—` sau khi tải lại trang; chỉ các thông báo do máy chủ ghi nhận mới còn hiển thị lại sau khi tải lại.
+- Thao tác trên từng quy tắc: `Pause` (`Tạm dừng`) / `Resume` (`Bật lại`), `Edit` (`Sửa`) và `Delete` (`Xóa`).
+- Popup tập trung vào danh sách quy tắc đang quản lý và **không hiển thị bảng lịch sử kích hoạt riêng** (`Trigger history`).
+
+## Các bước tạo cảnh báo
+
+Bạn có thể mở biểu mẫu `New alert` (`Cảnh báo mới`) ngay trong popup theo hai cách:
+
+- **Từ popup:** bấm nút `New` (`Mới`) ở góc trên bên phải popup. Biểu mẫu tự điền sẵn mã, nguồn và khung thời gian của chart đang mở nếu khung đó thuộc 7 khung hỗ trợ (`5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W`); nếu chart đang ở khung khác (như `M1`, `H2`, ...), ô khung sẽ để trống ở trạng thái `Select timeframe...` (`Chọn khung...`) để bạn tự chọn.
+- **Từ nút `+` trên trục giá (biểu đồ P&F):** rê chuột (máy tính) hoặc chạm (điện thoại) vào trục giá bên phải tại mức giá muốn đặt rồi bấm `+`. Biểu mẫu `New alert` (`Cảnh báo mới`) mở ngay trong popup với mã, nguồn, khung của chart (nếu thuộc 7 khung hỗ trợ, ngược lại hiện `Select timeframe...` / `Chọn khung...`), loại `Price breaks` (`Giá vượt mức`), **mức giá đã điền sẵn** và **hướng điều kiện tự suy từ giá hiện tại** (`below <` / `dưới <` nếu thấp hơn giá gần nhất, `above ≥` / `trên ≥` nếu bằng hoặc cao hơn). Nút `+` không tự tạo quy tắc ngay mà luôn mở biểu mẫu để bạn kiểm tra trước khi lưu.
+
+Sau khi mở biểu mẫu:
+
+1. Kiểm tra `Symbol` (`Mã`), `Source` (`Nguồn`) và chọn `Timeframe` (`Khung`) trong 7 khung thời gian được hỗ trợ: **`5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W`**.
+2. Chọn `Condition` (`Điều kiện`): `Pattern contains` (`Mẫu hình chứa`) hoặc `Price breaks` (`Giá vượt mức`). Với `Price breaks`, chọn `Direction` (`Hướng`) là `above ≥` (`trên ≥`) hoặc `below <` (`dưới <`).
+3. Nhập `Value` (`Giá trị`): chuỗi tên mẫu hình cần khớp, hoặc mức giá mục tiêu.
+4. Đặt `Cooldown (min)` (`Chờ lặp (phút)`) để giới hạn tần suất báo lại cho cùng một quy tắc (mặc định `30` phút).
+5. Chọn kênh ở mục `Notify via:` (`Thông báo qua:`). `In-App` (`Trong ứng dụng`) bật sẵn; `Telegram` (PRO/VIP), `Email` (VIP), `Webhook` (VIP) cần gói tương ứng. Nếu bật `Webhook`, nhập `Webhook URL` — bắt buộc là địa chỉ `https://`.
+6. Bấm `Create Alert` (`Tạo cảnh báo`). Nếu quy tắc trùng, sai giá, chưa chọn khung thời gian hỗ trợ hoặc đã đạt hạn mức gói, biểu mẫu giữ nguyên và hiện thông báo lỗi ngay bên dưới.
+
+## Kéo và bấm đường cảnh báo trên biểu đồ
+
+Mỗi quy tắc `Price breaks` (`Giá vượt mức`) của mã và nguồn đang xem xuất hiện thành đường ngang nét đứt trên biểu đồ P&F, kèm viên nhãn điều kiện (ví dụ `≥ 30m`) và thẻ giá trên trục phải.
+
+- **Kéo để đổi giá:** giữ và kéo **ở bất kỳ điểm nào dọc theo đường cảnh báo** (hoặc kéo vào viên nhãn/thẻ giá) lên xuống để dời mức giá, thả tay để lưu; nhấn `Esc` trong lúc kéo để hủy. Ở **mỗi lần kéo**, hướng điều kiện (`above ≥` / `below <`) luôn được tính lại theo vị trí mới so với giá gần nhất (`below <` nếu thấp hơn giá gần nhất, `above ≥` nếu bằng hoặc cao hơn), kể cả khi trước đó bạn chủ ý đặt hướng ngược. (Khi đang chọn một công cụ vẽ thay vì con trỏ, đường cảnh báo nhường thao tác cho công cụ vẽ.)
+- **Bấm để sửa:** bấm hoặc chạm vào đường cảnh báo, viên nhãn hoặc thẻ giá (không kéo) để mở ngay biểu mẫu `Edit alert` (`Sửa cảnh báo`) trong popup; chỉnh sửa rồi bấm `Save changes` (`Lưu thay đổi`).
+
+![Biểu mẫu Edit alert mở ngay trong popup nổi khi bấm vào đường cảnh báo trên chart, gồm các trường mã, nguồn, khung thời gian hỗ trợ, điều kiện giá, cooldown, kênh thông báo và nút Save changes](/assets/guide/tools/alerts-form.webp)
+
+<img
+  src="/assets/guide/tools/alerts-mobile.webp"
+  alt="Giao diện popup Alerts dạng bottom sheet trên điện thoại và đường cảnh báo giá kèm nhãn điều kiện trên biểu đồ P&F"
+  width="390"
+  height="844"
+  loading="lazy"
+  style="max-width: 320px; width: 100%; height: auto;"
+/>
+
+## Trạng thái `Not running` (`Không chạy`)
+
+Máy chủ chỉ chạy cảnh báo trên 7 khung thời gian được hỗ trợ: **`5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W`**.
+
+Nếu bạn còn quy tắc cũ dùng khung ngoài danh sách này (như `M1`, `H2`, `D3`, `MN1`), dòng quy tắc sẽ gắn nhãn vàng **`Not running`** (`Không chạy`) kèm chú thích *"Server does not run this alert"* (*"Máy chủ không chạy cảnh báo này"*). (Bộ kiểm phía trình duyệt không lọc theo khung nên quy tắc cũ đang bật vẫn có thể hiện `toast` trong app nếu biểu đồ khung đó đang mở, nhưng máy chủ sẽ bỏ qua hoàn toàn.) Với dòng `Not running`:
+
+- Nút `Resume` (`Bật lại`) bị khóa nếu quy tắc đang tạm dừng.
+- Bấm `Edit` (`Sửa`), chọn lại một trong 7 khung được hỗ trợ rồi bấm `Save changes` (`Lưu thay đổi`) để máy chủ chạy lại quy tắc này.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Symbol` (`Mã`) | Mã theo dõi | Mã đang xem (hoặc trống) |
+| `Source` (`Nguồn`) | Nguồn dữ liệu của mã | Nguồn của chart (hoặc `BINANCE`) |
+| `Timeframe` (`Khung`) | Khung thời gian hỗ trợ: `5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W` | Khung đang xem nếu thuộc 7 khung hỗ trợ; ngược lại hiện `Select timeframe...` (`Chọn khung...`) và bắt buộc chọn lại (mặc định `5m` khi mở trống) |
+| `Condition` (`Điều kiện`) | `Pattern contains` (`Mẫu hình chứa`) khớp tên mẫu hình; `Price breaks` (`Giá vượt mức`) so giá theo hướng chọn | `Price breaks` (từ popup/`+`) hoặc `Pattern contains` |
+| `Direction` (`Hướng`, chỉ với `Price breaks`) | `above ≥` (`trên ≥`) kích hoạt khi giá ở hoặc trên mức; `below <` (`dưới <`) kích hoạt khi giá dưới mức | Tự suy từ giá gần nhất khi dùng `+`, mặc định `above ≥` |
+| `Value` (`Giá trị`) | Chuỗi tên mẫu hình hoặc mức giá dương | Giá chọn từ trục (khi dùng `+`) hoặc trống |
+| `Cooldown (min)` (`Chờ lặp (phút)`) | Số phút tối thiểu giữa hai lần báo của cùng quy tắc (tối thiểu `1` phút trong biểu mẫu; máy chủ luôn giữ tối thiểu `5` phút) | `30` |
+| `In-App` (`Trong ứng dụng`) | Kênh mặc định cho thông báo trong app (bộ kiểm trong app hiển thị `toast` trên tab biểu đồ khi biểu đồ P&F của mã đang mở) | Bật |
+| `Telegram` | Gửi cảnh báo qua Telegram cá nhân (cần liên kết trước) | Tắt, cần PRO |
+| `Email` | Gửi cảnh báo qua email đã xác minh, kèm liên kết hủy đăng ký | Tắt, cần VIP |
+| `Webhook` | Gửi JSON chữ ký `X-PNF-Signature` tới URL của bạn | Tắt, cần VIP |
+| `Webhook URL (https://...)` | Địa chỉ nhận webhook, hiện khi chọn `Webhook`, bắt buộc `https://` | Trống |
+
+## Cách app và máy chủ kiểm tra cảnh báo
+
+Có hai đường kiểm tra dùng chung cùng một bộ quy tắc của bạn:
+
+1. **Trong app (khi app đang mở):** bộ theo dõi cảnh báo chạy nền suốt phiên làm việc kể cả khi bạn đóng popup `Alerts`, so quy tắc với tín hiệu P&F mới nhất trong bộ nhớ của các biểu đồ bạn đang mở (`Bộ lọc cổ phiếu` không cập nhật bộ nhớ này).
+2. **Trên máy chủ (định kỳ mỗi 5 phút):** máy chủ tự kéo dữ liệu mới nhất cho các quy tắc bật kênh ngoài app trên 7 khung hỗ trợ (`5m`, `15m`, `30m`, `1H`, `4H`, `1D`, `1W`) và so khớp ngay cả khi bạn đóng app. Đường máy chủ dùng **thiết lập biểu đồ mặc định của screener** (box size, reversal) thay vì cài đặt cá nhân. Với quy tắc mẫu hình từ khung `1H` trở lên, máy chủ kiểm tra trong 10 phút đầu mỗi giờ; quy tắc giá và các khung dưới `1H` kiểm tra mỗi 5 phút.
+
+Quy tắc khớp:
+
+- `Pattern contains` (`Mẫu hình chứa`) so chuỗi bạn nhập với tên mẫu hình, không phân biệt hoa thường.
+- `Price breaks` (`Giá vượt mức`) so giá mới nhất với mức bạn nhập theo hướng chọn: `above ≥` kích hoạt khi giá ở hoặc trên mức, `below <` kích hoạt khi giá dưới mức.
+- Cùng một sự kiện chỉ báo một lần (máy chủ bỏ trùng theo mẫu hình + cột giá, hoặc mức giá + hướng + ngày UTC), và không báo lại trước khi hết cooldown (máy chủ luôn giữ tối thiểu 5 phút).
+
+Thông báo trong app và kênh ngoài app:
+
+- **Toast trong app:** xuất hiện ở góc dưới bên phải và **chỉ hiển thị khi bạn đang ở tab biểu đồ** (cùng lúc cập nhật thời điểm `Last:` / `Lần cuối:` trên dòng quy tắc trong popup). App lưu mốc đã xem (`watermark`) trong `localStorage` theo từng tài khoản: thông báo máy chủ đã xem sẽ không bật lại; thông báo máy chủ mới hơn mốc đã xem — kể cả phát sinh khi app đang đóng — vẫn bật `toast` ở lần mở tiếp theo (trừ lần tải đầu tiên của tài khoản trên trình duyệt đó). Nếu có nhiều thông báo mới cùng lúc, app chỉ hiển thị 1 `toast`.
+- **Kênh ngoài app:** do máy chủ gửi qua `Telegram` (cần liên kết ở trang tài khoản), `Email` (kèm liên kết hủy đăng ký ở cuối thư), `Webhook` (JSON có chữ ký HMAC `X-PNF-Signature`). Máy chủ áp dụng hạn mức an toàn tối đa **30 tin mỗi người dùng mỗi giờ** trên tất cả các kênh.
+
+## Gói cần có
+
+- Số quy tắc tối đa: **FREE 3**, **PRO 50**, **VIP 200**.
+- `In-App` (`Trong ứng dụng`): mọi gói.
+- `Telegram`: **PRO** hoặc **VIP**.
+- `Email` và `Webhook`: **VIP**.
+- Đồng bộ quy tắc giữa các thiết bị (`Cloud Sync`): **PRO** hoặc **VIP** (gói FREE lưu quy tắc trên trình duyệt hiện tại).
+
+## Mẹo
+
+- Dùng nút `+` ngay trên trục giá để đặt cảnh báo mức giá nhanh rồi kéo đường trực tiếp trên chart khi muốn điều chỉnh.
+- Đặt `Cooldown (min)` lớn hơn khung thời gian đang xem để tránh báo lặp trong cùng một cột giá.
+- Dùng `Pattern contains` với tên ngắn như `Double Top` để bắt cả `Double Top Buy Signal`.
+- Giữ tab biểu đồ của mã cần theo dõi mở nếu bạn chỉ dùng thông báo trong app. Nếu muốn nhận cảnh báo ngay cả khi đóng trình duyệt, bật thêm kênh máy chủ (`Telegram`, `Email` hoặc `Webhook`).
+
+## Lỗi thường gặp
+
+- **Bấm `Create Alert` (`Tạo cảnh báo`) mà quy tắc không được tạo:** quy tắc bị trùng (`An identical alert rule already exists.`), vượt hạn mức gói, nhập giá không hợp lệ, hoặc chưa chọn khung thời gian trong 7 khung hỗ trợ (`5m, 15m, 30m, 1H, 4H, 1D, 1W` — thường gặp khi mở biểu mẫu từ chart đang ở khung khác như `M1`, `H2`, ... khiến ô khung hiện `Select timeframe...` / `Chọn khung...`). Đọc dòng lỗi màu đỏ ngay trong biểu mẫu.
+- **Quy tắc hiện nhãn `Not running` (`Không chạy`) và không bấm `Resume` (`Bật lại`) được:** quy tắc đang dùng khung thời gian máy chủ không chạy. Bấm `Edit` (`Sửa`), đổi sang một trong 7 khung hỗ trợ rồi bấm `Save changes` (`Lưu thay đổi`).
+- **Chọn `Telegram` / `Email` / `Webhook` nhưng ô tick không bật:** gói hiện tại chưa có quyền; app mở bảng nâng cấp kèm thông báo như `Personal Telegram alerts require the PRO or VIP plan.`
+- **Tích `Webhook` nhưng tạo không được:** `Webhook URL` phải là địa chỉ `https://` hợp lệ; app báo `Webhook URL must be a valid https:// URL` khi sai.
+- **Tích `Telegram` mà thấy dòng nhắc liên kết:** tài khoản chưa liên kết với bot. Bấm dòng `Liên kết Telegram trong Tài khoản → Thông báo` để sang `/account#notifications` hoàn tất liên kết.
+- **Không thấy đường cảnh báo trên chart dù đã tạo:** quy tắc thuộc loại `Pattern contains` (không vẽ đường giá), thuộc mã/nguồn khác, hoặc mức giá đang nằm ngoài vùng giá hiển thị trên khung nhìn — zoom ra hoặc kiểm tra trong popup `Alerts`.
+- **Không thấy thông báo bật lên (`toast`) dù cảnh báo đã kích hoạt:** `toast` chỉ hiện khi bạn đang ở tab biểu đồ (không hiện trên tab Watchlist/Screener), và kiểm tra phía trình duyệt cần biểu đồ P&F của mã đó đang mở. Với kênh ngoài app, máy chủ tự kiểm tra định kỳ mỗi 5 phút kể cả khi đóng app.
+
+## Xem thêm
+
+- [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/)
+- [Bộ lọc (Screener)](/guide/tools/screener/)
+- [Kết nối Telegram](/guide/account/telegram/)

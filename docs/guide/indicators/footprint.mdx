@@ -1,0 +1,198 @@
+---
+title: 'Footprint chart: đọc bid, ask, delta và POC'
+description: 'Footprint chart hiển thị khối lượng mua và bán ở từng mức giá trong mỗi nến — cách đọc bid/ask, delta, POC, value area và imbalance trên pnfTrading.'
+date: 2026-10-18
+sidebar:
+  order: 1
+  label: '7.1 Footprint chart: bid/ask, delta, POC'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Footprint chart là biểu đồ nến được "mở ra": mỗi nến được thay bằng các ô số ở từng mức giá, trong đó
+số bên trái là khối lượng bán (bid) và số bên phải là khối lượng mua (ask) tại mức đó. Từ hai cột số
+này suy ra được **delta** (lượng mua trừ lượng bán), **POC** (mức giá tập trung khối lượng nhất) và
+các dấu hiệu mất cân bằng giữa bên mua và bên bán — những thứ mà nến thông thường chỉ ẩn trong một
+thanh màu.
+
+## Một nến footprint chứa gì
+
+Mỗi nến được chia thành các "ô mức giá" (cluster), Bề rộng giá của mỗi ô chính là tick size. Trên một mức giá,
+app hiển thị hai con số:
+
+| Thành phần | Nghĩa |
+| --- | --- |
+| Số bên trái | Khối lượng bán đã khớp tại mức giá này (khớp ở giá bid, bid volume) |
+| Số bên phải | Khối lượng mua đã khớp tại mức giá này (khớp ở giá ask, ask volume) |
+| Delta của ô | `mua − bán`: dương nghĩa là bên mua chủ động hơn |
+| Delta của nến | Tổng delta của tất cả các ô trong nến |
+| POC | Mức giá có tổng khối lượng lớn nhất trong nến |
+
+Rê chuột lên một cụm số, tooltip `Footprint` cho thấy đủ bộ: `O/H/L/C`, `Delta` kèm phần trăm,
+`Buy / Sell`, `Volume`, `POC`, `Min/Max Δ`, và các cảnh báo như `Unfinished Auction`. Bằng cách đọc
+delta của từng nến, bạn thấy được "tiền vào nằm ở đâu" thay vì chỉ thấy nến đóng cửa xanh hay đỏ.
+
+<img
+  src="/assets/academy/pnf-footprint-btcusdt.png"
+  alt="Biểu đồ Footprint BTCUSDT khung 5 phút trên pnfTrading với các cụm số bid/ask theo mức giá, tooltip Footprint hiển thị Delta, Buy/Sell, POC và Unfinished Auction"
+  width="1600"
+  height="1000"
+/>
+
+## Bật Footprint trên pnfTrading
+
+Footprint là một kiểu biểu đồ riêng, cùng cấp với P&F, nến và TPO: bấm tên kiểu biểu đồ ở thanh trên
+cùng và chọn `Footprint (Order Flow)`. Đây là tính năng mở cho mọi tài khoản, không cần nâng cấp —
+chỉ khung thời gian giây (`S1`–`S30`) là thuộc gói PRO/VIP.
+
+Một số điểm cần biết khi mở:
+
+- **Khung thời gian**: footprint chạy từ khung giây tới khung ngày (`D1`). Khung tuần và tháng không
+  có dữ liệu mức giá nên app chuyển sang ước tính từ nến.
+- **Dữ liệu**: nếu nguồn dữ liệu có lịch sử giao dịch từng giao dịch (tick), các con số là khối lượng
+  thật theo từng mức giá. Nếu không, app tự ước tính phân bổ khối lượng từ nến và ghi rõ trên badge
+  ở góc chart (`Real ticks` hay `Estimated from candles`). Badge này cho biết bạn đang đọc dữ liệu
+  thật hay dữ liệu suy ra — đọc delta ở khung nhỏ nhất quán với nguồn thật.
+- **Thiết lập riêng**: footprint có tổ hợp tham số của riêng nó trong `Chart Settings`, và chúng được
+  lưu lại cho lần mở sau.
+
+## Bốn cách hiển thị một ô
+
+Mục `Mode` trong `Footprint & Order Flow` đổi cách một ô mức giá được vẽ:
+
+| Mode | Ô hiển thị | Dùng khi |
+| --- | --- | --- |
+| `Bid x Ask` (mặc định) | Cột số kép: bán trái, mua phải | Đọc chi tiết từng mức |
+| `Delta` | Một con số delta, nền xanh dương (mua chủ động) hoặc đỏ (bán chủ động), đậm dần theo độ lớn | Nhìn nhanh ai đang thắng trong từng mức |
+| `Volume` | Tổng khối lượng, nền xanh/đỏ theo hướng | Tìm vùng đông lệnh bất kể bên mua hay bán |
+| `Leader` | Khối lượng của bên đang dẫn dắt | Nhìn phe nào kiểm soát |
+
+<img
+  src="/assets/academy/pnf-footprint-delta.png"
+  alt="Footprint BTCUSDT 5 phút ở chế độ Delta, mỗi ô mức giá là một con số delta nền xanh hoặc đỏ, bảng tổng hợp delta dưới chân biểu đồ"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+Mục `Display` có hai lựa chọn: `Cluster` (cụm số nguyên như trên) hoặc `Profile` (từng ô thành thanh
+ngang, gọn hơn khi zoom ra).
+
+## POC, value area và volume profile phía phải
+
+Ba lớp nền tảng của phân tích khối lượng đều có ở đây:
+
+- **POC** (Point of Control) — mức giá có tổng khối lượng lớn nhất trong mỗi nến. App còn đánh dấu
+  các POC "nổi bật": những mức từng là POC nhiều lần, vẽ bằng nét đứt kèm nhãn `POC x<n>`.
+- **Value Area** — vùng giá chứa khoảng 70% khối lượng của nến, giới hạn trên dưới là `VAH` và `VAL`.
+- **Volume Profile (Right Panel)** — bảng phân bố khối lượng bên phải chart, thanh xanh là khối mua,
+  thanh đỏ là khối bán; bên trong value area sáng hơn, và một đường cam là **VPOC** (mức có khối
+  lượng lớn nhất trong toàn bộ vùng đang xem).
+
+Đây cũng là câu trả lời cho câu hỏi "giá nên quay lại vùng nào": vùng nhiều lệnh nhất thường đóng
+vai trò hỗ trợ/kháng cự mềm, còn các mức gần như không có số liệu là vùng giá bị "bỏ qua" giữa chừng.
+
+## Các tín hiệu imbalance app tự đánh dấu
+
+Bằng cách so sánh chéo đường chéo (mức giá hiện tại với mức liền kề phía dưới/ phía trên), app vẽ
+tự động những cấu trúc sau. Tất cả đều bật sẵn và tắt được từng cái trong `Footprint & Order Flow`:
+
+| Nhãn trên chart | Điều kiện | Ý nghĩa |
+| --- | --- | --- |
+| Khung cam `[ ]` (stacked imbalance) | Ít nhất 3 mức liên tiếp lệch quá ngưỡng theo cùng hướng | Bên chủ động nhấn giá qua nhiều mức một mạch |
+| `Market Sweep` | Từ 4 mức trở lên chỉ có một chiều lệnh | Lệnh quét sạch một đoạn giá |
+| `UA` + nét đứt (unfinished auction) | Mức cao nhất (hoặc thấp nhất) của nến có cả lệnh mua lẫn bán | Cuộc đấu giá chưa kết thúc ở biên, hay bị kiểm tra lại |
+| `ZP B` / `ZP S` (zero prints) | Biên nến chỉ có lệnh một chiều | Chưa từng có lực cung/cản ở mức đó |
+| `TRAP B` / `TRAP S` (absorption) | Giá vượt đỉnh nến trước với delta dương nhưng đóng cửa ở nửa dưới thân nến (và ngược lại) | Bên mua/bán bị kẹt, bị hấp thụ bởi lệnh đối nghịch |
+| `Δ Div ▲` / `Δ Div ▼` | Giá phá đáy mới nhưng delta dương, hoặc tạo đỉnh mới với delta âm | Động lượng và giá không khớp nhau |
+| `XD` / `wB` / `wS` | Delta cực đoan hoặc delta quá yếu so với khối lượng | Cột đẩy đã kiệt sức hoặc chưa đủ lực |
+
+Ngưỡng mất cân bằng mặc định là `3.0` — tức ô mua phải gấp 3 lần ô bán (300%) so với mức liền kề
+trên đường chéo mới được coi là imbalance. Bạn chỉnh được ngưỡng này; hạ xuống 2.0 thì tín hiệu dày
+hơn nhưng nhiễu hơn.
+
+## Bảng tổng hợp delta dưới chân biểu đồ
+
+Khi bật `Bar Delta Summary Table`, một bảng nằm dưới trục thời gian, mỗi cột là một nến, gồm các dòng
+`Delta`, `Delta %`, `Min/Max`, `Volume`, `Cum. Delta`. Dòng `Cum. Delta` (delta tích lũy) cho biết
+tổng thể thị trường đang nghiêng về bên nào trong phiên — đây chính là "delta tích lũy" mà các nhà
+giao dịch theo order flow hay theo dõi. Nến nào chưa có dữ liệu tick thì các dòng delta để dấu `-`,
+còn `Volume` vẫn là khối lượng thật của nến.
+
+## Tuỳ chọn trong Footprint & Order Flow
+
+Mở `Chart Settings` khi đang ở chế độ footprint, mục `Footprint & Order Flow` gồm:
+
+| Tuỳ chọn | Mặc định | Ghi chú |
+| --- | --- | --- |
+| `Mode` | `Bid x Ask` | Bốn cách hiển thị ở trên |
+| `Tick Size (0 = Auto)` | `0` | Để `0` thì app tự chọn độ chia theo biên độ gần đây (khoảng 15 ô cho một nến trung bình) |
+| `Display` | `Cluster` | `Cluster` hoặc `Profile` |
+| `Imbalance Ratio (e.g. 3.0 = 300%)` | `3` | Ngưỡng so sánh chéo |
+| `Bar Delta Summary Table` | Bật | Bảng delta dưới chân chart |
+| `Volume Profile (Right Panel)` | Bật | Kèm `Volume POC` (đường cam) |
+| `Point of Control (POC)`, `Value Area (VAH / VAL)` | Bật | Đường POC và VAH/VAL theo từng nến |
+| `Exhaustion Prints`, `Stacked Imbalances Framing`, `Unfinished Auctions`, `Absorption & Trapped Traders (TRAP)`, `Delta Divergence Signals (Δ Div)`, `Zero Prints`, `Prominent POC & POC Slingshot`, `Market Sweep Detector`, `Extreme / Weak Delta Flags` | Bật | Tắt bớt khi chart quá dày, chỉ giữ lớp bạn đang dùng |
+| `Delta Candles Strip` | Tắt | Dải nến nhỏ thể hiện delta tích lũy dưới chân chart |
+
+<img
+  src="/assets/academy/pnf-footprint-settings.png"
+  alt="Panel Chart Settings trên pnfTrading với toàn bộ tuỳ chọn Footprint & Order Flow: Mode, Tick Size, Display, Imbalance Ratio và các công tắc tín hiệu"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+## Bốn giới hạn phải biết
+
+- **Footprint là biểu đồ khung nhỏ.** Cấu trúc bid/ask chỉ có ý nghĩa khi còn đủ dữ liệu giao dịch;
+  ở khung ngày mỗi nến là cả một phiên, còn khung tuần thì app không có dữ liệu mức giá.
+- **Dữ liệu ước tính thì số liệu cũng là ước tính.** Khi badge ghi `Estimated from candles`, phân
+  bổ mua/bán trong nến là suy ra từ thân và bấc nến, không phải sổ lệnh thật; các nhãn như
+  `Market Sweep`, stacked imbalance hay `UA` lúc đó cũng chỉ là xấp xỉ. Đừng kết luận về "lực mua
+  thực" từ nguồn ước tính.
+- **Dữ liệu tick thật thường chỉ có cho các thanh gần đây.** Nhiều sàn chỉ lưu lịch sử giao dịch
+  khoảng một tuần; nến cũ hơn được vẽ như nến thường, và badge ghi số nến có dữ liệu (`n/total
+  candles`).
+- **Delta không phải tín hiệu mua bán.** Một nến delta dương ở đỉnh có thể là dấu hiệu bị hấp thụ,
+  không phải phe mua mạnh. Footprint mô tả điều vừa xảy ra, còn quyết định vẫn phải dựa trên cấu
+  trúc và kế hoạch rủi ro — xem [quy trình giao dịch](/guide/workflow/trading-playbook/).
+
+## Câu hỏi thường gặp
+
+### Footprint và Volume-by-Price khác nhau thế nào?
+
+Footprint tách khối lượng theo **mức giá bên trong từng nến**, còn [Volume-by-Price](/guide/indicators/volume-by-price/)
+gộp toàn bộ khối lượng theo mức giá trên **toàn chart P&F**. Cái này đọc chi tiết từng nến, cái kia
+đọc phân bố tổng thể.
+
+### Vì sao chân chart có cột delta để dấu `-`?
+
+Là nến chưa có dữ liệu giao dịch mức giá từ nguồn. App không bịa số liệu: các dòng delta để trống,
+chỉ dòng `Volume` vẫn hiển thị khối lượng của nến.
+
+### Imbalance 300% nghĩa là gì?
+
+So với mức giá liền kề trên đường chéo, ô mua gấp 3 lần ô bán (hoặc ngược lại). Giảm xuống 2.0 tín
+hiệu dày hơn, tăng lên 4.0 thì chỉ còn những cú nhấn giá rất mạnh.
+
+### Có cần gói PRO để dùng footprint không?
+
+Không. Footprint mở cho mọi tài khoản, chỉ khung thời gian giây là thuộc gói PRO/VIP.
+
+## Xem thêm
+
+- [TPO và Market Profile](/guide/indicators/tpo-market-profile/) — đọc vùng giá trị theo thời gian
+  phiên, phương pháp nhìn "lâu" hơn footprint.
+- [Volume-by-Price trên biểu đồ P&F](/guide/indicators/volume-by-price/) — phân bố khối lượng theo
+  mức giá trên chính chart X/O bạn đang dùng.
+- [Point & Figure và nến Nhật: khi nào dùng cái nào](/guide/basics/pnf-vs-candlesticks/) —
+  chân trang so sánh hai kiểu biểu đồ.
+- [Công cụ lọc cổ phiếu theo mẫu hình P&F](/tools/stock-selector/) — quét mẫu hình trên toàn thị
+  trường trước khi mở chart.
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/) —
+  thao tác cơ bản trên chart pnfTrading.
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

@@ -1,0 +1,63 @@
+---
+title: Thanh toán & gia hạn
+description: Cách thanh toán gói PRO hoặc VIP bằng mã QR chuyển khoản SePay, thời hạn mã và cách kiểm tra gói sau khi chuyển tiền.
+draft: true
+sidebar:
+  order: 2
+  label: 5.2 Thanh toán & gia hạn
+lastUpdated: 2026-10-28
+---
+
+Gói trả phí được thanh toán bằng chuyển khoản ngân hàng qua mã QR SePay. Hệ thống tự kích hoạt gói khi nhận đúng số tiền và đúng nội dung chuyển khoản, nên bạn không cần gửi biên lai.
+
+## Mở tính năng
+
+Mở trang chủ, cuộn xuống mục bảng giá (`/#pricing`), chọn chu kỳ `Tháng` hoặc `Năm`, rồi bấm nút mua của gói `PRO` hoặc `VIP`. Nếu chưa đăng nhập, website chuyển sang `/login?next=/#pricing`.
+
+## Các bước thanh toán
+
+1. Chọn chu kỳ `Tháng` hoặc `Năm` ở bảng giá.
+2. Bấm nút mua của gói bạn muốn.
+3. Hộp thoại `Thanh toán gói` mở ra, ghi rõ tên gói và chu kỳ, ví dụ `Thanh toán gói PRO (tháng)`.
+4. Chờ vài giây để hệ thống tạo mã. Hộp thoại hiện ảnh `Mã QR chuyển khoản`, `Số tiền` và `Nội dung chuyển khoản`.
+5. Mở app ngân hàng, quét mã QR, giữ nguyên số tiền và nội dung chuyển khoản.
+6. Xác nhận chuyển tiền. Gói được kích hoạt tự động sau khi hệ thống nhận được tiền.
+7. Bấm `Xem gói hiện tại` để mở `/account#billing` và kiểm tra gói, trạng thái, ngày hết hạn.
+
+Mã thanh toán có thời hạn, hiển thị ngay dưới nội dung chuyển khoản dạng `Mã hết hạn lúc HH:MM`. Hết hạn thì tạo lại mã mới.
+
+## Cài đặt
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| Chu kỳ `Tháng` / `Năm` | Kỳ hạn thanh toán áp cho lần mua | `Tháng` |
+| Gói `PRO` | Gói trả phí cấp thấp, tương ứng tier `basic` | – |
+| Gói `VIP` | Gói trả phí cấp cao, tương ứng tier `premium` | – |
+| `Số tiền` | Số tiền cần chuyển, do hệ thống tính theo gói và chu kỳ | Theo bảng giá |
+| `Nội dung chuyển khoản` | Mã tham chiếu bắt buộc giữ nguyên khi chuyển | Sinh tự động mỗi lần |
+| `Mã hết hạn lúc` | Thời điểm mã QR hết hiệu lực | Sinh tự động mỗi lần |
+
+Giá từng gói xem tại [bảng giá](/#pricing). Trang này không ghi giá vì giá có thể thay đổi.
+
+## Gói cần có
+
+Trang này áp dụng cho gói `PRO` và `VIP`. Gói `FREE` không cần thanh toán. Gia hạn dùng lại đúng quy trình trên; hệ thống cộng thêm kỳ hạn mới vào ngày hết hạn hiện tại.
+
+## Mẹo
+
+- Chuyển đúng số tiền và đúng nội dung. Sai nội dung thì hệ thống không ghép được giao dịch với tài khoản của bạn.
+- Lưu lại ảnh chụp hộp thoại thanh toán để đối chiếu khi cần hỗ trợ.
+- Nếu đã chuyển tiền mà gói chưa đổi, chờ vài phút rồi tải lại `/account#billing` trước khi liên hệ hỗ trợ.
+
+## Lỗi thường gặp
+
+- **`Không tạo được mã thanh toán: ...`**: máy chủ thanh toán chưa phản hồi. Đóng hộp thoại và thử lại.
+- **Bị đẩy về `/login`**: bạn chưa đăng nhập. Đăng nhập rồi bấm lại nút mua.
+- **Đã chuyển tiền nhưng gói vẫn `FREE`**: kiểm tra lại nội dung chuyển khoản và số tiền; nếu đúng, chờ thêm vài phút.
+- **Mã QR báo hết hạn**: tạo lại mã mới, không dùng ảnh QR cũ.
+
+## Xem thêm
+
+- [Trang tài khoản](/guide/account/account-page/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)
+- [Câu hỏi thường gặp](/guide/support/faq/)

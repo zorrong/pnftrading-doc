@@ -1,0 +1,31 @@
+---
+title: Danh sách công cụ MCP
+description: Tra cứu tên, đầu vào và kết quả của chín công cụ MCP chỉ đọc của pnfTrading.
+sidebar:
+  order: 5
+  label: 6.5 Danh sách công cụ
+lastUpdated: 2026-12-18
+---
+
+Tất cả công cụ chỉ đọc. Các trường phân tích thường dùng gồm `symbol`, `source`, `timeframe`; các công cụ P&F còn nhận `config` với `method`, `reversal`, `source`, `atrPeriod` hoặc `fixedBoxSize`. Cấu hình `percentage` hiện không được chấp nhận: schema yêu cầu giá trị phần trăm tường minh nhưng chưa có trường tương ứng. Mọi công cụ có kết quả biểu đồ đều trả `chartUrl`; `resolveSymbol` và `getMarketSnapshot` không trả liên kết này.
+
+| Công cụ | Đầu vào chính | Kết quả |
+| --- | --- | --- |
+| `resolveSymbol` | `query`, tùy chọn `preferredMarket` (`VN`, `US`, `CRYPTO`, `FOREX`) và `preferredSource` | Mã đã phân giải, tên hiển thị, thị trường, nguồn và tiền tệ nếu có |
+| `getMarketSnapshot` | `symbol`, `source`, `timeframe` | Giá đóng cửa và khối lượng của nến gần nhất, thời điểm nến, số nến, trạng thái dữ liệu. `previousClose`, `change` và `changePercent` hiện là `null` |
+| `getPnFAnalysis` | `symbol`, `source`, `timeframe`, tùy chọn `config` | Box size, cột hiện tại, xu hướng, hỗ trợ/kháng cự, tín hiệu, mục tiêu và cảnh báo |
+| `getDetectedPatterns` | `symbol`, `source`, `timeframe`, tùy chọn `config` | Mẫu hình P&F đã xác nhận và cảnh báo |
+| `getTrendlines` | `symbol`, `source`, `timeframe`, tùy chọn `config` | Trendline hỗ trợ/kháng cự cùng trạng thái và mức hiện tại hoặc thời điểm phá vỡ |
+| `getStockTrend` | `symbol`, `source`, `timeframe` | Xu hướng chính P&F (`uptrend`, `downtrend`, `sideways` hoặc thiếu dữ liệu), thời lượng và cảnh báo |
+| `getRelativeStrength` | `symbol`, `source`, `timeframe`, tùy chọn `benchmark` (mặc định `VNINDEX`) và `period` (mặc định `20`) | Benchmark, giá trị tương đối theo P&F Relative Strength thang log 2%, hướng và cảnh báo |
+| `getPnFChart` | Đầu vào P&F cùng `theme` (`dark`/`light`), `width`, `height`, `columns`, `showPatterns`, `showTargets`, `showTrendlines` | Ảnh PNG, tóm tắt và `chartUrl` |
+| `compareBoxSettings` | `symbol`, `source`, `timeframe`, tùy chọn `configs` gồm 2–4 cấu hình | Một hàng cho mỗi cấu hình: box, số cột, readability, xu hướng, tín hiệu, mục tiêu, cảnh báo và `chartUrl` |
+
+### Giới hạn ảnh và so sánh
+
+- `getPnFChart`: `width` 480–1600 px; bỏ `width` để tự căn theo biểu đồ. `height` 320–1000 px; `columns` 20–200. Các cờ `showPatterns`, `showTargets`, `showTrendlines` bật/tắt lớp tương ứng.
+- `compareBoxSettings`: nhận 2–4 cấu hình. Nếu bỏ `configs`, mặc định là `atr` kỳ 14, đảo chiều 3; `stockcharts`, đảo chiều 3; và `atr` kỳ 14, đảo chiều 1. Mỗi cấu hình dùng nguồn giá `close` theo mặc định.
+- Readability: dưới 20 cột là `too_few_columns`; trên 300 là `too_many_columns`; phần còn lại là `ok`.
+- Một lần gọi `compareBoxSettings` tính một lượt quota, không phải một lượt cho mỗi cấu hình.
+
+Hộp P&F hỗ trợ `atr`, `stockcharts`, `traditional` và `fixed`. Với `fixed`, cần `fixedBoxSize`.

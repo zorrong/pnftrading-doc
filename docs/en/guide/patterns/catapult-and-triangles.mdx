@@ -1,0 +1,193 @@
+---
+title: Catapult and Triangle Patterns
+description: 'The P&F Catapult and triangle patterns: recognition conditions, trigger levels, stop loss placement, and how each price target is counted in boxes.'
+date: 2026-10-18
+sidebar:
+  order: 3
+  label: '3.3 Catapult and Triangles'
+lastUpdated: 2026-12-20
+---
+
+import CatapultTriangleDiagram from '../../../../../components/academy/CatapultTriangleDiagram.astro';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+[The breakout patterns article](/en/guide/patterns/breakout-patterns/) covered structures with
+**a single level** to break. This one covers two structures that have no single level: the
+**Catapult** — a level tested many times and then broken after a pullback — and the **triangle** —
+two converging edges compressing price before it breaks out. Both need a breakout column to be
+confirmed, and both give a price target you can count in boxes.
+
+## Bullish Catapult: break, pull back, break again
+
+The Catapult is defined here as Dorsey, Wright & Associates and Thomas Dorsey describe it: a Triple
+Top (or Triple Bottom) signal, a pullback, then a Double Top (or Double Bottom) signal. The wording
+and the price target method below are pnfTrading's.
+
+A Bullish Catapult has four steps, read in order:
+
+1. At least **two previous `X` column tops sit at the same level** — that is the structure's
+   resistance.
+2. An `X` column **breaks above** that resistance.
+3. An `O` column **pulls back** and forms a **higher low** than the previous lows in the base:
+   sellers can't push price back into the old zone.
+4. A second `X` column **exceeds the top of the first breakout column**. This is the confirmation.
+
+<CatapultTriangleDiagram />
+
+The key point is step 4: the first break is only a "test"; the second break is the signal.
+Structurally, the pattern needs **at least 7 columns** — enough to hold two base tops, the breakout
+swing, the pullback, and the confirming break.
+
+<Aside type="note" title="How is a Catapult different from a plain Double Top?">
+A Double Top triggers on the first break, so you buy when the market has only "tested" resistance. A
+Catapult waits for a pullback and one more break: you enter later, but with an extra check that the
+buyers can survive a short round of profit-taking.
+</Aside>
+
+## Bearish Catapult
+
+The mirror image: two `O` column bottoms at the same support level, an `O` column breaking below
+support, an `X` column pulling back and forming a **lower high** than the previous highs, then a
+second `O` column dropping below the bottom of the first breaking column. This structure describes
+support exhaustion: after each test, sellers push price down faster.
+
+## Three price levels of a Catapult
+
+pnfTrading calculates three clear markers for every pattern:
+
+| Marker | How it is determined |
+| --- | --- |
+| **Trigger** | The top of the confirming `X` column (for Bearish: the bottom of the confirming `O` column) |
+| **Stop loss** | 1 box on the other side of the structure's resistance/support |
+| **Price target** | The lowest bottom of the whole structure plus `number of columns × reversal` boxes |
+
+A Catapult's price target is counted horizontally, the same way as [H-Count](/en/guide/price-targets/h-count/):
+count the columns of the whole structure (from the first base top to the confirming column), multiply
+by reversal, and add from the lowest bottom of the structure. The wider the structure, the farther
+the target. That also means **the stop loss and the price target grow together** — a wide Catapult is
+not always worth trading, because the stop can be too large relative to the target.
+
+## Symmetrical triangle: compression with rules
+
+Triangles on candlestick charts are usually drawn by eye. On P&F the pattern has **quantified
+conditions**:
+
+- Four consecutive columns form two lower highs and two higher lows; the breakout column is the
+  fifth.
+- **The highs must fall and the lows must rise** (per DWA, by equal amounts is not required). Highs
+  down 2 boxes while lows rise 3 boxes is still a triangle; highs that do not fall or lows that do
+  not rise are not.
+- The pattern is only confirmed **at the breakout column**, not when the two edges first converge.
+
+The pattern gives a tidy price target: **the breakout level plus the number of converging boxes
+times reversal** (using whichever edge converged more). In the diagram's example — highs down 2 boxes,
+lows up 2 boxes — the target sits `2 × reversal` boxes above the breakout level.
+
+## Ascending and Descending Triangle
+
+The other two compression patterns have one horizontal edge:
+
+| Pattern | Structure | Typical direction | Price target |
+| --- | --- | --- | --- |
+| Ascending Triangle | Flat resistance, higher lows | Bullish once resistance breaks | Height of the triangle, projected from the breakout |
+| Descending Triangle | Flat support, lower highs | Bearish once support breaks | Height of the triangle, projected from the breakout |
+
+Note that this target formula differs from the symmetrical triangle: for this group pnfTrading uses
+**the height of the triangle** (measured in boxes, without multiplying by reversal) as the target.
+The horizontal resistance is itself the trigger — the familiar "1 box beyond the level" logic.
+
+## On the pnfTrading chart
+
+Both the Catapult and the three triangle types belong to the **Advanced Patterns** group, found in
+the `Chart Settings` panel and requiring the PRO plan.
+
+When the group is enabled, the app marks the pattern right on the detecting column: an orange box
+for the Catapult (symbol `⚡`), a purple box for triangles (`Δ`). The free `Show Patterns` layer only
+covers Buy/Sell signals and the Double, Triple, Spread and Quadruple groups.
+
+That does not stop you from reading the structure by eye — the formulas above do not change, you
+just have to count by hand. And once you are practiced at it, toggling the label layer does not
+affect how the chart is built.
+
+## How a Catapult differs from a Double Top
+
+| | Double Top | Bullish Catapult |
+| --- | --- | --- |
+| Times the level is tested | 2 | ≥ 2 base tops + 1 breakout swing + 1 pullback |
+| Trigger | `X` column exceeds the previous top | A second `X` column exceeds the top of the first breakout column |
+| Minimum columns | 3 | 7 |
+| Entry | Early | Later, but better confirmed |
+| Price target | V-Count on the breakout column | Columns of the whole structure × reversal (horizontal count) |
+
+If you see a Double Top "flicker" at resistance, pull back, and then break again — that is exactly
+what a Catapult describes.
+
+## Three common mistakes
+
+- **Calling every converging structure a triangle.** The rule is that the two converging edges must
+  span the **same** number of boxes. If the convergence is uneven, leave it as a generic compression
+  zone with no target formula attached.
+- **Entering on the Catapult's first break.** As said, that is only step two of four. Wait for the
+  confirming column to exceed the top of the first breakout column.
+- **Counting the target by eye.** Both patterns have specific formulas (columns × reversal for the
+  Catapult, converging boxes × reversal for the symmetrical triangle, height for the
+  ascending/descending triangles). Eyeballing is easy to get off by a box or two — and every box is a
+  real box size of your money.
+
+## Frequently asked questions
+
+### Is the Catapult a rare pattern?
+
+Yes. It requires a structure of at least 7 columns with tight conditions on the position of the tops
+and the pullback, so it appears far less often than a Double Top. In exchange, the signal comes later
+and has already survived a real "test".
+
+### Does a symmetrical triangle give a bullish or bearish signal?
+
+Not by itself. Convergence only says the swing is being compressed; the break decides the direction.
+An `X` column escaping upward leans bullish, an `O` column escaping downward leans bearish.
+
+### Why doesn't the Ascending Triangle target multiply by reversal?
+
+Because that pattern uses the triangle's height (in boxes) as its measure, while the symmetrical
+triangle uses the degree of convergence times reversal. Two different formulas give two different
+projections — don't mix them.
+
+### Do the Catapult and triangles disappear when I change the box size?
+
+Yes. Changing the box size changes the box scale, so "matching" tops and "evenly converging" edges
+all have to be recalculated. Structures can vanish or appear simply because you switched from `ATR`
+to `Fixed`. Details are in [Box Size & Reversal](/en/guide/basics/box-size-and-reversal/).
+
+## Further reading
+
+<CardGrid>
+  <Card title="Breakout Patterns" icon="up-arrow">
+    Double Top, Triple Top, Spread and Quadruple — the foundation for understanding Catapults.
+
+    [Read the article →](/en/guide/patterns/breakout-patterns/)
+  </Card>
+  <Card title="Reversal Patterns and Traps" icon="down-arrow">
+    Bull Trap, Bear Trap, poles and the reversal pattern group.
+
+    [Read the article →](/en/guide/patterns/reversal-patterns-and-traps/)
+  </Card>
+  <Card title="V-Count and H-Count" icon="right-arrow">
+    How price targets are counted — the basis for Catapult and triangle targets.
+
+    [V-Count →](/en/guide/price-targets/v-count/) · [H-Count →](/en/guide/price-targets/h-count/)
+  </Card>
+  <Card title="P&F stock screener" icon="magnifier">
+    Scan the market for patterns instead of waiting for them to come to you.
+
+    [Open the tool →](/tools/point-and-figure/)
+  </Card>
+  <Card title="P&F chart guide" icon="laptop">
+    How to enable the pattern layer and read the labels on the pnfTrading chart.
+
+    [Read the guide →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The patterns and figures in this article are purely for
+> illustrating how to read charts.

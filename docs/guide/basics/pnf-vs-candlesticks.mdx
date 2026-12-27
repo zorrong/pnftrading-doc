@@ -1,0 +1,151 @@
+---
+title: 'Point & Figure và nến Nhật: khi nào dùng cái nào'
+description: 'So sánh Point & Figure và nến Nhật: khác biệt về trục thời gian, lọc nhiễu, volume và mục tiêu giá, cùng lúc nào dùng P&F, lúc nào dùng nến trên pnfTrading.'
+date: 2026-10-18
+sidebar:
+  order: 4
+  label: '2.4 Point & Figure và nến Nhật'
+lastUpdated: 2026-12-25
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Point & Figure và nến Nhật vẽ từ **cùng một nguồn dữ liệu**, nhưng trả lời hai câu hỏi khác nhau.
+Nến Nhật hỏi "phiên vừa rồi diễn ra thế nào", còn P&F hỏi "giá đã thực sự đi tới đâu". Bài này so
+sánh hai biểu đồ theo đúng cách chúng dựng lên, và kết luận rất thực tế: hầu hết nhà giao dịch dùng cả
+hai, mỗi loại cho một phần công việc.
+
+## Cùng dữ liệu, hai cách dựng
+
+Trên pnfTrading, bạn đổi kiểu biểu đồ ở thanh trên cùng (`Point & Figure (PnF)`, `Candlestick`,
+`Footprint`, `TPO`) mà vẫn giữ nguyên mã, nguồn dữ liệu và khung thời gian. Điểm khác nằm ở cách mỗi
+kiểu dùng dữ liệu đó:
+
+- **Nến**: mỗi khung thời gian (phút, ngày, tuần…) sinh ra đúng một nến, gồm giá mở cửa, cao nhất,
+  thấp nhất, đóng cửa và khối lượng. Không bỏ qua thời gian nào.
+- **P&F**: cũng lấy các nến đó, nhưng chỉ ghi lại khi giá đi đủ xa — đủ `box size` thì thêm một ô,
+  đảo chiều đủ `reversal` (chuẩn 3 ô) thì mới mở cột đối diện. Các nến "đi không đủ xa" không để lại
+  dấu gì.
+
+Chính bước lọc này tạo ra toàn bộ sự khác biệt: P&F bỏ đi các biến động nhỏ hơn một ô, còn nến giữ lại tất cả, kể cả những thông tin mà P&F không
+thấy (khối lượng bất thường, khoảng trống giá).
+
+<img
+  src="/assets/academy/fpt-1d-candlestick.png"
+  alt="Biểu đồ nến FPT khung 1 ngày với khối lượng và đường trung bình, cùng mã và khung thời gian với biểu đồ P&amp;F"
+  width="1600"
+  height="900"
+/>
+
+<img
+  src="/assets/academy/fpt-1d-pnf.png"
+  alt="Biểu đồ Point & Figure FPT khung 1 ngày dựng từ chính dữ liệu nến trên, với các cột X/O và mẫu hình đánh dấu"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Hai ảnh trên là FPT khung 1 ngày, cùng nguồn VN: ảnh đầu là nến, ảnh sau là P&F. Cùng một năm
+dữ liệu, nhưng cột P&F chỉ còn vài chục cột — mỗi cột là một xu hướng thật, không phải mỗi ngày một
+nến.
+
+## Bảng so sánh
+
+| Tiêu chí | Point & Figure | Nến Nhật |
+| --- | --- | --- |
+| Trục thời gian | Không có — cột sinh ra khi giá đi đủ, không phải khi hết phiên | Có — mỗi khung sinh ra đúng một nến |
+| Đơn vị vẽ | Ô (box) và cột X/O | Nến với OHLCV |
+| Lọc nhiễu | Mặc định: biến động nhỏ hơn box size không được vẽ | Không lọc; mọi biến động đều thể hiện |
+| Khối lượng | Không mặc định; có lớp [Volume-by-Price](/guide/indicators/volume-by-price/) cộng thêm | Có sẵn từng nến |
+| Mẫu hình | Double Top/Bottom, Catapult, tam giác, [Signal Reversed](/guide/patterns/signal-reversed/)… | Vai – đầu – vai, nến nhấn chìm, engulfing… |
+| Mục tiêu giá | Có công thức cấu trúc: [V-Count](/guide/price-targets/v-count/), [H-Count](/guide/price-targets/h-count/) | Thường dùng Fib, khoảng trống, kháng cự hỗ trợ |
+| Dừng lỗ | Theo cấu trúc: một ô dưới đáy cột/nền | Theo biên độ phiên hoặc theo mức kỹ thuật |
+| Khoảng trống giá (gap) | Không tồn tại — mọi giá đều đi qua ô | Là thông tin riêng, có thể là cạm bẫy |
+| Số điểm dữ liệu trên màn hình | Ít, mỗi cột một ý nghĩa | Nhiều, phải chọn khung cho vừa |
+
+## P&F mạnh ở đâu
+
+- **Lọc nhiễu có chủ đích.** Một phiên dao động quanh giá đóng cửa không tạo cột mới; chỉ có đi đủ
+  xa mới được ghi nhận. Biểu đồ ngắn hơn và cấu trúc rõ hơn ở khung ngày–tuần.
+- **Cấu trúc và mẫu hình được định nghĩa bằng số.** Phá vỡ là "vượt đỉnh cột X trước ít nhất 1 ô";
+  đảo chiều là "đảo đủ 3 ô"; cả hai đều kiểm tra được bằng mắt.
+- **Mục tiêu và dừng lỗ đi kèm cấu trúc.** [V-Count](/guide/price-targets/v-count/) và
+  [H-Count](/guide/price-targets/h-count/) cho con số, còn mức vô hiệu cho biết giả thuyết đã sai —
+  cả ba đều tính bằng ô, không ước lượng.
+- **Quét được toàn thị trường.** Vì mẫu hình là số, [Screener PnF và bộ lọc mẫu hình](/guide/tools/pattern-screener-alerts/)
+  quét được hàng trăm mã trong một lần chạy.
+
+## Nến mạnh ở đâu
+
+- **Thời gian là thông tin.** Ba phiên đi ngang và một phiên tăng vọt trông khác nhau trên nến; trên
+  P&F nếu giá đi cùng quãng đường thì hai giai đoạn trông giống nhau.
+- **Khối lượng theo từng phiên.** Khối lượng spike là dấu hiệu dòng tiền lớn bất thường mà P&F không nhìn
+  thấy trừ khi bạn mở lớp volume.
+- **Vào và ra lệnh.** Chọn điểm vào, điểm dừng và theo dõi lệnh intraday gần như luôn cần nến — hoặc
+  [footprint](/guide/indicators/footprint/) nếu muốn đọc tới từng mức giá.
+- **Khoảng trống giá.** Gap mở cửa là thông tin về cung cầu ngoài phiên, và nến thể hiện nó trực tiếp.
+
+## Khi nào dùng cái nào
+
+| Việc cần làm | Nên mở | Vì sao |
+| --- | --- | --- |
+| Xác định xu hướng trung – dài hạn | P&F khung ngày/tuần | Cột X/O và trendline 45° cho biết cấu trúc đã đổi chưa |
+| Tìm mẫu hình và mục tiêu | P&F | Công thức V/H Count chỉ có ở biểu đồ cấu trúc |
+| Chọn điểm vào / dừng lỗ cụ thể theo phiên | Nến (hoặc footprint) | Cần mức giá và thời gian chi tiết |
+| Theo dõi tin tức, sự kiện trong ngày | Nến | Cần thấy khối lượng và khoảng trống theo phiên |
+| Quét toàn thị trường tìm mã có cấu trúc | [Screener PnF](/guide/tools/pattern-screener-alerts/) | Mẫu hình P&F là số, quét được hàng loạt |
+| Đọc lực mua bán ở từng mức giá | [Footprint](/guide/indicators/footprint/) | Bid/ask theo mức giá chỉ có ở footprint |
+
+<Aside type="tip" title="Một quy trình hai màn hình">
+Nhiều người đọc structure trên P&F trước: xác định xu hướng, tìm mẫu hình, gắn mục tiêu và mức vô
+hiệu. Rồi mới mở nến (hoặc footprint) của chính mã đó để chọn thời điểm vào — P&F quyết định
+**cái gì**, nến quyết định **khi nào**.
+</Aside>
+
+## Một số hiểu lầm thường gặp
+
+- **"P&F bỏ lỡ thông tin"** — đúng theo thiết kế: nó cố ý bỏ thông tin không cần cho việc đọc cấu
+  trúc. Bù lại, thông tin đó vẫn còn nguyên trên chart nến, và bạn chuyển qua lại được trong hai giây.
+- **"P&F không có khối lượng"** — biểu đồ không vẽ volume mặc định, nhưng khối lượng vẫn xem được:
+  [Volume-by-Price](/guide/indicators/volume-by-price/) xếp khối lượng theo mức giá; còn mẫu hình và
+  mục tiêu P&F chỉ dựa trên giá.
+- **"Dùng khung nào thì P&F cũng như nhau"** — không. Box size tính theo ATR trên khung tuần sẽ lớn
+  hơn nhiều so với khung ngày; đổi [khung thời gian là đổi độ nhạy](/guide/basics/timeframes-and-data-sources/).
+
+## Câu hỏi thường gặp
+
+### Tôi nên bắt đầu với biểu đồ nào?
+
+Bắt đầu với P&F khung ngày nếu mục tiêu là đọc xu hướng và cấu trúc; bắt đầu với nến nếu bạn giao
+dịch trong ngày. Cách an toàn nhất là đọc P&F trước rồi đối chiếu nến, như quy trình hai màn hình
+ở trên.
+
+### P&F có dùng được cho khung intraday không?
+
+Được, nhưng pnfTrading chỉ mở khung intraday (M1–M15) cho tài khoản PRO/VIP, và box size nhỏ thì
+số cột nhiều hơn, nhiễu hơn. Khung `30m` trở lên dùng được với mọi tài khoản.
+
+### Vì sao mục tiêu trên P&F và nến tính ra khác nhau?
+
+Vì hai phép đo khác nhau: P&F tính bằng số ô và reversal của cấu trúc, còn phương pháp trên nến
+(đường kháng cự, Fib…) tính bằng khoảng giá. Cả hai là ước lượng, không phải dự báo.
+
+### Hai biểu đồ có bao giờ mâu thuẫn nhau không?
+
+Có, và đó là thông tin: P&F chưa phá vỡ nhưng nến đã giảm mạnh nghĩa là cấu trúc dài hạn chưa đổi
+ngắn hạn đang gây áp lực — thường là lý do chờ xác nhận thêm thay vì kết luận ngay.
+
+## Xem thêm
+
+- [Point & Figure là gì](/guide/basics/what-is-pnf/) — nền tảng nếu bạn mới tiếp cận biểu đồ X/O.
+- [Box size & Reversal](/guide/basics/box-size-and-reversal/) — hai tham số quyết định độ nhạy
+  của P&F.
+- [Quy trình giao dịch với P&F](/guide/workflow/trading-playbook/) — nơi hai biểu đồ được
+  dùng song song theo thứ tự.
+- [Công cụ lọc cổ phiếu theo mẫu hình P&F](/tools/stock-selector/) — quét cấu trúc trên toàn thị
+  trường.
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/) —
+  thao tác trên chart pnfTrading.
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh
+> hoạ cách đọc biểu đồ.

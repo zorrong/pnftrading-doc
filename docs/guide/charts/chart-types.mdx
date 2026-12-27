@@ -1,0 +1,86 @@
+---
+title: Các loại biểu đồ
+description: Chọn giữa Point & Figure, nến, footprint và TPO trên pnfTrading, và biết khi nào nên dùng loại nào.
+sidebar:
+  order: 3
+  label: 2.3 Các loại biểu đồ
+lastUpdated: 2026-12-20
+---
+
+pnfTrading có bốn cách hiển thị cùng một mã; nút `PnF` trên thanh trên cùng đổi qua lại giữa chúng.
+
+![Menu loại biểu đồ với Point & Figure, Candlestick, Footprint bị khoá và TPO bị khoá](/assets/guide/charts/chart-types.webp)
+
+## Mở tính năng
+
+Bấm nút đang hiện `PnF` (hoặc `Candles`, `Footprint`, `TPO`) trên thanh trên cùng, rồi chọn loại biểu đồ.
+
+## Các bước đổi loại biểu đồ
+
+1. Bấm nút loại biểu đồ.
+2. Chọn một trong bốn mục.
+3. Chờ chart dựng lại. Với footprint và TPO, app tải thêm dữ liệu chi tiết nên lâu hơn P&F.
+4. Chỉnh cài đặt riêng của loại đó trong `Chart Settings`.
+
+## Bốn loại biểu đồ
+
+### Point & Figure (PnF)
+
+Mỗi cột là một chuỗi box tăng hoặc giảm, không có trục thời gian. Đây là chế độ mặc định và là thế mạnh của app: mẫu hình, trendline 45°, mục tiêu V/H count và vùng cung cầu P&F.
+
+- Hợp với: đọc cấu trúc, xác định vùng cung cầu, tìm điểm phá vỡ.
+- Học lý thuyết: [PnF là gì](/guide/basics/what-is-pnf/), [Box size và Reversal](/guide/basics/box-size-and-reversal/).
+- Bài thực hành: [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/).
+
+### Candlestick
+
+Mỗi cây nến có `O` `H` `L` `C` theo khung thời gian. Dùng khi bạn cần thấy thời gian, gap, râu nến và các chỉ báo gắn với từng cây nến.
+
+- Hợp với: theo dõi trong ngày, kết hợp Ichimoku, Fair Value Trend, volume.
+- So sánh với P&F: [PnF và nến Nhật](/guide/basics/pnf-vs-candlesticks/).
+
+### Footprint (Order Flow)
+
+Hiển thị khối lượng mua/bán trong từng mức giá của mỗi cây nến. Chế độ này cần dữ liệu order flow chi tiết từ nguồn hỗ trợ.
+
+- Hợp với: đọc mất cân bằng, absorption, exhaustion, stacked imbalance.
+- Học lý thuyết: [Footprint](/guide/indicators/footprint/).
+
+### TPO (Market Profile)
+
+Mỗi block thời gian để lại một chữ cái tại vùng giá giao dịch; nhiều block chồng lên nhau tạo profile. TPO cho thấy vùng giá trị, POC, VAH/VAL và cấu trúc phiên.
+
+- Hợp với: xác định vùng cân bằng, value area, điểm kiểm soát.
+- Học lý thuyết: [TPO Market Profile](/guide/indicators/tpo-market-profile/).
+- Bài thực hành: [Hướng dẫn biểu đồ TPO](/guide/indicators/tpo-market-profile-guide/), [Cách giao dịch với TPO](/guide/indicators/how-to-trade-tpo-charts/).
+
+## Bảng so sánh nhanh
+
+| Loại | Đơn vị trục ngang | Mặc định | Cần dữ liệu gì |
+| --- | --- | --- | --- |
+| Point & Figure (PnF) | Cột X/O | Có | Giá high/low hoặc close |
+| Candlestick | Thời gian | Không | OHLC theo khung |
+| Footprint (Order Flow) | Thời gian | Không | OHLC kèm volume theo mức giá |
+| TPO (Market Profile) | Block thời gian | Không | OHLC theo block |
+
+## Gói cần có
+
+PnF và nến dùng được ở gói FREE. Footprint và TPO có thể hiện ổ khoá tuỳ gói và nguồn dữ liệu; bấm vào mục bị khoá để xem thông báo “`<loại biểu đồ>` requires a higher plan.” Nếu cần dùng thường xuyên, xem [Các gói & quyền](/guide/getting-started/plans-and-features/).
+
+## Mẹo
+
+- Đổi loại biểu đồ không đổi mã, nguồn hay khung thời gian.
+- P&F và nến dùng chung phần lớn cài đặt; cài đặt riêng của TPO và footprint chỉ hiện khi chọn đúng loại.
+- Nếu footprint hoặc TPO không tải, kiểm tra nguồn dữ liệu trước: không phải nguồn nào cũng có order flow.
+
+## Lỗi thường gặp
+
+- **Chọn TPO nhưng khung thời gian đổi:** TPO dùng khung riêng (`5m`, `10m`, `15m`, `30m`, `1h`, `2h`, `4h`, `1D`) và mặc định `30m`.
+- **Footprint trống:** nguồn không trả dữ liệu order flow cho mã đó.
+- **Chart nến không có `O H L C`:** rê chuột lên một cây nến; dòng thông tin mới hiện giá trị của cây đó.
+
+## Xem thêm
+
+- [Cài đặt biểu đồ](/guide/charts/chart-settings/)
+- [Chỉ báo](/guide/charts/indicators/)
+- [Thiết lập P&F](/guide/point-and-figure/pnf-settings/)

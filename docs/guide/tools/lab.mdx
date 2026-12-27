@@ -1,0 +1,96 @@
+---
+title: "Lab: luyện tập & backtest"
+description: Phát lại nến để tự đặt lệnh, và chạy backtest chiến lược Point & Figure trên dữ liệu quá khứ trong Trading Lab.
+sidebar:
+  order: 5
+  label: 4.5 Lab (luyện tập, backtest)
+lastUpdated: 2026-12-20
+---
+
+Trading Lab có hai chế độ luyện tập: `Practice` phát lại nến để bạn tự giao dịch, và `Backtest` chạy máy chiến lược P&F trên dữ liệu đã có rồi tổng hợp kết quả.
+
+## Mở tính năng
+
+1. Đăng nhập và mở chart của mã muốn luyện.
+2. Bấm biểu tượng `Paper trade` trên thanh công cụ.
+3. Trong bảng `Trading Lab`, chọn `Practice` hoặc `Backtest`.
+
+## Practice: tự đặt lệnh trên nến quá khứ
+
+1. Chọn `Start from`. App chỉ cho chọn trong khoảng dữ liệu đã tải; mặc định là khoảng 180 ngày trước nến cuối.
+2. Nhập `Starting balance` và chọn `Leverage` nếu tài sản hỗ trợ.
+3. Bấm `Start session`. Chart chuyển sang chế độ phát lại và ẩn các nến sau mốc bắt đầu.
+4. Dùng nút phát lại để đi từng nến, rồi đặt lệnh như paper trading.
+5. Bấm `End session` khi xong. App hiện bảng kết quả và thêm phiên vào `Practice sessions`.
+6. Bấm `Export CSV` để tải danh sách lệnh của phiên.
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Start from` | Ngày bắt đầu phát lại | Khoảng 180 ngày trước nến cuối |
+| `Starting balance` | Vốn ảo của phiên | 1.000.000.000 VND hoặc 100.000 USD |
+| `Leverage` | Đòn bẩy của phiên | `1x` |
+| `Start session` | Bắt đầu phiên và bật replay | – |
+| `End session` | Kết thúc phiên và tính kết quả | – |
+
+Kết quả phiên gồm `Net`, `Buy & hold`, `Max drawdown`, `Trades`, `Win rate`, `Profit factor`, `Expectancy (R)`, `Avg R`, `Exposure`, `Costs`, `CAGR`, `Best / worst`, đường vốn và bảng theo mẫu hình.
+
+## Backtest: chạy chiến lược trên dữ liệu quá khứ
+
+1. Chọn chiến lược trong ô `Strategy`: một mẫu có sẵn trong `Presets`, hoặc chiến lược đã lưu trong `My strategies`.
+2. Chỉnh các nhóm `P&F chart`, `Entry`, `Exit`, `Position size` nếu gói của bạn cho sửa.
+3. Nhập `Starting capital`, chọn `Leverage`, rồi đặt `From` và `To`.
+4. Bấm `Run backtest` và chờ chạy xong. Nút hiện số lần còn lại trong ngày.
+5. Đọc kết quả: chỉ số tổng hợp, đường vốn, danh sách lệnh và cột `Exit reason`.
+6. Với gói PRO trở lên, nhập `Name` rồi bấm `Save strategy` để lưu lại.
+
+Các mẫu có sẵn: `Dorsey Classic`, `Triple Top + Vertical Count`, `Catapult`, `Pullback after breakout`, `Shakeout & Signal Reversed`, `Trend Rider (both)`.
+
+| Cài đặt | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Strategy` | Mẫu chiến lược hoặc chiến lược đã lưu | `Dorsey Classic` |
+| `P&F chart` / `Custom` | Dùng box của chart hay tự đặt box | `P&F chart` |
+| `Direction` | `Long`, `Short` hoặc `Both` | `Both` |
+| `Patterns` | Danh sách mẫu hình được vào lệnh | `Double Top`, `Double Bottom` |
+| `Min breakout boxes` | Số box tối thiểu giá phải vượt | `1` |
+| `Trend filter` | `None`, `Trend line` hoặc `Column trend` | `Trend line` |
+| `First signal of a trend only` | Chỉ vào lệnh ở tín hiệu đầu của xu hướng | Tắt |
+| `Fill` | `Breakout stop`, `Next open` hoặc `Pullback` | `Breakout stop` |
+| `Pullback boxes`, `Max wait (columns)` | Điều kiện chờ khi chọn `Pullback` | `3`, `6` |
+| `Stop` | `Under the column (boxes)`, `Boxes from entry` hoặc `% from entry` | `Under the column`, `1` box |
+| `Target` | `None`, `Vertical count`, `Horizontal count` hoặc `Nearest` | `None` |
+| `Trailing` | `None`, `Reverse signal`, `Column stop` hoặc `Trend line break` | `Reverse signal` |
+| `Time stop (columns)` | Thoát sau số cột nhất định | Tắt |
+| `Position size` | `% equity at risk` hoặc `% equity` | `% equity at risk`, `1%` |
+| `Starting capital` | Vốn ban đầu | 1.000.000.000 VND hoặc 100.000 USD |
+| `Leverage` | Đòn bẩy tối đa theo tài sản | `1x` |
+| `From`, `To` | Cửa sổ dữ liệu chạy backtest | Toàn bộ dữ liệu đang tải |
+
+## Gói cần có
+
+- `Practice`: PRO hoặc VIP. Bấm khi chưa có quyền sẽ hiện `Practice (replay) requires the PRO or VIP plan.`
+- `Backtest`: mọi gói đều chạy được mẫu có sẵn. FREE chạy 3 lần/ngày và không lưu được chiến lược; PRO và VIP không giới hạn số lần, lưu được 10 và 50 chiến lược.
+
+## Mẹo
+
+- Chọn `Start from` sớm hơn vùng bạn muốn quan sát để có đủ nến trước khi vào lệnh.
+- Backtest dùng chính dữ liệu đang tải trên chart. Đổi khung thời gian hoặc tải thêm dữ liệu trước khi chạy nếu muốn cửa sổ dài hơn.
+- `Exit reason` cho biết lệnh thoát vì `Stop`, `Target`, `Reverse signal`, `Trailing stop`, `Trend line`, `Time stop`, `Manual` hay `End of data`.
+- Kết quả backtest chỉ để tham khảo: app dùng cách khớp lệnh đơn giản hoá.
+
+## Lỗi thường gặp
+
+- **`Pick an earlier date: the session needs at least 20 candles to replay`**: mốc bắt đầu quá sát cuối dữ liệu.
+- **`No candles on or after this date are loaded`** hoặc **`The loaded data starts on <ngày>`**: chọn ngày ngoài vùng dữ liệu đã tải.
+- **`Practice cannot rewind past candles already traded`**: phiên luyện tập không cho tua lại qua nến đã giao dịch.
+- **`Symbol or timeframe changed: session ended`**: đổi mã hoặc khung thời gian sẽ kết thúc phiên.
+- **`Daily backtest limit reached. Upgrade for unlimited runs.`**: hết 3 lần chạy của gói FREE trong ngày.
+- **`Your plan runs the built-in presets. Upgrade to edit and save strategies.`**: gói FREE không sửa được chiến lược.
+- **`Saved strategies limit reached for your plan`**: đã đủ số chiến lược được lưu.
+- **`Account blown: the run stopped`** hoặc **`Account blown: equity fell to zero`**: vốn về 0, phiên hoặc lần chạy dừng.
+
+## Xem thêm
+
+- [Giao dịch giả lập](/guide/tools/paper-trading/)
+- [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/)
+- [Mục tiêu giá: V-Count và H-Count](/guide/price-targets/v-count/)
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)

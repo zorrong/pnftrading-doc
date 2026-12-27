@@ -1,0 +1,281 @@
+---
+title: Box Size & Reversal
+description: Box size and reversal set a P&F chart's sensitivity. The five box size methods in pnfTrading, how to pick one per timeframe, and why price sources differ.
+date: 2026-10-17
+sidebar:
+  order: 2
+  label: '2.2 Box Size & Reversal'
+lastUpdated: 2026-12-20
+---
+
+import { Aside, Card, CardGrid, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Two parameters determine everything you see on a Point & Figure chart:
+
+- **Box size** — how much price one box is worth.
+- **Reversal** — how many boxes price must move against the trend before the chart can change direction.
+
+They are usually written in short as `box size × reversal`, for example `1.46 × 3`. Change either
+number and you are looking at a different chart: different column count, different breakouts,
+different price targets.
+
+## Box size sets the resolution
+
+A small box size gives a detailed but noisy chart. A large box size gives a clean chart that reacts
+slowly.
+
+The rule of thumb: **the box size must be large enough that meaningless pullbacks don't create a new
+column.** If price is going nowhere but the chart keeps producing X-O-X-O columns, your box size is
+too small.
+
+## Five box size methods in pnfTrading
+
+Open **Chart Settings**, the `Method` field, and you have five options:
+
+| Method | How it's calculated | Use it when |
+| --- | --- | --- |
+| `ATR` | Box size derived from actual volatility (default) | You want the chart to adapt to volatility by itself |
+| `Fixed` | You enter a fixed number | You know the symbol well, or need an objective comparison between two points in time |
+| `Percentage` | Box size = price × percentage | You want a proportional scale instead of absolute price points |
+| `Traditional` | Table by price magnitude | You want behavior close to the classic P&F convention |
+| `Chartcraft` | Table by price zone, changing between zones | You want a wide price-band scale |
+
+The `Value` field means different things per method: with `ATR` it is the lookback period (default
+14), with `Percentage` it is the percentage, and with `Fixed` it is the box size you want.
+
+<img
+  src="/assets/academy/box-size-settings.png"
+  alt="Chart Settings panel of a P&amp;F chart: Method ATR, Value 14, Reversal 3, Type H/L and the display layers"
+  width="1600"
+  height="900"
+/>
+
+### ATR — pnfTrading's default
+
+ATR (Average True Range) measures the average range of price swings. pnfTrading calculates ATR the
+Wilder way: a simple average of the True Range values for the warm-up period, then smoothed with
+`(previous ATR × 13 + current TR) / 14`.
+
+Three details worth knowing:
+
+- ATR is always computed on **the entire loaded dataset**, never truncated. If it were truncated,
+  the box size would "jump" every time you changed the date range.
+- The result is rounded to **3 significant digits** — `1.567` becomes `1.57`, `523.4` becomes `523`.
+- If the formula returns an invalid or too-small value, the system falls back to the minimum box
+  size for the price magnitude (`10^(magnitude − 5)`, e.g. price 58 → `0.0001`).
+
+On the FPT daily chart, `ATR(14)` yields a box size of `1.46`. That is the number you see in the
+chart's info bar.
+
+<Aside type="caution" title="When ATR changes, past signals change too">
+Because the box size is computed from data, when the market gets more volatile the box size grows —
+and the historical chart is redrawn with the new box size as well. This means ATR does **not** give
+you a fixed chart to compare two points in time. For an objective comparison, use `Fixed`.
+</Aside>
+
+### Traditional — the magnitude table
+
+The classic method scales box size by the price magnitude instead of using one fixed number:
+
+| Normalized price | Factor |
+| --- | --- |
+| Less than 0.25 | 0.001 |
+| 0.25 – 1.00 | 0.01 |
+| 1.00 – 5.00 | 0.05 |
+| 5.00 – 20.00 | 0.10 |
+| 20.00 – 100.00 | 0.50 |
+
+How to read it: take `magnitude = 10^floor(log10(price))`, divide the price by the magnitude to land
+in the `1–10` range, look up the factor, then multiply back. That way a single formula works for
+both SHIB at `0.00000001` and Bitcoin at `80,000`.
+
+With real data:
+
+| Symbol (daily) | Price | Magnitude | Factor | Box size |
+| --- | --- | --- | --- | --- |
+| FPT | 58.20 | 10 | 0.10 | 1.0 |
+| VCB | 56.90 | 10 | 0.10 | 1.0 |
+| VNINDEX | 1,705.91 | 1,000 | 0.05 | 50 |
+
+### Percentage
+
+Box size = price times the ratio. For FPT at 58.20 with a 1% ratio, the box size is `0.582`. This
+method keeps the number of boxes reasonably consistent across symbols with very different prices —
+useful when you want to compare chart shapes across many symbols without adjusting the box size for
+each one.
+
+## Choosing a box size: four questions
+
+<Steps>
+
+1. **Are you after the big structure or short swings?** Big structure needs a big box size.
+2. **How volatile is this symbol compared to others?** High volatility → let ATR handle it.
+3. **Do you need to compare two points in time?** If so, use `Fixed` and keep the number unchanged.
+4. **Do you want the chart to update itself, or do you want full control?** Auto-updating → use
+   `ATR`; full control → use `Fixed`.
+
+</Steps>
+
+## Reversal determines where the chart turns
+
+Reversal is the number of boxes price must move against the current direction before the current
+column ends.
+
+The actual reversal distance = **box size × reversal**. For FPT: `1.46 × 3 = 4.38` points. A running
+X column ends only when price pulls back a full 4.38 points from its top.
+
+Three common values: `1`, `2` and `3`. The value `3` is the classic standard and also pnfTrading's
+default. Dropping the reversal from 3 to 1 makes the chart noticeably more sensitive:
+
+<CardGrid>
+  <Card title="Reversal = 1 (sensitive)">
+    <img
+      src="/assets/academy/reversal-1.png"
+      alt="P&amp;F chart of FPT with reversal 1: a very large number of narrow columns"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+  <Card title="Reversal = 3 (default)">
+    <img
+      src="/assets/academy/reversal-3.png"
+      alt="P&amp;F chart of FPT with reversal 3: wider, cleaner columns"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+</CardGrid>
+
+Both charts use the **same box size of 1.0**. Change only the reversal and the column count already
+differs completely: reversal 1 produces a continuous stream of narrow columns, while reversal 3
+merges them into cleaner, more distinct columns. This is exactly why most P&F literature defaults
+to 3 boxes instead of 1.
+
+## Comparing box sizes: ATR vs Fixed
+
+<CardGrid>
+  <Card title="ATR(14) — box size 1.46">
+    <img
+      src="/assets/academy/box-atr.png"
+      alt="P&amp;F chart of FPT with an ATR(14) box size of 1.46"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+  <Card title="Fixed 3.0 — about 2× coarser">
+    <img
+      src="/assets/academy/box-fixed-3.png"
+      alt="P&amp;F chart of FPT with a fixed box size of 3.0: fewer columns, more merged structure"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+</CardGrid>
+
+Same symbol, same daily timeframe, same period. The chart on the right merges many pullbacks into a
+single column, so only the more important structures survive. Neither option is more correct — only
+one is better suited to the question you're asking.
+
+## Price source: `Close` or `HighLow`
+
+The `Type` parameter decides which prices are used to decide drawing:
+
+<Tabs>
+  <TabItem label="Close">
+    Uses only the closing price of each session. Smoother chart, less likely to be triggered by intraday swings.
+  </TabItem>
+  <TabItem label="High/Low — H/L">
+    Uses the session range, so it is more sensitive: a wide-range session can extend a column or
+    reverse it within that same session.
+  </TabItem>
+</Tabs>
+
+The checking convention of the `High/Low` source is quite special: it always checks the
+**continuation direction first**. In an X column, the session high is checked first to see whether
+another X can be drawn; only when no further X is possible is the session low checked for a
+reversal. O columns work the other way around. So on the same data, `High/Low` always produces at
+least as many columns as `Close` — usually more.
+
+## Why P&F charts from two platforms don't match
+
+If you compare a pnfTrading chart with another platform and find a few columns off, it is almost
+always one of four causes:
+
+1. **Price source.** `Close` and `High/Low` produce different charts.
+2. **Box size rounding.** The same `ATR(14)` rounded to 2 or 3 significant digits gives different
+   results.
+3. **Scale.** Each platform's `Traditional` may split price magnitudes differently.
+4. **Box edge handling.** A box is a price range; if the other platform handles box edges
+   differently, columns come out longer or shorter.
+
+## Practical checklist
+
+- Write down the parameter set you're using (method, value, reversal, price source) before you
+  analyze.
+- When reading a chart someone else sent you, the first thing to do is ask for those four
+  parameters.
+- When comparing two points in time, switch to `Fixed` so the box size doesn't move with the data.
+- When the chart keeps producing columns in a sideways zone, increase the box size.
+- When the chart is too coarse and misses the swings you care about, reduce the box size or the
+  reversal.
+
+## Frequently asked questions
+
+### What box size should I choose?
+
+There's no single right number for every symbol. On daily charts, `ATR(14)` is a good starting
+point because it scales with each symbol's volatility. Then check for yourself: does the chart keep
+producing columns in sideways zones (too sensitive), or does it miss the swings you care about
+(too coarse)?
+
+### Why does changing the box size change price targets?
+
+Because every target is calculated as **number of boxes × box size**. The box size is the unit of
+measurement; change the unit and every number derived from it changes — see
+[how V-Count is calculated](/en/guide/price-targets/v-count/).
+
+### Should I use `ATR` or `Fixed`?
+
+`ATR` gives each symbol its own box size based on its volatility, which works well when you compare
+many symbols. `Fixed` holds one number constant, so comparisons between two points in time on the
+same symbol come out cleaner. When you revisit an old chart, `Fixed` also saves you from a box size
+that has silently changed.
+
+### Is reversal 3 always the best?
+
+`3` is the default and the classic standard because it filters noise well. But `1` and `2` have
+their place: when you need to see pullbacks in order to place a tighter stop loss. Changing the
+reversal doesn't make the chart wrong — it changes the sensitivity.
+
+## Further reading
+
+<CardGrid>
+  <Card title="V-Count" icon="right-arrow">
+    How to measure a price target from the height of a column — and why changing the box size
+    changes the target.
+
+    [Read the article →](/en/guide/price-targets/v-count/)
+  </Card>
+  <Card title="What is Point & Figure?" icon="open-book">
+    The idea behind it, the four chart construction rules, and how to read a P&F chart.
+
+    [Read the article →](/en/guide/basics/what-is-pnf/)
+  </Card>
+  <Card title="P&F stock screener" icon="magnifier">
+    Screen stocks by Point & Figure structure instead of reading symbols one by one.
+
+    [Open the tool →](/tools/point-and-figure/)
+  </Card>
+  <Card title="P&F chart guide" icon="laptop">
+    Hands-on with the pnfTrading chart: pick a symbol, change box size, toggle display layers.
+
+    [Read the guide →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

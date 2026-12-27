@@ -1,0 +1,230 @@
+---
+title: Timeframes and Data Sources
+description: In Point & Figure, the timeframe sets the input data. How to choose a timeframe, read box size per timeframe, and pick a VN, Binance or FMP data source.
+date: 2026-10-18
+sidebar:
+  order: 3
+  label: '2.3 Timeframes and Data Sources'
+lastUpdated: 2026-12-25
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+A Point & Figure chart has no time axis, but it is still **built from candles**: every X/O column
+comes from a set of candles on a certain timeframe. Choose the daily timeframe and the chart "reads"
+daily candles; choose the weekly timeframe and each column reflects a whole week of trading. Same
+symbol, different timeframe or different data source — you get two different charts.
+
+So "timeframe" and "data source" are the first two decisions, made even before box size.
+
+## The timeframe is the input data's timeframe
+
+The key point: the timeframe **does not** stretch or compress time on a P&F chart — the horizontal
+axis of P&F is already an event axis. It decides something else: which data gets fed into the chart
+builder.
+
+- `D` (daily): every column is built from daily candles. A 5-box X column can take two weeks if
+  price doesn't move far enough.
+- `W` (weekly): every column is built from weekly candles. The same 5-box length may take only a
+  few weeks.
+- `30m`, `1h`, `4h`: built from intraday candles — the chart is noticeably more sensitive and
+  reverses more often.
+
+The info bar on the pnfTrading chart states the timeframe in use, along with the box size and the
+source: `FPT VN | Box: 1.46 | ATR(14) | Rev: 3 | Price: 58.20`. The three parameters `Box`,
+`ATR(14)` and `Rev` are the entire "formula" of the chart you're looking at.
+
+## Timeframes available in pnfTrading
+
+The P&F chart in pnfTrading can be built from `1s` up to `M`. Which timeframes are available
+depends on your plan and data source:
+
+| Group | Timeframes | Notes |
+| --- | --- | --- |
+| Seconds | `1s`, `5s`, `15s`, `30s` | Shown for sources with second-level data (such as cTrader, Dukascopy and a few others); requires the PRO/VIP plan |
+| Minutes (intraday) | `1m`, `3m`, `5m`, `15m` | Intraday P&F requires the PRO/VIP plan; on FREE accounts these timeframes are locked |
+| Swing | `30m`, `1h`, `4h` | `30m` and up work right away on FREE accounts |
+| Daily and longer | `D`, `3D`, `W`, `M` | Suited to medium- and long-term structure |
+
+Open the timeframe picker on a VCB daily chart and you will see exactly this rule: every timeframe
+below 30 minutes carries a lock icon.
+
+<img
+  src="/assets/academy/pnf-timeframe-menu-locked.png"
+  alt="Timeframe picker on the VCB P&amp;F chart: the 1s through 15m timeframes show a lock icon, 30m is unlocked"
+  width="1600"
+  height="1000"
+/>
+
+Scroll further down the picker and the remaining timeframes appear — `30m`, `1h`, `4h`, `D`, `3D`,
+`W`, `M` — all of them available.
+
+<img
+  src="/assets/academy/pnf-timeframe-menu-daily.png"
+  alt="Lower section of the pnfTrading timeframe picker with the 30-minute, 1-hour, 4-hour, daily, 3-day, weekly and monthly timeframes"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+<Aside type="note" title="What does intraday P&F need?">
+P&F built from minute candles (`1m`–`15m`) and second candles is a PRO/VIP feature. FREE accounts
+start at the `30m` timeframe — for day-to-day swing trading, that level is still enough.
+</Aside>
+
+## Box size follows the timeframe
+
+The automatic (`ATR`) box size is computed from the input candle timeframe itself, so changing the
+timeframe changes the box:
+
+| Chart | Timeframe | Box (ATR 14) |
+| --- | --- | --- |
+| FPT | Daily | `1.46` |
+| FPT | Weekly | `3.82` |
+| VCB | Daily | `0.819` |
+
+Weekly candles are always more volatile than daily candles, so the weekly box size is larger. This
+has two practical consequences:
+
+1. **Never compare two timeframes directly.** A "Double Top" on the weekly timeframe is a structure
+   spanning months; the same name on a 30-minute timeframe may be just a few hours. Same name,
+   different nature.
+2. **Change the timeframe, reset the parameters.** If you keep the `1.46` box and switch from the
+   daily to the weekly timeframe, the box is far too small for weekly volatility: every column
+   holds a huge number of boxes and the signals become dense and noisy. Let `ATR` recompute for the
+   new timeframe.
+
+## The data source decides where the chart comes from
+
+P&F removes time, but not the **price source**. The chart is built from candles delivered by a data
+provider, and two providers can settle prices, handle sessions, or round values slightly
+differently. The result: the same symbol, two charts that differ in the last few columns.
+
+In pnfTrading you pick the data source right in the symbol search panel, to the right of the search
+box. Every symbol is tagged with its source, and you can filter by source or leave it on `All`:
+
+<img
+  src="/assets/academy/pnf-symbol-source-filter.png"
+  alt="Symbol search panel on the pnfTrading chart with the data source filter: All, BINANCE, BYBIT, cTrader, DNSE, DUKASCOPY and FMP"
+  width="1600"
+  height="1000"
+  loading="lazy"
+/>
+
+The main source groups:
+
+| Market group | Data source | Used for |
+| --- | --- | --- |
+| Vietnamese stocks | `VN` | HOSE, HNX, UPCoM |
+| Crypto | `BINANCE`, `BYBIT` and other exchanges | 24/7 trading, continuous updates |
+| US stocks | `FMP` | US-listed companies, daily and intraday timeframes |
+| Forex, metals, indices | `cTrader`, `DUKASCOPY` | Second-level data for very short timeframes |
+
+Whichever symbol you pick, the chart receives data from that source; the info bar always shows the
+source name right after the symbol (`VCB VN`, `BTC BINANCE`). This is also why two people looking
+at "FPT daily" on two platforms may see a few different columns at the end — nobody is wrong, the
+conventions are just different.
+
+## Example on the weekly timeframe
+
+This is an FPT chart built from **weekly** candles (range button set to `10Y`, but the source only
+has data from 2022; `Box: 3.82`, `ATR(14)`, `Rev: 3`):
+
+<img
+  src="/assets/academy/pnf-weekly-fpt.png"
+  alt="Weekly Point &amp; Figure chart of FPT for 2022–2026 with an ATR box of 3.82, showing the multi-year uptrend and the recent correction"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Three things to read from this chart:
+
+- **Each column is a swing of at least a full week.** The longest `X` column sits inside the
+  multi-year advance; every box equals `3.82` price points, so a 10-box column is a journey of more
+  than 38 points (the longest column in the image is about 14 boxes, i.e. more than 53 points).
+- **Very few columns.** Nearly four years compress into only about fifteen columns — exactly what
+  P&F is for: keeping only the events large enough to matter.
+- **Weekly-timeframe patterns usually reflect longer-term structure but trigger more slowly.** A
+  weekly breakout can take many weeks to complete, so it suits position trades more than intraday
+  ones.
+
+Practice: open the [chart](/chart/) with a symbol you know, switch back and forth between `D` and
+`W`, and watch two things — how the box size on the info bar changes, and how the number of columns
+on screen changes. Those two observations explain most misunderstandings about "timeframes in P&F".
+
+## Four common mistakes
+
+- **Switching timeframes constantly, then comparing signals.** Each timeframe is its own dataset
+  and its own parameter set. If you want to compare, keep the timeframe, source and box size fixed.
+- **Carrying the daily box size into the weekly timeframe.** The box is far too small for weekly
+  volatility, producing meaningless long columns and dense signals. Let `ATR` recompute.
+- **Looking for "entry timing" in the P&F timeframe.** The timeframe tells you the input data, not
+  how long to hold a position. Holding period comes from the size of the stop loss and the target,
+  not from the candle timeframe.
+- **Comparing with another platform while forgetting the source.** If two charts differ in the last
+  columns, check the "data source" first, then the box size.
+
+## Frequently asked questions
+
+### Does a P&F chart still need a timeframe?
+
+Yes. P&F has no time axis, but it must still be built from candles of a defined timeframe. The
+larger the timeframe, the more noise the chart filters out and the fewer signals it gives; the
+smaller the timeframe, the more sensitive it is and the more false signals appear.
+
+### Why is the weekly box size larger than the daily one?
+
+Because the ATR-based automatic box takes volatility from the input candle timeframe itself. Weekly
+candles have a wider range than daily candles, so the ATR is larger and the box comes out larger.
+For FPT, the `ATR(14)` box is `1.46` on the daily and `3.82` on the weekly.
+
+### Which timeframe should I use for intraday P&F trading?
+
+Intraday P&F built from `1m`–`15m` candles is a PRO/VIP feature. On a FREE account, the smallest
+usable timeframe is `30m`; swing trading on the day or week with `D`, `3D`, `W` is wide open.
+
+### Does changing the data source change the chart?
+
+It can, in the last few columns, because each source settles prices and handles sessions slightly
+differently. If you compare signals in your trading journal, fix one source per symbol.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Box Size & Reversal" icon="setting">
+    The two parameters that determine chart sensitivity, the five box size methods, and how to
+    choose one per timeframe.
+
+    [Read the article →](/en/guide/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="What is Point & Figure?" icon="open-book">
+    Why the X/O chart drops the time axis, and the four chart construction rules.
+
+    [Read the article →](/en/guide/basics/what-is-pnf/)
+  </Card>
+  <Card title="Trading playbook with P&F" icon="list-format">
+    Six steps to build charts, read structure and set risk in a fixed order.
+
+    [Read the article →](/en/guide/workflow/trading-playbook/)
+  </Card>
+  <Card title="Pattern screener and alerts" icon="magnifier">
+    Scan the whole market by P&F conditions instead of inspecting symbols one by one.
+
+    [Read the article →](/en/guide/tools/pattern-screener-alerts/)
+  </Card>
+  <Card title="P&F stock screener" icon="magnifier">
+    Screen stocks by Point & Figure structure instead of reading symbols one by one.
+
+    [Open the tool →](/tools/point-and-figure/)
+  </Card>
+  <Card title="P&F chart guide" icon="laptop">
+    Hands-on with the pnfTrading chart: pick a symbol, change timeframe, change box size, toggle
+    display layers.
+
+    [Read the guide →](/guide/point-and-figure/point-and-figure-chart-guide/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The symbols and figures in this article are purely
+> for illustrating how to read charts.

@@ -1,0 +1,71 @@
+---
+title: Crosshair, OHLC & thao tác chuột
+description: Đọc giá tại từng điểm, phóng to, kéo chart và dùng cảm ứng trên điện thoại trong pnfTrading.
+sidebar:
+  order: 7
+  label: 2.7 Crosshair, OHLC & thao tác chuột
+lastUpdated: 2026-10-28
+---
+
+Rê chuột hoặc chạm lên chart để xem giá, khối lượng và thông tin từng cột; kéo và cuộn để di chuyển hoặc phóng to.
+
+![Chart nến có crosshair, dòng O H L C ở đầu chart và tooltip chi tiết cây nến](/assets/guide/charts/crosshair.webp)
+
+## Mở tính năng
+
+Không cần bật gì: crosshair hoạt động ngay khi bạn rê chuột hoặc chạm lên vùng biểu đồ. Bật `Show Tooltip` trong `Chart Settings` nếu muốn hộp thông tin chi tiết.
+
+## Các bước đọc và thao tác
+
+1. Rê chuột lên chart. Đường ngang và dọc bám theo con trỏ.
+2. Đọc dòng thông tin ở đầu chart:
+   - P&F: `Box`, phương pháp, `Rev`, giá và số box của cột.
+   - Nến và footprint: `O`, `H`, `L`, `C`, thay đổi và volume.
+3. Bật `Show Tooltip` để xem hộp `Candlestick #...` với ngày giờ, `Change`, `Range`, `Volume`.
+4. Lăn chuột để zoom; kéo chart để di chuyển.
+5. Bấm `Reset View` ở góc dưới bên phải để quay về khung mặc định.
+
+## Bảng thao tác
+
+| Thao tác | Chuột | Cảm ứng | Kết quả |
+| --- | --- | --- | --- |
+| Xem giá | Rê chuột | Chạm và giữ | Crosshair và dòng thông tin |
+| Zoom | Lăn chuột | Chụm hai ngón | Tăng/giảm số cột hiển thị |
+| Di chuyển | Kéo chart | Kéo một ngón | Pan sang trái/phải |
+| Cuộn từng cột | `Ctrl`/`Cmd` + lăn chuột | Không có | Dịch chart một cột |
+| Reset | `Reset View` | `Reset View` | Về khung mặc định |
+| Zoom từng bước | `Zoom In`, `Zoom Out` | Hai nút này | Tăng/giảm một mức |
+| Cuộn từng bước | `Scroll Left`, `Scroll Right` | Hai nút này | Dịch một khoảng |
+
+## Bảng nút trên chart
+
+| Nút | Ý nghĩa | Mặc định |
+| --- | --- | --- |
+| `Zoom In` | Phóng to quanh con trỏ | Không |
+| `Zoom Out` | Thu nhỏ | Không |
+| `Reset View` | Về zoom và vị trí mặc định | Không |
+| `Scroll Left` | Dịch sang trái | Không |
+| `Scroll Right` | Dịch sang phải | Không |
+| `Ask GEM AI Assistant` | Mở trợ lý AI | Không |
+
+## Gói cần có
+
+Crosshair, zoom, pan và các nút điều hướng dùng được ở mọi gói, kể cả khách chưa đăng nhập.
+
+## Mẹo
+
+- Zoom bằng lăn chuột giữ được điểm dưới con trỏ, nên đặt con trỏ vào vùng muốn xem trước khi lăn.
+- Trên điện thoại, chụm hai ngón để zoom; kéo một ngón để pan.
+- Khi chart bị kéo lệch, bấm `Reset View` thay vì tải lại trang.
+
+## Lỗi thường gặp
+
+- **Lăn chuột làm cả trang cuộn:** đặt con trỏ trong vùng chart trước khi lăn.
+- **Crosshair không hiện:** con trỏ đang ở ngoài vùng vẽ hoặc một bảng đang mở.
+- **Tooltip không hiện:** `Show Tooltip` đang tắt trong `Chart Settings`.
+
+## Xem thêm
+
+- [Cài đặt biểu đồ](/guide/charts/chart-settings/)
+- [Phím tắt](/guide/charts/keyboard-shortcuts/)
+- [Công cụ vẽ](/guide/charts/drawing-tools/)
