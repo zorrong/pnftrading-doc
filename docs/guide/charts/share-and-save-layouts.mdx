@@ -1,21 +1,19 @@
 ---
 title: Chia sẻ, chụp ảnh & lưu bố cục
-description: Tải ảnh chart, copy vào clipboard, đăng lên X và tạo link chia sẻ; cách app lưu bố cục làm việc.
+description: Tải ảnh chart, copy vào clipboard, đăng lên X, tạo link chia sẻ và lưu bố cục có tên trên trình duyệt.
 sidebar:
   order: 8
   label: 2.8 Chia sẻ, chụp ảnh & lưu bố cục
-lastUpdated: 2026-12-27
+lastUpdated: 2026-12-30
 ---
 
-Menu `Share` xuất chart thành ảnh hoặc tạo link chia sẻ, còn các tab làm việc được app tự lưu để mở lại sau.
+Menu `Share` xuất chart thành ảnh hoặc tạo link chia sẻ; còn menu `Layout` cho phép **lưu bố cục có tên** (saved layouts) để mở lại nhanh thành tab mới.
 
 ![Menu Share với Chart Snapshot, Download image, Copy image, Tweet image và Copy share link](/assets/guide/charts/share.webp)
 
-## Mở tính năng
+## Chia sẻ & chụp ảnh chart
 
 Bấm `Share` trên thanh trên cùng. Menu `CHART SNAPSHOT` mở xuống với bốn mục.
-
-## Các bước chia sẻ
 
 1. Bấm `Share`.
 2. Chọn một mục:
@@ -26,8 +24,6 @@ Bấm `Share` trên thanh trên cùng. Menu `CHART SNAPSHOT` mở xuống với 
 3. Với `Tweet image`, dán ảnh vào cửa sổ X bằng `Ctrl+V` (hoặc `Cmd+V` trên Mac).
 4. Với `Copy share link`, chờ thông báo `Share link copied! Valid 30 days.` rồi dán link.
 
-## Bảng tuỳ chọn
-
 | Mục | Ý nghĩa | Phím tắt | Ghi chú |
 | --- | --- | --- | --- |
 | `Download image` | Tải ảnh chart | `Ctrl + Alt + S` | Ảnh gồm chart và bản vẽ |
@@ -35,34 +31,73 @@ Bấm `Share` trên thanh trên cùng. Menu `CHART SNAPSHOT` mở xuống với 
 | `Tweet image` | Copy ảnh và mở X | Không | Cần dán ảnh thủ công |
 | `Copy share link` | Tạo link xem chart | Không | Link sống 30 ngày |
 
-## Bảng lưu bố cục
+## Lưu bố cục có tên (`SAVED LAYOUTS`)
 
-| Thành phần | Cách lưu | Mặc định |
+Trong menu **`Layout`** (ngay sau nút `Cloud Sync` trên thanh trên cùng), mục **`SAVED LAYOUTS`** cho phép bạn lưu lại bố cục của tab hiện tại kèm tên riêng và mở lại ở tab mới. Tính năng dùng được ngay cả khi đang ở bố cục **`1`** cửa sổ.
+
+![Mục Saved layouts trong menu Layout ở chế độ khách, hiển thị hạn mức 1/1 và bố cục đã lưu kèm nút mở tab mới và xoá](/assets/guide/charts/saved-layouts-guest.webp)
+
+> **Lưu ý về ngôn ngữ giao diện:** các nhãn trong menu `Layout` hiện hiển thị bằng tiếng Anh giống trong ứng dụng (`Saved layouts`, `Save`, `Open in new tab`, `Delete?`, `Delete`, `Cancel`).
+
+### Cách lưu, mở, đổi tên và xoá
+
+1. **Lưu bố cục hiện tại:** mở menu **`Layout`**, kéo xuống mục **`SAVED LAYOUTS`**, nhập tên vào ô `Layout name` (mặc định gợi ý `Layout 1`, `Layout 2`…) rồi bấm **`Save`** (hoặc nhấn `Enter`).
+2. **Mở lại bố cục:** bấm biểu tượng **mở thư mục** (`Open in new tab`) ở dòng bố cục cần dùng. Bố cục được mở trong một **tab mới**, không ghi đè tab đang xem.
+3. **Đổi tên bố cục:** **nhấp đúp** (double-click) vào tên bố cục trong danh sách, sửa tên rồi nhấn `Enter` hoặc bấm ra ngoài ô nhập để lưu. Nhấn `Esc` để huỷ đổi tên mà không đóng menu `Layout`.
+4. **Xoá bố cục:** bấm biểu tượng **thùng rác** ở dòng bố cục, sau đó xác nhận ngay trên dòng (`Delete?` → bấm **`Delete`** để xoá hoặc **`Cancel`** để giữ lại).
+
+### Những gì được lưu (và lưu ở đâu)
+
+- **Nội dung được lưu:** kiểu chia lưới (`1`, `2`, `2 rows`, `3`, `4`), tỉ lệ kéo các ô, trạng thái liên kết (`Symbol`, `Interval`, `Crosshair`, nhóm `A` / `B` / `C`), cùng cấu hình biểu đồ của cửa sổ chính và các cửa sổ phụ (mã, nguồn dữ liệu, khung thời gian, loại biểu đồ, box size, chỉ báo). Bản vẽ được lưu riêng theo mã/nguồn/khung/box size, không nhét vào mục bố cục đã lưu.
+- **Nơi lưu:** lưu **cục bộ trên trình duyệt của thiết bị hiện tại** (`localStorage`, tách riêng theo tài khoản hoặc khách `guest`). **Chưa đồng bộ lên đám mây**, nên đổi máy/trình duyệt hoặc xoá dữ liệu trang web sẽ không còn danh sách đã lưu.
+- **Giới hạn tài khoản trên cùng một trình duyệt:** trình duyệt giữ danh sách bố cục cho tối đa **5 tài khoản đã đăng nhập** (tự bỏ tài khoản đăng nhập cũ nhất khi vượt quá 5). Danh sách của **khách (`guest`)** được giữ riêng và không bị dọn chung.
+- **Bảo vệ dữ liệu lỗi hoặc phiên bản mới:** nếu dữ liệu bố cục trên máy không đọc được hoặc thuộc phiên bản mới hơn, ứng dụng từ chối ghi đè và hiện thông báo lỗi để tránh làm mất dữ liệu cũ.
+
+### Quy tắc đặt tên & giới hạn số lượng
+
+- **Độ dài tên:** tối đa **40 ký tự**. Các ký tự `<`, `>`, `&` được loại bỏ tự động và khoảng trắng đầu/cuối được cắt bỏ; tên rỗng không được chấp nhận.
+- **Số bố cục lưu tối đa theo gói:**
+
+| Gói | Số bố cục lưu tối đa |
+| --- | --- |
+| Khách (chưa đăng nhập) | **1** |
+| FREE | **1** |
+| PRO | **10** |
+| VIP | **50** |
+
+- **Khi hạ gói:** các bố cục đã lưu trước đó **không bị xoá** — bạn vẫn mở lại, đổi tên hoặc xoá bình thường, chỉ không lưu thêm bố cục mới cho tới khi số lượng thấp hơn hạn mức của gói hiện tại.
+- **Giới hạn dung lượng khi mở tab mới:** nếu mở bố cục thành tab mới làm tổng dữ liệu workspace vượt **400 KB**, ứng dụng hiện cảnh báo và không mở thêm tab đó.
+
+## Bảng tổng hợp lưu trạng thái
+
+| Thành phần | Cách lưu | Ghi chú |
 | --- | --- | --- |
-| Tab làm việc | Tự lưu trên thiết bị | Bật |
-| Cấu hình chart | Tự lưu và đồng bộ khi đăng nhập | Bật |
-| Bản vẽ | Lưu theo mã, nguồn, khung và box size | Bật |
-| Bố cục nhiều cửa sổ | Tự lưu theo từng tab (tối đa **400 KB** toàn workspace) | `1` cửa sổ |
-| Số bố cục đã lưu | Theo hạn mức gói | FREE 1, PRO 10, VIP 50 |
+| Tab làm việc | Tự lưu trên thiết bị | Bật mặc định |
+| Bố cục có tên (`SAVED LAYOUTS`) | Lưu cục bộ theo trình duyệt & tài khoản | Không đồng bộ đám mây; Khách/FREE **1**, PRO **10**, VIP **50** |
+| Cấu hình chart | Tự lưu và đồng bộ khi đăng nhập | Đồng bộ theo gói PRO/VIP |
+| Bản vẽ | Lưu theo mã, nguồn, khung và box size | Tách riêng khỏi bố cục đã lưu |
+| Bố cục nhiều cửa sổ của từng tab | Tự lưu cục bộ trên thiết bị | Tối đa **400 KB** toàn workspace |
 
-Hiện ứng dụng tự lưu tab làm việc trực tiếp trên thiết bị và chưa có màn hình quản lý danh sách "bố cục đã lưu" riêng; hạn mức ở bảng trên được áp dụng phía máy chủ khi đồng bộ cấu hình.
+## Gói cần có & quyền truy cập
 
-## Gói cần có
-
-Xuất ảnh dùng được ở mọi gói; ảnh xuất ra có watermark pnfTrading. `Copy share link` cần đăng nhập Google và cloud sync đang bật.
+- **Xuất ảnh:** dùng được ở mọi gói; ảnh xuất ra có watermark pnfTrading. `Copy share link` cần đăng nhập Google và cloud sync đang bật.
+- **Lưu bố cục có tên:** được quản lý qua Access Features bằng khoá **`feature.savedLayouts`**, mặc định **`guest`** (mở sẵn cho **Khách chưa đăng nhập, FREE, PRO và VIP**). Nếu quản trị viên tắt mục này trong Access Features, phần `SAVED LAYOUTS` sẽ ẩn khỏi menu `Layout`.
 
 ## Mẹo
 
 - Ảnh xuất ra đúng vùng chart đang xem, nên zoom và chọn khung trước khi chụp.
 - Link chia sẻ chỉ chứa bản vẽ tại thời điểm tạo; sửa hình sau đó không cập nhật link cũ.
-- Đặt tên tab theo mã để dễ tìm lại khi mở nhiều chart.
+- Đặt tên bố cục ngắn gọn theo mục đích (ví dụ: `VN30 4 ô`, `BTC da khung`) để dễ phân biệt khi lưu nhiều bố cục.
 
 ## Lỗi thường gặp
 
 - **`Sign in with Google to share charts.`:** bạn chưa đăng nhập khi bấm `Copy share link`.
 - **`Cloud sync is off, cannot create share link.`:** cloud sync chưa bật trong môi trường hiện tại.
 - **`Draw something first, then share.`:** chart chưa có bản vẽ nào để chia sẻ.
-- **Dán ảnh vào X không được:** bấm `Tweet image` lần nữa rồi dán ngay, hoặc dùng `Download image` và tải ảnh lên thủ công.
+- **Không lưu thêm được bố cục (`Saved layout limit reached`):** bạn đã đạt hạn mức của gói hiện tại (Khách/FREE: `1`, PRO: `10`, VIP: `50`). Xoá bớt một bố cục cũ hoặc nâng cấp gói.
+- **Không mở được bố cục thành tab mới (`workspace limit reached`):** tổng dung lượng các tab đang mở vượt ngưỡng `400 KB`. Đóng bớt tab nhiều cửa sổ rồi thử mở lại.
+- **Báo lỗi đọc dữ liệu (`Could not save layout` / `existing data could not be read`):** dữ liệu `localStorage` đang bị hỏng hoặc thuộc phiên bản mới hơn; ứng dụng giữ nguyên để tránh ghi đè.
+- **Không thấy mục `SAVED LAYOUTS` trong menu `Layout`:** có thể quản trị viên đang tắt quyền `feature.savedLayouts`, hoặc URL đang có `?mw=0`.
 
 ## Xem thêm
 
