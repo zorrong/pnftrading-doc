@@ -4,7 +4,7 @@ description: Bảng so sánh quyền và hạn mức của gói FREE, PRO và VI
 sidebar:
   order: 5
   label: 1.5 Các gói & quyền
-lastUpdated: 2026-12-27
+lastUpdated: 2026-12-30
 ---
 
 pnfTrading có ba gói: **FREE**, **PRO** (gói basic) và **VIP** (gói premium); bảng dưới cho biết mỗi gói mở khoá gì.
@@ -35,6 +35,7 @@ pnfTrading có ba gói: **FREE**, **PRO** (gói basic) và **VIP** (gói premium
 | Khung thời gian giây | Không | Có | Có |
 | Watchlist | Có | Có | Có |
 | Screener | Có | Có | Có |
+| Bộ lọc Crabel & ORB (trong Screener) | Có § | Có § | Có § |
 | Cảnh báo trong app | Có | Có | Có |
 | Cảnh báo Telegram | Không | Có | Có |
 | Cảnh báo email | Không | Không | Có |
@@ -51,6 +52,8 @@ pnfTrading có ba gói: **FREE**, **PRO** (gói basic) và **VIP** (gói premium
 † TPO và footprint có thể bị khoá tuỳ gói: quyền mở từng loại biểu đồ do quản trị viên cấu hình cho mỗi gói, nên biểu tượng khoá cạnh tên loại biểu đồ mới là thông tin đúng. Bấm vào mục bị khoá để xem bảng nâng cấp; đừng mặc định gói FREE có đủ bốn loại.
 
 ‡ Quyền mở 2, 3 và 4 cửa sổ (`feature.chartWindows2`, `feature.chartWindows3`, `feature.chartWindows4`) do hệ thống Access Features quản lý. Theo cấu hình mặc định trong mã nguồn hiện tại, cả ba mức đều mở sẵn cho mọi gói kể cả **khách chưa đăng nhập** (`defaultLevel: "guest"`). Nếu quản trị viên điều chỉnh giới hạn theo gói, các bố cục vượt hạn mức sẽ hiện khoá `PRO`. Xem [Chart nhiều cửa sổ](/guide/charts/multi-window/).
+
+§ Quyền dùng bộ lọc Crabel & ORB (`feature.crabelScanner`) do hệ thống Access Features quản lý. Theo cấu hình mặc định trong mã nguồn hiện tại, tính năng này mở sẵn cho mọi gói kể cả **khách chưa đăng nhập** (`defaultLevel: "guest"`). Nếu quản trị viên giới hạn theo gói, các bộ lọc mẫu và điều kiện Crabel/ORB sẽ bị ẩn hoặc khóa nút quét ở gói chưa được mở. Xem [Bộ lọc Crabel & ORB](/guide/tools/crabel-scanner/).
 
 Các kênh cảnh báo Telegram, email và webhook đã chính thức gửi tin qua máy chủ: máy chủ kiểm tra quy tắc định kỳ (mỗi 5 phút) và gửi kênh bạn đã bật, kể cả khi app đang đóng. Kênh `Telegram` cần liên kết trước trong trang tài khoản, tab `Thông báo`. Xem [Kết nối Telegram](/guide/account/telegram/) và [Câu hỏi thường gặp](/guide/support/faq/).
 

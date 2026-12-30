@@ -4,7 +4,7 @@ description: Theo dõi các bản cập nhật của pnfTrading và biết cách
 sidebar:
   order: 3
   label: 7.3 Nhật ký thay đổi
-lastUpdated: 2026-12-27
+lastUpdated: 2026-12-30
 ---
 
 Nhật ký thay đổi là nơi công bố tính năng mới, thay đổi hành vi và bản sửa lỗi của pnfTrading. Trang nằm ngoài Hướng dẫn sử dụng, tại `/changelog`.
@@ -21,6 +21,13 @@ Mở [Nhật ký thay đổi](/changelog), hoặc vào menu bên trái website, 
 4. Nếu một tính năng bạn dùng đã đổi tên hoặc đổi vị trí, xem lại nhóm 02 và nhóm 04 của hướng dẫn này.
 
 ## Cập nhật gần đây
+
+### 2026-12-30 — Bộ lọc Toby Crabel & Opening Range Breakout (ORB)
+
+- **Hai điều kiện mới trong nhóm `Hành động giá` của Bộ lọc (Screener):** `Mẫu hình Crabel` (17 mẫu nén/mở rộng biên độ, Inside/Outside Day và Hook: `NR`, `NR4`, `NR5`, `NR7`, `2BNR`, `3BNR`, `4BNR`, `8BNR`, `ID`, `IDnr4`, `OD`, `WS`, `WS4`, `WS5`, `WS7`, `Bear Hook`, `Bull Hook`) và `Crabel ORB` (phá vỡ biên độ mở cửa trên nến ngày `D1` theo công thức `Mở cửa ± Stretch`, với `Stretch` là trung bình 10 nến ngày ngay trước đó).
+- **Ba bộ lọc mẫu có sẵn:** `Crabel NR7 / IDnr4` (`?preset=crabel-nr7`), `Crabel nén nhiều phiên` (`?preset=crabel-multi-bar`) và `Crabel ORB` (`?preset=crabel-orb`).
+- **Cột bảng kết quả và xuất CSV:** hiển thị thêm các cột `Crabel`, `% ATR`, `Stretch` (khi dùng `Mẫu hình Crabel`) và `Hướng ORB`, `Mức mua`, `Mức bán`, `Stretch ORB`, `Cách đây` (khi dùng `Crabel ORB`), xuất đầy đủ trong tệp CSV (`screener-YYYYMMDDHHMM.csv`). Khi nến ngày chạm cả hai mức mua và bán, hệ thống ghi rõ `Cả hai` thay vì suy đoán mức nào chạm trước.
+- **Quyền truy cập qua Access Features:** quản lý bởi khóa `feature.crabelScanner` (mặc định `guest` — mở sẵn cho mọi gói kể cả khách chưa đăng nhập). Bộ quét tính trên nến ngày (`D1`), không dùng dữ liệu trong phiên và chưa có cảnh báo tự động. Xem [Bộ lọc Crabel & ORB](/guide/tools/crabel-scanner/).
 
 ### 2026-12-27 — Chart nhiều cửa sổ (Multi-window)
 

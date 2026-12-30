@@ -4,7 +4,7 @@ description: Lọc cổ phiếu theo giá, động lượng, đường MA, mẫu
 sidebar:
   order: 3
   label: 4.3 Bộ lọc (Screener)
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-30
 ---
 
 ## Giới thiệu
@@ -15,7 +15,7 @@ lastUpdated: 2026-12-17
 - một hoặc nhiều **điều kiện** (giá, động lượng, đường MA, mẫu nến, Point & Figure, cung cầu, chỉ báo, CPR, ngành và so sánh);
 - **cách khớp**: phải đạt tất cả điều kiện, hay chỉ cần một điều kiện bất kỳ.
 
-Bạn có thể bắt đầu từ 21 **bộ lọc mẫu**, chỉnh lại theo ý mình, lưu thành **bộ lọc của tôi**, xuất kết quả ra CSV và bấm vào một mã để mở chart đúng loại.
+Bạn có thể bắt đầu từ các **bộ lọc mẫu** dựng sẵn (bao gồm P&F, cung cầu, mẫu nến, chỉ báo, CPR, [Crabel & ORB](/guide/tools/crabel-scanner/), RS P&F…), chỉnh lại theo ý mình, lưu thành **bộ lọc của tôi**, xuất kết quả ra CSV và bấm vào một mã để mở chart đúng loại.
 
 ![Trang Bộ lọc cổ phiếu với bộ lọc mẫu Mẫu hình P&F, rổ VN30, khung Ngày (D1) và bảng kết quả 12 mã khớp đủ, ngày 03/12/2026](/assets/guide/tools/screener/screener-overview.webp)
 
@@ -74,6 +74,9 @@ Mặc định khi mở trang là `Mẫu hình P&F`, rổ `VN100`, khung `Ngày (
 | `Mẫu hình P&F` | `pnf-patterns` | Mẫu hình P&F vừa hình thành ở cột hiện tại, mọi loại, cả tăng và giảm | `Mẫu hình P&F theo tên` (trong 1 cột gần nhất, mọi mẫu, xu hướng tất cả) | Tất cả |
 | `Vùng cung cầu` | `supply-demand` | Giá trong vùng cung cầu chưa bị phá, hoặc vừa phá vỡ cấu trúc (BoS) | `Giá trong vùng cung cầu chưa bị phá`; `Phá vỡ cấu trúc (BoS) gần đây` (3 cột) | Bất kỳ |
 | `Mẫu nến` | `candle-patterns` | Mẫu nến nhận diện gần nhất, mọi loại | `Mẫu nến nhận diện` (3 nến, mọi mẫu) | Tất cả |
+| `Crabel NR7 / IDnr4` | `crabel-nr7` | Nến gần nhất có biên độ hẹp nhất 7 nến, hoặc inside day hẹp nhất 4 nến | `Mẫu hình Crabel` (1 nến, `NR7`, `IDnr4`) | Tất cả |
+| `Crabel nén nhiều phiên` | `crabel-multi-bar` | Biên độ gộp của 2, 3, 4 hoặc 8 nến gần nhất hẹp nhất trong 20–40 nến | `Mẫu hình Crabel` (1 nến, `2BNR`, `3BNR`, `4BNR`, `8BNR`) | Tất cả |
+| `Crabel ORB` | `crabel-orb` | Phá vỡ biên độ mở cửa trên nến ngày (`D1`): `high >= open + stretch` hoặc `low <= open - stretch` | `Crabel ORB` (1 nến, hướng `Bất kỳ`, khóa `D1`) | Tất cả |
 | `Chỉ báo` | `indicators` | Ichimoku, RSI, EMA 9/21 hoặc Bollinger có tín hiệu ở phiên cuối | 4 điều kiện nhóm `Chỉ báo` | Bất kỳ |
 | `CPR Daily — Trending tăng` | `cpr-day-trending-up` | CPR ngày đang trending, giá đóng cửa trên CPR | `CPR xu hướng (trending)`, chu kỳ Ngày, Tăng | Tất cả |
 | `CPR Weekly — Trending tăng` | `cpr-week-trending-up` | CPR tuần đang trending, giá đóng cửa trên CPR | Như trên, chu kỳ Tuần | Tất cả |
@@ -119,7 +122,7 @@ Bộ lọc mẫu là điểm khởi đầu để quét nhanh, không phải khuy
 
 Trong mọi điều kiện, chữ **"phiên"** nghĩa là **một nến của khung đang quét**: một ngày trên `D1`, một tuần trên `W1`, một giờ trên `H1`. Mã có ít hơn 30 nến bị bỏ qua.
 
-Khi bộ lọc có ít nhất một điều kiện CPR, ô `Khung thời gian` khoá ở `Ngày (D1)` và hiện dòng `Điều kiện CPR dùng dữ liệu ngày (D1)`. Bỏ hết điều kiện CPR thì khung bạn chọn trước đó quay lại.
+Khi bộ lọc có ít nhất một điều kiện **CPR** hoặc **`Crabel ORB`**, ô `Khung thời gian` khoá ở `Ngày (D1)` và hiện dòng thông báo tương ứng. Bỏ hết các điều kiện khóa `D1` này thì khung bạn chọn trước đó quay lại.
 
 ### Hộp P&F
 
@@ -219,6 +222,17 @@ Mọi đường MA trong bộ lọc là SMA (trung bình cộng giá đóng cử
 | `Mẫu nến nhận diện` | `Trong N nến gần nhất` (3), `Xu hướng` (`Tất cả`), `Tên mẫu` (`Mọi mẫu`) | Mẫu nến nhận diện gần nhất nằm trong N nến cuối, đúng chiều và đúng tên đã chọn |
 
 Ô `Tên mẫu` của `Mẫu nến nhận diện` mở danh sách có ô đánh dấu, chia nhóm `Mẫu đảo chiều`, `Doji`, `Mẫu một nến`: `Nhấn chìm tăng`, `Nhấn chìm giảm`, `Nến búa`, `Người treo cổ`, `Búa ngược`, `Sao băng`, `Doji chuồn chuồn`, `Doji bia mộ`, `Đường xuyên`, `Mây đen che phủ`, `Sao mai`, `Sao hôm`. Không đánh dấu mẫu nào nghĩa là `Mọi mẫu`; bấm `Bỏ chọn (mọi mẫu)` để xoá các mẫu đã chọn.
+
+### Nhóm `Hành động giá` (gồm Crabel & ORB)
+
+Nhóm `Hành động giá` bao gồm các điều kiện `Nến liên tiếp`, `Biến động mạnh`, `Mức Fibonacci`, cùng hai điều kiện chuyên sâu theo phương pháp Toby Crabel:
+
+| Điều kiện | Trường (mặc định) | Khớp khi |
+| --- | --- | --- |
+| `Mẫu hình Crabel` | `Trong N nến gần nhất` (`1`, từ `1`–`20`), `Mẫu hình` (mặc định `NR7`; gồm 17 mẫu thuộc 5 nhóm: `NR/NR4/NR5/NR7`, `2BNR/3BNR/4BNR/8BNR`, `ID/IDnr4/OD`, `WS/WS4/WS5/WS7`, `Bear Hook`, `Bull Hook`) | Một trong N nến cuối thỏa ít nhất một mẫu Crabel đã chọn |
+| `Crabel ORB` | `Trong N nến gần nhất` (`1`, từ `1`–`20`), `Hướng` (`Bất kỳ`, `Tăng`, `Giảm`) | Nến ngày (`D1`) chạm `Mở cửa + Stretch` (`Lên`), `Mở cửa − Stretch` (`Xuống`) hoặc chạm cả hai (`Cả hai`), với `Stretch` là trung bình 10 nến ngày ngay trước đó |
+
+Xem hướng dẫn chi tiết về công thức từng mẫu, `Stretch`, cột kết quả, xuất CSV và các giới hạn dữ liệu tại [Bộ lọc Crabel & ORB](/guide/tools/crabel-scanner/).
 
 ### Nhóm `Point & Figure`
 
@@ -361,6 +375,8 @@ kèm theo, tuỳ trường hợp: `Lùi N phiên`, `Lần quét đầu của b�
 | `Ngành` | Chỉ hiện khi có điều kiện `Thuộc ngành`: ngành của mã |
 | `RS` | Chỉ hiện khi có điều kiện `Mạnh hơn VNINDEX`: chênh lệch % thay đổi so với VNINDEX (theo số phiên của điều kiện) |
 | `Tương quan` | Chỉ hiện khi có điều kiện tương quan: hệ số tương quan với mã so sánh |
+| `Crabel`, `% ATR`, `Stretch` | Chỉ hiện khi có điều kiện `Mẫu hình Crabel`: mẫu mạnh nhất kèm số phiên hẹp/rộng nhất, biên độ nến cuối so với `ATR(14)` nến trước và `Stretch` 10 phiên trước |
+| `Hướng ORB`, `Mức mua`, `Mức bán`, `Stretch ORB`, `Cách đây` | Chỉ hiện khi có điều kiện `Crabel ORB`: hướng phá vỡ (`Lên` / `Xuống` / `Cả hai`), hai mức `Mở cửa ± Stretch`, giá trị `Stretch` và số nến cách nến cuối |
 | `Xu hướng` | Đường giá đóng cửa của 26 nến gần nhất; xanh nếu nến cuối cao hơn nến đầu, đỏ nếu thấp hơn |
 
 **Thứ tự dòng:** mã khớp bộ lọc xếp trước, sau đó theo `Điểm` giảm dần, rồi theo `%` giảm dần. Khi có cột `Hình thái`, ô chọn thứ tự cho phép đổi giữa `Xếp: Khớp` (cách trên) và `Xếp: Hình thái (0–100)` (điểm Hình thái cao xếp trước).
@@ -618,6 +634,7 @@ BPI nhìn **cả rổ**: bao nhiêu phần trăm mã đang ở tín hiệu mua. 
 
 ## Xem thêm
 
+- [Bộ lọc Crabel & ORB](/guide/tools/crabel-scanner/)
 - [CPR Scanner](/guide/tools/cpr-scanner/)
 - [Sức mạnh tương đối](/guide/tools/relative-strength/)
 - [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/)

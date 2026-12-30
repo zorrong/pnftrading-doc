@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## [2.0.8] - 2026-12-30
+
+### Bộ lọc Toby Crabel & Opening Range Breakout (ORB)
+
+Bổ sung điều kiện và bộ lọc mẫu **Toby Crabel & ORB** ngay trong tab `Bộ lọc` của Screener:
+
+- **Điều kiện `Mẫu hình Crabel`:** hỗ trợ 17 mẫu trong 5 nhóm (`NR`, `NR4`, `NR5`, `NR7`, `2BNR`, `3BNR`, `4BNR`, `8BNR`, `ID`, `IDnr4`, `OD`, `WS`, `WS4`, `WS5`, `WS7`, `Bear Hook`, `Bull Hook`), so sánh biên độ chặt và hiển thị mẫu mạnh nhất cùng `% ATR` và `Stretch`.
+- **Điều kiện `Crabel ORB`:** tính trên nến ngày (`D1`) theo công thức `Mở cửa ± Stretch` (trung bình 10 nến ngày ngay trước đó, không nhìn trước), khóa khung thời gian ở `Ngày (D1)` và báo `Cả hai` nếu nến ngày chạm cả mức mua lẫn mức bán.
+- **Ba bộ lọc mẫu mới:** `Crabel NR7 / IDnr4` (`?preset=crabel-nr7`), `Crabel nén nhiều phiên` (`?preset=crabel-multi-bar`) và `Crabel ORB` (`?preset=crabel-orb`).
+- **Cột bảng kết quả & xuất CSV:** thêm các cột `Crabel`, `% ATR`, `Stretch` và `Hướng ORB`, `Mức mua`, `Mức bán`, `Stretch ORB`, `Cách đây`, đồng thời xuất đầy đủ sang CSV (`screener-YYYYMMDDHHMM.csv`).
+- **Quyền truy cập:** quản lý qua Access Features (`feature.crabelScanner`, mặc định `guest`). Tính năng hoạt động trên dữ liệu nến ngày, không dùng dữ liệu trong phiên và chưa có cảnh báo tự động.
+
+Xem hướng dẫn chi tiết tại `/guide/tools/crabel-scanner/`.
+
+---
+
 ## [2.0.7] - 2026-12-27
 
 ### Chart nhiều cửa sổ (Multi-window)
