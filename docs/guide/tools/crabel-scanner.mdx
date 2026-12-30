@@ -1,0 +1,260 @@
+---
+title: Bộ lọc Crabel & ORB
+description: Hướng dẫn dùng bộ quét mẫu hình Toby Crabel (NR4, NR5, NR7, IDnr4, 2BNR–8BNR, WS, Hook) và Opening Range Breakout (ORB) trên nến ngày D1 trong Bộ lọc cổ phiếu của pnfTrading.
+sidebar:
+  order: 9
+  label: 4.9 Bộ lọc Crabel & ORB
+lastUpdated: 2026-12-30
+---
+
+## Giới thiệu
+
+**Bộ lọc Toby Crabel & Opening Range Breakout (ORB)** nằm ngay trong tab `Bộ lọc` của trang **Bộ lọc cổ phiếu (Screener)** trên pnfTrading. Công cụ giúp bạn tìm nhanh hai nhóm tín hiệu hành động giá kinh điển của Toby Crabel trên dữ liệu **nến ngày (`D1`)**:
+
+1. **Nén và mở rộng biên độ (`Mẫu hình Crabel`)**: phát hiện 17 mẫu hình gồm các phiên biên độ hẹp (`NR`, `NR4`, `NR5`, `NR7`), nén biên độ gộp nhiều phiên (`2BNR`, `3BNR`, `4BNR`, `8BNR`), ngày nằm trong / bao trùm (`ID`, `IDnr4`, `OD`), phiên biên độ rộng (`WS`, `WS4`, `WS5`, `WS7`) và mẫu đảo chiều `Bear Hook`, `Bull Hook`.
+2. **Phá vỡ biên độ mở cửa (`Crabel ORB`)**: xác định các mã có nến ngày vượt ngưỡng `Mở cửa + Stretch` (`Lên`) hoặc thủng ngưỡng `Mở cửa − Stretch` (`Xuống`), trong đó `Stretch` là độ biến động trung bình quanh giá mở cửa của **10 nến ngày ngay trước đó**.
+
+![Màn hình Bộ lọc cổ phiếu với bộ lọc mẫu Crabel ORB trên rổ VN30, khóa khung Ngày (D1) và hiển thị các cột Hướng ORB, Mức mua, Mức bán, Stretch ORB, Cách đây](/assets/guide/tools/crabel/crabel-orb-results.webp)
+
+> **Giới hạn quan trọng cần đọc trước khi sử dụng**
+>
+> 1. **Tính trên nến ngày (`D1`):** ORB và các mẫu Crabel được tính trên **nến ngày** (`Mở cửa ± Stretch`, với `Stretch` lấy trung bình 10 nến ngày ngay trước đó). Khi bộ lọc có điều kiện `Crabel ORB`, khung thời gian tự khóa ở `Ngày (D1)`.
+> 2. **Không có dữ liệu trong phiên (intraday):** bộ quét ORB **không** đo biên độ mở cửa 5/15/30 phút trong phiên; mọi điểm chạm đều đối chiếu bằng `High` và `Low` của nến ngày `D1`.
+> 3. **Không có cảnh báo tự động:** hệ thống cảnh báo hiện chưa hỗ trợ tự động quét hay đẩy thông báo cho mẫu hình Crabel hoặc Crabel ORB.
+> 4. **Chạm cả hai mức không xác định được mức nào chạm trước:** nếu một nến ngày vừa chạm `Mức mua` vừa chạm `Mức bán`, bảng kết quả ghi rõ **`Cả hai`** (`Both`) vì dữ liệu OHLC ngày không thể hiện thứ tự thời gian trong phiên.
+
+---
+
+## Cách mở bộ lọc Crabel & ORB
+
+Bạn có thể mở Bộ lọc cổ phiếu theo 3 cách:
+
+1. **Từ menu người dùng:** trong app chart, mở menu tài khoản và chọn `Bộ lọc cổ phiếu`.
+2. **Từ thanh tab dưới cùng:** bấm nút `+` rồi chọn `Screener`.
+3. **Từ đường dẫn trực tiếp:**
+   - Mở trang chung: [pnftrading.com/chart/app/screener](https://pnftrading.com/chart/app/screener) (hoặc chế độ độc lập `/chart/screener`).
+   - Mở sẵn một bộ lọc mẫu Crabel bằng tham số `?preset=<mã>`:
+     - `/chart/app/screener?preset=crabel-nr7` — chọn sẵn **Crabel NR7 / IDnr4**
+     - `/chart/app/screener?preset=crabel-multi-bar` — chọn sẵn **Crabel nén nhiều phiên**
+     - `/chart/app/screener?preset=crabel-orb` — chọn sẵn **Crabel ORB**
+
+Lưu ý: mở đường dẫn có `?preset=` chỉ nạp sẵn bộ lọc vào khung bên trái, **chưa tự chạy quét**. Bạn chọn `Danh sách mã` (ví dụ `VN30`, `VN100`, `US Large Cap`, `Crypto Majors` hoặc `Danh sách tự chọn`) rồi bấm **`Quét`** để xem kết quả.
+
+---
+
+## Ba bộ lọc mẫu Crabel & ORB
+
+Trong mục `Mẫu có sẵn` ở khung bên trái, pnfTrading cung cấp 3 bộ lọc mẫu dựng sẵn. Tất cả đều dùng cài đặt phạm vi mặc định: rổ `VN100`, khung `Ngày (D1)`, `Quét lùi N nến = 0`, chế độ khớp `Tất cả điều kiện`.
+
+| Tên bộ lọc mẫu | Mã (`?preset=`) | Điều kiện & tham số mặc định | Cài đặt đáng chú ý |
+| --- | --- | --- | --- |
+| `Crabel NR7 / IDnr4` | `crabel-nr7` | `Mẫu hình Crabel` · `Trong N nến gần nhất = 1` · Mẫu: `NR7`, `IDnr4` | Nên quét sau khi đóng phiên ngày, hoặc đặt `Quét lùi N nến = 1` nếu đang trong giờ giao dịch |
+| `Crabel nén nhiều phiên` | `crabel-multi-bar` | `Mẫu hình Crabel` · `Trong N nến gần nhất = 1` · Mẫu: `2BNR`, `3BNR`, `4BNR`, `8BNR` | Tìm cổ phiếu nén chặt biên độ gộp 2–8 phiên trong 20–40 phiên gần nhất |
+| `Crabel ORB` | `crabel-orb` | `Crabel ORB` · `Trong N nến gần nhất = 1` · `Hướng = Bất kỳ` | Ô `Khung thời gian` khóa cứng ở `Ngày (D1)` và hiện dòng nhắc chỉ tính trên nến ngày |
+
+Khi đổi sang bộ lọc mẫu khác, app giữ nguyên `Danh sách mã`, `Khung thời gian` (trừ khi bộ lọc mới có `Crabel ORB` thì ép về `D1`) và `Quét lùi N nến`. Nếu bạn thêm, xóa hoặc chỉnh điều kiện, bộ lọc sẽ chuyển thành `Bộ lọc tùy chỉnh` để bạn lưu vào `Bộ lọc của tôi`.
+
+---
+
+## Ý nghĩa từng mẫu hình Crabel (`Mẫu hình Crabel`)
+
+Điều kiện `Mẫu hình Crabel` nằm trong nhóm **`Hành động giá`**. Khi bạn thêm mới điều kiện này, app chọn sẵn mẫu `NR7` (vì gần như mọi phiên đều là `NR` hoặc `WS`, nếu để trống sẽ khớp hầu hết thị trường) và cho phép đặt `Trong N nến gần nhất` từ **1 đến 20** (mặc định `1` — chỉ xét nến cuối).
+
+![Khung chọn mẫu hình trong điều kiện Mẫu hình Crabel đang mở danh sách Biên độ hẹp, Nén nhiều phiên và cuộn xuống để chọn các nhóm khác](/assets/guide/tools/crabel/crabel-pattern-picker.webp)
+
+### Quy tắc tính chung trong ứng dụng
+
+- **Biên độ nến:** `range = High − Low`.
+- **So sánh chặt (strict):** hai nến có biên độ bằng nhau **không** được tính là hẹp hơn hay rộng hơn (đã khử nhiễu dấu phẩy động).
+- **Hiển thị mẫu mạnh nhất trong bậc thang:** nếu một nến thỏa `NR7`, bản chất nó cũng thỏa `NR5`, `NR4` và `NR`. Trên nhãn kết quả và cột `Crabel`, app tự rút gọn để chỉ hiện mẫu mạnh nhất trong từng bậc:
+  - `NR7` thay cho `NR5`, `NR4`, `NR` (và `NR5` thay cho `NR4`, `NR`; `NR4` thay cho `NR`).
+  - `WS7` thay cho `WS5`, `WS4`, `WS` (tương tự cho `WS5`, `WS4`).
+  - `IDnr4` thay cho `ID`.
+  - Tuy nhiên, nếu điều kiện bạn chọn chỉ tick `NR4` thì nến đạt `NR7` **vẫn khớp** điều kiện `NR4`.
+- **Khớp ở nến trước:** nếu `Trong N nến gần nhất > 1` và nến khớp gần nhất cách nến cuối `k` phiên (`k > 0`), nhãn khớp hiển thị dạng `IDnr4 (2 nến trước)`.
+
+### Danh sách đủ 17 mẫu hình Crabel (5 nhóm)
+
+#### 1. Nhóm `Biên độ hẹp` (Narrow range)
+
+Tìm những phiên co hẹp biên độ — dấu hiệu thị trường tạm cân bằng và tích lũy năng lượng trước khi mở rộng biên độ ở các phiên kế tiếp.
+
+| Mẫu | Điều kiện chính xác trên nến `i` | Ý nghĩa dễ hiểu |
+| --- | --- | --- |
+| `NR` | `range(i) < range(i − 1)` | Phiên hẹp hơn phiên liền trước |
+| `NR4` | `range(i)` nhỏ chặt nhất trong **4 nến** liên tiếp (`i − 3` đến `i`) | Biên độ hẹp nhất 4 phiên gần nhất |
+| `NR5` | `range(i)` nhỏ chặt nhất trong **5 nến** liên tiếp (`i − 4` đến `i`) | Biên độ hẹp nhất 5 phiên gần nhất |
+| `NR7` | `range(i)` nhỏ chặt nhất trong **7 nến** liên tiếp (`i − 6` đến `i`) | Mẫu nén kinh điển nhất của Toby Crabel — biên độ hẹp nhất 7 phiên |
+
+#### 2. Nhóm `Nén nhiều phiên` (Multi-bar narrow range)
+
+Thay vì nhìn từng nến lẻ, nhóm này đo **biên độ gộp** của một cụm `n` nến liên tiếp: `span(i, n) = max(High của n nến) − min(Low của n nến)`, rồi so sánh với mọi cụm `n` nến trước đó nằm trong cửa sổ `lookback` phiên.
+
+| Mẫu | Số nến gộp (`n`) | Cửa sổ so sánh (`lookback`) | Ý nghĩa |
+| --- | --- | --- | --- |
+| `2BNR` | 2 nến | 20 nến gần nhất | Cụm 2 phiên hiện tại nén chặt nhất trong 20 phiên |
+| `3BNR` | 3 nến | 20 nến gần nhất | Cụm 3 phiên hiện tại nén chặt nhất trong 20 phiên |
+| `4BNR` | 4 nến | 30 nến gần nhất | Cụm 4 phiên hiện tại nén chặt nhất trong 30 phiên |
+| `8BNR` | 8 nến | 40 nến gần nhất | Cụm 8 phiên hiện tại nén chặt nhất trong 40 phiên (yêu cầu mã có ít nhất 40 nến) |
+
+#### 3. Nhóm `Inside / Outside day`
+
+| Mẫu | Điều kiện chính xác trên nến `i` | Ý nghĩa dễ hiểu |
+| --- | --- | --- |
+| `ID` | `High(i) < High(i − 1)` và `Low(i) > Low(i − 1)` | **Inside Day:** toàn bộ nến hôm nay nằm lọt chặt trong biên độ nến hôm trước |
+| `IDnr4` | Thỏa đồng thời **`ID`** và **`NR4`** | **ID/NR4:** vừa là ngày nằm trong vừa là phiên hẹp nhất 4 phiên — mức nén chặt hơn `ID` đơn lẻ |
+| `OD` | `High(i) > High(i − 1)` và `Low(i) < Low(i − 1)` | **Outside Day:** biên độ hôm nay bao trùm chặt cả đỉnh lẫn đáy phiên hôm trước |
+
+#### 4. Nhóm `Biên độ rộng` (Wide spread)
+
+Đối lập với nhóm `NR`, nhóm `WS` nhận diện các phiên bùng nổ hoặc xả mạnh về biên độ giá — hữu ích để theo dõi phiên mở rộng biên độ hoặc kiểm tra dấu hiệu quá đà ngắn hạn.
+
+| Mẫu | Điều kiện chính xác trên nến `i` | Ý nghĩa dễ hiểu |
+| --- | --- | --- |
+| `WS` | `range(i) > range(i − 1)` | Phiên rộng hơn phiên liền trước |
+| `WS4` | `range(i)` lớn chặt nhất trong **4 nến** liên tiếp | Biên độ rộng nhất 4 phiên gần nhất |
+| `WS5` | `range(i)` lớn chặt nhất trong **5 nến** liên tiếp | Biên độ rộng nhất 5 phiên gần nhất |
+| `WS7` | `range(i)` lớn chặt nhất trong **7 nến** liên tiếp | Biên độ rộng nhất 7 phiên gần nhất |
+
+#### 5. Nhóm `Hook`
+
+Hai mẫu đảo chiều ngắn hạn đặc trưng trong sách của Toby Crabel, đều **bắt buộc đi kèm biên độ thu hẹp (`NR`)**:
+
+| Mẫu | Điều kiện chính xác trên nến `i` | Cách đọc diễn biến giá |
+| --- | --- | --- |
+| `Bear Hook` | `NR` **và** `Open(i) < Low(i − 1)` **và** `Close(i) > Close(i − 1)` | Mở cửa nhảy xuống dưới đáy phiên trước nhưng biên độ hẹp lại và lực mua kéo giá đóng cửa cao hơn giá đóng cửa hôm trước |
+| `Bull Hook` | `NR` **và** `Open(i) > High(i − 1)` **và** `Close(i) < Close(i − 1)` | Mở cửa nhảy lên vượt đỉnh phiên trước nhưng biên độ hẹp lại và giá bị đẩy đóng cửa thấp hơn giá đóng cửa hôm trước |
+
+### Đọc kết quả khi dùng `Mẫu hình Crabel`
+
+![Kết quả quét bộ lọc mẫu Crabel NR7 / IDnr4 trên rổ VN30 với các cột Crabel, % ATR và Stretch](/assets/guide/tools/crabel/crabel-nr7-results.webp)
+
+Khi bộ lọc có điều kiện `Mẫu hình Crabel`, bảng kết quả hiển thị thêm 3 cột:
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| `Crabel` | Các mẫu mạnh nhất trên nến cuối, kèm ghi chú `· hẹp nhất N nến` hoặc `· rộng nhất N nến` (khi `N > 1`) để bạn biết nến cuối đang nén sâu tới đâu |
+| `% ATR` | Biên độ nến cuối tính theo phần trăm của **`ATR(14)` của nến liền trước**: `(High − Low) / ATR14(trước) × 100%`. Số càng nhỏ (ví dụ dưới `60%–70%`) cho thấy nến đang co hẹp rõ so với biến động bình thường |
+| `Stretch` | Giá trị `Stretch` trung bình 10 nến ngay trước nến cuối — giúp bạn ước lượng ngay khoảng giá `Mở cửa ± Stretch` cho phiên tới |
+
+---
+
+## Opening Range Breakout (ORB) & Stretch (`Crabel ORB`)
+
+### Bản chất của `Stretch`
+
+Trong phương pháp Toby Crabel, **`Stretch`** đo khoảng dao động nhiễu trung bình từ giá mở cửa về phía gần hơn (đỉnh hoặc đáy) trong 10 phiên liền trước. Nếu giá đi xa hơn `Stretch` tính từ giá mở cửa, biến động đó vượt khỏi độ nhiễu thông thường của 10 phiên gần nhất.
+
+### Công thức chính xác trong pnfTrading
+
+Với mỗi nến ngày `i` (cần có đủ **10 nến hợp lệ ngay trước đó**, từ `i − 10` đến `i − 1`, mỗi nến có `Open > 0` cùng `High`, `Low` hữu hạn):
+
+1. **Tính `Stretch` (không nhìn trước — không dùng dữ liệu của chính nến `i`):**
+
+   ```text
+   Stretch(i) = trung bình cộng của max(0, min(High[k] - Open[k], Open[k] - Low[k]))
+                với k chạy từ (i - 10) đến (i - 1)
+   ```
+
+2. **Tính hai mức phá vỡ trên nến ngày `i`:**
+   - **Mức mua (`ORB Buy`):** `Open(i) + Stretch(i)`
+   - **Mức bán (`ORB Sell`):** `Open(i) − Stretch(i)`
+
+3. **Xác định hướng phá vỡ (có dung sai làm tròn dấu phẩy động IEEE-754 khi giá chạm đúng biên):**
+   - **`Lên` (`up`):** `High(i) >= Mức mua` (và không chạm `Mức bán`).
+   - **`Xuống` (`down`):** `Low(i) <= Mức bán` (và không chạm `Mức mua`).
+   - **`Cả hai` (`both`):** `High(i) >= Mức mua` **và** `Low(i) <= Mức bán`.
+   - **Không có tín hiệu:** không chạm mức nào, **hoặc** `Stretch <= 0`, **hoặc** giá mở cửa không hợp lệ (`<= 0`) — những trường hợp này không bao giờ được tính là breakout.
+
+### Tham số điều kiện `Crabel ORB`
+
+- **`Trong N nến gần nhất`:** từ `1` đến `20` (mặc định `1`). Hệ thống dò từ nến mới nhất ngược về quá khứ và trả về lần chạm ORB gần nhất.
+- **`Hướng`:**
+  - `Bất kỳ`: khớp cả `Lên`, `Xuống` và `Cả hai`.
+  - `Tăng`: khớp `Lên` và `Cả hai`.
+  - `Giảm`: khớp `Xuống` và `Cả hai`.
+  - *Lưu ý:* khi nến chạm cả hai mức, bộ lọc vẫn giữ nguyên nhãn **`Cả hai`** (kể cả khi bạn chọn lọc `Tăng` hoặc `Giảm`) để bạn biết nến đó có biên độ hai chiều và tự mở biểu đồ kiểm tra.
+
+### Đọc 5 cột kết quả của `Crabel ORB`
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| `Hướng ORB` | `Lên` (xanh), `Xuống` (đỏ), `Cả hai` (nền vàng) hoặc `-` nếu không phá vỡ (khi tắt `Chỉ hiện mã khớp`) |
+| `Mức mua` | Giá trị `Open + Stretch` của nến khớp (hoặc nến gần nhất nếu chưa khớp) |
+| `Mức bán` | Giá trị `Open − Stretch` của nến khớp (hoặc nến gần nhất nếu chưa khớp) |
+| `Stretch ORB` | Giá trị `Stretch` trung bình 10 nến liền trước dùng để tính 2 mức trên |
+| `Cách đây` | Số nến tính từ nến cuối: `0` là nến mới nhất, `1` là 1 nến trước đó, … |
+
+---
+
+## Xuất CSV
+
+Bấm **`Xuất CSV`** ở thanh công cụ phía trên bảng kết quả để tải các dòng **đang hiển thị** (đã áp dụng `Chỉ hiện mã khớp` và `Chỉ mã mới so với lần trước`).
+
+- **Tên tệp thực tế:** `screener-YYYYMMDDHHMM.csv` (dấu thời gian theo giờ UTC, mã hóa **UTF-8 có BOM** nên mở trực tiếp bằng Excel không bị lỗi font tiếng Việt).
+- **Nhóm cột cơ bản (luôn có):**
+  `Symbol`, `Price`, `%`, `Matched`, `Score`, `Status`, `Matched conditions`
+- **Thêm 5 cột khi bộ lọc dùng `Mẫu hình Crabel`:**
+  `Crabel`, `Narrowest bars`, `Widest bars`, `% ATR`, `Stretch`
+  - `Crabel`: các mẫu mạnh nhất ngăn cách bằng dấu `; `.
+  - `Narrowest bars` / `Widest bars`: số nến liên tiếp hẹp nhất / rộng nhất của nến cuối.
+  - `% ATR`: làm tròn 1 chữ số thập phân.
+- **Thêm 5 cột khi bộ lọc dùng `Crabel ORB`:**
+  `ORB Direction`, `ORB Buy`, `ORB Sell`, `ORB Stretch`, `ORB Bars ago`
+  - `ORB Direction` ghi bằng chuỗi `Up`, `Down`, `Both` (hoặc trống nếu chưa phá vỡ).
+
+Nếu bộ lọc kết hợp cả `Mẫu hình Crabel` lẫn `Crabel ORB`, tệp CSV sẽ xuất đầy đủ cả hai nhóm cột trên.
+
+---
+
+## Ví dụ cách dùng thực tế
+
+### Ví dụ 1: Lọc danh sách theo dõi nén biên độ cuối ngày
+
+1. Mở `/chart/app/screener?preset=crabel-nr7`, chọn rổ `VN100` (hoặc `VN30`), để `Khung thời gian = Ngày (D1)` và `Quét lùi N nến = 0` sau khi thị trường đóng cửa.
+2. Bấm **`Quét`**.
+3. Đọc cột `Crabel` và `% ATR`: ưu tiên mở chart những mã có `NR7` hoặc `IDnr4` đi kèm `% ATR` thấp (nén chặt so với `ATR(14)`).
+4. Ghi lại giá trị cột `Stretch` để ước lượng vùng biên độ cho phiên kế tiếp, sau đó bấm trực tiếp vào từng dòng để mở biểu đồ nến `D1` kiểm tra xu hướng, hỗ trợ/kháng cự và thanh khoản.
+
+### Ví dụ 2: Kết hợp nén biên độ Crabel + phá vỡ ORB theo xu hướng
+
+1. Bắt đầu từ mẫu `Crabel ORB`, sau đó bấm **`+ Thêm điều kiện`** hai lần để dựng bộ lọc 3 điều kiện (chế độ `Tất cả điều kiện`):
+   - Điều kiện 1: `Crabel ORB` · `Trong N nến gần nhất = 1` · `Hướng = Tăng`.
+   - Điều kiện 2: `Mẫu hình Crabel` · `Trong N nến gần nhất = 2` · chọn `NR7`, `IDnr4` (tìm mã vừa có phiên nén ngay trước hoặc trong 2 phiên gần nhất).
+   - Điều kiện 3: `Giá đóng cửa trên SMA` · `Chu kỳ SMA = 50` (chỉ giữ mã đang nằm trên SMA50).
+2. Đặt tên bộ lọc (ví dụ `Crabel nén + ORB tăng`) rồi bấm **`Lưu`** vào `Bộ lọc của tôi`.
+3. Bấm **`Quét`**. Kiểm tra kỹ cột `Hướng ORB`: nếu dòng hiện **`Cả hai`**, hãy xem lại hành động giá và khối lượng trên chart thay vì mặc định đó là phiên phá vỡ tăng sạch.
+4. Bấm vào từng dòng trong bảng (hoặc chọn bằng `Tab` rồi nhấn `Enter`) để mở biểu đồ nến `D1` của mã đó trong tab mới.
+
+### Ví dụ 3: Quét khi phiên giao dịch chưa kết thúc
+
+Nếu bạn mở Screener vào giữa phiên, nến ngày cuối cùng chưa đóng cửa hoàn chỉnh nên biên độ `High − Low` có thể trông hẹp bất thường. Hãy đặt **`Quét lùi N nến = 1`** để app bỏ nến đang chạy và quét chính xác trên phiên ngày đã đóng cửa gần nhất.
+
+---
+
+## Tổng hợp các giới hạn bắt buộc & dữ liệu
+
+1. **Dữ liệu nến ngày (`D1`):** `Crabel ORB` khóa cứng khung `Ngày (D1)` và tính `Mở cửa ± Stretch` từ 10 nến ngày ngay trước đó. Các mẫu `Mẫu hình Crabel` cũng được thiết kế cho nến ngày cuối phiên (mặc định `D1`).
+2. **Không có dữ liệu trong phiên (intraday):** không dùng nến phút/giờ hay khoảng mở cửa đầu phiên để tính ORB.
+3. **Không có cảnh báo tự động:** chưa có cảnh báo đẩy tự động (trong app, Telegram, email hay webhook) cho `Mẫu hình Crabel` và `Crabel ORB`.
+4. **Không xác định được mức nào chạm trước khi chạm cả hai:** khi một nến ngày vừa chạm `Mức mua` vừa chạm `Mức bán`, hệ thống ghi rõ `Cả hai` (`Both`) vì dữ liệu ngày không ghi thứ tự chạm theo phút/giây.
+5. **Số nến tối thiểu:** bộ lọc bỏ qua mã có ít hơn **30 nến**; `Stretch` và `ORB` cần ít nhất **10 nến hợp lệ** ngay trước nến đang xét; riêng mẫu `8BNR` cần ít nhất **40 nến**.
+
+---
+
+## Gói cần có
+
+Bộ lọc Crabel & ORB được quản lý bởi hệ thống **Access Features** (`feature.crabelScanner`). Theo cấu hình mặc định hiện tại, tính năng này **mở sẵn cho mọi người kể cả khách chưa đăng nhập** (`defaultLevel: "guest"`). Nếu quản trị viên điều chỉnh quyền theo gói, các bộ lọc mẫu và điều kiện Crabel/ORB sẽ được ẩn hoặc khóa nút `Quét` ở các gói chưa mở quyền. Xem [Các gói & quyền](/guide/getting-started/plans-and-features/).
+
+---
+
+## Xem thêm
+
+- [Bộ lọc (Screener)](/guide/tools/screener/) — hướng dẫn tổng quan toàn bộ điều kiện, lưu bộ lọc, JSON và cách mở chart
+- [CPR Scanner](/guide/tools/cpr-scanner/) — quét vùng trục giá trung tâm và nén CPR/Camarilla
+- [Cảnh báo](/guide/tools/alerts/) — cảnh báo tự động theo mẫu hình P&F và mức giá
+- [Các gói & quyền](/guide/getting-started/plans-and-features/)
+
+---
+
+> **Miễn trừ trách nhiệm:** Tài liệu hướng dẫn này, các mẫu hình nén/mở rộng biên độ Crabel, các mức `Mức mua` / `Mức bán` ORB và toàn bộ kết quả lọc chỉ được tính toán cơ học từ dữ liệu giá quá khứ để **phục vụ mục đích tham khảo và nghiên cứu**, **không phải khuyến nghị đầu tư**, tư vấn tài chính hay cam kết lợi nhuận. Nhà đầu tư tự kiểm tra biểu đồ, thanh khoản, bối cảnh thị trường và chịu trách nhiệm hoàn toàn với quyết định giao dịch của mình.
