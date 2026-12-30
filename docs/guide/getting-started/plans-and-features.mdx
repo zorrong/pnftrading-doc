@@ -28,6 +28,7 @@ pnfTrading có ba gói: **FREE**, **PRO** (gói basic) và **VIP** (gói premium
 | --- | --- | --- | --- |
 | Biểu đồ PnF và nến | Có | Có | Có |
 | Chart nhiều cửa sổ (tối đa 4 cửa sổ) | Có (4) ‡ | Có (4) ‡ | Có (4) ‡ |
+| Lưu bố cục có tên (trên trình duyệt) | Có (1) ¶ | Có (10) ¶ | Có (50) ¶ |
 | Biểu đồ TPO và footprint | Theo gói † | Theo gói † | Theo gói † |
 | Mẫu hình P&F nâng cao | Không | Có | Có |
 | Trendline và bộ chỉ báo đầy đủ | Không | Có | Có |
@@ -54,6 +55,8 @@ pnfTrading có ba gói: **FREE**, **PRO** (gói basic) và **VIP** (gói premium
 ‡ Quyền mở 2, 3 và 4 cửa sổ (`feature.chartWindows2`, `feature.chartWindows3`, `feature.chartWindows4`) do hệ thống Access Features quản lý. Theo cấu hình mặc định trong mã nguồn hiện tại, cả ba mức đều mở sẵn cho mọi gói kể cả **khách chưa đăng nhập** (`defaultLevel: "guest"`). Nếu quản trị viên điều chỉnh giới hạn theo gói, các bố cục vượt hạn mức sẽ hiện khoá `PRO`. Xem [Chart nhiều cửa sổ](/guide/charts/multi-window/).
 
 § Quyền dùng bộ lọc Crabel & ORB (`feature.crabelScanner`) do hệ thống Access Features quản lý. Theo cấu hình mặc định trong mã nguồn hiện tại, tính năng này mở sẵn cho mọi gói kể cả **khách chưa đăng nhập** (`defaultLevel: "guest"`). Nếu quản trị viên giới hạn theo gói, các bộ lọc mẫu và điều kiện Crabel/ORB sẽ bị ẩn hoặc khóa nút quét ở gói chưa được mở. Xem [Bộ lọc Crabel & ORB](/guide/tools/crabel-scanner/).
+
+¶ Quyền **lưu bố cục có tên** (`feature.savedLayouts`) mặc định mở cho mọi gói kể cả **khách chưa đăng nhập** (`defaultLevel: "guest"`), lưu cục bộ trên trình duyệt (chưa đồng bộ đám mây). Hạn mức lưu tối đa: Khách/FREE **1**, PRO **10**, VIP **50**. Xem [Chia sẻ, chụp ảnh & lưu bố cục](/guide/charts/share-and-save-layouts/).
 
 Các kênh cảnh báo Telegram, email và webhook đã chính thức gửi tin qua máy chủ: máy chủ kiểm tra quy tắc định kỳ (mỗi 5 phút) và gửi kênh bạn đã bật, kể cả khi app đang đóng. Kênh `Telegram` cần liên kết trước trong trang tài khoản, tab `Thông báo`. Xem [Kết nối Telegram](/guide/account/telegram/) và [Câu hỏi thường gặp](/guide/support/faq/).
 

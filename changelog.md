@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [2.0.9] - 2026-12-30
+
+### Lưu bố cục có tên (Saved Layouts)
+
+Bổ sung mục **`SAVED LAYOUTS`** ngay trong menu **`Layout`** của màn hình biểu đồ:
+
+- **Lưu, mở, đổi tên, xoá bố cục ngay trong menu `Layout`:** đặt tên tối đa `40` ký tự (tự bỏ `<`, `>`, `&`, cắt khoảng trắng đầu/cuối), dùng được cả trên bố cục `1` cửa sổ. Mở bố cục sẽ tạo một tab mới (kiểm giới hạn workspace `400 KB`); nhấp đúp vào tên để đổi tên (`Enter` hoặc bấm ra ngoài để lưu, `Esc` để huỷ); xoá có bước xác nhận `Delete?` ngay trên dòng.
+- **Lưu cục bộ trên trình duyệt:** dữ liệu lưu riêng trong `localStorage` theo tài khoản hoặc khách (`guest`), **không đồng bộ đám mây**. Mỗi trình duyệt giữ tối đa 5 tài khoản đã đăng nhập (danh sách khách tách riêng). Nếu dữ liệu bị hỏng hoặc thuộc phiên bản mới hơn, app từ chối ghi đè và báo lỗi.
+- **Hạn mức theo gói:** Khách (chưa đăng nhập) `1`, FREE `1`, PRO `10`, VIP `50`. Khi hạ gói, bố cục cũ vẫn được giữ để mở/đổi tên/xoá.
+- **Quyền truy cập:** quản lý qua Access Features (`feature.savedLayouts`, mặc định `guest` — mở sẵn cho mọi gói kể cả khách).
+
+Xem hướng dẫn chi tiết tại `/guide/charts/share-and-save-layouts/`.
+
+---
+
 ## [2.0.8] - 2026-12-30
 
 ### Bộ lọc Toby Crabel & Opening Range Breakout (ORB)
