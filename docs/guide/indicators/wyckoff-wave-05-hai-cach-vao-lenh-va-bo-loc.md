@@ -36,7 +36,7 @@ Phù hợp khi muốn vào lệnh sau nhịp chỉnh hoặc tại vùng đảo c
 />
 
 - **Phe mua áp đảo (`16–19/12`):** hai sóng tăng `442.3K` (`+20.3K`) và `538.3K` (`+9.0K`) kéo giá từ `1.310` lên gần `1.585`, đưa `Average delta (20)` sang vùng xanh rõ rệt.
-- **Chỉnh và quét đáy (`20–22/12`):** sóng giảm về quanh `1.450` (`371.7K`, **delta thật `-24.4K`**) làm `Average delta (20)` chỉ nhúng nhẹ dưới `0`. Sau nhịp bật yếu (`[#·ND×2]` mờ gạch ngang), cụm mua **`SP·NS×2`** xuất hiện đúng đáy nhịp quét — điểm vô hiệu ngay dưới `~1.450`.
+- **Chỉnh và quét đáy (`20–22/12`):** sóng giảm về quanh `1.450` (`~371K`, phần thập phân bị badge che; **delta thật `-24.4K`**) làm `Average delta (20)` chuyển sang đỏ ngắn hạn dưới `0`. Sau nhịp bật yếu (`[#·ND×2]` mờ gạch ngang), cụm mua **`SP·NS×2`** xuất hiện đúng đáy nhịp quét — điểm vô hiệu ngay dưới `~1.450`.
 - **Tiếp diễn (`22–31/12`):** giá vượt lại `1.585` (`337.0K` / `+14.3K`, `388.8K` / `+10.1K`), rồi nhịp chỉnh cuối tháng 12 tạo **`PB` xanh** (`29/12`) và **`[NS]` xanh** (`30/12`, ngay trước sóng đẩy `223.2K` / `+13.4K`) trước khi lên sát `1.650`.
 
 ---
@@ -62,7 +62,7 @@ Hợp với khung trong ngày (`15m`, `5m`) trên crypto thanh khoản cao khi g
   loading="lazy"
 />
 
-- **Nhịp tăng (`31/12`, nửa trái):** sau sàn kép **`2F`** và cụm **`#·PB·BI×3`** (`+32` / `478`), chuỗi hộp xanh cao, đứng thẳng bứt lên `51.300` (`3.2K` / `+1.1K`) kèm `Boxes · Delta` xanh lớn (tới `768`) và `Pace (50)` vượt rõ đường `1.0x`.
+- **Nhịp tăng (`31/12`, nửa trái):** sau sàn kép **`2F`** và cụm **`#·PB·BI×3`** (`+32` / `478`), chuỗi hộp xanh cao, đứng thẳng bứt lên `~51.700` (`3.2K` / `+1.1K`) kèm `Boxes · Delta` xanh lớn (tới `768`) và `Pace (50)` vượt rõ đường `1.0x`.
 - **Nhịp giảm (`31/12`, nửa phải):** sau **`UT`**, **`2C`**, **`BI` đỏ** và **`[PB]` đỏ** trên đỉnh, hộp đỏ lớn phá xuyên đường sàn `~50.700` kèm `Boxes · Delta` đỏ sâu (`-591`) và `Pace (50)` đỏ trên `1.0x`, kéo giá rơi về `49.000` (`-662` / `5.4K`).
 
 ---

@@ -75,7 +75,7 @@ Bật hai pane trong `Chart Settings` → tab `Indicators` (`Wave / box histogra
 
 - **Đáy quanh `49.000–49.300`:** sau sóng giảm `-602` (`2.3K`), nhịp kiểm tra đáy xuất hiện **`#·PB·BI·NS×4`** (`+74` / `397`, cột `Waves · Delta` vàng cam) và **`#·BI·NS×3`**. `Average delta (20)` chuyển hẳn từ đỏ sang xanh, đẩy giá qua `49.400` lên `49.700` (`303` / `+61`).
 - **Đỉnh `49.600–49.700`:** nhịp tăng yếu sau đỉnh in **`ND`** đỏ; cú bật tiếp theo (`164` / `+15`) kèm **`#·ND×2`** rồi rơi xuống `-112` (`420`).
-- **Nửa phải:** sóng giảm `479` có delta dương **`+121`** (dải cột vàng cam rõ rệt) đưa `Average delta (20)` xanh trở lại trước khi gặp `#·ND×2`, `#·PB·NS×3` (`+11` / `187`) và `[BI]` xanh ở mép phải.
+- **Nửa phải:** sóng giảm `479` có delta dương **`+121`** (dải cột vàng cam rõ rệt) đưa `Average delta (20)` xanh trở lại; tiếp theo là **`#·PB·NS×3`** (sau sóng giảm `-37` / `167`), **`#·ND×2`** (`25` / `+13`) và sóng giảm `187` (`+11`) gắn **`[BI]` xanh** ở mép phải.
 - Dữ liệu Binance lấy trực tiếp `takerBuyVolume` nên **không còn dấu `~`** ở mọi nhãn sóng lẫn hai pane.
 
 ### Ví dụ B — `BTCUSDT` khung `15m`: đọc hai đường `Average buy / sell (5)`
@@ -91,8 +91,8 @@ Bật hai pane trong `Chart Settings` → tab `Indicators` (`Wave / box histogra
   loading="lazy"
 />
 
-- Từ sàn kép **`2F`** và cụm **`#·PB·BI·NS×4`** (`+32` / `478`), **đường mua xanh tách hẳn trên đường bán đỏ**, sóng đẩy lên `51.300` đạt volume `3.2K` và delta thật **`+1.1K`**.
-- Trên vùng đi ngang `50.800–51.300`, hai đường **xẹp sát nhau** cùng **`UT·ND×2`**, trần kép **`2C`**, **`BI·ND×2`** (Sell Imbalance, in badge **`BI` đỏ**) và **`[PB·ND×2]`**. Khi **đường bán đỏ vượt hẳn đường xanh**, cột `Waves · Delta` đỏ sâu **`-662`** (`5.4K`) và giá rơi thẳng về `49.000`.
+- Từ sàn kép **`2F`** và cụm **`#·PB·BI·NS×4`** (`+32` / `478`), **đường mua xanh tách hẳn trên đường bán đỏ**, sóng đẩy lên `~51.700` đạt volume `3.2K` và delta thật **`+1.1K`**.
+- Trên vùng đi ngang `~50.700–51.400`, hai đường **xẹp sát nhau** cùng **`UT·ND×2`**, trần kép **`2C`**, **`BI·ND×2`** (Sell Imbalance, in badge **`BI` đỏ**) và **`[PB·ND×2]`**. Khi **đường bán đỏ vượt hẳn đường xanh**, cột `Waves · Delta` đỏ sâu **`-662`** (`5.4K`) và giá rơi thẳng về `49.000`.
 
 ---
 

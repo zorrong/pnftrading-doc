@@ -69,15 +69,15 @@ Nếu nhìn cấu trúc sóng xung quanh vẫn chưa trả lời được, hãy 
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-04-btc-1h-levels-cb.webp"
-  alt="BTCUSDT BINANCE khung 1h từ 25/12/2026 đến 01/01/2027 với delta thật (không có dấu ~), đường sàn kép 2F quanh 48.200, cụm #·SP×2 và CB xanh ở đáy 47.700, CB thất bại ngày 28/12 và PB đỏ dưới trần"
+  alt="BTCUSDT BINANCE khung 1h từ 25/12/2026 đến 01/01/2027 với delta thật (không có dấu ~), đường sàn kép 2F quanh 48.200, cụm #·SP×2 và CB xanh ở đáy 47.700, CB đỏ thất bại ngày 28/12 và PB đỏ dưới trần"
   width="1440"
   height="900"
   loading="lazy"
 />
 
-1. **`CB` mờ gạch ngang (`28/12`) → đáy `47.700`:** sau sóng giảm mạnh `-1.7K` (`13.2K`) để lại đường sàn xanh, nhãn `CB` sớm ngày `28/12` bị mờ gạch ngang vì giá tiếp tục hạ đáy — nhắc rằng không vội vào lệnh chỉ từ `CB` đầu tiên.
+1. **`CB` đỏ thất bại (`28/12`) → đáy `47.700`:** sau sóng giảm mạnh `-1.7K` (`13.2K`) để lại đường sàn xanh, nhãn **`CB` đỏ** (tín hiệu bán) ngày `28/12` bị mờ gạch ngang khi giá đóng cửa vượt đỉnh sóng tạo tín hiệu ở nhịp hồi tăng `28–29/12` — nhắc rằng không vội vào lệnh chỉ từ `CB` đầu tiên.
 2. **Sàn kép `2F` quanh `48.200` (`29–30/12`) và cụm `#·SP×2` + `CB` xanh (`30/12`):** hai lần bán dồn lực quanh `48.200` (`-294` / `2.8K` rồi kiểm tra lại `-492` / `3.3K`) tạo đường **`2F`**. Ở giữa, sóng giảm nhỏ `-27` (`1.3K`) chọc nhẹ xuống nền `47.700` rồi bật lên gắn **`#·SP×2`**, nối tiếp bằng sóng tăng **`5.5K` (`+20`)** in **`CB` xanh** và nhịp kiểm tra lại **`#·SP×2`** thứ hai.
-3. **Bứt phá và phản ứng dưới trần (`31/12 – 01/01`):** từ nền `2F` (`-492` / `3.3K`), giá tăng vọt lên `51.600` (`12.2K` / `+1.9K`, lập đường trần đỏ). Dưới trần xuất hiện **`PB` đỏ**, giá rơi nhanh về `49.000` (`-574` / `4.8K`).
+3. **Bứt phá và phản ứng dưới trần (`31/12 – 01/01`):** từ nền `2F` (`-492` / `3.3K`), giá tăng vọt lên `~51.700` (`12.2K` / `+1.9K`, lập đường trần đỏ). Dưới trần xuất hiện **`PB` đỏ**, giá rơi nhanh về `49.000` (`-574` / `4.8K`).
 
 ### Ví dụ B — `VNM` khung `1D`: sàn kép `2F`, `CB` thất bại và `CB` xác nhận
 

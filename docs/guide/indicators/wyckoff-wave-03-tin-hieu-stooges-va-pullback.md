@@ -74,7 +74,7 @@ Khi kịch bản bị phá, pnfTrading chuyển nhãn thành **mờ và gạch n
   loading="lazy"
 />
 
-- **Tín hiệu bán thất bại (`[PB·BI×2]` đỉnh `13/12`, `[PB]` ngày `15/12`):** mờ và gạch ngang khi giá đóng cửa vượt đỉnh sóng tạo tín hiệu.
+- **Tín hiệu bán thất bại (`[PB·BI×2]` đỉnh `13/12`, `[#]` ngày `15/12`):** mờ và gạch ngang khi giá đóng cửa vượt đỉnh sóng tạo tín hiệu.
 - **`#` đáy → `[#]` thuận xu hướng:** ngày `16–17/12`, sóng giảm về `42.500–43.000` có volume `40.6K` (nhỏ hơn sóng `51.9K` ngày `15/12`) và **delta thật `+1.3K`** (chuỗi cột vàng cam rõ rệt trên `Waves · Delta`), ra nhãn **`#` xanh**. Sau nhịp tăng `28.6K` (`+4.4K`), cú chỉnh ngày `18–19/12` giữ đáy cao hơn quanh `44.000` tạo **`[#]` xanh** thuận cấu trúc.
 - **Cụm mua thất bại (`[#·PB×2]` ngày `20/12`):** dù có ngoặc vuông `×2` (`+149` / `16.9K`), giá vẫn đóng cửa dưới đáy sóng quanh `45.500` ngày `21–22/12` (`-1.7K` / `23.3K`) khiến nhãn mờ gạch ngang.
 - **Nhịp tiếp diễn (`30/12`):** sau đợt tăng lên `31.2K` (`+698`) và `19.0K` (`+781`), sóng chỉnh `-375` (`19.4K`) tạo **`PB` xanh** trước cú đẩy lên gần `51.800`.
