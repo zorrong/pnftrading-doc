@@ -67,31 +67,32 @@ Bật hai pane trong `Chart Settings` → tab `Indicators` (`Wave / box histogra
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-02-btc-5m-delta-nsnd.webp"
-  alt="BTCUSDT BINANCE khung 5m ngày 31/12/2026 đến 01/01/2027 với cụm #·PB·NS×3, #·BI·NS×3, ND, UT, cột vàng cam trên Waves · Delta và Average delta (20)"
+  alt="BTCUSDT BINANCE khung 5m ngày 31/12/2026 đến 01/01/2027 với delta thật (không có dấu ~), cụm #·PB·BI·NS×4, #·BI·NS×3, ND, #·ND×2, cột vàng cam trên Waves · Delta và Average delta (20)"
   width="1440"
   height="900"
   loading="lazy"
 />
 
-- **Đáy quanh `49.200`:** sau sóng giảm mạnh (`~ -242`), các nhịp kiểm tra đáy xuất hiện liên tiếp cụm **`#·PB·NS×3`**, **`#·BI·NS×3`**, **`PB·NS×2`** trùng lúc `Waves · Delta` chuyển sang **cột vàng cam** và `Average delta (20)` chuyển dần từ đỏ sang xanh.
-- **Đỉnh quanh `49.700`:** sau sóng tăng `303` (`~ +46`), sóng kế tiếp chỉ còn `65` (`~ +6`) kèm nhãn **`ND`** đỏ ngay sát đường trần nét đứt; nhịp bật yếu sau đó tạo **`UT`** và **`#·ND×2`** rồi rơi lại.
-- Trên ảnh có dấu **`~`** ở các sóng lịch sử, nên các nhãn này cần đọc cùng đường trần/sàn và cấu trúc giá.
+- **Đáy quanh `49.000–49.300`:** sau sóng giảm `-602` (`2.3K`), nhịp kiểm tra đáy xuất hiện **`#·PB·BI·NS×4`** (`+74` / `397`, cột `Waves · Delta` vàng cam) và **`#·BI·NS×3`**. `Average delta (20)` chuyển hẳn từ đỏ sang xanh, đẩy giá qua `49.400` lên `49.700` (`303` / `+61`).
+- **Đỉnh `49.600–49.700`:** nhịp tăng yếu sau đỉnh in **`ND`** đỏ; cú bật tiếp theo (`164` / `+15`) kèm **`#·ND×2`** rồi rơi xuống `-112` (`420`).
+- **Nửa phải:** sóng giảm `479` có delta dương **`+121`** (dải cột vàng cam rõ rệt) đưa `Average delta (20)` xanh trở lại trước khi gặp `#·ND×2`, `#·PB·NS×3` (`+11` / `187`) và `[BI]` xanh ở mép phải.
+- Dữ liệu Binance lấy trực tiếp `takerBuyVolume` nên **không còn dấu `~`** ở mọi nhãn sóng lẫn hai pane.
 
 ### Ví dụ B — `BTCUSDT` khung `15m`: đọc hai đường `Average buy / sell (5)`
 
-- **Mã:** `BTCUSDT` · **Sàn:** `BINANCE` · **Khung:** `15m` (`1M`) · **Khoảng ngày:** `31/12/2026 – 01/01/2027`.
+- **Mã:** `BTCUSDT` · **Sàn:** `BINANCE` · **Khung:** `15m` (`1M`) · **Khoảng ngày:** `30/12/2026 – 01/01/2027`.
 - **Thiết lập:** `Reversal × ATR = 1`, bật `NS/ND`, `Waves · Delta` và `Average buy / sell (5)`.
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-02-btc-15m-buysell.webp"
-  alt="BTCUSDT BINANCE khung 15m ngày 31/12/2026 đến 01/01/2027 với pane Average buy / sell (5), Waves · Delta và các nhãn UT·ND×2, ND, [PB·ND×2]"
+  alt="BTCUSDT BINANCE khung 15m ngày 30/12/2026 đến 01/01/2027 với delta thật, sàn kép 2F, trần kép 2C, pane Average buy / sell (5), Waves · Delta và các nhãn UT·ND×2, BI·ND×2, [PB·ND×2]"
   width="1440"
   height="900"
   loading="lazy"
 />
 
-- Khi giá bứt từ vùng `48.600–48.700` (sau `#·PB×2` nằm hơi dưới đường `49.000`) lên quá `51.300`, **đường mua xanh tách hẳn trên đường bán đỏ**.
-- Trên vùng đi ngang `50.800–51.300`, hai đường **xẹp sát nhau** đồng thời xuất hiện **`UT·ND×2`**, **`ND`** và **`[PB·ND×2]`** báo cầu cạn. Ngay khi **đường bán đỏ vượt hẳn đường xanh**, cột `Waves · Delta` đỏ sâu (`~ -586`) và giá rơi thẳng về `49.000`.
+- Từ sàn kép **`2F`** và cụm **`#·PB·BI·NS×4`** (`+32` / `478`), **đường mua xanh tách hẳn trên đường bán đỏ**, sóng đẩy lên `51.300` đạt volume `3.2K` và delta thật **`+1.1K`**.
+- Trên vùng đi ngang `50.800–51.300`, hai đường **xẹp sát nhau** cùng **`UT·ND×2`**, trần kép **`2C`**, **`BI·ND×2`** (Sell Imbalance, in badge **`BI` đỏ**) và **`[PB·ND×2]`**. Khi **đường bán đỏ vượt hẳn đường xanh**, cột `Waves · Delta` đỏ sâu **`-662`** (`5.4K`) và giá rơi thẳng về `49.000`.
 
 ---
 

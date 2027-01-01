@@ -62,22 +62,22 @@ Nếu nhìn cấu trúc sóng xung quanh vẫn chưa trả lời được, hãy 
 
 ## 4. Ví dụ thực tế trên crypto và cổ phiếu Việt Nam
 
-### Ví dụ A — `SOLUSDT` khung `4h`: chuỗi `CB` → `LC` → `2C` → `UT`
+### Ví dụ A — `BTCUSDT` khung `1h`: `#·SP×2`, `CB` xanh và sàn kép `2F`
 
-- **Mã:** `SOLUSDT` · **Sàn:** `BINANCE` · **Khung:** `4h` (`3M`) · **Khoảng ngày:** `09/12/2026 – 28/12/2026`.
-- **Thiết lập:** `Reversal × ATR = 1`, bật `CB`, `Floors / Ceilings` và `Floor / Ceiling patterns`.
+- **Mã:** `BTCUSDT` · **Sàn:** `BINANCE` · **Khung:** `1h` (`1M`) · **Khoảng ngày:** `25/12/2026 – 01/01/2027`.
+- **Thiết lập:** `Reversal × ATR = 1`, bật `CB`, `Floors / Ceilings`, `Floor / Ceiling patterns` và `Failed signals`.
 
 <img
-  src="/assets/guide/indicators/wyckoff-wave/wyckoff-04-sol-4h-levels-cb.webp"
-  alt="SOLUSDT BINANCE khung 4h từ 09/12 đến 28/12/2026 hiển thị CB xanh ngày 17/12, LC quanh 60.50, trần kép 2C quanh 62.70 và UpThrust UT đỏ ngày 25/12"
+  src="/assets/guide/indicators/wyckoff-wave/wyckoff-04-btc-1h-levels-cb.webp"
+  alt="BTCUSDT BINANCE khung 1h từ 25/12/2026 đến 01/01/2027 với delta thật (không có dấu ~), đường sàn kép 2F quanh 48.200, cụm #·SP×2 và CB xanh ở đáy 47.700, CB thất bại ngày 28/12 và PB đỏ dưới trần"
   width="1440"
   height="900"
   loading="lazy"
 />
 
-1. **`CB` xanh tại đáy (`17/12`):** sóng tăng `2.7M` (`~ +263.1K`) phá vỡ nhịp giảm trước đó, tạo tiền đề cho đợt tăng từ vùng `55` lên trên `60.50`.
-2. **`LC` quanh `60.50` (`20/12`):** trần thấp hơn xuất hiện báo đà tăng chững lại, giá kéo râu lên gần `62.00` rồi hồi về vùng `56–57`.
-3. **Trần kép `2C` + bẫy `UT` (`22–25/12`):** hai sóng tăng lớn (`3.2M` đạt đỉnh ngày `22/12` và `3.6M`) đều bị chặn quanh `62.70` tạo **`2C`**. Đến `25/12`, sóng tăng nhỏ hơn hẳn (`1.5M`) chọc nhẹ lên `~63.00` rồi rơi lại — gắn nhãn **`UT` đỏ** với điểm vô hiệu rõ ràng khi đóng cửa trên `~63.00`.
+1. **`CB` mờ gạch ngang (`28/12`) → đáy `47.700`:** sau sóng giảm mạnh `-1.7K` (`13.2K`) để lại đường sàn xanh, nhãn `CB` sớm ngày `28/12` bị mờ gạch ngang vì giá tiếp tục hạ đáy — nhắc rằng không vội vào lệnh chỉ từ `CB` đầu tiên.
+2. **Sàn kép `2F` quanh `48.200` (`29–30/12`) và cụm `#·SP×2` + `CB` xanh (`30/12`):** hai lần bán dồn lực quanh `48.200` (`-294` / `2.8K` rồi kiểm tra lại `-492` / `3.3K`) tạo đường **`2F`**. Ở giữa, sóng giảm nhỏ `-27` (`1.3K`) chọc nhẹ xuống nền `47.700` rồi bật lên gắn **`#·SP×2`**, nối tiếp bằng sóng tăng **`5.5K` (`+20`)** in **`CB` xanh** và nhịp kiểm tra lại **`#·SP×2`** thứ hai.
+3. **Bứt phá và phản ứng dưới trần (`31/12 – 01/01`):** từ nền `2F` (`-492` / `3.3K`), giá tăng vọt lên `51.600` (`12.2K` / `+1.9K`, lập đường trần đỏ). Dưới trần xuất hiện **`PB` đỏ**, giá rơi nhanh về `49.000` (`-574` / `4.8K`).
 
 ### Ví dụ B — `VNM` khung `1D`: sàn kép `2F`, `CB` thất bại và `CB` xác nhận
 

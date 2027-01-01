@@ -24,20 +24,20 @@ Phù hợp khi muốn vào lệnh sau nhịp chỉnh hoặc tại vùng đảo c
 
 ### Ví dụ Cách 1 — `ETHUSDT` khung `4h` với bộ lọc `Smart`
 
-- **Mã:** `ETHUSDT` · **Sàn:** `BINANCE` · **Khung:** `4h` (`3M`) · **Khoảng ngày:** `10/12/2026 – 28/12/2026`.
+- **Mã:** `ETHUSDT` · **Sàn:** `BINANCE` · **Khung:** `4h` (`3M`) · **Khoảng ngày:** `05/12/2026 – 01/01/2027`.
 - **Thiết lập:** `Reversal × ATR = 1`, `Signal filter = Smart`, bật `NS/ND`, `Waves · Delta`, `Average delta (20)`.
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-05-eth-4h-smart.webp"
-  alt="ETHUSDT BINANCE khung 4h từ 10/12 đến 28/12/2026 dùng bộ lọc Smart, bật NS/ND, Waves · Delta và Average delta (20), nổi bật cụm mua SP·NS×2 sát mốc 21-22/12"
+  alt="ETHUSDT BINANCE khung 4h từ 05/12/2026 đến 01/01/2027 dùng bộ lọc Smart với delta thật (không có dấu ~), bật NS/ND, Waves · Delta và Average delta (20), nổi bật cụm mua SP·NS×2 ngày 21-22/12 cùng PB và [NS]"
   width="1440"
   height="900"
   loading="lazy"
 />
 
-- **Phe mua áp đảo (17–19/12):** hai sóng tăng `442.3K` và `538.3K` kéo giá từ `1.310` lên gần `1.585`, đưa `Average delta (20)` sang vùng xanh rõ rệt.
-- **Chỉnh rồi quét đáy (20–22/12):** sóng giảm trước đó về quanh `~1.460` có volume lớn (`371.7K`) nhưng delta ròng gần cân bằng (`~ -6.6K`) — gợi ý có lực đỡ hấp thụ; `Average delta (20)` chỉ chạm nhẹ quanh `0`. Sau nhịp bật yếu (nhãn `[#·ND×2]` mờ gạch ngang), giá quét nhanh xuống `~1.450` tạo cụm **`SP·NS×2`** (nhãn volume/delta của nhịp này bị ẩn do khoảng cách `< 44px`).
-- **Tín hiệu đồng thuận (`SP·NS×2` sát mốc `21–22/12`):** cụm mua **`SP·NS×2`** xuất hiện ngay đáy nhịp quét, mở đà vượt lại vùng trần kép `2C` (khoảng `1.575–1.580`, hơi dưới `1.585`). Điểm vô hiệu nằm ngay dưới đáy sóng `~1.450`.
+- **Phe mua áp đảo (`16–19/12`):** hai sóng tăng `442.3K` (`+20.3K`) và `538.3K` (`+9.0K`) kéo giá từ `1.310` lên gần `1.585`, đưa `Average delta (20)` sang vùng xanh rõ rệt.
+- **Chỉnh và quét đáy (`20–22/12`):** sóng giảm về quanh `1.450` (`371.7K`, **delta thật `-24.4K`**) làm `Average delta (20)` chỉ nhúng nhẹ dưới `0`. Sau nhịp bật yếu (`[#·ND×2]` mờ gạch ngang), cụm mua **`SP·NS×2`** xuất hiện đúng đáy nhịp quét — điểm vô hiệu ngay dưới `~1.450`.
+- **Tiếp diễn (`22–31/12`):** giá vượt lại `1.585` (`337.0K` / `+14.3K`, `388.8K` / `+10.1K`), rồi nhịp chỉnh cuối tháng 12 tạo **`PB` xanh** (`29/12`) và **`[NS]` xanh** (`30/12`, ngay trước sóng đẩy `223.2K` / `+13.4K`) trước khi lên sát `1.650`.
 
 ---
 
@@ -51,19 +51,19 @@ Hợp với khung trong ngày (`15m`, `5m`) trên crypto thanh khoản cao khi g
 
 ### Ví dụ Cách 2 — `BTCUSDT` khung `15m` với `Direction boxes`, `Boxes · Delta` và `Pace (50)`
 
-- **Mã:** `BTCUSDT` · **Sàn:** `BINANCE` · **Khung:** `15m` (`1M`) · **Khoảng ngày:** `31/12/2026 – 01/01/2027`.
+- **Mã:** `BTCUSDT` · **Sàn:** `BINANCE` · **Khung:** `15m` (`1M`) · **Khoảng ngày:** `30/12/2026 – 01/01/2027`.
 - **Thiết lập:** `Reversal × ATR = 1`, `Direction boxes`, `Boxes · Delta`, `Pace (50)`.
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-05-btc-15m-momentum-pace.webp"
-  alt="BTCUSDT BINANCE khung 15m ngày 31/12/2026 đến 01/01/2027 bật Direction boxes, Boxes · Delta và Pace (50) minh họa nhịp tăng sau #·PB×2 và nhịp giảm sau UT và [PB]"
+  alt="BTCUSDT BINANCE khung 15m ngày 30/12/2026 đến 01/01/2027 với delta thật, bật Direction boxes, Boxes · Delta và Pace (50) minh họa nhịp tăng từ 2F và #·PB·BI×3 cùng nhịp giảm sau UT, 2C, BI đỏ và [PB]"
   width="1440"
   height="900"
   loading="lazy"
 />
 
-- **Nhịp tăng (`31/12`, nửa trái):** cụm **`#·PB×2`** xanh xuất hiện đúng chân hộp xanh đứng thẳng đầu tiên, `Boxes · Delta` xanh lớn và `Pace (50)` vọt vượt `1.0x` đẩy giá vượt `51.000`.
-- **Nhịp giảm (`31/12`, nửa phải):** sau **`UT`** và **`[PB]`** đỏ trên đỉnh, hộp đỏ dài phá xuyên đường sàn `~50.700` kèm `Boxes · Delta` đỏ sâu (`-538`) và `Pace` đỏ trên `1.0x` kéo giá rơi về `49.000`.
+- **Nhịp tăng (`31/12`, nửa trái):** sau sàn kép **`2F`** và cụm **`#·PB·BI×3`** (`+32` / `478`), chuỗi hộp xanh cao, đứng thẳng bứt lên `51.300` (`3.2K` / `+1.1K`) kèm `Boxes · Delta` xanh lớn (tới `768`) và `Pace (50)` vượt rõ đường `1.0x`.
+- **Nhịp giảm (`31/12`, nửa phải):** sau **`UT`**, **`2C`**, **`BI` đỏ** và **`[PB]` đỏ** trên đỉnh, hộp đỏ lớn phá xuyên đường sàn `~50.700` kèm `Boxes · Delta` đỏ sâu (`-591`) và `Pace (50)` đỏ trên `1.0x`, kéo giá rơi về `49.000` (`-662` / `5.4K`).
 
 ---
 

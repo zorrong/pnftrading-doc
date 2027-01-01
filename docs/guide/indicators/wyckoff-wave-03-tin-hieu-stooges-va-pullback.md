@@ -63,20 +63,21 @@ Khi kịch bản bị phá, pnfTrading chuyển nhãn thành **mờ và gạch n
 
 ### Ví dụ A — `BTCUSDT` khung `4h`: từ `#` đáy sang `[#]` thuận xu hướng và các nhãn thất bại
 
-- **Mã:** `BTCUSDT` · **Sàn:** `BINANCE` · **Khung:** `4h` (`3M`) · **Khoảng ngày:** `10/12/2026 – 28/12/2026`.
+- **Mã:** `BTCUSDT` · **Sàn:** `BINANCE` · **Khung:** `4h` (`3M`) · **Khoảng ngày:** `05/12/2026 – 01/01/2027`.
 - **Thiết lập:** `Reversal × ATR = 1`, bật `Failed signals` và `Waves · Delta`.
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-03-btc-4h-stooges-pb.webp"
-  alt="BTCUSDT BINANCE khung 4h từ 10/12 đến 28/12/2026 hiển thị tín hiệu # và [#] mua thành công ở vùng 42.500-44.000 cùng các nhãn [PB], [#], [#·PB×2] thất bại bị gạch ngang"
+  alt="BTCUSDT BINANCE khung 4h từ 05/12/2026 đến 01/01/2027 với delta thật (không có dấu ~), tín hiệu # và [#] mua thành công ở vùng 42.500-44.000, PB mua ngày 30/12 và các nhãn [#·PB×2], [#], [PB·BI×2] thất bại bị gạch ngang"
   width="1440"
   height="900"
   loading="lazy"
 />
 
-- **Tín hiệu bán thất bại (`[PB]` ngày `13/12` và `[#]` ngày `15/12`):** cả hai mờ và gạch ngang khi giá đóng cửa vượt đỉnh sóng tạo tín hiệu.
-- **`#` đáy → `[#]` thuận xu hướng:** ngày `16–17/12`, sóng giảm về gần `42.500` có volume `40.6K` nhỏ hơn sóng `51.9K` trước và delta bật dương `~ +840` (cột `Waves · Delta` vàng cam), ra nhãn **`#` xanh**. Ngày `18/12`, nhịp chỉnh giữ đáy cao hơn quanh `44.000` (`23.6K`, `~ +216`) tạo **`[#]` xanh** thuận cấu trúc, mở nhịp tăng lên quá `50.000`.
-- **Cụm mua thất bại (`[#·PB×2]` ngày `20/12`):** dù là cụm `×2` có ngoặc vuông, giá vẫn đóng cửa dưới đáy sóng quanh `45.500` ngày `21/12` khiến nhãn bị gạch ngang — nhắc rằng mọi tín hiệu đều cần điểm dừng lỗ.
+- **Tín hiệu bán thất bại (`[PB·BI×2]` đỉnh `13/12`, `[PB]` ngày `15/12`):** mờ và gạch ngang khi giá đóng cửa vượt đỉnh sóng tạo tín hiệu.
+- **`#` đáy → `[#]` thuận xu hướng:** ngày `16–17/12`, sóng giảm về `42.500–43.000` có volume `40.6K` (nhỏ hơn sóng `51.9K` ngày `15/12`) và **delta thật `+1.3K`** (chuỗi cột vàng cam rõ rệt trên `Waves · Delta`), ra nhãn **`#` xanh**. Sau nhịp tăng `28.6K` (`+4.4K`), cú chỉnh ngày `18–19/12` giữ đáy cao hơn quanh `44.000` tạo **`[#]` xanh** thuận cấu trúc.
+- **Cụm mua thất bại (`[#·PB×2]` ngày `20/12`):** dù có ngoặc vuông `×2` (`+149` / `16.9K`), giá vẫn đóng cửa dưới đáy sóng quanh `45.500` ngày `21–22/12` (`-1.7K` / `23.3K`) khiến nhãn mờ gạch ngang.
+- **Nhịp tiếp diễn (`30/12`):** sau đợt tăng lên `31.2K` (`+698`) và `19.0K` (`+781`), sóng chỉnh `-375` (`19.4K`) tạo **`PB` xanh** trước cú đẩy lên gần `51.800`.
 
 ### Ví dụ B — `VCB` khung `1D`: `PB` bán dưới trần đỏ và các tín hiệu bắt đáy thất bại
 
