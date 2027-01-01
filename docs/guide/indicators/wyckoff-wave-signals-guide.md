@@ -53,13 +53,13 @@ Với mỗi cây nến, bộ tính dòng tiền (`BarFlow`) đảm bảo `buy + 
 | Nguồn dữ liệu | Có `takerBuyVolume` trên nến? | Hỗ trợ tick Footprint trong app | Ghi chú thực tế |
 | --- | --- | --- | --- |
 | **Binance** (Spot, USDT-M, COIN-M) | **Có** (plugin Binance bật sẵn `takerVolume: true`) | Có (giao dịch gần đây + lấp lịch sử bằng nến khung nhỏ có `takerBuyVolume`) | Delta là số thật ngay ở chế độ mặc định `Exchange data (default)` |
-| **CryptosAgg** | Chưa nối (nến gộp nhiều sàn) | Có (gộp tick từ các sàn đang chọn, nguồn `reported`) | Ở `Exchange data` mặc định sẽ ước lượng; chọn `Exchange data + ticks` để lấy tick thật |
+| **CryptosAgg** | Chưa nối (nến gộp nhiều sàn) | Có (gộp tick từ các sàn đang chọn, nguồn `reported`; lịch sử cũ có thể lấp thêm từ sub-kline Binance khi chọn venue `binance`) | Ở `Exchange data` mặc định sẽ ước lượng; chọn `Exchange data + ticks` để lấy tick thật |
 | **Bybit** | Không | Có (trade công khai) | Ở `Exchange data` mặc định sẽ ước lượng; chọn `Exchange data + ticks` để lấy tick thật (lịch sử tick ngắn) |
 | **SSI, DNSE, cTrader, Dukascopy, Yahoo, FMP, Coinbase, OKX, Gate, MEXC, Bitfinex** | Không | Tuỳ máy chủ `/footprint` có hỗ trợ nguồn đó hay không (nếu không sẽ báo chưa hỗ trợ) | Phần lớn nến rơi về **ước lượng từ hình dạng nến** |
 
-> **Dấu `~` nghĩa là gì?** Khi `Delta source` không phải `Estimate only`, mỗi sóng/đoạn đều theo dõi tỷ lệ volume đến từ dữ liệu thật (`realShare`). Nếu **dưới 80%** volume là dữ liệu thật (`realShare < 0,8`), nhãn delta / delta % / buy / sell sẽ có tiền tố **`~`** để nhắc bạn rằng con số này chủ yếu là ước lượng.
+> **Dấu `"~ "` nghĩa là gì?** Khi `Delta source` không phải `Estimate only`, mỗi sóng/đoạn đều theo dõi tỷ lệ volume đến từ dữ liệu thật (`realShare`). Nếu **dưới 80%** volume là dữ liệu thật (`realShare < 0,8`), nhãn delta / delta % / buy / sell sẽ có tiền tố **`"~ "`** (dấu ngã kèm khoảng trắng) để nhắc bạn rằng con số này chủ yếu là ước lượng.
 
-Hệ quả thực tế: trên những mã/sàn không có dữ liệu thật (có dấu `~`), các tín hiệu dựa trực tiếp vào delta — đặc biệt là `BI`/`SI` và `NS`/`ND` — chỉ nên đọc như **gợi ý**, không phải bằng chứng. Ngoài ra, khi chọn `Exchange data + ticks`, một số tín hiệu có thể **thay đổi ngay khi lịch sử tick tải xong** (vì delta chuyển từ ước lượng sang thật).
+Hệ quả thực tế: trên những mã/sàn không có dữ liệu thật (có dấu `"~ "`), các tín hiệu dựa trực tiếp vào delta — đặc biệt là mất cân bằng mua/bán (`BI`/`SI`, trên chart đều in badge **`BI`**) và `NS`/`ND` — chỉ nên đọc như **gợi ý**, không phải bằng chứng. Ngoài ra, khi chọn `Exchange data + ticks`, một số tín hiệu có thể **thay đổi ngay khi lịch sử tick tải xong** (vì delta chuyển từ ước lượng sang thật).
 
 ---
 
@@ -95,7 +95,7 @@ Theo cấu hình mặc định trong `featureCatalog.json`, mục **`Wyckoff Wav
 | --- | --- | --- | --- |
 | **`Waves`** / *Sóng* | `ATR reversal` | `ATR reversal`, `Gann swing` | Cách dựng sóng. `ATR reversal`: sóng kết thúc khi giá quay đầu một đoạn đủ ngưỡng ATR hoặc %. `Gann swing`: `N` nến đỉnh cao hơn liên tiếp mở sóng lên, `N` nến đáy thấp hơn liên tiếp mở sóng xuống, và nến phá đáy/đỉnh khởi đầu sóng thì đảo chiều ngay. |
 | **`Reversal × ATR`** | `1` | `≥ 0,1` | Độ lớn tối thiểu của nhịp đảo chiều theo bội số ATR(14). Chỉ dùng với `ATR reversal` khi `Reversal %` bằng `0` (tự động khóa khi bật `Gann swing` hoặc nhập `Reversal % > 0`). |
-| **`Reversal % (0 = ATR)`** / *Đảo chiều %* | `0` | `0` – `50` | Chỉ hiện với `ATR reversal`. Khi lớn hơn `0`, sóng đảo chiều theo `%` giá đóng cửa thay cho ATR. Để `0` để dùng `Reversal × ATR`. |
+| **`Reversal % (0 = ATR)`** / *Đảo chiều % (0 = ATR)* | `0` | `0` – `50` | Chỉ hiện với `ATR reversal`. Khi lớn hơn `0`, sóng đảo chiều theo `%` giá đóng cửa thay cho ATR. Để `0` để dùng `Reversal × ATR`. |
 | **`Wave price`** / *Giá dựng sóng* | `High / Low` | `High / Low`, `Close` | Chỉ hiện với `ATR reversal`. Chọn dựng sóng theo đỉnh/đáy nến (`High / Low`) hoặc chỉ theo giá đóng cửa (`Close`). |
 | **`Equal closes`** / *Khi giá đóng cửa bằng nhau* | `First bar` | `First bar`, `Last bar` | Chỉ hiện khi `ATR reversal` **và** `Wave price = Close`. Khi nhiều nến đóng cửa bằng nhau tại cực trị, chọn đặt điểm xoay ở nến đầu (`First bar`) hay nến cuối (`Last bar`). |
 | **`Bars to turn a swing`** / *Số nến để đổi swing* | `2` | `2` – `10` | Chỉ hiện với `Gann swing`. Số nến liên tiếp tạo đỉnh cao hơn / đáy thấp hơn để xác nhận đổi chiều swing. Mặc định `2` giữ nguyên quy tắc Gann 2 nến trước đây. |
@@ -171,7 +171,7 @@ Cộng dồn một chỉ số theo từng **sóng Wyckoff** hoặc từng **hộ
 | --- | --- | --- |
 | **`Average buy / sell`** (*Mua / bán trung bình*) | `Average length` = **`5`** (`1`–`200`) | Hai đường trung bình động đơn giản (SMA) của `buy` (xanh lá) và `sell` (đỏ) trong `N` nến. |
 | **`Average delta`** (*Delta trung bình*, mặc định) | `Average length` = **`20`** (`1`–`200`) | Histogram **trung bình động đơn giản** của delta từng nến trong `N` nến (xanh khi `≥ 0`, đỏ khi `< 0`). **Đây là trung bình trượt, không phải Cumulative Volume Delta (CVD).** |
-| **`Pace`** | `Candles compared` = **`50`** (`10`–`200`) | Đo nỗ lực trên mỗi đơn vị giá của nến so với bình thường: `raw = volume / max(True Range, tickSize)` (nếu không có `tickSize`, dùng `close × 1e-6`), rồi lấy `raw / median(raw của L nến trước)`. Cần ít nhất `min(20, L)` nến phía trước. Có đường tham chiếu nét đứt tại **`1.0x`** (trên `1x` là tốn nhiều volume hơn bình thường để đi cùng quãng giá). Tô màu theo hướng nến. |
+| **`Pace`** | `Candles compared` = **`50`** (`10`–`200`) | Đo nỗ lực trên mỗi đơn vị giá của nến so với bình thường: `raw = volume / max(True Range, tickSize)` (nếu không có `tickSize`, dùng `\|close\| × 1e-6`), rồi lấy `raw / median(raw của L nến trước)`. Cần ít nhất `min(20, L)` nến phía trước. Có đường tham chiếu nét đứt tại **`1.0x`** (trên `1x` là tốn nhiều volume hơn bình thường để đi cùng quãng giá). Tô màu theo hướng nến. |
 
 - Các nến đầu chưa đủ chu kỳ (`N - 1` hoặc `min(20, L)`) sẽ để trống (không vẽ `0`).
 - Công thức `Pace` là thiết kế riêng của pnfTrading, **không** tương đương chỉ báo `MPaceHist` của bên thứ ba.
@@ -225,8 +225,8 @@ Trong ảnh trên (VNM.HOSE, 1D, `Reversal × ATR` 1,5, để nguyên hai dòng 
 | **`PB`** Effort / Result Pullback | Sóng hồi tốn nhiều volume nhưng đi được ít giá, không tạo cực trị mới: lực ngược chiều bị hấp thụ. Tín hiệu đánh theo hướng ngược lại sóng hồi. | Volume trên mỗi đơn vị giá (E/R) lớn hơn sóng cùng chiều trước, sóng hồi ngắn hơn, không tạo đáy/đỉnh mới, và nến xác nhận đóng cửa vượt qua điểm kết thúc sóng trước. | Giá đóng cửa vượt cực trị của sóng hồi. |
 | **`SP`** Spring | Giá chọc thủng nhẹ xuống dưới đáy vùng giá của ba sóng trước rồi bật lên — cú rũ bỏ để gom hàng. Tín hiệu mua. | Độ xuyên thủng không quá 0,5 ATR; volume bán của sóng spring không lớn hơn sóng giảm trước, tức cung đang cạn. | Giá đóng cửa dưới đáy của sóng spring. |
 | **`UT`** UpThrust | Ngược với Spring: giá vượt nhẹ lên trên đỉnh vùng ba sóng trước rồi rơi lại — bẫy mua trong vùng phân phối. Tín hiệu bán. | Độ vượt không quá 0,5 ATR; volume mua của sóng upthrust không lớn hơn sóng tăng trước, tức cầu đang yếu. | Giá đóng cửa trên đỉnh của sóng upthrust. |
-| **`BI`** Buy Imbalance | Sóng **giảm** nhưng delta dương: giá đi xuống mà lực mua vẫn chiếm ưu thế. Gợi ý lực bán đã yếu. Tín hiệu mua. | Delta của sóng đạt ít nhất +5%. | Giá đóng cửa dưới đáy sóng. |
-| **`SI`** Sell Imbalance | Sóng **tăng** nhưng delta âm: lực bán lấn trong một nhịp tăng. Tín hiệu bán. | Delta của sóng đạt ít nhất −5%. | Giá đóng cửa trên đỉnh sóng. |
+| **`BI`** Buy Imbalance | Sóng **giảm** nhưng delta dương: giá đi xuống mà lực mua vẫn chiếm ưu thế. Gợi ý lực bán đã yếu. Tín hiệu mua (badge xanh **`BI`** dưới nến). | Delta của sóng đạt ít nhất +5%. | Giá đóng cửa dưới đáy sóng. |
+| **`BI`** (đỏ) Sell Imbalance (`SI`) | Sóng **tăng** nhưng delta âm: lực bán lấn trong một nhịp tăng. Tín hiệu bán. Lưu ý: trên chart hiện tại, Sell Imbalance vẫn in badge chữ **`BI`** màu đỏ phía trên nến (không in chữ `SI`). | Delta của sóng đạt ít nhất −5%. | Giá đóng cửa trên đỉnh sóng. |
 | **`NS`** No Supply | Sóng giảm có volume bán nhỏ hơn hẳn mức thường thấy của các sóng giảm trước: cung đã cạn. Tín hiệu mua. | Volume một phía ≤ 0,5 lần trung bình 5 sóng cùng chiều gần nhất; cần đủ 5 sóng mới tính. Mặc định tắt. | Giá đóng cửa dưới đáy sóng. |
 | **`ND`** No Demand | Sóng tăng có volume mua nhỏ hơn hẳn các sóng tăng trước: cầu đã cạn. Tín hiệu bán. | Như `NS`, áp dụng cho sóng tăng. Mặc định tắt. | Giá đóng cửa trên đỉnh sóng. |
 | **`CB`** Change of Behavior | Một sóng ngược xu hướng bất ngờ lớn nhất trong 10 sóng gần nhất (theo volume hoặc độ dài): hành vi thị trường đã đổi. | Xu hướng được xét trên các sóng **trước** sóng đó, để sóng lớn không tự xóa xu hướng mà nó được so sánh. Mặc định tắt. | Giá đóng cửa vượt cực trị của sóng `CB`. |
@@ -234,12 +234,12 @@ Trong ảnh trên (VNM.HOSE, 1D, `Reversal × ATR` 1,5, để nguyên hai dòng 
 Vài lưu ý khi đọc bảng:
 
 - **`SP`/`UT` không phải mọi cú chọc thủng.** Chỉ những cú xuyên qua vùng giá của ba sóng trước với biên độ nhỏ (≤ 0,5 ATR) và volume một phía không tăng mới được tính. Một cú phá vỡ mạnh kèm volume lớn là chuyện khác, không phải spring/upthrust.
-- **`BI`/`SI` và `NS`/`ND` là nhóm nhạy nhất** trên các nguồn dữ liệu không có delta thật (có dấu `~`). Ngưỡng 5% và 0,5 lần được đặt để giảm nhiễu, nhưng không loại bỏ được sai số của phép ước lượng từ nến.
+- **`BI` (Buy/Sell Imbalance) và `NS`/`ND` là nhóm nhạy nhất** trên các nguồn dữ liệu không có delta thật (có dấu `"~ "`). Ngưỡng 5% và 0,5 lần được đặt để giảm nhiễu, nhưng không loại bỏ được sai số của phép ước lượng từ nến.
 - **`CB` không phải tín hiệu đảo chiều ngay.** Nó chỉ đánh dấu sóng ngược xu hướng lớn bất thường. Cần đọc cùng vị trí: `CB` xuất hiện ngay dưới một trần hoặc trên một sàn đáng tin hơn `CB` xuất hiện giữa vùng trống.
 
 ### Cụm tín hiệu `×2` / `×3`
 
-Nhiều tín hiệu cùng phía trên **cùng một sóng** thường đáng chú ý hơn một tín hiệu đơn lẻ, nên chart gộp chúng thành một nhãn xếp chồng. `#·PB×2` là hai tín hiệu, `PB·#·BI×3` là ba. Thứ tự thành phần cố định: `#`, `PB`, `SP`, `UT`, `BI`, `NS`, `ND`, `CB`.
+Nhiều tín hiệu cùng phía trên **cùng một sóng** thường đáng chú ý hơn một tín hiệu đơn lẻ, nên chart gộp chúng thành một nhãn xếp chồng. `#·PB×2` là hai tín hiệu, `#·PB·BI×3` là ba. Thứ tự thành phần cố định: `#`, `PB`, `SP`, `UT`, `BI`, `NS`, `ND`, `CB` (cả mua lẫn bán Imbalance đều hiển thị chữ `BI`, phân biệt bằng màu xanh dưới nến / đỏ trên nến).
 
 Số đếm chỉ tính các tín hiệu còn lại **sau** bộ lọc, nên đổi `Signal filter` có thể làm `×3` thành `×2`. Nếu ít nhất một tín hiệu trong nhóm là loại cùng xu hướng, cả nhãn được bao trong ngoặc vuông, ví dụ `[#·PB×2]`.
 
@@ -336,7 +336,7 @@ _(Lưu ý: hai ví dụ VNM.HOSE và BTCUSDT ở trên được chụp ngày 26/
 ## 7. Giới hạn và lưu ý rủi ro
 
 - **Delta thật hay ước lượng tuỳ nguồn dữ liệu.** Trên **Binance**, `takerBuyVolume` trên nến có sẵn nên delta là số thật ngay ở chế độ mặc định. Với **CryptosAgg / Bybit**, cần bật `Exchange data + ticks` để lấy tick Footprint (lịch sử tick ngắn nên nến cũ vẫn có thể là ước lượng). Với cổ phiếu VN (SSI/DNSE), forex/CFD (cTrader/Dukascopy) và các sàn không báo `takerBuyVolume`, delta là **ước lượng từ hình dạng nến** (có tiền tố `~`). Đừng so sánh trực tiếp độ lớn delta của sóng có `~` với sóng dữ liệu thật.
-- **Tín hiệu có thể đổi khi tick tải xong.** Chỉ xảy ra khi chọn `Exchange data + ticks`: khi lịch sử Footprint về tới, delta chuyển từ ước lượng sang thật nên các tín hiệu phụ thuộc delta (`BI`/`SI`, `NS`/`ND`, `SP`/`UT`, `#`, sàn/trần) có thể thay đổi. Đây là nâng cấp dữ liệu, không phải repaint theo nến mới.
+- **Tín hiệu có thể đổi khi tick tải xong.** Chỉ xảy ra khi chọn `Exchange data + ticks`: khi lịch sử Footprint về tới, delta chuyển từ ước lượng sang thật nên các tín hiệu phụ thuộc delta (Imbalance `BI` xanh/đỏ, `NS`/`ND`, `SP`/`UT`, `#`, sàn/trần) có thể thay đổi. Đây là nâng cấp dữ liệu, không phải repaint theo nến mới.
 - **`Average delta` không phải CVD.** Chế độ `Average delta` trong `Order flow pane` là trung bình động đơn giản của delta `N` nến gần nhất, không phải đường delta cộng dồn liên tục (Cumulative Volume Delta).
 - **Phiên ATO/ATC của cổ phiếu Việt Nam.** Khớp lệnh định kỳ đầu phiên và cuối phiên tạo ra những nến volume lớn nhưng không có phía chủ động thật. Trên khung intraday, nến ATO/ATC có thể làm volume và delta của sóng bị lệch; đừng đọc tín hiệu quanh hai phiên này như tín hiệu liên tục.
 - **Tín hiệu đến trễ theo thiết kế.** Sóng chỉ được xác nhận khi giá đã quay đầu đủ mức đảo chiều. `Reversal × ATR` / `Reversal %` càng lớn, tín hiệu càng muộn nhưng càng ít nhiễu.
