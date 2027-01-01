@@ -18,7 +18,15 @@ Ngoài lớp phủ sóng trên vùng giá, chart nến nay còn có thêm:
 - **Lớp phủ `Direction boxes`** (hộp hướng) gom các nến cùng chiều liên tiếp thành từng hộp ngay dưới nến.
 - **Tùy chọn dựng sóng mới:** đảo chiều theo `%` giá (`Reversal %`), dựng sóng theo giá đóng cửa (`Wave price: Close`), xử lý nến đóng cửa bằng nhau (`Equal closes`), và tùy chỉnh số nến đổi swing Gann (`Bars to turn a swing`).
 
-Bài này là hướng dẫn **dùng chỉ báo trên app**: bật ở đâu, chỉnh từng tùy chọn ra sao, đọc dữ liệu delta thật/ước lượng, pane dưới biểu đồ, hộp hướng, các nhãn tín hiệu và quy trình 5 bước. Phần lý thuyết Wyckoff đầy đủ không nằm trong phạm vi bài viết; chỉ báo này lấy cảm hứng từ phương pháp sóng Weis/Wyckoff và diễn giải các ngưỡng theo cách của pnfTrading.
+Bài này là hướng dẫn **tra cứu cài đặt trên app**: bật ở đâu, chỉnh từng tùy chọn ra sao, đọc dữ liệu delta thật/ước lượng, pane dưới biểu đồ, hộp hướng và các nhãn tín hiệu. Phần lý thuyết Wyckoff đầy đủ không nằm trong phạm vi bài viết; chỉ báo này lấy cảm hứng từ phương pháp sóng Weis/Wyckoff và diễn giải các ngưỡng theo cách của pnfTrading.
+
+> **Muốn học cách đọc và áp dụng từng bước?** Xem chuỗi **6 bài thực hành Wyckoff Wave Signals**:
+> [Bài 1: Đọc sóng & 3 quy luật](/indicators/wyckoff-wave-01-doc-thi-truong-bang-song/) →
+> [Bài 2: Delta, BI, NS/ND & pane](/indicators/wyckoff-wave-02-delta-mat-can-bang-va-can-luc/) →
+> [Bài 3: Tín hiệu `#` và `PB`](/indicators/wyckoff-wave-03-tin-hieu-stooges-va-pullback/) →
+> [Bài 4: `SP`, `UT`, `CB` & sàn/trần](/indicators/wyckoff-wave-04-spring-upthrust-cb-va-san-tran/) →
+> [Bài 5: Hai cách vào lệnh & bộ lọc](/indicators/wyckoff-wave-05-hai-cach-vao-lenh-va-bo-loc/) →
+> [Bài 6: Thực chiến VN, crypto & P&F](/indicators/wyckoff-wave-06-thuc-chien-vn-crypto-va-pnf/).
 
 ---
 
@@ -351,6 +359,13 @@ _Bài viết phục vụ mục đích giáo dục, không phải khuyến nghị
 
 ## 8. Xem thêm
 
+- **Chuỗi 6 bài thực hành Wyckoff Wave Signals:**
+  1. [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/indicators/wyckoff-wave-01-doc-thi-truong-bang-song/)
+  2. [Bài 2: Delta, mất cân bằng và cạn lực (`BI`, `NS`, `ND` và hai pane)](/indicators/wyckoff-wave-02-delta-mat-can-bang-va-can-luc/)
+  3. [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/indicators/wyckoff-wave-03-tin-hieu-stooges-va-pullback/)
+  4. [Bài 4: `SP`, `UT`, `CB` và sàn, trần (`2F`, `2C`, `LC`, `HF`)](/indicators/wyckoff-wave-04-spring-upthrust-cb-va-san-tran/)
+  5. [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/indicators/wyckoff-wave-05-hai-cach-vao-lenh-va-bo-loc/)
+  6. [Bài 6: Thực chiến cổ phiếu Việt Nam, crypto và kết hợp Point & Figure](/indicators/wyckoff-wave-06-thuc-chien-vn-crypto-va-pnf/)
 - [Chỉ báo](/charts/indicators/) — tổng quan toàn bộ tab `Indicators`, nhóm `Order flow` và các pane dưới biểu đồ.
 - [Hướng dẫn sử dụng biểu đồ Point & Figure](/point-and-figure/point-and-figure-chart-guide/) — cách đọc cấu trúc giá theo cột X/O, một góc nhìn bổ sung cho sóng Weis.
 - [Hướng dẫn sử dụng biểu đồ TPO (Market Profile)](/indicators/tpo-market-profile-guide/) — đọc vùng giá trị và đấu giá theo thời gian, hữu ích khi kết hợp với sàn/trần.
