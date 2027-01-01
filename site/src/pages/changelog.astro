@@ -29,7 +29,7 @@ const releases = sortReleases(parsed).map((r) => ({
 }));
 
 const initialRelease = releases[0];
-const guideUrl = withBase('/guide/');
+const guideUrl = withBase('/');
 const faviconUrl = withBase('/favicon.svg');
 const canonicalUrl = `${DOCS_SITE}${withBase('/changelog/')}`;
 const releasesJson = JSON.stringify(releases);

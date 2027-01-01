@@ -56,9 +56,9 @@ nến.
 | Trục thời gian | Không có — cột sinh ra khi giá đi đủ, không phải khi hết phiên | Có — mỗi khung sinh ra đúng một nến |
 | Đơn vị vẽ | Ô (box) và cột X/O | Nến với OHLCV |
 | Lọc nhiễu | Mặc định: biến động nhỏ hơn box size không được vẽ | Không lọc; mọi biến động đều thể hiện |
-| Khối lượng | Không mặc định; có lớp [Volume-by-Price](/guide/indicators/volume-by-price/) cộng thêm | Có sẵn từng nến |
-| Mẫu hình | Double Top/Bottom, Catapult, tam giác, [Signal Reversed](/guide/patterns/signal-reversed/)… | Vai – đầu – vai, nến nhấn chìm, engulfing… |
-| Mục tiêu giá | Có công thức cấu trúc: [V-Count](/guide/price-targets/v-count/), [H-Count](/guide/price-targets/h-count/) | Thường dùng Fib, khoảng trống, kháng cự hỗ trợ |
+| Khối lượng | Không mặc định; có lớp [Volume-by-Price](/indicators/volume-by-price/) cộng thêm | Có sẵn từng nến |
+| Mẫu hình | Double Top/Bottom, Catapult, tam giác, [Signal Reversed](/patterns/signal-reversed/)… | Vai – đầu – vai, nến nhấn chìm, engulfing… |
+| Mục tiêu giá | Có công thức cấu trúc: [V-Count](/price-targets/v-count/), [H-Count](/price-targets/h-count/) | Thường dùng Fib, khoảng trống, kháng cự hỗ trợ |
 | Dừng lỗ | Theo cấu trúc: một ô dưới đáy cột/nền | Theo biên độ phiên hoặc theo mức kỹ thuật |
 | Khoảng trống giá (gap) | Không tồn tại — mọi giá đều đi qua ô | Là thông tin riêng, có thể là cạm bẫy |
 | Số điểm dữ liệu trên màn hình | Ít, mỗi cột một ý nghĩa | Nhiều, phải chọn khung cho vừa |
@@ -69,10 +69,10 @@ nến.
   xa mới được ghi nhận. Biểu đồ ngắn hơn và cấu trúc rõ hơn ở khung ngày–tuần.
 - **Cấu trúc và mẫu hình được định nghĩa bằng số.** Phá vỡ là "vượt đỉnh cột X trước ít nhất 1 ô";
   đảo chiều là "đảo đủ 3 ô"; cả hai đều kiểm tra được bằng mắt.
-- **Mục tiêu và dừng lỗ đi kèm cấu trúc.** [V-Count](/guide/price-targets/v-count/) và
-  [H-Count](/guide/price-targets/h-count/) cho con số, còn mức vô hiệu cho biết giả thuyết đã sai —
+- **Mục tiêu và dừng lỗ đi kèm cấu trúc.** [V-Count](/price-targets/v-count/) và
+  [H-Count](/price-targets/h-count/) cho con số, còn mức vô hiệu cho biết giả thuyết đã sai —
   cả ba đều tính bằng ô, không ước lượng.
-- **Quét được toàn thị trường.** Vì mẫu hình là số, [Screener PnF và bộ lọc mẫu hình](/guide/tools/pattern-screener-alerts/)
+- **Quét được toàn thị trường.** Vì mẫu hình là số, [Screener PnF và bộ lọc mẫu hình](/tools/pattern-screener-alerts/)
   quét được hàng trăm mã trong một lần chạy.
 
 ## Nến mạnh ở đâu
@@ -82,7 +82,7 @@ nến.
 - **Khối lượng theo từng phiên.** Khối lượng spike là dấu hiệu dòng tiền lớn bất thường mà P&F không nhìn
   thấy trừ khi bạn mở lớp volume.
 - **Vào và ra lệnh.** Chọn điểm vào, điểm dừng và theo dõi lệnh intraday gần như luôn cần nến — hoặc
-  [footprint](/guide/indicators/footprint/) nếu muốn đọc tới từng mức giá.
+  [footprint](/indicators/footprint/) nếu muốn đọc tới từng mức giá.
 - **Khoảng trống giá.** Gap mở cửa là thông tin về cung cầu ngoài phiên, và nến thể hiện nó trực tiếp.
 
 ## Khi nào dùng cái nào
@@ -93,8 +93,8 @@ nến.
 | Tìm mẫu hình và mục tiêu | P&F | Công thức V/H Count chỉ có ở biểu đồ cấu trúc |
 | Chọn điểm vào / dừng lỗ cụ thể theo phiên | Nến (hoặc footprint) | Cần mức giá và thời gian chi tiết |
 | Theo dõi tin tức, sự kiện trong ngày | Nến | Cần thấy khối lượng và khoảng trống theo phiên |
-| Quét toàn thị trường tìm mã có cấu trúc | [Screener PnF](/guide/tools/pattern-screener-alerts/) | Mẫu hình P&F là số, quét được hàng loạt |
-| Đọc lực mua bán ở từng mức giá | [Footprint](/guide/indicators/footprint/) | Bid/ask theo mức giá chỉ có ở footprint |
+| Quét toàn thị trường tìm mã có cấu trúc | [Screener PnF](/tools/pattern-screener-alerts/) | Mẫu hình P&F là số, quét được hàng loạt |
+| Đọc lực mua bán ở từng mức giá | [Footprint](/indicators/footprint/) | Bid/ask theo mức giá chỉ có ở footprint |
 
 <Aside type="tip" title="Một quy trình hai màn hình">
 Nhiều người đọc structure trên P&F trước: xác định xu hướng, tìm mẫu hình, gắn mục tiêu và mức vô
@@ -107,10 +107,10 @@ hiệu. Rồi mới mở nến (hoặc footprint) của chính mã đó để ch
 - **"P&F bỏ lỡ thông tin"** — đúng theo thiết kế: nó cố ý bỏ thông tin không cần cho việc đọc cấu
   trúc. Bù lại, thông tin đó vẫn còn nguyên trên chart nến, và bạn chuyển qua lại được trong hai giây.
 - **"P&F không có khối lượng"** — biểu đồ không vẽ volume mặc định, nhưng khối lượng vẫn xem được:
-  [Volume-by-Price](/guide/indicators/volume-by-price/) xếp khối lượng theo mức giá; còn mẫu hình và
+  [Volume-by-Price](/indicators/volume-by-price/) xếp khối lượng theo mức giá; còn mẫu hình và
   mục tiêu P&F chỉ dựa trên giá.
 - **"Dùng khung nào thì P&F cũng như nhau"** — không. Box size tính theo ATR trên khung tuần sẽ lớn
-  hơn nhiều so với khung ngày; đổi [khung thời gian là đổi độ nhạy](/guide/basics/timeframes-and-data-sources/).
+  hơn nhiều so với khung ngày; đổi [khung thời gian là đổi độ nhạy](/basics/timeframes-and-data-sources/).
 
 ## Câu hỏi thường gặp
 
@@ -137,14 +137,14 @@ ngắn hạn đang gây áp lực — thường là lý do chờ xác nhận th�
 
 ## Xem thêm
 
-- [Point & Figure là gì](/guide/basics/what-is-pnf/) — nền tảng nếu bạn mới tiếp cận biểu đồ X/O.
-- [Box size & Reversal](/guide/basics/box-size-and-reversal/) — hai tham số quyết định độ nhạy
+- [Point & Figure là gì](/basics/what-is-pnf/) — nền tảng nếu bạn mới tiếp cận biểu đồ X/O.
+- [Box size & Reversal](/basics/box-size-and-reversal/) — hai tham số quyết định độ nhạy
   của P&F.
-- [Quy trình giao dịch với P&F](/guide/workflow/trading-playbook/) — nơi hai biểu đồ được
+- [Quy trình giao dịch với P&F](/workflow/trading-playbook/) — nơi hai biểu đồ được
   dùng song song theo thứ tự.
 - [Công cụ lọc cổ phiếu theo mẫu hình P&F](/tools/stock-selector/) — quét cấu trúc trên toàn thị
   trường.
-- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/) —
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/point-and-figure/point-and-figure-chart-guide/) —
   thao tác trên chart pnfTrading.
 
 > Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh

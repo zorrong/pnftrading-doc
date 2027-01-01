@@ -17,7 +17,7 @@ const isEn = locale === 'en' || stripped.startsWith('/en/');
 let processedHead = head;
 
 if (isFallback) {
-  const viPath = withBase(stripped.replace(/^\/en(?=\/)/, ''));
+  const viPath = withBase(stripped.replace(/^\/en(?=\/|$)/, '') || '/');
   const canonical = `${DOCS_SITE}${viPath}`;
   processedHead = processedHead
     .filter(

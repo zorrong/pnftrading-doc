@@ -1,7 +1,7 @@
 ---
 /**
  * Override Starlight `SiteTitle`:
- * Logo + tiêu đề trỏ về `${base}/guide/` (hoặc `${base}/en/guide/`),
+ * Logo + tiêu đề trỏ về `${base}/` (hoặc `${base}/en/`),
  * kèm liên kết nhỏ quay về https://pnftrading.com.
  */
 import { logos } from 'virtual:starlight/user-images';
@@ -10,7 +10,7 @@ import { MAIN_SITE_ORIGIN, withBase } from '../../config/site.mjs';
 
 const { siteTitle, locale } = Astro.locals.starlightRoute;
 const isEn = locale === 'en' || Astro.currentLocale === 'en';
-const ACADEMY_HOME = withBase(isEn ? '/en/guide/' : '/guide/');
+const ACADEMY_HOME = withBase(isEn ? '/en/' : '/');
 const MAIN_SITE = `${MAIN_SITE_ORIGIN}/`;
 ---
 

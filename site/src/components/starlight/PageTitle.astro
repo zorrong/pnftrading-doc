@@ -10,7 +10,7 @@ import { DOCS_SITE, stripBase, withBase } from '../../config/site.mjs';
 const { entry, locale, lastUpdated } = Astro.locals.starlightRoute;
 const isEn = locale === 'en' || Astro.currentLocale === 'en';
 const currentLang = isEn ? 'en' : 'vi';
-const academyHome = withBase(isEn ? '/en/guide/' : '/guide/');
+const academyHome = withBase(isEn ? '/en/' : '/');
 const siteOrigin = Astro.site?.origin || DOCS_SITE;
 
 const isSplash = entry.data.template === 'splash';
@@ -20,9 +20,9 @@ const strippedPath = stripBase(Astro.url.pathname).replace(/\/+$/, '');
 const rawSegments = strippedPath.split('/').filter(Boolean);
 const segments = rawSegments[0] === 'en' ? rawSegments.slice(1) : rawSegments;
 
-// segments[0] = 'guide'
-const hasCategory = segments.length >= 3;
-const categorySlug = hasCategory ? segments[1] : null;
+// Root-mounted docs: ['tools', 'alerts'] -> category 'tools'; ['pnf-academy'] -> no category
+const hasCategory = segments.length >= 2;
+const categorySlug = hasCategory ? segments[0] : null;
 
 const academyLabel = getAcademyUi('academy', currentLang);
 const createdLabel = getAcademyUi('created', currentLang);

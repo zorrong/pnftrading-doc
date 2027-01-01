@@ -12,7 +12,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 This page is a quick lookup table. Each term comes with a short definition and where you meet it in
 pnfTrading. If this is your first read, start with
-[What is Point & Figure?](/en/guide/basics/what-is-pnf/) and come back here when you need to.
+[What is Point & Figure?](/en/basics/what-is-pnf/) and come back here when you need to.
 
 ## Building the chart
 
@@ -82,15 +82,15 @@ Statuses of a price target in pnfTrading:
 
 | Term | Meaning | Where you see it |
 | --- | --- | --- |
-| **Footprint** | A chart that opens each candle into boxes by price level, showing buy (ask) and sell (bid) volume. | The `Footprint (Order Flow)` chart type — [the Footprint article](/en/guide/indicators/footprint/) |
+| **Footprint** | A chart that opens each candle into boxes by price level, showing buy (ask) and sell (bid) volume. | The `Footprint (Order Flow)` chart type — [the Footprint article](/en/indicators/footprint/) |
 | **Delta** | Buy volume minus sell volume, calculated per box or across a whole candle. | Footprint, the `Delta`/`Cum. Delta` table under the chart |
-| **POC (Point of Control)** | The price level where activity concentrates most — by volume (footprint) or by time (TPO). | Footprint, TPO, `Volume Profile` — [the TPO article](/en/guide/indicators/tpo-market-profile/) |
-| **Value Area (VAH / VAL)** | The zone holding about 70% of volume or letters around the POC; `VAH`/`VAL` are its two edges. | Footprint, TPO — [the TPO article](/en/guide/indicators/tpo-market-profile/) |
-| **Imbalance** | A buy (or sell) box heavily skewed against the level diagonally opposite it; the default is 3×. | Footprint — [the Footprint article](/en/guide/indicators/footprint/) |
-| **TPO (Time Price Opportunity)** | One letter for each time block in which price passed through a price level; stacked, they form a profile. | The `TPO (Market Profile)` chart type — [the TPO article](/en/guide/indicators/tpo-market-profile/) |
-| **Initial Balance (IB)** | The range of the session's first blocks (2 blocks by default). | TPO — [the TPO article](/en/guide/indicators/tpo-market-profile/) |
+| **POC (Point of Control)** | The price level where activity concentrates most — by volume (footprint) or by time (TPO). | Footprint, TPO, `Volume Profile` — [the TPO article](/en/indicators/tpo-market-profile/) |
+| **Value Area (VAH / VAL)** | The zone holding about 70% of volume or letters around the POC; `VAH`/`VAL` are its two edges. | Footprint, TPO — [the TPO article](/en/indicators/tpo-market-profile/) |
+| **Imbalance** | A buy (or sell) box heavily skewed against the level diagonally opposite it; the default is 3×. | Footprint — [the Footprint article](/en/indicators/footprint/) |
+| **TPO (Time Price Opportunity)** | One letter for each time block in which price passed through a price level; stacked, they form a profile. | The `TPO (Market Profile)` chart type — [the TPO article](/en/indicators/tpo-market-profile/) |
+| **Initial Balance (IB)** | The range of the session's first blocks (2 blocks by default). | TPO — [the TPO article](/en/indicators/tpo-market-profile/) |
 | **Single prints** | A row with only one letter — a price zone traded through in a hurry, usually filled in later. | TPO, drawn extending outside the profile |
-| **Volume-by-Price** | P&F column volume allocated across price levels, drawn as horizontal bars on the right of the chart. | `Indicators → Volume` — [the Volume-by-Price article](/en/guide/indicators/volume-by-price/) |
+| **Volume-by-Price** | P&F column volume allocated across price levels, drawn as horizontal bars on the right of the chart. | `Indicators → Volume` — [the Volume-by-Price article](/en/indicators/volume-by-price/) |
 
 ## pnfTrading interface components
 
@@ -120,7 +120,7 @@ other decides how easy it is for the chart to turn around.
 
 A column that moves strongly and continuously in one direction, commonly used as the column measured
 for a V-Count target. The more boxes a column has, the farther the target computed from it — see
-[how V-Count is calculated](/en/guide/price-targets/v-count/).
+[how V-Count is calculated](/en/price-targets/v-count/).
 
 ### What is the difference between a continuation signal and a reversal signal?
 
@@ -135,15 +135,15 @@ not a mandatory order level.
 
 ## Further reading
 
-- [What is Point & Figure?](/en/guide/basics/what-is-pnf/) — the idea behind it and the four
+- [What is Point & Figure?](/en/basics/what-is-pnf/) — the idea behind it and the four
   chart-building rules.
-- [Box Size & Reversal](/en/guide/basics/box-size-and-reversal/) — the two parameters in this
+- [Box Size & Reversal](/en/basics/box-size-and-reversal/) — the two parameters in this
   table.
-- [Point & Figure vs Japanese Candlesticks](/en/guide/basics/pnf-vs-candlesticks/) — two charts
+- [Point & Figure vs Japanese Candlesticks](/en/basics/pnf-vs-candlesticks/) — two charts
   looking at the same data.
-- [Breakout Patterns](/en/guide/patterns/breakout-patterns/) — the group of terms about patterns.
+- [Breakout Patterns](/en/patterns/breakout-patterns/) — the group of terms about patterns.
 - [P&F stock screener](/tools/point-and-figure/) — screen symbols with exactly these terms.
-- [P&F chart guide](/guide/point-and-figure/point-and-figure-chart-guide/) — how to open the chart and
+- [P&F chart guide](/point-and-figure/point-and-figure-chart-guide/) — how to open the chart and
   find each interface component listed above.
 
 > Educational content, not investment advice. The symbols and figures in this article are purely for

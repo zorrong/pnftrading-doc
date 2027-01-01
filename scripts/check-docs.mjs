@@ -7,6 +7,32 @@ const ASSETS_DIR = join(ROOT, 'assets');
 const SRC_ASSETS_DIR = join(ROOT, 'src-assets');
 const ACADEMY_DIR = join(ROOT, 'components', 'academy');
 
+const RESERVED_ROOT_ENTRIES = new Set([
+  'changelog',
+  'assets',
+  'guide',
+  'en',
+  'robots.txt',
+  'sitemap-index.xml',
+  'sitemap-0.xml',
+  'CNAME',
+  'favicon.svg',
+  'pagefind',
+  '404.html',
+  '_astro',
+]);
+
+// Đường dẫn thuộc site chính pnftrading.com (không phải route tài liệu).
+const MAIN_SITE_EXACT_PREFIXES = [
+  '/chart',
+  '/login',
+  '/register',
+  '/roadmap',
+  '/terms',
+  '/privacy',
+];
+const MAIN_SITE_TOOLS_SLUGS = new Set(['point-and-figure', 'stock-selector', 'supply-demand']);
+
 const errors = [];
 const warnings = [];
 
@@ -29,16 +55,52 @@ function fail(file, msg) {
   errors.push(`[ERROR] ${rel(file)}: ${msg}`);
 }
 
-// 1. Collect all doc routes (Starlight mapping: docs/guide/foo.mdx -> /guide/foo/)
+function isMainSitePath(pathname) {
+  if (pathname === '/') return true;
+  if (
+    MAIN_SITE_EXACT_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    )
+  ) {
+    return true;
+  }
+  if (pathname.startsWith('/tools/')) {
+    const slug = pathname.slice('/tools/'.length).replace(/\/+$/, '');
+    if (MAIN_SITE_TOOLS_SLUGS.has(slug)) return true;
+  }
+  return false;
+}
+
+// 0. Check top-level route collisions with reserved paths
+for (const sub of [join(DOCS_DIR, 'guide'), join(DOCS_DIR, 'en', 'guide')]) {
+  if (!existsSync(sub)) continue;
+  for (const entry of readdirSync(sub, { withFileTypes: true })) {
+    const baseName = entry.isDirectory() ? entry.name : entry.name.replace(/\.(md|mdx)$/i, '');
+    if (baseName === 'index' && !entry.isDirectory()) continue;
+    if (RESERVED_ROOT_ENTRIES.has(baseName)) {
+      fail(join(sub, entry.name), `collides with reserved root path "/${baseName}/"`);
+    }
+  }
+}
+
+// 1. Collect all doc routes mapped to root URLs:
+//    docs/guide/foo.mdx    -> /foo/
+//    docs/guide/index.mdx  -> /
+//    docs/en/guide/foo.mdx -> /en/foo/
 const docFiles = walk(DOCS_DIR).filter((f) => /\.(md|mdx)$/.test(f));
-const routes = new Set();
+const routes = new Set(['/', '/changelog/', '/changelog']);
 for (const f of docFiles) {
   let r = relative(DOCS_DIR, f)
     .replace(/\\/g, '/')
     .replace(/\.(md|mdx)$/, '');
-  if (r.endsWith('/index')) r = r.slice(0, -'/index'.length);
-  routes.add(`/${r}/`);
-  routes.add(`/${r}`);
+  if (r.startsWith('guide/')) r = r.slice('guide/'.length);
+  else if (r.startsWith('en/guide/')) r = `en/${r.slice('en/guide/'.length)}`;
+  if (r === 'index') r = '';
+  else if (r.endsWith('/index')) r = r.slice(0, -'/index'.length);
+  const withSlash = r ? `/${r}/` : '/';
+  const withoutSlash = r ? `/${r}` : '/';
+  routes.add(withSlash);
+  routes.add(withoutSlash);
 }
 
 // Allowed public emails
@@ -120,7 +182,7 @@ function checkFrontmatter(file, content) {
     fail(file, `frontmatter "date" must be YYYY-MM-DD, got "${dateMatch[1].trim()}"`);
   }
 
-  // Validate hero.image.file (relative to apps/website/src/content/docs/<file> -> src-assets/)
+  // Validate hero.image.file (relative to docs/guide/<file> -> src-assets/)
   const heroMatch = fm.match(/^\s*file\s*:\s*(.+)$/m);
   if (heroMatch) {
     const target = heroMatch[1].trim().replace(/['"]/g, '');
@@ -139,7 +201,7 @@ let assetRefsChecked = 0;
 let linkRefsChecked = 0;
 let importRefsChecked = 0;
 
-function checkRefs(file, content) {
+function checkRefs(file, content, isDocFile = false) {
   // /assets/** references
   for (const m of content.matchAll(/\/assets\/[A-Za-z0-9_.\-/]+/g)) {
     const assetPath = m[0].replace(/[),.;:`"']+$/, '');
@@ -181,31 +243,33 @@ function checkRefs(file, content) {
     }
   }
 
-  // Internal /guide/ and /en/guide/ links (markdown, HTML href, frontmatter link:)
+  // Internal root-relative links (markdown, HTML href, frontmatter link:)
   const links = [];
-  for (const m of content.matchAll(/\[[^\]]*\]\((\/[^)\s#?]+)(?:[#?][^)]*)?\)/g)) {
-    links.push(m[1]);
+  for (const m of content.matchAll(/\[[^\]]*\]\((\/[^)\s#?]*)(?:[#?][^)]*)?\)/g)) {
+    if (m[1]) links.push(m[1]);
   }
-  for (const m of content.matchAll(/href="(\/[^"#?]+)(?:[#?][^"]*)?"/g)) {
-    links.push(m[1]);
+  for (const m of content.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
+    if (m[1]) links.push(m[1]);
   }
   for (const m of content.matchAll(/^\s*link:\s*(\/[^\s#?]+)/gm)) {
-    links.push(m[1]);
+    if (m[1]) links.push(m[1]);
   }
   for (const l of links) {
-    if (l.startsWith('/assets/')) continue;
+    if (l.startsWith('//') || l.startsWith('/assets/')) continue;
     if (
-      l.startsWith('/guide/') ||
-      l.startsWith('/en/guide/') ||
-      l === '/guide' ||
-      l === '/en/guide'
+      isDocFile &&
+      (l === '/guide' || l.startsWith('/guide/') || l === '/en/guide' || l.startsWith('/en/guide/'))
     ) {
-      const normalized = l.replace(/\/$/, '');
-      if (!routes.has(l) && !routes.has(`${l}/`) && !routes.has(normalized)) {
-        fail(file, `broken internal doc link "${l}"`);
-      }
-      linkRefsChecked++;
+      fail(file, `legacy "/guide" internal link "${l}" — use root URL instead`);
+      continue;
     }
+    if (isMainSitePath(l)) continue;
+
+    const normalized = l.replace(/\/$/, '') || '/';
+    if (!routes.has(l) && !routes.has(`${l}/`) && !routes.has(normalized)) {
+      fail(file, `broken internal doc link "${l}"`);
+    }
+    linkRefsChecked++;
   }
 }
 
@@ -215,7 +279,7 @@ for (const file of docFiles) {
   const body = checkFrontmatter(file, content);
   checkCodeFences(file, body);
   checkForbidden(file, content);
-  checkRefs(file, content);
+  checkRefs(file, content, true);
 }
 
 // Validate academy components
@@ -223,7 +287,7 @@ const academyFiles = walk(ACADEMY_DIR);
 for (const file of academyFiles) {
   const content = readFileSync(file, 'utf8');
   checkForbidden(file, content);
-  checkRefs(file, content);
+  checkRefs(file, content, false);
 }
 
 // Validate changelog.md, content.config.ts, README.md
@@ -235,7 +299,6 @@ for (const extra of ['changelog.md', 'content.config.ts', 'README.md']) {
   }
   const content = readFileSync(full, 'utf8');
   if (extra === 'README.md') {
-    // README intentionally describes forbidden patterns, only check secrets/paths/emails
     for (const { name, re } of FORBIDDEN_PATTERNS.filter(
       (p) =>
         ![
@@ -258,7 +321,7 @@ for (const extra of ['changelog.md', 'content.config.ts', 'README.md']) {
     }
   } else {
     checkForbidden(full, content);
-    checkRefs(full, content);
+    checkRefs(full, content, false);
   }
 }
 

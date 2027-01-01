@@ -14,8 +14,8 @@ lastUpdated: 2026-12-18
 | `API key has been revoked. Create a new key at https://pnftrading.com/guide/account/api-key` | Key đã bị thu hồi | Tạo key mới và thay trong cấu hình client |
 | `API access requires the Premium plan. Upgrade at https://pnftrading.com/account#billing` | Gói hiện tại không có `apiAccess` | Nâng cấp lên gói có quyền này |
 | `Invalid or expired access token` | Token OAuth không hợp lệ hoặc hết hạn | Kết nối lại từ ứng dụng AI |
-| `TOOL_NOT_FOUND: <message>` | Tên công cụ không tồn tại trong registry | Dùng tên chính xác trong [Danh sách công cụ](/guide/ai/tools/) |
-| `INVALID_TOOL_INPUT: <message>` | Tham số không hợp lệ theo schema của công cụ | Sửa các trường theo [Danh sách công cụ](/guide/ai/tools/) |
+| `TOOL_NOT_FOUND: <message>` | Tên công cụ không tồn tại trong registry | Dùng tên chính xác trong [Danh sách công cụ](/ai/tools/) |
+| `INVALID_TOOL_INPUT: <message>` | Tham số không hợp lệ theo schema của công cụ | Sửa các trường theo [Danh sách công cụ](/ai/tools/) |
 | Trang consent báo `Kết nối MCP yêu cầu gói VIP (Premium) có quyền apiAccess.` và không có nút **Cho phép** | Tài khoản Free hoặc Basic không có quyền `apiAccess` | Nâng cấp gói; hoặc chọn **Từ chối** để quay lại |
 | `Thiếu tham số authorization_id. Vui lòng bắt đầu kết nối lại từ ứng dụng AI của bạn.` | Mã ủy quyền bị thiếu hoặc liên kết không còn hiệu lực | Bắt đầu kết nối lại từ ứng dụng AI |
 | Bị chuyển đến `/login` | Chưa đăng nhập pnfTrading | Đăng nhập; trang consent sẽ tiếp tục sau khi quay lại |
@@ -24,7 +24,7 @@ lastUpdated: 2026-12-18
 | `Không thể xử lý yêu cầu cấp quyền. Vui lòng thử lại.` | Không thể hoàn tất chấp thuận/từ chối OAuth | Bắt đầu kết nối lại từ ứng dụng AI |
 | `Rate limit exceeded. Try again in a minute.` | Đã vượt giới hạn tốc độ | Chờ rồi thử lại |
 | `Daily API quota exceeded (<N>/day). Resets at <UTC timestamp>.` | Đã dùng hết quota ngày | Thử lại sau thời điểm reset ghi trong thông báo |
-| `Source "<X>" is not available on the pnfTrading MCP server. Available sources: …` | Nguồn không nằm trong danh sách MCP | Chọn một nguồn được hỗ trợ ở trang [Dữ liệu và hạn mức](/guide/ai/data-and-limits/) |
+| `Source "<X>" is not available on the pnfTrading MCP server. Available sources: …` | Nguồn không nằm trong danh sách MCP | Chọn một nguồn được hỗ trợ ở trang [Dữ liệu và hạn mức](/ai/data-and-limits/) |
 | `TOOL_EXECUTION_FAILED: Could not load <SYMBOL> from <SOURCE> (<timeframe>). Check that the symbol exists on this source and the timeframe is supported, or try again later.` | Không tải được mã/khung thời gian, hoặc nguồn tạm lỗi | Kiểm tra mã, nguồn và khung thời gian bằng `resolveSymbol`; thử lại sau |
 | `Upstream data error. Try again later.` (có thể kèm mã lỗi phía trước) | Lỗi dịch vụ dữ liệu hoặc lỗi nội bộ không thể phân loại | Thử lại sau; nếu vẫn lỗi, gửi nội dung lỗi cho hỗ trợ |
 

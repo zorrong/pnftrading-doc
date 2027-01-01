@@ -9,7 +9,7 @@ sidebar:
 ---
 Biểu đồ **Point & Figure (P&F)** là biểu đồ "lọc thời gian": giá chỉ được ghi lại khi nó đổi chiều đủ để tạo một **cột** mới, còn những lúc đi ngang thì **không tốn chỗ**. Bài này là hướng dẫn **dùng biểu đồ P&F trên pnfTrading** — mở nó thế nào, đọc từng thành phần ra sao, và chỉnh từng cài đặt (`Box Size`, `Reversal`, mẫu hình, trendline, mục tiêu giá, vùng cung cầu) ra sao.
 
-Đây là **hướng dẫn thao tác trên app**, không phải bài lý thuyết. Nếu bạn muốn hiểu P&F là gì, vì sao nó bỏ trục thời gian, hay cách tính mục tiêu giá theo V-Count, xem hai bài nền tảng trong Học viện: [Point & Figure là gì?](/guide/basics/what-is-pnf/) và [V-Count: mục tiêu giá từ cột dọc](/guide/price-targets/v-count/).
+Đây là **hướng dẫn thao tác trên app**, không phải bài lý thuyết. Nếu bạn muốn hiểu P&F là gì, vì sao nó bỏ trục thời gian, hay cách tính mục tiêu giá theo V-Count, xem hai bài nền tảng trong Học viện: [Point & Figure là gì?](/basics/what-is-pnf/) và [V-Count: mục tiêu giá từ cột dọc](/price-targets/v-count/).
 
 ---
 
@@ -200,7 +200,7 @@ Mục tiêu được "đi theo" bar-by-bar: V-target bị vô hiệu trước kh
   loading="lazy"
 />
 
-Cách đọc thực tế: mục tiêu là **tham chiếu chốt lời**, không phải cam kết. Một breakout với mục tiêu `live` cho biết cấu trúc đang "hẹn" mức đó; khi mục tiêu chuyển `achieved` thì cấu trúc đó đã hoàn thành và bạn có thể dời sự chú ý sang mẫu hình/cột mới. Công thức chi tiết: [V-Count: mục tiêu giá từ cột dọc](/guide/price-targets/v-count/).
+Cách đọc thực tế: mục tiêu là **tham chiếu chốt lời**, không phải cam kết. Một breakout với mục tiêu `live` cho biết cấu trúc đang "hẹn" mức đó; khi mục tiêu chuyển `achieved` thì cấu trúc đó đã hoàn thành và bạn có thể dời sự chú ý sang mẫu hình/cột mới. Công thức chi tiết: [V-Count: mục tiêu giá từ cột dọc](/price-targets/v-count/).
 
 ---
 
@@ -346,11 +346,11 @@ Bấm nút **`Reset View`** (⟲) ở dải nút dưới đáy chart. App sẽ c
 
 ## 13. Xem thêm
 
-- [Point & Figure là gì?](/guide/basics/what-is-pnf/) — nguyên lý biểu đồ X/O và cách đọc cột.
-- [Box Size và Reversal](/guide/basics/box-size-and-reversal/) — chọn lưới giá và ngưỡng đảo chiều phù hợp.
-- [V-Count: mục tiêu giá từ cột dọc](/guide/price-targets/v-count/) và [H-Count](/guide/price-targets/h-count/) — cách tính mục tiêu dọc và ngang.
-- [Mẫu hình bứt phá](/guide/patterns/breakout-patterns/) — các mẫu hình P&F đáng giao dịch.
-- [Hướng dẫn biểu đồ TPO](/guide/indicators/tpo-market-profile-guide/) — góc nhìn đấu giá theo thời gian.
+- [Point & Figure là gì?](/basics/what-is-pnf/) — nguyên lý biểu đồ X/O và cách đọc cột.
+- [Box Size và Reversal](/basics/box-size-and-reversal/) — chọn lưới giá và ngưỡng đảo chiều phù hợp.
+- [V-Count: mục tiêu giá từ cột dọc](/price-targets/v-count/) và [H-Count](/price-targets/h-count/) — cách tính mục tiêu dọc và ngang.
+- [Mẫu hình bứt phá](/patterns/breakout-patterns/) — các mẫu hình P&F đáng giao dịch.
+- [Hướng dẫn biểu đồ TPO](/indicators/tpo-market-profile-guide/) — góc nhìn đấu giá theo thời gian.
 - [Công cụ Point & Figure](/tools/point-and-figure/) — bộ lọc cổ phiếu kèm mẫu hình.
 
 ---
