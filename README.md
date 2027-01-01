@@ -84,7 +84,7 @@ DOCS_SITE=https://docs.pnftrading.com DOCS_BASE=/ DOCS_NOINDEX=0 npm run build
 1. Mỗi bài viết phải có frontmatter hợp lệ gồm `title`, `description` và `lastUpdated` (`YYYY-MM-DD`).
 2. Không để lại `TODO`, `FIXME`, ghi chú nội bộ dạng `{/* ... */}`, đường dẫn máy cá nhân (`/home/`, `/Users/`), API key (`pnf_live_`, `supabase.co`, JWT, token) hoặc email cá nhân trong bài viết và ảnh chụp.
 3. Ảnh chụp giao diện mới phải đặt trong `assets/guide/...` (ưu tiên định dạng `.webp`) và đảm bảo không lộ email tài khoản, số dư thật hoặc thông tin riêng tư.
-4. Tất cả link nội bộ `/guide/...` và đường dẫn ảnh `/assets/...` bên trong `docs/*.md(x)` phải giữ nguyên dạng gốc `/` (không gắn cứng `/pnftrading-doc/`) để tương thích song song với `pnftradingChart`.
+4. Tất cả link nội bộ `/<mục>/<bài>/` (hoặc `/`, `/en/...`) và đường dẫn ảnh `/assets/...` bên trong `docs/*.md(x)` phải giữ nguyên dạng gốc `/` (không thêm `/guide/` và không gắn cứng `/pnftrading-doc/`). Khi build, `scripts/prepare-site.mjs` tự bỏ cấp `docs/guide/` (và `docs/en/guide/`), còn `scripts/postbuild-site.mjs` tự sinh trang chuyển hướng tĩnh cho mọi địa chỉ cũ `/guide/...` và `/en/guide/...`.
 5. Chạy `npm run check && npm run format:check && npm run build` trước khi mở PR.
 
 ## Hướng dẫn nối build vào `pnftradingChart`

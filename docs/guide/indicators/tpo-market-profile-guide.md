@@ -17,7 +17,7 @@ Mỗi profile là một bảng **giá × thời gian**: trục dọc là các m�
 
 Ý tưởng đấu giá đằng sau rất trực quan: thị trường luôn kiểm tra xem mức giá hiện tại có "công bằng" không. Nếu giá bị từ chối, nó quay đầu nhanh và để lại dấu vết mỏng (gọi là **single print**, vùng đấu giá dang dở). Nếu giá được chấp nhận, nó xoay quanh đó lâu và tạo thành vùng phân phối dày — trung tâm của vùng đó là **POC (Point of Control**, điểm kiểm soát), mức giá có nhiều TPO nhất.
 
-Trader dùng TPO để trả lời ba câu hỏi mà nến thường trả lời rất mờ: giá trị hôm nay nằm ở đâu, phiên đang **cân bằng (balance)** hay **xu hướng (trend)**, và vùng nào còn "nợ" thị trường một chuyến quay lại. Nếu bạn quen biểu đồ P&F — vốn **lọc nhiễu** bằng cách bỏ hẳn trục thời gian — thì TPO làm điều ngược lại: giữ nguyên thời gian để bạn thấy *ai* đã ở *đâu* và *bao lâu*. Xem thêm: [Point & Figure là gì?](/guide/basics/what-is-pnf/).
+Trader dùng TPO để trả lời ba câu hỏi mà nến thường trả lời rất mờ: giá trị hôm nay nằm ở đâu, phiên đang **cân bằng (balance)** hay **xu hướng (trend)**, và vùng nào còn "nợ" thị trường một chuyến quay lại. Nếu bạn quen biểu đồ P&F — vốn **lọc nhiễu** bằng cách bỏ hẳn trục thời gian — thì TPO làm điều ngược lại: giữ nguyên thời gian để bạn thấy *ai* đã ở *đâu* và *bao lâu*. Xem thêm: [Point & Figure là gì?](/basics/what-is-pnf/).
 
 ---
 
@@ -292,8 +292,8 @@ Chưa hỗ trợ — hai tính năng này mới ở mức kế hoạch. Hiện t
 
 ## 10. Xem thêm
 
-- [Cách giao dịch với biểu đồ TPO (Market Profile)](/guide/indicators/how-to-trade-tpo-charts/) — biến profile thành điểm vào, điểm vô hiệu và mục tiêu.
-- [Point & Figure là gì?](/guide/basics/what-is-pnf/) — nền tảng cột X/O trước khi kết hợp với TPO.
+- [Cách giao dịch với biểu đồ TPO (Market Profile)](/indicators/how-to-trade-tpo-charts/) — biến profile thành điểm vào, điểm vô hiệu và mục tiêu.
+- [Point & Figure là gì?](/basics/what-is-pnf/) — nền tảng cột X/O trước khi kết hợp với TPO.
 - [Tự mở chart TPO](/chart/) — chọn preset phiên và bật Value Area, POC, Extend trên dữ liệu thật.
 - [Công cụ Point & Figure](/tools/point-and-figure/) — lọc cổ phiếu theo mẫu hình và tín hiệu.
 

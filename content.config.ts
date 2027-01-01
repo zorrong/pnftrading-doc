@@ -2,10 +2,9 @@ import { defineCollection, z } from 'astro:content';
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
-// Unified Starlight documentation site mounted under /guide/** (and /en/guide/**).
-// NOTE: every page must live inside src/content/docs/guide/ (or en/guide/) — a file
-// at src/content/docs/index.md would take over the "/" route and clobber
-// src/pages/index.astro.
+// Unified Starlight documentation site mounted at root /** (and /en/**).
+// Source files stay in docs/guide/ and docs/en/guide/ and are flattened into
+// .astro-site/src/content/docs/ by scripts/prepare-site.mjs during build/dev.
 const docs = defineCollection({
   loader: docsLoader(),
   schema: docsSchema({

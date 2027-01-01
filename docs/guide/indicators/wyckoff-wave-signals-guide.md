@@ -351,7 +351,7 @@ _Bài viết phục vụ mục đích giáo dục, không phải khuyến nghị
 
 ## 8. Xem thêm
 
-- [Chỉ báo](/guide/charts/indicators/) — tổng quan toàn bộ tab `Indicators`, nhóm `Order flow` và các pane dưới biểu đồ.
-- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/) — cách đọc cấu trúc giá theo cột X/O, một góc nhìn bổ sung cho sóng Weis.
-- [Hướng dẫn sử dụng biểu đồ TPO (Market Profile)](/guide/indicators/tpo-market-profile-guide/) — đọc vùng giá trị và đấu giá theo thời gian, hữu ích khi kết hợp với sàn/trần.
-- [Biểu đồ Footprint](/guide/indicators/footprint/) — dữ liệu khớp lệnh theo mức giá bid/ask.
+- [Chỉ báo](/charts/indicators/) — tổng quan toàn bộ tab `Indicators`, nhóm `Order flow` và các pane dưới biểu đồ.
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/point-and-figure/point-and-figure-chart-guide/) — cách đọc cấu trúc giá theo cột X/O, một góc nhìn bổ sung cho sóng Weis.
+- [Hướng dẫn sử dụng biểu đồ TPO (Market Profile)](/indicators/tpo-market-profile-guide/) — đọc vùng giá trị và đấu giá theo thời gian, hữu ích khi kết hợp với sàn/trần.
+- [Biểu đồ Footprint](/indicators/footprint/) — dữ liệu khớp lệnh theo mức giá bid/ask.

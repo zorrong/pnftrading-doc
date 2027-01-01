@@ -7,7 +7,7 @@ sidebar:
   order: 21
   label: "Cách giao dịch với TPO"
 ---
-Bài [Hướng dẫn sử dụng biểu đồ TPO](/guide/indicators/tpo-market-profile-guide/) đã chỉ cách mở chart, chỉnh preset và đọc từng thành phần của một profile. Bài này dùng TPO để ra quyết định: đọc bối cảnh nhiều phiên, phân loại ngày, nhận diện kiểu mở cửa, và áp dụng các setup có điểm vào, điểm vô hiệu và mục tiêu rõ ràng.
+Bài [Hướng dẫn sử dụng biểu đồ TPO](/indicators/tpo-market-profile-guide/) đã chỉ cách mở chart, chỉnh preset và đọc từng thành phần của một profile. Bài này dùng TPO để ra quyết định: đọc bối cảnh nhiều phiên, phân loại ngày, nhận diện kiểu mở cửa, và áp dụng các setup có điểm vào, điểm vô hiệu và mục tiêu rõ ràng.
 
 Mọi ví dụ đều là các phiên **BTCUSDT thật** (preset `1D · 30m`, phiên crypto UTC), số liệu đọc từ tooltip.
 
@@ -306,7 +306,7 @@ Mỗi setup tuân thủ cùng một template: **Bối cảnh → Điều kiện 
 
 TPO trả lời "giá trị đang ở đâu", P&F trả lời "xu hướng và mục tiêu giá là gì" — ghép hai khung này lại theo đúng thế mạnh của mỗi bên:
 
-- **P&F định hướng, TPO chọn vị trí:** khi chart P&F cho xu hướng tăng (cột X) kèm mục tiêu giá V-Count phía trên (xem [Hướng dẫn sử dụng biểu đồ P&F](/guide/point-and-figure/point-and-figure-chart-guide/)), chuyển sang TPO chờ giá hồi về VAL của composite hoặc naked POC gần nhất.
+- **P&F định hướng, TPO chọn vị trí:** khi chart P&F cho xu hướng tăng (cột X) kèm mục tiêu giá V-Count phía trên (xem [Hướng dẫn sử dụng biểu đồ P&F](/point-and-figure/point-and-figure-chart-guide/)), chuyển sang TPO chờ giá hồi về VAL của composite hoặc naked POC gần nhất.
 - **TPO định biên, P&F xác nhận phá vỡ:** vùng cân bằng nhiều phiên trên TPO (VA chồng lấp) tương ứng với vùng giằng co trên P&F; khi TPO xuất hiện Trend Day kèm range extension phá IB, sang P&F kiểm tra cột phá vỡ để quyết định có đi theo hay không.
 - **Hội tụ mục tiêu:** naked POC của TPO trùng với vùng kháng cự/hỗ trợ trên P&F (đỉnh/đáy cột cũ, đường trendline) là vùng đáng chú ý gấp đôi.
 
@@ -355,9 +355,9 @@ Mặc định chart dùng `TPO count` (mỗi block một phiếu cho mỗi hàng
 
 ## 9. Xem thêm
 
-- [Hướng dẫn sử dụng biểu đồ TPO (Market Profile)](/guide/indicators/tpo-market-profile-guide/) — mở chart, đọc profile và chỉnh từng cài đặt.
-- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/) — thao tác P&F trên app, từ Box Size tới mục tiêu giá.
-- [Point & Figure là gì?](/guide/basics/what-is-pnf/) — nguyên lý cột X/O và vì sao P&F bỏ trục thời gian.
+- [Hướng dẫn sử dụng biểu đồ TPO (Market Profile)](/indicators/tpo-market-profile-guide/) — mở chart, đọc profile và chỉnh từng cài đặt.
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/point-and-figure/point-and-figure-chart-guide/) — thao tác P&F trên app, từ Box Size tới mục tiêu giá.
+- [Point & Figure là gì?](/basics/what-is-pnf/) — nguyên lý cột X/O và vì sao P&F bỏ trục thời gian.
 - [Tự mở chart TPO](/chart/) — đổi preset phiên và xem value migration trên dữ liệu thật.
 - [Công cụ Point & Figure](/tools/point-and-figure/) — bộ lọc cổ phiếu kèm mẫu hình và tín hiệu.
 

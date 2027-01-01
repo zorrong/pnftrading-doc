@@ -10,8 +10,8 @@ lastUpdated: 2026-12-20
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
-Lớp `Price Targets (V/H Count)` vẽ thẳng lên chart những mục tiêu mà [V-Count](/guide/price-targets/v-count/)
-và [H-Count](/guide/price-targets/h-count/) tính được, kèm trạng thái của từng mục tiêu. Thiết kế
+Lớp `Price Targets (V/H Count)` vẽ thẳng lên chart những mục tiêu mà [V-Count](/price-targets/v-count/)
+và [H-Count](/price-targets/h-count/) tính được, kèm trạng thái của từng mục tiêu. Thiết kế
 mới nhất của lớp này đi theo nguyên tắc **ít nhưng đúng**: mặc định chỉ vẽ các mục tiêu đang "sống",
 còn mục tiêu đã đạt hay đã vô hiệu chỉ hiện khi bạn mở công tắc lịch sử.
 
@@ -139,8 +139,8 @@ tính tay theo sách (cộng thẳng `số cột × reversal` ô vào đáy vùn
 quy ước nữa: một số tài liệu của Dorsey, Wright & Associates nhân với 2 thay vì 3 cho mục tiêu giảm,
 còn pnfTrading dùng cùng `reversal` cho cả hai hướng.
 
-Chi tiết từng bước đếm vẫn nằm ở [bài V-Count](/guide/price-targets/v-count/) và
-[bài H-Count](/guide/price-targets/h-count/); lớp Price Targets chỉ là cách hiển thị kết quả của
+Chi tiết từng bước đếm vẫn nằm ở [bài V-Count](/price-targets/v-count/) và
+[bài H-Count](/price-targets/h-count/); lớp Price Targets chỉ là cách hiển thị kết quả của
 hai phép đo đó lên chart.
 
 ## Những giới hạn phải biết
@@ -165,7 +165,7 @@ history` trong nhóm tuỳ chọn con của `Price Targets (V/H Count)`.
 
 Mục tiêu V cần cột đếm đủ cao và xuất phát từ cực trị đã xác nhận, rồi chờ giá vượt mức kích hoạt;
 mục tiêu H cần vùng tích lũy đủ rộng theo `Min H-Count width` và sinh ra là đã sống. Chi tiết ở
-[bài V-Count](/guide/price-targets/v-count/) và [bài H-Count](/guide/price-targets/h-count/).
+[bài V-Count](/price-targets/v-count/) và [bài H-Count](/price-targets/h-count/).
 
 ### Hạ Min H-Count width có làm mục tiêu "dễ đạt" hơn không?
 
@@ -180,15 +180,15 @@ là thiết lập cục bộ của từng người.
 
 ## Xem thêm
 
-- [V-Count: mục tiêu giá từ cột dọc](/guide/price-targets/v-count/) — công thức và điều kiện của
+- [V-Count: mục tiêu giá từ cột dọc](/price-targets/v-count/) — công thức và điều kiện của
   mục tiêu dọc.
-- [H-Count: mục tiêu giá từ chiều rộng vùng tích lũy](/guide/price-targets/h-count/) — cách đếm
+- [H-Count: mục tiêu giá từ chiều rộng vùng tích lũy](/price-targets/h-count/) — cách đếm
   width và bộ lọc tỉ lệ lãi/rủi.
-- [Quy trình giao dịch với P&F](/guide/workflow/trading-playbook/) — chỗ đặt mục tiêu và dừng
+- [Quy trình giao dịch với P&F](/workflow/trading-playbook/) — chỗ đặt mục tiêu và dừng
   lỗ trong sáu bước.
 - [Công cụ lọc cổ phiếu theo mẫu hình P&F](/tools/stock-selector/) — tìm mã có mục tiêu V/H trước khi
   mở chart.
-- [Bộ lọc và cảnh báo mẫu hình P&F](/guide/tools/pattern-screener-alerts/) — tìm mẫu hình kèm
+- [Bộ lọc và cảnh báo mẫu hình P&F](/tools/pattern-screener-alerts/) — tìm mẫu hình kèm
   mục tiêu trên toàn thị trường.
 - [Mở biểu đồ P&F](/chart/) — bật `Price Targets (V/H Count)` trên mã bạn đang theo dõi.
 

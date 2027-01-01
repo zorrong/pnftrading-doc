@@ -11,7 +11,7 @@ lastUpdated: 2026-12-20
 import CatapultTriangleDiagram from '../../../../../components/academy/CatapultTriangleDiagram.astro';
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
-[The breakout patterns article](/en/guide/patterns/breakout-patterns/) covered structures with
+[The breakout patterns article](/en/patterns/breakout-patterns/) covered structures with
 **a single level** to break. This one covers two structures that have no single level: the
 **Catapult** — a level tested many times and then broken after a pullback — and the **triangle** —
 two converging edges compressing price before it breaks out. Both need a breakout column to be
@@ -61,7 +61,7 @@ pnfTrading calculates three clear markers for every pattern:
 | **Stop loss** | 1 box on the other side of the structure's resistance/support |
 | **Price target** | The lowest bottom of the whole structure plus `number of columns × reversal` boxes |
 
-A Catapult's price target is counted horizontally, the same way as [H-Count](/en/guide/price-targets/h-count/):
+A Catapult's price target is counted horizontally, the same way as [H-Count](/en/price-targets/h-count/):
 count the columns of the whole structure (from the first base top to the confirming column), multiply
 by reversal, and add from the lowest bottom of the structure. The wider the structure, the farther
 the target. That also means **the stop loss and the price target grow together** — a wide Catapult is
@@ -157,7 +157,7 @@ projections — don't mix them.
 
 Yes. Changing the box size changes the box scale, so "matching" tops and "evenly converging" edges
 all have to be recalculated. Structures can vanish or appear simply because you switched from `ATR`
-to `Fixed`. Details are in [Box Size & Reversal](/en/guide/basics/box-size-and-reversal/).
+to `Fixed`. Details are in [Box Size & Reversal](/en/basics/box-size-and-reversal/).
 
 ## Further reading
 
@@ -165,17 +165,17 @@ to `Fixed`. Details are in [Box Size & Reversal](/en/guide/basics/box-size-and-r
   <Card title="Breakout Patterns" icon="up-arrow">
     Double Top, Triple Top, Spread and Quadruple — the foundation for understanding Catapults.
 
-    [Read the article →](/en/guide/patterns/breakout-patterns/)
+    [Read the article →](/en/patterns/breakout-patterns/)
   </Card>
   <Card title="Reversal Patterns and Traps" icon="down-arrow">
     Bull Trap, Bear Trap, poles and the reversal pattern group.
 
-    [Read the article →](/en/guide/patterns/reversal-patterns-and-traps/)
+    [Read the article →](/en/patterns/reversal-patterns-and-traps/)
   </Card>
   <Card title="V-Count and H-Count" icon="right-arrow">
     How price targets are counted — the basis for Catapult and triangle targets.
 
-    [V-Count →](/en/guide/price-targets/v-count/) · [H-Count →](/en/guide/price-targets/h-count/)
+    [V-Count →](/en/price-targets/v-count/) · [H-Count →](/en/price-targets/h-count/)
   </Card>
   <Card title="P&F stock screener" icon="magnifier">
     Scan the market for patterns instead of waiting for them to come to you.
@@ -185,7 +185,7 @@ to `Fixed`. Details are in [Box Size & Reversal](/en/guide/basics/box-size-and-r
   <Card title="P&F chart guide" icon="laptop">
     How to enable the pattern layer and read the labels on the pnfTrading chart.
 
-    [Read the guide →](/guide/point-and-figure/point-and-figure-chart-guide/)
+    [Read the guide →](/point-and-figure/point-and-figure-chart-guide/)
   </Card>
 </CardGrid>
 

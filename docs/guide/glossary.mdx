@@ -12,7 +12,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 Trang này là bảng tra nhanh. Mỗi thuật ngữ gồm cách hiểu ngắn gọn và nơi bạn gặp nó trên
 pnfTrading. Nếu bạn đang đọc lần đầu, hãy bắt đầu từ
-[Point & Figure là gì](/guide/basics/what-is-pnf/) rồi quay lại đây khi cần.
+[Point & Figure là gì](/basics/what-is-pnf/) rồi quay lại đây khi cần.
 
 ## Dựng biểu đồ
 
@@ -82,15 +82,15 @@ Trạng thái của một mục tiêu trong pnfTrading:
 
 | Thuật ngữ | Nghĩa | Gặp ở đâu |
 | --- | --- | --- |
-| **Footprint** | Biểu đồ mở từng nến thành các ô theo mức giá, thể hiện khối lượng mua (ask) và bán (bid). | Kiểu biểu đồ `Footprint (Order Flow)` — [bài Footprint](/guide/indicators/footprint/) |
+| **Footprint** | Biểu đồ mở từng nến thành các ô theo mức giá, thể hiện khối lượng mua (ask) và bán (bid). | Kiểu biểu đồ `Footprint (Order Flow)` — [bài Footprint](/indicators/footprint/) |
 | **Delta** | Khối lượng mua trừ khối lượng bán, tính theo ô hoặc theo cả nến. | Footprint, bảng `Delta`/`Cum. Delta` dưới chân chart |
-| **POC (Point of Control)** | Mức giá tập trung nhiều nhất — theo khối lượng (footprint) hoặc theo thời gian (TPO). | Footprint, TPO, `Volume Profile` — [bài TPO](/guide/indicators/tpo-market-profile/) |
-| **Value Area (VAH / VAL)** | Vùng chứa khoảng 70% khối lượng hoặc chữ cái quanh POC; `VAH`/`VAL` là hai biên. | Footprint, TPO — [bài TPO](/guide/indicators/tpo-market-profile/) |
-| **Imbalance** | Ô mua (hoặc bán) chênh lệch mạnh so với mức liền kề trên đường chéo; mặc định gấp 3 lần. | Footprint — [bài Footprint](/guide/indicators/footprint/) |
-| **TPO (Time Price Opportunity)** | Một chữ cái cho mỗi khối thời gian mà giá đi qua một mức giá; xếp chồng thành profile. | Kiểu biểu đồ `TPO (Market Profile)` — [bài TPO](/guide/indicators/tpo-market-profile/) |
-| **Initial Balance (IB)** | Biên độ của những khối đầu tiên của phiên (mặc định 2 khối). | TPO — [bài TPO](/guide/indicators/tpo-market-profile/) |
+| **POC (Point of Control)** | Mức giá tập trung nhiều nhất — theo khối lượng (footprint) hoặc theo thời gian (TPO). | Footprint, TPO, `Volume Profile` — [bài TPO](/indicators/tpo-market-profile/) |
+| **Value Area (VAH / VAL)** | Vùng chứa khoảng 70% khối lượng hoặc chữ cái quanh POC; `VAH`/`VAL` là hai biên. | Footprint, TPO — [bài TPO](/indicators/tpo-market-profile/) |
+| **Imbalance** | Ô mua (hoặc bán) chênh lệch mạnh so với mức liền kề trên đường chéo; mặc định gấp 3 lần. | Footprint — [bài Footprint](/indicators/footprint/) |
+| **TPO (Time Price Opportunity)** | Một chữ cái cho mỗi khối thời gian mà giá đi qua một mức giá; xếp chồng thành profile. | Kiểu biểu đồ `TPO (Market Profile)` — [bài TPO](/indicators/tpo-market-profile/) |
+| **Initial Balance (IB)** | Biên độ của những khối đầu tiên của phiên (mặc định 2 khối). | TPO — [bài TPO](/indicators/tpo-market-profile/) |
 | **Single prints** | Hàng chỉ có một chữ cái — vùng giá bị đi qua vội vã, thường được lấp lại. | TPO, vẽ kéo dài ra ngoài profile |
-| **Volume-by-Price** | Khối lượng các cột P&F được phân bổ theo mức giá, vẽ thành thanh ngang bên phải chart. | `Indicators → Volume` — [bài Volume-by-Price](/guide/indicators/volume-by-price/) |
+| **Volume-by-Price** | Khối lượng các cột P&F được phân bổ theo mức giá, vẽ thành thanh ngang bên phải chart. | `Indicators → Volume` — [bài Volume-by-Price](/indicators/volume-by-price/) |
 
 ## Thành phần giao diện pnfTrading
 
@@ -119,7 +119,7 @@ trước khi biểu đồ đổi chiều. Một cái quyết định biểu đ�
 ### Thrust column là gì?
 
 Là cột di chuyển mạnh liên tục theo một hướng, thường dùng làm cột để đo mục tiêu V-Count. Cột càng
-nhiều ô thì mục tiêu tính từ nó càng xa — xem [cách tính V-Count](/guide/price-targets/v-count/).
+nhiều ô thì mục tiêu tính từ nó càng xa — xem [cách tính V-Count](/price-targets/v-count/).
 
 ### "Tín hiệu tiếp diễn" và "tín hiệu đảo chiều" khác gì nhau?
 
@@ -133,13 +133,13 @@ thể sát hơn tuỳ khẩu vị rủi ro — mức vô hiệu là mốc phân 
 
 ## Xem thêm
 
-- [Point & Figure là gì?](/guide/basics/what-is-pnf/) — nguyên lý và bốn quy tắc dựng biểu đồ.
-- [Box size & Reversal](/guide/basics/box-size-and-reversal/) — hai tham số trong bảng thuật ngữ.
-- [Point & Figure và nến Nhật](/guide/basics/pnf-vs-candlesticks/) — hai biểu đồ nhìn cùng một
+- [Point & Figure là gì?](/basics/what-is-pnf/) — nguyên lý và bốn quy tắc dựng biểu đồ.
+- [Box size & Reversal](/basics/box-size-and-reversal/) — hai tham số trong bảng thuật ngữ.
+- [Point & Figure và nến Nhật](/basics/pnf-vs-candlesticks/) — hai biểu đồ nhìn cùng một
   dữ liệu.
-- [Mẫu hình bứt phá (breakout)](/guide/patterns/breakout-patterns/) — nhóm thuật ngữ về mẫu hình.
+- [Mẫu hình bứt phá (breakout)](/patterns/breakout-patterns/) — nhóm thuật ngữ về mẫu hình.
 - [Công cụ lọc cổ phiếu P&F](/tools/point-and-figure/) — dùng chính các thuật ngữ này để lọc mã.
-- [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/) — cách
+- [Hướng dẫn sử dụng biểu đồ Point & Figure](/point-and-figure/point-and-figure-chart-guide/) — cách
   mở chart và tìm từng thành phần trong bảng giao diện ở trên.
 
 > Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mã và số liệu trong bài chỉ để minh

@@ -6,6 +6,7 @@
   "description": "Public documentation, P&F Academy, SVG diagrams, assets, and changelog for pnfTrading",
   "scripts": {
     "check": "node scripts/check-docs.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
     "format:check": "prettier --check \"**/*.{md,mdx,json,ts,mjs,yml,yaml}\"",
     "format:write": "prettier --write \"**/*.{md,mdx,json,ts,mjs,yml,yaml}\"",
     "prepare:site": "node scripts/prepare-site.mjs",

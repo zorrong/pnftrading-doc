@@ -27,20 +27,20 @@ Mở [Nhật ký thay đổi](/changelog), hoặc vào menu bên trái website, 
 - **Delta thật từ sàn và tick (`BarFlow`):** ưu tiên `takerBuyVolume` sàn báo trên nến (bật sẵn cho **Binance** qua `takerVolume: true`), sau đó tới tick Footprint (`Exchange data + ticks`, phủ tối thiểu 90% volume nến, nguồn `reported`/`inferred`), cuối cùng mới ước lượng từ hình dạng nến. Giá trị có dưới 80% dữ liệu thật mang tiền tố **`"~ "`** (dấu ngã kèm khoảng trắng) để phân biệt.
 - **Hai pane con dưới biểu đồ nến:** `Wave / box histogram` (cộng dồn theo sóng Wyckoff hoặc hộp hướng với 8 chỉ số, cột tổng/tích luỹ, màu vàng cam khi delta ngược hướng) và `Order flow pane` (`Average buy / sell`, `Average delta` — trung bình trượt chứ không phải CVD, và `Pace`). Xếp tối đa 2 pane trên dải volume (14% chiều cao vùng vẽ mỗi pane, tự ẩn khi vùng giá dưới 160 px) và hiển thị cả trong ảnh xuất.
 - **Hộp hướng (`Direction boxes`):** lớp phủ trong nhóm `Order flow` gộp các nến cùng chiều liên tiếp ngay dưới nến (`Opacity`, `Minimum candles`, `Show border`).
-- **Tùy chọn dựng sóng mới:** `Reversal % (0 = ATR)`, `Wave price` (`High / Low` hoặc `Close`), `Equal closes` (`First bar` / `Last bar`), `Bars to turn a swing` (`2`–`10`) và `Delta source`. Hai pane con dùng chung quyền `ind.wyckoff` (mặc định `guest`). Xem [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/).
+- **Tùy chọn dựng sóng mới:** `Reversal % (0 = ATR)`, `Wave price` (`High / Low` hoặc `Close`), `Equal closes` (`First bar` / `Last bar`), `Bars to turn a swing` (`2`–`10`) và `Delta source`. Hai pane con dùng chung quyền `ind.wyckoff` (mặc định `guest`). Xem [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/).
 
 ### 2026-12-30 — Lưu bố cục có tên (Saved Layouts)
 
 - **Mục `SAVED LAYOUTS` trong menu `Layout`:** lưu bố cục tab hiện tại kèm tên riêng (tối đa `40` ký tự, tự lọc `<`, `>`, `&`), dùng được cả với bố cục `1` cửa sổ. Mở lại sẽ tạo tab mới (kiểm giới hạn `400 KB`); nhấp đúp tên để đổi tên (`Enter`/bấm ra ngoài để lưu, `Esc` để huỷ); xoá có xác nhận ngay trên dòng.
 - **Lưu cục bộ trên trình duyệt:** lưu trong `localStorage` riêng theo tài khoản hoặc khách (`guest`), chưa đồng bộ đám mây; tối đa 5 tài khoản đã đăng nhập trên cùng một trình duyệt. Hạn mức theo gói: Khách `1`, FREE `1`, PRO `10`, VIP `50`.
-- **Quyền truy cập:** quản lý qua Access Features (`feature.savedLayouts`, mặc định `guest` — mở sẵn cho mọi gói kể cả khách). Xem [Chia sẻ, chụp ảnh & lưu bố cục](/guide/charts/share-and-save-layouts/).
+- **Quyền truy cập:** quản lý qua Access Features (`feature.savedLayouts`, mặc định `guest` — mở sẵn cho mọi gói kể cả khách). Xem [Chia sẻ, chụp ảnh & lưu bố cục](/charts/share-and-save-layouts/).
 
 ### 2026-12-30 — Bộ lọc Toby Crabel & Opening Range Breakout (ORB)
 
 - **Hai điều kiện mới trong nhóm `Hành động giá` của Bộ lọc (Screener):** `Mẫu hình Crabel` (17 mẫu nén/mở rộng biên độ, Inside/Outside Day và Hook: `NR`, `NR4`, `NR5`, `NR7`, `2BNR`, `3BNR`, `4BNR`, `8BNR`, `ID`, `IDnr4`, `OD`, `WS`, `WS4`, `WS5`, `WS7`, `Bear Hook`, `Bull Hook`) và `Crabel ORB` (phá vỡ biên độ mở cửa trên nến ngày `D1` theo công thức `Mở cửa ± Stretch`, với `Stretch` là trung bình 10 nến ngày ngay trước đó).
 - **Ba bộ lọc mẫu có sẵn:** `Crabel NR7 / IDnr4` (`?preset=crabel-nr7`), `Crabel nén nhiều phiên` (`?preset=crabel-multi-bar`) và `Crabel ORB` (`?preset=crabel-orb`).
 - **Cột bảng kết quả và xuất CSV:** hiển thị thêm các cột `Crabel`, `% ATR`, `Stretch` (khi dùng `Mẫu hình Crabel`) và `Hướng ORB`, `Mức mua`, `Mức bán`, `Stretch ORB`, `Cách đây` (khi dùng `Crabel ORB`), xuất đầy đủ trong tệp CSV (`screener-YYYYMMDDHHMM.csv`). Khi nến ngày chạm cả hai mức mua và bán, hệ thống ghi rõ `Cả hai` thay vì suy đoán mức nào chạm trước.
-- **Quyền truy cập qua Access Features:** quản lý bởi khóa `feature.crabelScanner` (mặc định `guest` — mở sẵn cho mọi gói kể cả khách chưa đăng nhập). Bộ quét tính trên nến ngày (`D1`), không dùng dữ liệu trong phiên và chưa có cảnh báo tự động. Xem [Bộ lọc Crabel & ORB](/guide/tools/crabel-scanner/).
+- **Quyền truy cập qua Access Features:** quản lý bởi khóa `feature.crabelScanner` (mặc định `guest` — mở sẵn cho mọi gói kể cả khách chưa đăng nhập). Bộ quét tính trên nến ngày (`D1`), không dùng dữ liệu trong phiên và chưa có cảnh báo tự động. Xem [Bộ lọc Crabel & ORB](/tools/crabel-scanner/).
 
 ### 2026-12-27 — Chart nhiều cửa sổ (Multi-window)
 
@@ -48,26 +48,26 @@ Mở [Nhật ký thay đổi](/changelog), hoặc vào menu bên trái website, 
 - **Nhóm liên kết `A` / `B` / `C`:** bật/tắt chia sẻ `Symbol` (mặc định bật), `Interval` (mặc định tắt) và `Crosshair` (mặc định bật — đường dọc nét đứt đồng bộ theo timestamp); hỗ trợ `Link all windows` / `Unlink all windows` và nút đổi vòng nhóm ngay trên từng cửa sổ.
 - **Kéo thanh chia, đổi chỗ và phóng to:** kéo ranh giới giữa các ô (hoặc tay nắm trung tâm ở bố cục `4`) với đường xem trước không gây giật, nhấp đúp để chia đều 50/50, nhấn `Esc` khi kéo để huỷ, chỉnh bằng phím mũi tên bước 2%; kéo tay nắm góc trên trái để đổi chỗ cửa sổ mà không tải lại dữ liệu; nhấp đúp vùng trống hoặc bấm nút phóng to để xem toàn màn hình (nhấn `Esc` để thu nhỏ về lưới). Bổ sung phím tắt `Alt + mũi tên` (chuyển ô) và `Alt + Shift + mũi tên` (đổi chỗ ô).
 - **Lưu tự động & giới hạn dung lượng:** bố cục tự lưu theo từng tab (tối đa 400 KB toàn workspace).
-- **Hiển thị gọn trên điện thoại:** trên điện thoại (`< 768 px` hoặc xoay ngang cảm ứng `< 500 px`), lưới nhiều cửa sổ hiển thị trực tiếp với thanh chia dễ chạm hơn (`24 px`, tay nắm trung tâm `28 × 28 px`), các nút cửa sổ luôn hiện và dòng thông tin / nút điều khiển tự thu gọn theo độ rộng từng ô. Xem [Chart nhiều cửa sổ](/guide/charts/multi-window/).
+- **Hiển thị gọn trên điện thoại:** trên điện thoại (`< 768 px` hoặc xoay ngang cảm ứng `< 500 px`), lưới nhiều cửa sổ hiển thị trực tiếp với thanh chia dễ chạm hơn (`24 px`, tay nắm trung tâm `28 × 28 px`), các nút cửa sổ luôn hiện và dòng thông tin / nút điều khiển tự thu gọn theo độ rộng từng ô. Xem [Chart nhiều cửa sổ](/charts/multi-window/).
 
 ### 2026-12-17 — RS P&F theo Dorsey Wright, điểm Hình thái và tab Độ rộng (BPI)
 
-- **Sức mạnh tương đối theo thang log %:** công cụ [Sức mạnh tương đối](/guide/tools/relative-strength/) mặc định dùng thang `Log % (Dorsey)` (2% mỗi ô), hiện trạng thái `Dẫn dắt`, `Dẫn dắt điều chỉnh`, `Tụt hậu hồi phục` hoặc `Tụt hậu`, `Mức đảo chiều RS` và cho so sánh hai tầng (mã so với ngành, ngành so với thị trường). `Box cố định` vẫn dùng được.
+- **Sức mạnh tương đối theo thang log %:** công cụ [Sức mạnh tương đối](/tools/relative-strength/) mặc định dùng thang `Log % (Dorsey)` (2% mỗi ô), hiện trạng thái `Dẫn dắt`, `Dẫn dắt điều chỉnh`, `Tụt hậu hồi phục` hoặc `Tụt hậu`, `Mức đảo chiều RS` và cho so sánh hai tầng (mã so với ngành, ngành so với thị trường). `Box cố định` vẫn dùng được.
 - **Ba điều kiện RS P&F trong Bộ lọc:** `Tín hiệu RS P&F`, `Cột RS P&F` và `Trạng thái RS P&F`, so với VNINDEX, dùng cho rổ mã Việt Nam.
 - **Bộ lọc mẫu mới `Phục hồi chất lượng`:** breakout P&F, đang trên đường hỗ trợ tăng và có RS P&F ở cột X.
-- **Cột `Hình thái` và sắp xếp theo điểm 0–100:** điểm Chart Shape Score cho biết cấu trúc biểu đồ P&F đẹp đến đâu; chọn `Xếp: Hình thái (0–100)` để đưa mã có điểm cao lên trước. Xem [Điểm Hình thái](/guide/tools/screener/#điểm-hình-thái-chart-shape-score).
-- **Tab `Độ rộng (BPI)`:** tính Bullish Percent Index cho từng rổ cổ phiếu, kèm trạng thái thị trường (sáu trạng thái), biến động 1 tuần, biểu đồ P&F của BPI và bảng tín hiệu từng mã. Xem [Tab Độ rộng (BPI)](/guide/tools/screener/#tab-độ-rộng-bpi).
+- **Cột `Hình thái` và sắp xếp theo điểm 0–100:** điểm Chart Shape Score cho biết cấu trúc biểu đồ P&F đẹp đến đâu; chọn `Xếp: Hình thái (0–100)` để đưa mã có điểm cao lên trước. Xem [Điểm Hình thái](/tools/screener/#điểm-hình-thái-chart-shape-score).
+- **Tab `Độ rộng (BPI)`:** tính Bullish Percent Index cho từng rổ cổ phiếu, kèm trạng thái thị trường (sáu trạng thái), biến động 1 tuần, biểu đồ P&F của BPI và bảng tín hiệu từng mã. Xem [Tab Độ rộng (BPI)](/tools/screener/#tab-độ-rộng-bpi).
 
 ### 2026-12-03 — Bộ lọc cổ phiếu mới, điều kiện CPR và bộ lọc đã lưu
 
-- **`Bộ lọc cổ phiếu` thay cho trang `Screener` cũ:** tab `Bộ lọc` mới cho phép kết hợp nhiều điều kiện (giá, động lượng, đường MA, tăng/giảm, đỉnh/đáy, mẫu nến, Point & Figure, cung cầu, chỉ báo, ngành và so sánh với VNINDEX), chọn `Tất cả điều kiện` hoặc `Bất kỳ điều kiện`, `Quét lùi N phiên`, 20 bộ lọc mẫu, bảng kết quả có `Khớp`, `Điểm`, `Điều kiện khớp`, cột P&F (giá vào → mục tiêu, R:R) và `Xuất CSV`. Mở từ mục `Bộ lọc cổ phiếu` trong menu người dùng hoặc `/chart/app/screener`. Xem [Bộ lọc (Screener)](/guide/tools/screener/).
+- **`Bộ lọc cổ phiếu` thay cho trang `Screener` cũ:** tab `Bộ lọc` mới cho phép kết hợp nhiều điều kiện (giá, động lượng, đường MA, tăng/giảm, đỉnh/đáy, mẫu nến, Point & Figure, cung cầu, chỉ báo, ngành và so sánh với VNINDEX), chọn `Tất cả điều kiện` hoặc `Bất kỳ điều kiện`, `Quét lùi N phiên`, 20 bộ lọc mẫu, bảng kết quả có `Khớp`, `Điểm`, `Điều kiện khớp`, cột P&F (giá vào → mục tiêu, R:R) và `Xuất CSV`. Mở từ mục `Bộ lọc cổ phiếu` trong menu người dùng hoặc `/chart/app/screener`. Xem [Bộ lọc (Screener)](/tools/screener/).
 - **Điều kiện CPR trong Bộ lọc:** CPR trending, đi ngang, CPR hẹp, gần Virgin CPR, nén giá, có setup, giá so với từng mốc CPR và độ mạnh CPR, theo chu kỳ ngày, tuần hoặc tháng; kết quả xem được dạng bảng hoặc dạng thẻ. Setup CPR trên CPR Scanner và trên chart nay ghi `Setup tăng` / `Setup giảm`.
 - **Bộ lọc đã lưu:** lưu, đổi tên, nhân bản, xoá bộ lọc trong `Bộ lọc của tôi` (lưu trong trình duyệt), xuất/nhập JSON và lọc `Chỉ hiện mã mới so với lần quét trước`.
 - **Bỏ tab `Signal scanner`:** các nguồn tín hiệu cũ nay là điều kiện và bộ lọc mẫu trong tab `Bộ lọc`. Tab `CPR Scanner` giữ nguyên.
 
 ### 2026-12-02 — CPR Scanner, chỉ báo CPR và rổ cổ phiếu VN mới
 
-- **CPR Scanner trên trang `Screener`:** thêm chế độ `CPR Scanner` bên cạnh `Signal scanner`, hỗ trợ quét CPR (`Daily` / `Weekly` / `Monthly`), các mốc `R1–R3` / `S1–S3`, `Camarilla` (`H3`, `H4`, `L3`, `L4`), `Virgin CPR`, bộ lọc `Nén giá (chờ breakout)`, chế độ `▦ Thẻ` / `☰ Danh sách` và thanh thống kê đọc thị trường. Xem [CPR Scanner](/guide/tools/cpr-scanner/).
+- **CPR Scanner trên trang `Screener`:** thêm chế độ `CPR Scanner` bên cạnh `Signal scanner`, hỗ trợ quét CPR (`Daily` / `Weekly` / `Monthly`), các mốc `R1–R3` / `S1–S3`, `Camarilla` (`H3`, `H4`, `L3`, `L4`), `Virgin CPR`, bộ lọc `Nén giá (chờ breakout)`, chế độ `▦ Thẻ` / `☰ Danh sách` và thanh thống kê đọc thị trường. Xem [CPR Scanner](/tools/cpr-scanner/).
 - **Chỉ báo `CPR (Central Pivot Range)` trên biểu đồ nến:** vẽ dải CPR từng kỳ, hỗ trợ/kháng cự, `Camarilla`, `Virgin CPR`, đường và vùng nền `Setup` (`Entry`, `TGT-1`, `TGT-2`, `SL`, `Trailing SL`), kèm bảng giao dịch CPR góc trên trái và hai thanh đo độ mạnh/độ rộng ở góc dưới phải.
 - **Danh sách mã mới trong `Screener`:** bổ sung `VN100`, `HNX30` và 7 rổ ngành Việt Nam (`VN · Ngân hàng`, `VN · Chứng khoán`, `VN · Bất động sản`, `VN · Xây dựng & Vật liệu`, `VN · Tài nguyên & Thép`, `VN · Dầu khí`, `VN · Thực phẩm & Đồ uống`), đồng thời làm mới danh sách `VN30`.
 
@@ -86,6 +86,6 @@ Mọi gói đều xem được nhật ký thay đổi, kể cả khách chưa đ
 
 ## Xem thêm
 
-- [Câu hỏi thường gặp](/guide/support/faq/)
+- [Câu hỏi thường gặp](/support/faq/)
 - [Lộ trình phát triển](/roadmap)
-- [Các gói & quyền](/guide/getting-started/plans-and-features/)
+- [Các gói & quyền](/getting-started/plans-and-features/)

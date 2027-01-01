@@ -70,12 +70,15 @@ function resolveChangelogHref(rawHref: string, basePrefix: string, mainOrigin: s
   if (/^https?:\/\//i.test(href) || href.startsWith('#') || href.startsWith('mailto:')) {
     return href;
   }
-  if (
-    href.startsWith('/guide') ||
-    href.startsWith('/en/guide') ||
-    href.startsWith('/assets/') ||
-    href.startsWith('/changelog')
-  ) {
+  if (href.startsWith('/en/guide/') || href === '/en/guide') {
+    const rest = href.replace(/^\/en\/guide/, '/en') || '/en/';
+    return basePrefix ? `${basePrefix}${rest}` : rest;
+  }
+  if (href.startsWith('/guide/') || href === '/guide') {
+    const rest = href.replace(/^\/guide/, '') || '/';
+    return basePrefix ? `${basePrefix}${rest}` : rest;
+  }
+  if (href.startsWith('/assets/') || href.startsWith('/changelog')) {
     if (!basePrefix) return href;
     if (href === basePrefix || href.startsWith(`${basePrefix}/`)) return href;
     return `${basePrefix}${href}`;

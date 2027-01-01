@@ -8,9 +8,19 @@
 import { Icon } from '@astrojs/starlight/components';
 
 const { editUrl } = Astro.locals.starlightRoute;
-const normalizedHref = editUrl
+let normalizedHref = editUrl
   ? editUrl.href.replace(/\/docs\/(?:src\/content\/docs\/)+/, '/docs/')
   : undefined;
+const EDIT_PREFIX = '/edit/main/docs/';
+if (normalizedHref && normalizedHref.includes(EDIT_PREFIX)) {
+  const idx = normalizedHref.indexOf(EDIT_PREFIX) + EDIT_PREFIX.length;
+  const tail = normalizedHref.slice(idx);
+  if (tail.startsWith('en/') && !tail.startsWith('en/guide/')) {
+    normalizedHref = `${normalizedHref.slice(0, idx)}en/guide/${tail.slice('en/'.length)}`;
+  } else if (!tail.startsWith('guide/') && !tail.startsWith('en/')) {
+    normalizedHref = `${normalizedHref.slice(0, idx)}guide/${tail}`;
+  }
+}
 ---
 
 {
