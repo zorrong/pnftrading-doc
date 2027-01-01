@@ -61,7 +61,7 @@ Trên cổ phiếu Việt Nam khung ngày (`1D`), sóng thưa hơn chart ngắn 
 
 ## 4. Ví dụ thực tế: so sóng trên FPT khung 1D
 
-- **Mã:** `FPT` · **Nguồn:** `VN` (`SSI`) · **Khung:** `1D` (`1Y`) · **Khoảng ngày:** `04/06/2026 – 17/12/2026`.
+- **Mã:** `FPT` · **Nguồn:** `VN` · **Khung:** `1D` (`1Y`) · **Khoảng ngày:** `04/06/2026 – 17/12/2026`.
 - **Thiết lập:** `Reversal × ATR = 1.5`, kèm pane `Wave / box histogram` đặt ở `Waves · Volume`.
 
 <img
@@ -76,7 +76,7 @@ Trên cổ phiếu Việt Nam khung ngày (`1D`), sóng thưa hơn chart ngắn 
 
 1. **Ba sóng giảm tháng 6–7 (`127.0M` → `72.3M` → `46.9M`):** các cột đỏ trên `Waves · Volume` thấp dần rất rõ khi giá về vùng `55–56`. Áp lực bán rút dần mở đường cho cú hồi mạnh lên lại vùng `65` (`42.8M`).
 2. **Đỉnh tháng 9 bị cản (`88.6M` rồi `22.1M`):** nhịp đẩy lên gần `67` tốn `88.6M` cổ phiếu (`~ +2.7M`). Sau nhịp chỉnh ngắn, sóng tăng cuối quanh ngày `17–20/09` chỉ còn `22.1M` với delta ước lượng âm (`~ -2.6M`, badge đỏ `BI`) và không bứt xa được đỉnh cũ — phe mua đang hụt lực.
-3. **Mất cân bằng nghiêng về bên bán (`96.1M` → `105.4M` → `147.3M`):** ngay sau đó các sóng giảm kéo dài cả độ dài lẫn volume, đẩy giá từ vùng `66` về `44.05` cuối tháng 11, trong khi các cột hồi xanh xen giữa rất nhỏ.
+3. **Mất cân bằng nghiêng về bên bán (`96.1M` → `105.4M` → `147.3M`):** ngay sau đó các sóng giảm kéo dài cả độ dài lẫn volume, đẩy giá từ vùng `66` xuống dưới đường nét đứt `44.05` (đáy râu sóng `147.3M` cuối tháng 11 ở vùng `43.x`, còn `44.05` là giá hiện tại ngày `17/12`), trong khi các cột hồi xanh xen giữa rất nhỏ.
 
 > Trên ảnh, mọi số delta đều mang dấu **`~`** (ước lượng từ hình dạng nến). Vì vậy ở ví dụ này, **độ dài sóng** đi cùng **cột `Waves · Volume`** là hai căn cứ chính.
 

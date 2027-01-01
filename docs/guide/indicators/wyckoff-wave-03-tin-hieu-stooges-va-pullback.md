@@ -74,25 +74,25 @@ Khi kịch bản bị phá, pnfTrading chuyển nhãn thành **mờ và gạch n
   loading="lazy"
 />
 
-- **Tín hiệu bán thất bại (`[PB]` ngày `12/12` và `[#]` ngày `15/12`):** cả hai mờ và gạch ngang khi giá đóng cửa vượt đỉnh sóng tạo tín hiệu.
-- **`#` đáy → `[#]` thuận xu hướng:** ngày `16–17/12`, sóng giảm về gần `42.500` có volume `40.6K` nhỏ hơn sóng `51.9K` trước và delta bật dương `+840` (cột `Waves · Delta` vàng cam), ra nhãn **`#` xanh**. Ngày `18/12`, nhịp chỉnh giữ đáy cao hơn quanh `44.000` (`23.6K`, `~ +216`) tạo **`[#]` xanh** thuận cấu trúc, mở nhịp tăng lên quá `50.000`.
+- **Tín hiệu bán thất bại (`[PB]` ngày `13/12` và `[#]` ngày `15/12`):** cả hai mờ và gạch ngang khi giá đóng cửa vượt đỉnh sóng tạo tín hiệu.
+- **`#` đáy → `[#]` thuận xu hướng:** ngày `16–17/12`, sóng giảm về gần `42.500` có volume `40.6K` nhỏ hơn sóng `51.9K` trước và delta bật dương `~ +840` (cột `Waves · Delta` vàng cam), ra nhãn **`#` xanh**. Ngày `18/12`, nhịp chỉnh giữ đáy cao hơn quanh `44.000` (`23.6K`, `~ +216`) tạo **`[#]` xanh** thuận cấu trúc, mở nhịp tăng lên quá `50.000`.
 - **Cụm mua thất bại (`[#·PB×2]` ngày `20/12`):** dù là cụm `×2` có ngoặc vuông, giá vẫn đóng cửa dưới đáy sóng quanh `45.500` ngày `21/12` khiến nhãn bị gạch ngang — nhắc rằng mọi tín hiệu đều cần điểm dừng lỗ.
 
 ### Ví dụ B — `VCB` khung `1D`: `PB` bán dưới trần đỏ và các tín hiệu bắt đáy thất bại
 
-- **Mã:** `VCB` · **Nguồn:** `VN` (`SSI`) · **Khung:** `1D` (`1Y`) · **Khoảng ngày:** `04/06/2026 – 17/12/2026`.
+- **Mã:** `VCB` · **Nguồn:** `VN` · **Khung:** `1D` (`1Y`) · **Khoảng ngày:** `04/06/2026 – 17/12/2026`.
 - **Thiết lập:** `Reversal × ATR = 1.5`, bật `Floors / Ceilings` và `Failed signals`.
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-03-vcb-1d-pb-failed.webp"
-  alt="VCB khung 1D từ 04/06 đến 17/12/2026 với tín hiệu bán PB ngay dưới đường trần đỏ vùng 61.20, nối tiếp bằng [BI] đỏ và các nhãn mua SP, [#·PB×2] thất bại bị gạch ngang"
+  alt="VCB khung 1D từ 04/06 đến 17/12/2026 với tín hiệu bán PB ngay dưới đường trần đỏ vùng 61.20, nối tiếp bằng [BI] đỏ, các nhãn mua SP và #·PB×2 thất bại bị gạch ngang cùng các nhãn bán [PB·BI×2] và [#·BI×2] mờ gạch ngang"
   width="1440"
   height="900"
   loading="lazy"
 />
 
 - **Tín hiệu `PB` đúng bối cảnh (giữa tháng 9):** sóng tăng `45.8M` chạm sát đường trần đỏ quanh `61.20` nhưng không tạo đỉnh mới và delta ước lượng âm (`~ -934.4K`), tạo **`PB` đỏ** với điểm vô hiệu rất gọn ngay trên `61.20`.
-- **Tiếp diễn giảm:** đầu tháng 10 xuất hiện thêm **`[BI]` đỏ** (Sell Imbalance, in chữ `BI`), trước khi giá rơi liên tiếp về `45.25`. Trong khi đó các nhãn bắt đáy ngược chiều (`SP`, `[#·PB×2]` cuối tháng 6 và cuối tháng 11–12) đều sớm bị gạch ngang.
+- **Tiếp diễn giảm:** đầu tháng 10 xuất hiện thêm **`[BI]` đỏ** (Sell Imbalance, in chữ `BI`), trước khi giá rơi liên tiếp về `45.25`. Các nhãn bắt đáy xanh ngược chiều (`SP` cuối tháng 6; `SP` và `#·PB×2` cuối tháng 11–12) đều sớm bị gạch ngang. Ngoài ra trên ảnh còn có hai nhãn bán đỏ mờ bị gạch ngang là **`[PB·BI×2]`** ở đỉnh cuối tháng 6 và **`[#·BI×2]`** sát mép phải.
 
 ---
 

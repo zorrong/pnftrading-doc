@@ -29,15 +29,15 @@ Phù hợp khi muốn vào lệnh sau nhịp chỉnh hoặc tại vùng đảo c
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-05-eth-4h-smart.webp"
-  alt="ETHUSDT BINANCE khung 4h từ 10/12 đến 28/12/2026 dùng bộ lọc Smart, bật NS/ND, Waves · Delta và Average delta (20), nổi bật cụm mua SP·NS×2 ngày 22/12"
+  alt="ETHUSDT BINANCE khung 4h từ 10/12 đến 28/12/2026 dùng bộ lọc Smart, bật NS/ND, Waves · Delta và Average delta (20), nổi bật cụm mua SP·NS×2 sát mốc 21-22/12"
   width="1440"
   height="900"
   loading="lazy"
 />
 
 - **Phe mua áp đảo (17–19/12):** hai sóng tăng `442.3K` và `538.3K` kéo giá từ `1.310` lên gần `1.585`, đưa `Average delta (20)` sang vùng xanh rõ rệt.
-- **Chỉnh cạn cung (20–22/12):** giá lùi về `~1.450` với lực bán thu hẹp (`~ -6.6K`), `Average delta (20)` chỉ chạm nhẹ quanh `0`.
-- **Tín hiệu đồng thuận (`SP·NS×2` ngày `22/12`):** cụm mua **`SP·NS×2`** xuất hiện đúng đáy nhịp chỉnh, mở đà vượt lại vùng trần kép `2C` (`~1.585`). Điểm vô hiệu nằm ngay dưới đáy sóng `~1.450`.
+- **Chỉnh rồi quét đáy (20–22/12):** sóng giảm trước đó về quanh `~1.460` có volume lớn (`371.7K`) nhưng delta ròng gần cân bằng (`~ -6.6K`) — gợi ý có lực đỡ hấp thụ; `Average delta (20)` chỉ chạm nhẹ quanh `0`. Sau nhịp bật yếu (nhãn `[#·ND×2]` mờ gạch ngang), giá quét nhanh xuống `~1.450` tạo cụm **`SP·NS×2`** (nhãn volume/delta của nhịp này bị ẩn do khoảng cách `< 44px`).
+- **Tín hiệu đồng thuận (`SP·NS×2` sát mốc `21–22/12`):** cụm mua **`SP·NS×2`** xuất hiện ngay đáy nhịp quét, mở đà vượt lại vùng trần kép `2C` (khoảng `1.575–1.580`, hơi dưới `1.585`). Điểm vô hiệu nằm ngay dưới đáy sóng `~1.450`.
 
 ---
 

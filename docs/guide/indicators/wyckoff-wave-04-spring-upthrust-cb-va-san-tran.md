@@ -77,11 +77,11 @@ Nếu nhìn cấu trúc sóng xung quanh vẫn chưa trả lời được, hãy 
 
 1. **`CB` xanh tại đáy (`17/12`):** sóng tăng `2.7M` (`~ +263.1K`) phá vỡ nhịp giảm trước đó, tạo tiền đề cho đợt tăng từ vùng `55` lên trên `60.50`.
 2. **`LC` quanh `60.50` (`20/12`):** trần thấp hơn xuất hiện báo đà tăng chững lại, giá kéo râu lên gần `62.00` rồi hồi về vùng `56–57`.
-3. **Trần kép `2C` + bẫy `UT` (`23–25/12`):** hai sóng tăng lớn (`3.2M` và `3.6M`) đều bị chặn quanh `62.70` tạo **`2C`**. Đến `25/12`, sóng tăng nhỏ hơn hẳn (`1.5M`) chọc nhẹ lên `~63.00` rồi rơi lại — gắn nhãn **`UT` đỏ** với điểm vô hiệu rõ ràng khi đóng cửa trên `~63.00`.
+3. **Trần kép `2C` + bẫy `UT` (`22–25/12`):** hai sóng tăng lớn (`3.2M` đạt đỉnh ngày `22/12` và `3.6M`) đều bị chặn quanh `62.70` tạo **`2C`**. Đến `25/12`, sóng tăng nhỏ hơn hẳn (`1.5M`) chọc nhẹ lên `~63.00` rồi rơi lại — gắn nhãn **`UT` đỏ** với điểm vô hiệu rõ ràng khi đóng cửa trên `~63.00`.
 
 ### Ví dụ B — `VNM` khung `1D`: sàn kép `2F`, `CB` thất bại và `CB` xác nhận
 
-- **Mã:** `VNM` · **Nguồn:** `VN` (`SSI`) · **Khung:** `1D` (`1Y`) · **Khoảng ngày:** `04/06/2026 – 17/12/2026`.
+- **Mã:** `VNM` · **Nguồn:** `VN` · **Khung:** `1D` (`1Y`) · **Khoảng ngày:** `04/06/2026 – 17/12/2026`.
 - **Thiết lập:** `Reversal × ATR = 1.5`, bật `CB`, `Floors / Ceilings`, `Failed signals`.
 
 <img

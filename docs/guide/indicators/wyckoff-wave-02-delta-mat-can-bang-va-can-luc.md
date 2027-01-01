@@ -90,7 +90,7 @@ Bật hai pane trong `Chart Settings` → tab `Indicators` (`Wave / box histogra
   loading="lazy"
 />
 
-- Khi giá bứt từ `49.000` (sau `#·PB×2`) lên quá `51.300`, **đường mua xanh tách hẳn trên đường bán đỏ**.
+- Khi giá bứt từ vùng `48.600–48.700` (sau `#·PB×2` nằm hơi dưới đường `49.000`) lên quá `51.300`, **đường mua xanh tách hẳn trên đường bán đỏ**.
 - Trên vùng đi ngang `50.800–51.300`, hai đường **xẹp sát nhau** đồng thời xuất hiện **`UT·ND×2`**, **`ND`** và **`[PB·ND×2]`** báo cầu cạn. Ngay khi **đường bán đỏ vượt hẳn đường xanh**, cột `Waves · Delta` đỏ sâu (`~ -586`) và giá rơi thẳng về `49.000`.
 
 ---

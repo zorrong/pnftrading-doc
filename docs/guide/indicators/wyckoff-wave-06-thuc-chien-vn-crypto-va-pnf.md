@@ -31,7 +31,7 @@ Nếu từ **2 câu trở lên chưa rõ**, lựa chọn kỷ luật nhất là 
 
 ## 2. Trường hợp nên đứng ngoài: HPG khung 1D giằng co và thất bại liên tiếp
 
-- **Mã:** `HPG` · **Nguồn:** `VN` (`SSI`) · **Khung:** `1D` (`1Y`) · **Khoảng ngày:** `04/06/2026 – 17/12/2026`.
+- **Mã:** `HPG` · **Nguồn:** `VN` · **Khung:** `1D` (`1Y`) · **Khoảng ngày:** `04/06/2026 – 17/12/2026`.
 - **Thiết lập:** `Reversal × ATR = 1.5`, bật `Failed signals`, `Waves · Volume`.
 
 <img
@@ -61,7 +61,7 @@ pnfTrading cho phép đặt **Point & Figure** (lọc nhiễu thời gian, nhìn
 
 ### Ví dụ 2 cửa sổ thật — `FPT` khung `1D`
 
-- **Mã:** `FPT` · **Nguồn:** `VN` (`SSI`) · **Khung:** `1D` (`1Y`) · **Trái:** `PnF` (`Box 1.5`, `ATR(14)`, `Rev 3`) · **Phải:** `Candles` + `Wyckoff Wave Signals` (`Reversal × ATR = 1.5`, `23/09 – 23/12/2026`).
+- **Mã:** `FPT` · **Nguồn:** `VN` · **Khung:** `1D` (`1Y`) · **Trái:** `PnF` (`Box 1.5`, `ATR(14)`, `Rev 3`) · **Phải:** `Candles` + `Wyckoff Wave Signals` (`Reversal × ATR = 1.5`, `23/09 – 23/12/2026`).
 
 <img
   src="/assets/guide/indicators/wyckoff-wave/wyckoff-06-fpt-1d-pnf-wyckoff.webp"
@@ -72,7 +72,7 @@ pnfTrading cho phép đặt **Point & Figure** (lọc nhiễu thời gian, nhìn
 />
 
 - **Cửa sổ trái (`PnF`):** cấu trúc nằm gọn dưới đường kháng cự giảm **45°** đỏ, các cột `O` liên tiếp phá đáy (`61.50`, `54.00`, hiện ở `44.05`), nhắc không vội bắt đáy ngược chiều.
-- **Cửa sổ phải (`Wyckoff Wave`):** đồng thuận theo từng nhịp — nhãn **`[#]` đỏ** quanh `56.00` và **`PB` đỏ** quanh `48.00` (nhịp hồi `44.7M`, delta ước lượng `~ -555.7K`) tiếp diễn xu hướng giảm, còn nhãn mua **`[BI]`** quanh `46.50` sớm bị gạch ngang.
+- **Cửa sổ phải (`Wyckoff Wave`):** đồng thuận theo từng nhịp — nhãn **`[#]` đỏ** quanh `56.00` và **`PB` đỏ** quanh `48.00` (nhịp hồi `44.7M`, delta ước lượng `~ -555.7K`) tiếp diễn xu hướng giảm, còn nhãn mua **`[BI]` xanh** quanh `46.50` sớm bị gạch ngang (phân biệt với nhãn bán **`[BI]` đỏ mờ** quanh `46.00` cuối tháng 11).
 
 ### Những gì pnfTrading hiện chưa có cho Wyckoff Wave
 
