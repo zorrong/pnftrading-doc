@@ -4,7 +4,7 @@ description: Theo dõi các bản cập nhật của pnfTrading và biết cách
 sidebar:
   order: 3
   label: 7.3 Nhật ký thay đổi
-lastUpdated: 2026-12-30
+lastUpdated: 2027-01-01
 ---
 
 Nhật ký thay đổi là nơi công bố tính năng mới, thay đổi hành vi và bản sửa lỗi của pnfTrading. Trang nằm ngoài Hướng dẫn sử dụng, tại `/changelog`.
@@ -21,6 +21,13 @@ Mở [Nhật ký thay đổi](/changelog), hoặc vào menu bên trái website, 
 4. Nếu một tính năng bạn dùng đã đổi tên hoặc đổi vị trí, xem lại nhóm 02 và nhóm 04 của hướng dẫn này.
 
 ## Cập nhật gần đây
+
+### 2027-01-01 — Wyckoff Wave Signals: delta thật, pane sóng/dòng tiền và Direction boxes
+
+- **Delta thật từ sàn và tick (`BarFlow`):** ưu tiên `takerBuyVolume` sàn báo trên nến (bật sẵn cho **Binance** qua `takerVolume: true`), sau đó tới tick Footprint (`Exchange data + ticks`, phủ tối thiểu 90% volume nến, nguồn `reported`/`inferred`), cuối cùng mới ước lượng từ hình dạng nến. Giá trị có dưới 80% dữ liệu thật mang tiền tố **`"~ "`** (dấu ngã kèm khoảng trắng) để phân biệt.
+- **Hai pane con dưới biểu đồ nến:** `Wave / box histogram` (cộng dồn theo sóng Wyckoff hoặc hộp hướng với 8 chỉ số, cột tổng/tích luỹ, màu vàng cam khi delta ngược hướng) và `Order flow pane` (`Average buy / sell`, `Average delta` — trung bình trượt chứ không phải CVD, và `Pace`). Xếp tối đa 2 pane trên dải volume (14% chiều cao vùng vẽ mỗi pane, tự ẩn khi vùng giá dưới 160 px) và hiển thị cả trong ảnh xuất.
+- **Hộp hướng (`Direction boxes`):** lớp phủ trong nhóm `Order flow` gộp các nến cùng chiều liên tiếp ngay dưới nến (`Opacity`, `Minimum candles`, `Show border`).
+- **Tùy chọn dựng sóng mới:** `Reversal % (0 = ATR)`, `Wave price` (`High / Low` hoặc `Close`), `Equal closes` (`First bar` / `Last bar`), `Bars to turn a swing` (`2`–`10`) và `Delta source`. Hai pane con dùng chung quyền `ind.wyckoff` (mặc định `guest`). Xem [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/).
 
 ### 2026-12-30 — Lưu bố cục có tên (Saved Layouts)
 

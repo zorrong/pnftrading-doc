@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [2.0.10] - 2027-01-01
+
+### Wyckoff Wave Signals: delta thật, pane sóng/dòng tiền và Direction boxes
+
+Cập nhật tài liệu và hướng dẫn sử dụng theo mã nguồn mới nhất cho **Wyckoff Wave Signals** trên biểu đồ nến:
+
+- **Delta thật từ sàn và tick (`BarFlow`):** ưu tiên `takerBuyVolume` sàn báo trên nến (**Binance** bật sẵn `takerVolume: true`), sau đó tới tick Footprint thật (khi bật `Exchange data + ticks`, phủ ≥ 90% volume nến, `sideSource` là `reported`/`inferred`), cuối cùng mới ước lượng từ hình dạng nến. Đánh dấu tiền tố **`"~ "`** (dấu ngã kèm khoảng trắng) khi dưới 80% volume là dữ liệu thật.
+- **Hai pane con dưới biểu đồ nến:** `Wave / box histogram` (8 chỉ số, theo `Waves` hoặc `Boxes`, `Segment total` / `Running total`, `Sign`, tô vàng cam khi delta ngược hướng) và `Order flow pane` (`Average buy / sell`, `Average delta` — trung bình trượt chứ không phải CVD, và `Pace`). Tối đa 2 pane trên dải volume (14% vùng vẽ mỗi pane, tự ẩn khi vùng giá dưới 160 px), có legend/nút cài đặt riêng và xuất kèm tên/giá trị trong ảnh.
+- **Hộp hướng (`Direction boxes`):** lớp phủ trong nhóm `Order flow` gộp các nến cùng chiều liên tiếp ngay dưới nến.
+- **Tuỳ chọn dựng sóng mới:** `Reversal % (0 = ATR)`, `Wave price` (`High / Low`, `Close`), `Equal closes` (`First bar`, `Last bar`), `Bars to turn a swing` (`2`–`10`) và `Delta source`. Hai pane con đi chung quyền `ind.wyckoff` (mặc định `guest`).
+
+Xem hướng dẫn chi tiết tại `/guide/indicators/wyckoff-wave-signals-guide/`.
+
+---
+
 ## [2.0.9] - 2026-12-30
 
 ### Lưu bố cục có tên (Saved Layouts)
