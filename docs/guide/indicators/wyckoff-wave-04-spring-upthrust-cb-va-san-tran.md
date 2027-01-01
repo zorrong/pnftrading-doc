@@ -10,7 +10,7 @@ sidebar:
 
 Sau khi đọc xong bài này, bạn sẽ biết cách **phân biệt đảo chiều thật với cú bẫy quét thanh khoản (`SP`, `UT`)**, nhận ra sóng đổi hành vi (`CB`) và đọc vị trí giá bằng **sàn/trần** cùng bốn mẫu **`2F`, `2C`, `LC`, `HF`**.
 
-> Xem danh sách đầy đủ từng công tắc cài đặt tại [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/).
+> Xem danh sách đầy đủ từng công tắc cài đặt tại [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/).
 
 ---
 
@@ -117,6 +117,6 @@ Nếu nhìn cấu trúc sóng xung quanh vẫn chưa trả lời được, hãy 
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài trước: [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/guide/indicators/wyckoff-wave-03-tin-hieu-stooges-va-pullback/)
-- Bài sau: [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/guide/indicators/wyckoff-wave-05-hai-cach-vao-lenh-va-bo-loc/)
-- Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/)
+- Bài trước: [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/indicators/wyckoff-wave-03-tin-hieu-stooges-va-pullback/)
+- Bài sau: [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/indicators/wyckoff-wave-05-hai-cach-vao-lenh-va-bo-loc/)
+- Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

@@ -58,9 +58,9 @@ columns — each column is a real trend, not one candle per day.
 | Time axis | None — columns are born when price moves enough, not when a session ends | Yes — every timeframe produces exactly one candle |
 | Drawing unit | Box and X/O columns | Candle with OHLCV |
 | Noise filtering | By default: moves smaller than the box size are not drawn | No filtering; every move shows up |
-| Volume | Not by default; add the [Volume-by-Price](/en/guide/indicators/volume-by-price/) layer | Built in, per candle |
-| Patterns | Double Top/Bottom, Catapult, triangles, [Signal Reversed](/en/guide/patterns/signal-reversed/)… | Head and shoulders, engulfing candles… |
-| Price target | Structural formulas: [V-Count](/en/guide/price-targets/v-count/), [H-Count](/en/guide/price-targets/h-count/) | Usually Fib, gaps, resistance and support |
+| Volume | Not by default; add the [Volume-by-Price](/en/indicators/volume-by-price/) layer | Built in, per candle |
+| Patterns | Double Top/Bottom, Catapult, triangles, [Signal Reversed](/en/patterns/signal-reversed/)… | Head and shoulders, engulfing candles… |
+| Price target | Structural formulas: [V-Count](/en/price-targets/v-count/), [H-Count](/en/price-targets/h-count/) | Usually Fib, gaps, resistance and support |
 | Stop loss | By structure: one box below the column bottom/base | By session range or by technical level |
 | Price gaps | Don't exist — every price passes through a box | Information of its own, and can be a trap |
 | Data points on screen | Few, each column with one meaning | Many, timeframe has to be chosen to fit |
@@ -72,11 +72,11 @@ columns — each column is a real trend, not one candle per day.
   weekly timeframes.
 - **Structure and patterns defined in numbers.** A breakout is "at least 1 box above the previous X
   column top"; a reversal is "a full 3 boxes against the trend"; both can be checked by eye.
-- **Targets and stop losses come with the structure.** [V-Count](/en/guide/price-targets/v-count/)
-  and [H-Count](/en/guide/price-targets/h-count/) give you numbers, and the invalidation level
+- **Targets and stop losses come with the structure.** [V-Count](/en/price-targets/v-count/)
+  and [H-Count](/en/price-targets/h-count/) give you numbers, and the invalidation level
   tells you when the hypothesis is wrong — all three are measured in boxes, not estimated.
 - **It scans the whole market.** Because patterns are numbers, the
-  [PnF screener and pattern filters](/en/guide/tools/pattern-screener-alerts/) can scan
+  [PnF screener and pattern filters](/en/tools/pattern-screener-alerts/) can scan
   hundreds of symbols in one run.
 
 ## Where candlesticks are strong
@@ -86,7 +86,7 @@ columns — each column is a real trend, not one candle per day.
 - **Volume per session.** A volume spike signals unusual large money flow that P&F cannot see,
   unless you turn on the volume layer.
 - **Getting in and out.** Picking an entry, a stop and managing a position intraday almost always
-  needs candlesticks — or a [footprint](/en/guide/indicators/footprint/) if you want to read down to
+  needs candlesticks — or a [footprint](/en/indicators/footprint/) if you want to read down to
   every price level.
 - **Price gaps.** An opening gap is information about supply and demand outside the session, and
   candlesticks show it directly.
@@ -99,8 +99,8 @@ columns — each column is a real trend, not one candle per day.
 | Find patterns and targets | P&F | V/H Count formulas only exist on structural charts |
 | Pick a concrete entry / stop loss per session | Candlesticks (or footprint) | You need detailed price and time |
 | Follow news and events during the day | Candlesticks | You need to see volume and gaps per session |
-| Scan the whole market for structured symbols | [PnF screener](/en/guide/tools/pattern-screener-alerts/) | P&F patterns are numbers, so they can be scanned in bulk |
-| Read buying and selling pressure at each price level | [Footprint](/en/guide/indicators/footprint/) | Bid/ask by price level only exists on a footprint |
+| Scan the whole market for structured symbols | [PnF screener](/en/tools/pattern-screener-alerts/) | P&F patterns are numbers, so they can be scanned in bulk |
+| Read buying and selling pressure at each price level | [Footprint](/en/indicators/footprint/) | Bid/ask by price level only exists on a footprint |
 
 <Aside type="tip" title="A two-screen workflow">
 Many people read structure on P&F first: identify the trend, find patterns, place the target and
@@ -114,11 +114,11 @@ to choose the entry moment — P&F decides **what**, candlesticks decide **when*
   structure. In return, that information is fully intact on the candle chart, and you can switch
   back and forth in two seconds.
 - **"P&F has no volume"** — the chart doesn't plot volume by default, but volume is still there to
-  see: [Volume-by-Price](/en/guide/indicators/volume-by-price/) arranges volume by price level; and
+  see: [Volume-by-Price](/en/indicators/volume-by-price/) arranges volume by price level; and
   P&F patterns and targets rely on price alone.
 - **"P&F is the same whichever timeframe you use"** — it isn't. A box size computed from ATR on the
   weekly timeframe will be much larger than on the daily one;
-  [changing the timeframe changes the sensitivity](/en/guide/basics/timeframes-and-data-sources/).
+  [changing the timeframe changes the sensitivity](/en/basics/timeframes-and-data-sources/).
 
 ## Frequently asked questions
 
@@ -146,14 +146,14 @@ usually a reason to wait for more confirmation rather than to conclude right awa
 
 ## Further reading
 
-- [What is Point & Figure?](/en/guide/basics/what-is-pnf/) — the foundation if you're new to
+- [What is Point & Figure?](/en/basics/what-is-pnf/) — the foundation if you're new to
   X/O charts.
-- [Box Size & Reversal](/en/guide/basics/box-size-and-reversal/) — the two parameters that
+- [Box Size & Reversal](/en/basics/box-size-and-reversal/) — the two parameters that
   determine P&F sensitivity.
-- [Trading playbook with P&F](/en/guide/workflow/trading-playbook/) — where the two charts are
+- [Trading playbook with P&F](/en/workflow/trading-playbook/) — where the two charts are
   used side by side in a fixed order.
 - [P&F pattern stock screener](/tools/stock-selector/) — scan structure across the whole market.
-- [P&F chart guide](/guide/point-and-figure/point-and-figure-chart-guide/) — hands-on with the
+- [P&F chart guide](/point-and-figure/point-and-figure-chart-guide/) — hands-on with the
   pnfTrading chart.
 
 > Educational content, not investment advice. The symbols and figures in this article are purely

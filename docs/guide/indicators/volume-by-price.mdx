@@ -47,7 +47,7 @@ Cột `X` cộng vào phía "tích cực", cột `O` cộng vào phía "tiêu c�
 - Một cột dài (nhiều ô) "phủ" nhiều mức giá và mỗi ô nhận một phần nhỏ; một cột ngắn dồn hết khối
   lượng vào vài mức.
 - Phân bố thể hiện **thói quen giao dịch ở các vùng giá**, không phải khối lượng của từng ô thật.
-  Muốn biết khối lượng thật theo từng mức giá, dùng [footprint](/guide/indicators/footprint/) hoặc
+  Muốn biết khối lượng thật theo từng mức giá, dùng [footprint](/indicators/footprint/) hoặc
   công cụ Volume Profile bên dưới.
 
 ## Cách bật
@@ -68,11 +68,11 @@ Hai lưu ý về phạm vi:
 Cách dùng phổ biến là đối chiếu phân bố với các mốc đã có trên chart:
 
 - **Vùng dày** (nhiều thanh dài) tương ứng vùng giá từng có nhiều giao dịch — thường trùng vùng đi
-  ngang, [vùng cung cầu](/guide/supply-demand/pnf-supply-demand/) hoặc nền tích lũy trước một phá
+  ngang, [vùng cung cầu](/supply-demand/pnf-supply-demand/) hoặc nền tích lũy trước một phá
   vỡ. Khi giá quay lại vùng dày, đó là vùng "nhiều người đã mua/bán ở đây".
 - **Vùng mỏng** (thanh ngắn hoặc trống) là vùng giá đi qua vội vã; giá thường lấp lại những khoảng
   này nhanh hơn vùng dày.
-- **Đối chiếu với mục tiêu**: nếu [mục tiêu V-Count hoặc H-Count](/guide/price-targets/price-targets-on-charts/)
+- **Đối chiếu với mục tiêu**: nếu [mục tiêu V-Count hoặc H-Count](/price-targets/price-targets-on-charts/)
   nằm ngay sau một vùng dày thì đáng chú ý hơn, vì đó là vùng từng có nhiều giao dịch; nhưng đây là gợi ý đối chiếu, không phải dự báo.
 
 <Aside type="note" title="Đọc theo hướng so sánh, không đọc theo con số">
@@ -102,8 +102,8 @@ Ba công cụ trả lời ba câu hỏi khác nhau, và dùng chung triết lý 
 
 | Công cụ | Câu trả lời | Phạm vi |
 | --- | --- | --- |
-| [Footprint](/guide/indicators/footprint/) | Khối lượng mua/bán ở **từng mức giá trong từng nến** | Trong một nến, khung nhỏ |
-| [TPO / Market Profile](/guide/indicators/tpo-market-profile/) | Giá đã dành **bao nhiêu thời gian** ở mỗi vùng trong phiên | Trong một phiên, đo bằng chữ cái |
+| [Footprint](/indicators/footprint/) | Khối lượng mua/bán ở **từng mức giá trong từng nến** | Trong một nến, khung nhỏ |
+| [TPO / Market Profile](/indicators/tpo-market-profile/) | Giá đã dành **bao nhiêu thời gian** ở mỗi vùng trong phiên | Trong một phiên, đo bằng chữ cái |
 | Volume-by-Price (P&F) | Khối lượng **tích lũy theo mức giá** trên chart cấu trúc | Toàn bộ cột đang hiển thị |
 
 ## Ba giới hạn phải biết
@@ -111,7 +111,7 @@ Ba công cụ trả lời ba câu hỏi khác nhau, và dùng chung triết lý 
 - **Phân bổ đều là xấp xỉ.** Không có dữ liệu theo từng ô thì không có cách nào tái tạo khối lượng
   thật của từng ô; lớp này là ước tính trung thực, không phải đo lường tuyệt đối.
 - **Không có đường POC/VA trên lớp này.** Overlay chỉ vẽ thanh; muốn có POC/VA đúng nghĩa, dùng
-  công cụ Volume Profile theo khung giá (PRO) hoặc xem volume profile trên [chart TPO](/guide/indicators/tpo-market-profile/).
+  công cụ Volume Profile theo khung giá (PRO) hoặc xem volume profile trên [chart TPO](/indicators/tpo-market-profile/).
 - **Phạm vi theo dữ liệu đang chọn.** Phân bố tính trên các cột đã dựng, nên đổi range là đổi phân bố —
   so sánh hai chart phải ở cùng range và cùng bộ tham số box size/reversal.
 
@@ -139,10 +139,10 @@ PRO/VIP.
 
 ## Xem thêm
 
-- [Footprint chart: đọc bid, ask, delta và POC](/guide/indicators/footprint/) — khối lượng theo mức
+- [Footprint chart: đọc bid, ask, delta và POC](/indicators/footprint/) — khối lượng theo mức
   giá bên trong từng nến.
-- [TPO và Market Profile](/guide/indicators/tpo-market-profile/) — thời gian và giá trị theo phiên.
-- [Vùng cung cầu P&F](/guide/supply-demand/pnf-supply-demand/) — vùng giá từng bị hấp thụ, đối
+- [TPO và Market Profile](/indicators/tpo-market-profile/) — thời gian và giá trị theo phiên.
+- [Vùng cung cầu P&F](/supply-demand/pnf-supply-demand/) — vùng giá từng bị hấp thụ, đối
   chiếu với phân bố khối lượng.
 - [Công cụ lọc cổ phiếu theo mẫu hình P&F](/tools/stock-selector/) — tìm mã đang có cấu trúc trước
   khi phân tích khối lượng.

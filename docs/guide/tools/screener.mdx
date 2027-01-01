@@ -15,7 +15,7 @@ lastUpdated: 2026-12-30
 - một hoặc nhiều **điều kiện** (giá, động lượng, đường MA, mẫu nến, Point & Figure, cung cầu, chỉ báo, CPR, ngành và so sánh);
 - **cách khớp**: phải đạt tất cả điều kiện, hay chỉ cần một điều kiện bất kỳ.
 
-Bạn có thể bắt đầu từ các **bộ lọc mẫu** dựng sẵn (bao gồm P&F, cung cầu, mẫu nến, chỉ báo, CPR, [Crabel & ORB](/guide/tools/crabel-scanner/), RS P&F…), chỉnh lại theo ý mình, lưu thành **bộ lọc của tôi**, xuất kết quả ra CSV và bấm vào một mã để mở chart đúng loại.
+Bạn có thể bắt đầu từ các **bộ lọc mẫu** dựng sẵn (bao gồm P&F, cung cầu, mẫu nến, chỉ báo, CPR, [Crabel & ORB](/tools/crabel-scanner/), RS P&F…), chỉnh lại theo ý mình, lưu thành **bộ lọc của tôi**, xuất kết quả ra CSV và bấm vào một mã để mở chart đúng loại.
 
 ![Trang Bộ lọc cổ phiếu với bộ lọc mẫu Mẫu hình P&F, rổ VN30, khung Ngày (D1) và bảng kết quả 12 mã khớp đủ, ngày 03/12/2026](/assets/guide/tools/screener/screener-overview.webp)
 
@@ -46,7 +46,7 @@ Các đường dẫn cũ có `?mode=legacy` (tab "Giao diện cũ" đã bỏ) gi
 Cạnh tiêu đề `Bộ lọc cổ phiếu` có hai tab:
 
 - **`Bộ lọc`** (mặc định): bộ lọc nhiều điều kiện mà trang này hướng dẫn.
-- **`CPR Scanner`**: quét CPR của cả rổ theo một chu kỳ, xem dạng thẻ hoặc dạng danh sách, có chip lọc nhanh và thanh thống kê thị trường. Xem [CPR Scanner](/guide/tools/cpr-scanner/).
+- **`CPR Scanner`**: quét CPR của cả rổ theo một chu kỳ, xem dạng thẻ hoặc dạng danh sách, có chip lọc nhanh và thanh thống kê thị trường. Xem [CPR Scanner](/tools/cpr-scanner/).
 
 - **`Độ rộng (BPI)`**: đo xem bao nhiêu phần trăm mã trong một rổ đang ở tín hiệu mua P&F. Xem [Tab Độ rộng (BPI)](#tab-độ-rộng-bpi).
 
@@ -134,7 +134,7 @@ Khi bộ lọc có điều kiện nhóm `Point & Figure` hoặc `Cung cầu`, ap
 | `ATR period` / `Percent` / `Box size` | Tham số của cách tính (chỉ hiện với `ATR`, `Percentage`, `Fixed`) | `14` / `1` / `1` |
 | `Đảo chiều` | Số ô đảo chiều (tối thiểu 1) | `3` |
 
-P&F trong bộ lọc dựng theo giá cao / thấp của nến. Khi bạn mở chart P&F từ kết quả, chart dùng đúng các cài đặt này. Xem thêm [Cài đặt P&F](/guide/point-and-figure/pnf-settings/).
+P&F trong bộ lọc dựng theo giá cao / thấp của nến. Khi bạn mở chart P&F từ kết quả, chart dùng đúng các cài đặt này. Xem thêm [Cài đặt P&F](/point-and-figure/pnf-settings/).
 
 ## `Tất cả điều kiện` và `Bất kỳ điều kiện`
 
@@ -232,7 +232,7 @@ Nhóm `Hành động giá` bao gồm các điều kiện `Nến liên tiếp`, `
 | `Mẫu hình Crabel` | `Trong N nến gần nhất` (`1`, từ `1`–`20`), `Mẫu hình` (mặc định `NR7`; gồm 17 mẫu thuộc 5 nhóm: `NR/NR4/NR5/NR7`, `2BNR/3BNR/4BNR/8BNR`, `ID/IDnr4/OD`, `WS/WS4/WS5/WS7`, `Bear Hook`, `Bull Hook`) | Một trong N nến cuối thỏa ít nhất một mẫu Crabel đã chọn |
 | `Crabel ORB` | `Trong N nến gần nhất` (`1`, từ `1`–`20`), `Hướng` (`Bất kỳ`, `Tăng`, `Giảm`) | Nến ngày (`D1`) chạm `Mở cửa + Stretch` (`Lên`), `Mở cửa − Stretch` (`Xuống`) hoặc chạm cả hai (`Cả hai`), với `Stretch` là trung bình 10 nến ngày ngay trước đó |
 
-Xem hướng dẫn chi tiết về công thức từng mẫu, `Stretch`, cột kết quả, xuất CSV và các giới hạn dữ liệu tại [Bộ lọc Crabel & ORB](/guide/tools/crabel-scanner/).
+Xem hướng dẫn chi tiết về công thức từng mẫu, `Stretch`, cột kết quả, xuất CSV và các giới hạn dữ liệu tại [Bộ lọc Crabel & ORB](/tools/crabel-scanner/).
 
 ### Nhóm `Point & Figure`
 
@@ -254,7 +254,7 @@ Các điều kiện này dựng chart P&F theo phần [Hộp P&F](#hộp-pf).
 
 **Mục tiêu dùng cho `% đến mục tiêu P&F`:** mục tiêu của phép đếm dọc theo tín hiệu P&F mới nhất (khi tín hiệu đó nằm trong 12 cột cuối); nếu không có, app dùng mục tiêu của mẫu hình P&F gần nhất. Mã không có mục tiêu thì không khớp và hiện `Chưa có mục tiêu`. `R:R P&F` cũng dùng phép đếm này; không có thì hiện `Chưa có đếm`. Cách tính mục tiêu và R:R xem ở [Cột P&F](#cột-pf-giá-vào--mục-tiêu-và-rr).
 
-Xem thêm về các mẫu hình tại [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/).
+Xem thêm về các mẫu hình tại [Mẫu hình & lọc mẫu hình](/point-and-figure/patterns-and-screener/).
 
 ### Nhóm `Cung cầu`
 
@@ -280,7 +280,7 @@ Các điều kiện này chỉ khớp khi tín hiệu nằm đúng ở **nến c
 
 ### Nhóm `CPR`
 
-Mỗi điều kiện CPR có trường `Chu kỳ CPR`: `Ngày`, `Tuần` hoặc `Tháng`. Cách tính CPR, độ rộng, Virgin CPR, nén giá và setup giống hệt tab [CPR Scanner](/guide/tools/cpr-scanner/#các-khái-niệm-cpr-dùng-trong-scanner).
+Mỗi điều kiện CPR có trường `Chu kỳ CPR`: `Ngày`, `Tuần` hoặc `Tháng`. Cách tính CPR, độ rộng, Virgin CPR, nén giá và setup giống hệt tab [CPR Scanner](/tools/cpr-scanner/#các-khái-niệm-cpr-dùng-trong-scanner).
 
 | Điều kiện | Trường (mặc định) | Khớp khi |
 | --- | --- | --- |
@@ -318,7 +318,7 @@ Nếu một mã không đủ dữ liệu để tính CPR, điều kiện hiện 
   | `Tụt hậu hồi phục (Laggard bouncing)` | Bán | X | Đang yếu dài hạn, chỉ nảy ngắn hạn |
   | `Tụt hậu (Laggard)` | Bán | O | Yếu hơn VNINDEX cả dài hạn lẫn ngắn hạn |
 
-  Giống `Mạnh hơn VNINDEX`, ba điều kiện này chỉ dùng được với danh sách mã Việt Nam. Mã chưa đủ dữ liệu để dựng biểu đồ tỷ lệ hiện `RS: không đủ dữ liệu` và không khớp. Muốn chỉnh ô và đảo chiều hoặc xem biểu đồ tỷ lệ, dùng công cụ [Sức mạnh tương đối](/guide/tools/relative-strength/).
+  Giống `Mạnh hơn VNINDEX`, ba điều kiện này chỉ dùng được với danh sách mã Việt Nam. Mã chưa đủ dữ liệu để dựng biểu đồ tỷ lệ hiện `RS: không đủ dữ liệu` và không khớp. Muốn chỉnh ô và đảo chiều hoặc xem biểu đồ tỷ lệ, dùng công cụ [Sức mạnh tương đối](/tools/relative-strength/).
 - **`Mạnh hơn VNINDEX`** chỉ dùng được với danh sách mã Việt Nam. Với `US Large Cap` hay `Crypto Majors`, điều kiện này không khớp và dòng tóm tắt hiện `Không có chỉ số so sánh`.
 - **Tương quan** tính trên biến động từng nến của khung đang quét (theo ngày trên `D1`, theo tuần trên `W1`, theo giờ trên `H1`) và cần ít nhất 10 cặp dữ liệu. `Mã so sánh` phải cùng thị trường với danh sách mã đang quét; với crypto hoặc cổ phiếu Mỹ, hãy nhập một mã của thị trường đó thay cho `VNINDEX`.
 - Chuỗi dữ liệu của VNINDEX hoặc mã so sánh được tải một lần cho mỗi lần quét. Nếu tải lỗi, dòng tóm tắt hiện `Không tải được <mã>` và chỉ các điều kiện dùng chuỗi đó không khớp; các điều kiện khác vẫn quét bình thường.
@@ -411,7 +411,7 @@ Cột `P&F` có dạng `Nhãn giá vào → mục tiêu · R:R x.xx`, ví dụ `
 - **R:R** = |mục tiêu − giá vào| / |giá vào − giá dừng|.
 - Mục tiêu nằm sai phía (thấp hơn hoặc bằng giá vào với chiều tăng, cao hơn hoặc bằng với chiều giảm, hoặc ≤ 0) bị bỏ: cột hiện `giá vào → -` và không có R:R.
 
-Mục tiêu và R:R là phép tính cơ học trên chart P&F, không bảo đảm giá sẽ đạt tới. Xem thêm [Trendline, mục tiêu giá, vùng cung cầu](/guide/point-and-figure/trendlines-targets-supply-demand/).
+Mục tiêu và R:R là phép tính cơ học trên chart P&F, không bảo đảm giá sẽ đạt tới. Xem thêm [Trendline, mục tiêu giá, vùng cung cầu](/point-and-figure/trendlines-targets-supply-demand/).
 
 ### Chỉ hiện mã khớp và chỉ hiện mã mới
 
@@ -429,7 +429,7 @@ Mục tiêu và R:R là phép tính cơ học trên chart P&F, không bảo đ�
 Khi kết quả có dữ liệu CPR (bộ lọc có điều kiện CPR), cạnh các công tắc hiện nút `Bảng` / `Thẻ`:
 
 - **`Bảng`**: bảng kết quả như trên, có thêm cột CPR.
-- **`Thẻ`**: mỗi mã một thẻ giống thẻ của tab CPR Scanner: độ mạnh, nhãn `Trending` / `Sideways`, `Bullish` / `Bearish` / `Trong CPR`, `Hẹp` / `Rộng`, `Virgin`, `Nén`; các mốc `R1`, `TC`, `P`, `BC`, `S1`, `H4 / L4`; độ rộng; dòng Virgin; và khối setup `Setup tăng` / `Setup giảm` với `TGT-1`, `TGT-2`, `SL` và trạng thái. Thẻ dùng chu kỳ của điều kiện CPR đầu tiên. Nhãn `Mới` cũng hiện trên thẻ. Cách đọc từng trường xem ở [Đọc thẻ kết quả](/guide/tools/cpr-scanner/#đọc-thẻ-kết-quả-dạng-thẻ).
+- **`Thẻ`**: mỗi mã một thẻ giống thẻ của tab CPR Scanner: độ mạnh, nhãn `Trending` / `Sideways`, `Bullish` / `Bearish` / `Trong CPR`, `Hẹp` / `Rộng`, `Virgin`, `Nén`; các mốc `R1`, `TC`, `P`, `BC`, `S1`, `H4 / L4`; độ rộng; dòng Virgin; và khối setup `Setup tăng` / `Setup giảm` với `TGT-1`, `TGT-2`, `SL` và trạng thái. Thẻ dùng chu kỳ của điều kiện CPR đầu tiên. Nhãn `Mới` cũng hiện trên thẻ. Cách đọc từng trường xem ở [Đọc thẻ kết quả](/tools/cpr-scanner/#đọc-thẻ-kết-quả-dạng-thẻ).
 
 Thẻ chỉ hiện cho mã có dữ liệu CPR. Khi bạn quét lại bằng một bộ lọc không có điều kiện CPR, kết quả tự trở về dạng `Bảng`.
 
@@ -557,7 +557,7 @@ Sáu trạng thái được phân loại từ cột cuối của biểu đồ BP
 
 ## Gói cần có
 
-Bộ lọc cổ phiếu, cả hai tab `Bộ lọc` và `CPR Scanner`, có ở mọi gói. Hiện app chưa chặn số dòng kết quả hay số mã mỗi lần quét theo gói; bảng hạn mức ở [Các gói & quyền](/guide/getting-started/plans-and-features/) là mức dự kiến. Mở chart từ kết quả vẫn tuân theo hạn mức xem chart của gói bạn đang dùng.
+Bộ lọc cổ phiếu, cả hai tab `Bộ lọc` và `CPR Scanner`, có ở mọi gói. Hiện app chưa chặn số dòng kết quả hay số mã mỗi lần quét theo gói; bảng hạn mức ở [Các gói & quyền](/getting-started/plans-and-features/) là mức dự kiến. Mở chart từ kết quả vẫn tuân theo hạn mức xem chart của gói bạn đang dùng.
 
 ## Câu hỏi thường gặp
 
@@ -603,7 +603,7 @@ Không. `Quét lùi N phiên` chỉ cho biết bộ lọc khớp mã nào vào t
 
 ### 11. Vì sao điều kiện RS P&F không khớp mã nào trên `US Large Cap` hay `Crypto Majors`?
 
-Ba điều kiện RS P&F so với VNINDEX nên chỉ dùng được với danh sách mã Việt Nam, giống `Mạnh hơn VNINDEX`. Với danh sách khác, dòng tóm tắt hiện `Không có chỉ số tham chiếu`. Muốn xem RS của một mã ngoài thị trường Việt Nam, dùng công cụ [Sức mạnh tương đối](/guide/tools/relative-strength/) và chọn mã so sánh phù hợp.
+Ba điều kiện RS P&F so với VNINDEX nên chỉ dùng được với danh sách mã Việt Nam, giống `Mạnh hơn VNINDEX`. Với danh sách khác, dòng tóm tắt hiện `Không có chỉ số tham chiếu`. Muốn xem RS của một mã ngoài thị trường Việt Nam, dùng công cụ [Sức mạnh tương đối](/tools/relative-strength/) và chọn mã so sánh phù hợp.
 
 ### 12. Cột `Hình thái` không hiện, hoặc điểm không bao giờ đạt 100?
 
@@ -630,17 +630,17 @@ BPI nhìn **cả rổ**: bao nhiêu phần trăm mã đang ở tín hiệu mua. 
 - Chạy một bộ lọc mẫu trên `VN30` trước để xem kết quả trông thế nào, rồi mới mở rộng sang `VN100` hoặc `Toàn thị trường VN`.
 - Tắt `Chỉ hiện mã khớp` để thấy mã nào "suýt khớp"; cột `Điều kiện khớp` cho biết điều kiện nào đã đạt.
 - Lưu các bộ lọc bạn dùng hằng ngày, rồi bật `Chỉ hiện mã mới so với lần quét trước` để chỉ xem mã vừa xuất hiện.
-- Sau khi mở chart từ kết quả, thêm mã đáng theo dõi vào [Watchlist](/guide/tools/watchlist/) hoặc đặt [Cảnh báo](/guide/tools/alerts/).
+- Sau khi mở chart từ kết quả, thêm mã đáng theo dõi vào [Watchlist](/tools/watchlist/) hoặc đặt [Cảnh báo](/tools/alerts/).
 
 ## Xem thêm
 
-- [Bộ lọc Crabel & ORB](/guide/tools/crabel-scanner/)
-- [CPR Scanner](/guide/tools/cpr-scanner/)
-- [Sức mạnh tương đối](/guide/tools/relative-strength/)
-- [Mẫu hình & lọc mẫu hình](/guide/point-and-figure/patterns-and-screener/)
-- [Trendline, mục tiêu giá, vùng cung cầu](/guide/point-and-figure/trendlines-targets-supply-demand/)
-- [Cài đặt P&F](/guide/point-and-figure/pnf-settings/)
-- [Chỉ báo](/guide/charts/indicators/)
-- [Cảnh báo](/guide/tools/alerts/)
+- [Bộ lọc Crabel & ORB](/tools/crabel-scanner/)
+- [CPR Scanner](/tools/cpr-scanner/)
+- [Sức mạnh tương đối](/tools/relative-strength/)
+- [Mẫu hình & lọc mẫu hình](/point-and-figure/patterns-and-screener/)
+- [Trendline, mục tiêu giá, vùng cung cầu](/point-and-figure/trendlines-targets-supply-demand/)
+- [Cài đặt P&F](/point-and-figure/pnf-settings/)
+- [Chỉ báo](/charts/indicators/)
+- [Cảnh báo](/tools/alerts/)
 
 *Lưu ý rủi ro: Kết quả lọc, mẫu hình, mục tiêu P&F, R:R và các mốc CPR được tính cơ học từ dữ liệu giá quá khứ để hỗ trợ tìm mã cần xem kỹ hơn, không phải khuyến nghị đầu tư hay cam kết lợi nhuận. Luôn tự kiểm tra chart, thanh khoản và quản trị rủi ro trước mọi quyết định giao dịch.*

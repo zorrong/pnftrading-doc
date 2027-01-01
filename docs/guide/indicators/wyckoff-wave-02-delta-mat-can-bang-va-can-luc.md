@@ -10,7 +10,7 @@ sidebar:
 
 Sau khi đọc xong bài này, bạn sẽ biết cách **nhận ra phe nào đang áp đảo, phe nào đã cạn lực** qua delta sóng, tín hiệu mất cân bằng (`BI` xanh/đỏ), `NS`/`ND` và hai pane dòng tiền — đồng thời biết **khi nào không nên tin hoàn toàn vào delta**.
 
-> Tra cứu chi tiết mọi công tắc cài đặt tại [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/).
+> Tra cứu chi tiết mọi công tắc cài đặt tại [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/).
 
 ---
 
@@ -115,6 +115,6 @@ Bật hai pane trong `Chart Settings` → tab `Indicators` (`Wave / box histogra
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài trước: [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/guide/indicators/wyckoff-wave-01-doc-thi-truong-bang-song/)
-- Bài sau: [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/guide/indicators/wyckoff-wave-03-tin-hieu-stooges-va-pullback/)
-- Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/)
+- Bài trước: [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/indicators/wyckoff-wave-01-doc-thi-truong-bang-song/)
+- Bài sau: [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/indicators/wyckoff-wave-03-tin-hieu-stooges-va-pullback/)
+- Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

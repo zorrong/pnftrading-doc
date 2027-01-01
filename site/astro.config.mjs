@@ -57,7 +57,7 @@ const enFallbackPagefindIgnore = {
           }
         }
       };
-      walk(join(dist, 'en', 'guide'));
+      walk(join(dist, 'en'));
       if (excludedCount > 0) {
         console.log(`[en-fallback] ${excludedCount} /en/ page(s) excluded from Pagefind`);
       }
@@ -72,6 +72,8 @@ const integrations = [
         sitemap({
           filter: (page) => {
             if (!ACADEMY_EN_ENABLED && page.includes('/en/')) return false;
+            const pathname = new URL(page).pathname;
+            if (/\/guide(\/|$)/.test(pathname)) return false;
             return true;
           },
         }),
@@ -153,40 +155,40 @@ const integrations = [
           {
             label: '1.1 Giới thiệu pnfTrading',
             translations: { en: '1.1 App overview' },
-            link: '/guide/',
+            link: '/',
           },
-          { autogenerate: { directory: 'guide/getting-started' } },
+          { autogenerate: { directory: 'getting-started' } },
         ],
       },
       {
         label: '02. Biểu đồ',
         translations: { en: '02. Charts' },
         collapsed: false,
-        items: [{ autogenerate: { directory: 'guide/charts' } }],
+        items: [{ autogenerate: { directory: 'charts' } }],
       },
       {
         label: '03. Point & Figure (Ứng dụng)',
         translations: { en: '03. Point & Figure (App)' },
         collapsed: false,
-        items: [{ autogenerate: { directory: 'guide/point-and-figure' } }],
+        items: [{ autogenerate: { directory: 'point-and-figure' } }],
       },
       {
         label: '04. Công cụ giao dịch',
         translations: { en: '04. Trading tools' },
         collapsed: false,
-        items: [{ autogenerate: { directory: 'guide/tools' } }],
+        items: [{ autogenerate: { directory: 'tools' } }],
       },
       {
         label: '05. Tài khoản',
         translations: { en: '05. Account' },
         collapsed: true,
-        items: [{ autogenerate: { directory: 'guide/account' } }],
+        items: [{ autogenerate: { directory: 'account' } }],
       },
       {
         label: '06. Kết nối AI (MCP)',
         translations: { en: '06. AI connection (MCP)' },
         collapsed: true,
-        items: [{ autogenerate: { directory: 'guide/ai' } }],
+        items: [{ autogenerate: { directory: 'ai' } }],
       },
       {
         label: '07. Học viện P&F — Nhập môn',
@@ -196,46 +198,46 @@ const integrations = [
           {
             label: 'Tổng quan Học viện P&F',
             translations: { en: 'P&F Academy Overview' },
-            link: '/guide/pnf-academy/',
+            link: '/pnf-academy/',
           },
-          { autogenerate: { directory: 'guide/basics' } },
+          { autogenerate: { directory: 'basics' } },
         ],
       },
       {
         label: '08. Mẫu hình P&F',
         translations: { en: '08. Chart patterns' },
         collapsed: true,
-        items: [{ autogenerate: { directory: 'guide/patterns' } }],
+        items: [{ autogenerate: { directory: 'patterns' } }],
       },
       {
         label: '09. Xu hướng & Trendline',
         translations: { en: '09. Trends & lines' },
         collapsed: true,
-        items: [{ autogenerate: { directory: 'guide/trendlines' } }],
+        items: [{ autogenerate: { directory: 'trendlines' } }],
       },
       {
         label: '10. Mục tiêu giá',
         translations: { en: '10. Price targets' },
         collapsed: true,
-        items: [{ autogenerate: { directory: 'guide/price-targets' } }],
+        items: [{ autogenerate: { directory: 'price-targets' } }],
       },
       {
         label: '11. Vùng cung cầu',
         translations: { en: '11. Supply & demand' },
         collapsed: true,
-        items: [{ autogenerate: { directory: 'guide/supply-demand' } }],
+        items: [{ autogenerate: { directory: 'supply-demand' } }],
       },
       {
         label: '12. Chỉ báo & Chuyên đề',
         translations: { en: '12. Indicators & Guides' },
         collapsed: true,
-        items: [{ autogenerate: { directory: 'guide/indicators' } }],
+        items: [{ autogenerate: { directory: 'indicators' } }],
       },
       {
         label: '13. Quy trình giao dịch',
         translations: { en: '13. Trading workflow' },
         collapsed: true,
-        items: [{ autogenerate: { directory: 'guide/workflow' } }],
+        items: [{ autogenerate: { directory: 'workflow' } }],
       },
       {
         label: '14. Tra cứu & Hỗ trợ',
@@ -245,9 +247,9 @@ const integrations = [
           {
             label: 'Thuật ngữ P&F',
             translations: { en: 'P&F Glossary' },
-            link: '/guide/glossary/',
+            link: '/glossary/',
           },
-          { autogenerate: { directory: 'guide/support' } },
+          { autogenerate: { directory: 'support' } },
         ],
       },
     ],

@@ -28,7 +28,7 @@ export const DOCS_BASE_PREFIX = DOCS_BASE === '/' ? '' : DOCS_BASE;
 export const DOCS_NOINDEX = process.env.DOCS_NOINDEX !== '0';
 
 /**
- * Gắn prefix DOCS_BASE cho đường dẫn nội bộ của site tài liệu (/guide/..., /assets/..., /changelog/).
+ * Gắn prefix DOCS_BASE cho đường dẫn nội bộ của site tài liệu (/, /assets/..., /changelog/).
  * Khi DOCS_BASE === '/' sẽ giữ nguyên đường dẫn gốc.
  */
 export function withBase(path) {
@@ -42,7 +42,7 @@ export function withBase(path) {
 }
 
 /**
- * Bỏ prefix DOCS_BASE khỏi pathname (ví dụ '/pnftrading-doc/guide/...' -> '/guide/...').
+ * Bỏ prefix DOCS_BASE khỏi pathname (ví dụ '/pnftrading-doc/tools/alerts/' -> '/tools/alerts/').
  */
 export function stripBase(pathname) {
   if (!pathname) return '/';

@@ -10,7 +10,7 @@ sidebar:
 
 Sau khi đọc xong bài này, bạn sẽ có **hai quy trình vào lệnh từng bước** (mất cân bằng và theo đà), biết chọn đúng **bộ lọc tín hiệu** theo phong cách giao dịch và nắm **bộ cài đặt xuất phát** cho ba bối cảnh phổ biến trên pnfTrading.
 
-> Chi tiết từng tuỳ chọn nằm ở [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/); bài này chỉ nêu những thông số cốt lõi cần chỉnh.
+> Chi tiết từng tuỳ chọn nằm ở [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/); bài này chỉ nêu những thông số cốt lõi cần chỉnh.
 
 ---
 
@@ -82,7 +82,7 @@ Bộ lọc dùng **EMA 200** (giá đóng cửa trên EMA 200 = tăng, dưới =
 
 ## 4. Cài đặt gợi ý để bắt đầu (3 bối cảnh)
 
-> Các mức dưới đây chỉ là **điểm xuất phát để làm quen, không phải kết quả backtest**. Tra nghĩa từng ô tại [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/).
+> Các mức dưới đây chỉ là **điểm xuất phát để làm quen, không phải kết quả backtest**. Tra nghĩa từng ô tại [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/).
 
 | Bối cảnh | Dựng sóng & `Effort` | `Delta source` | Tín hiệu phụ | Pane gợi ý | Bộ lọc |
 | --- | --- | --- | --- | --- | --- |
@@ -112,6 +112,6 @@ Bộ lọc dùng **EMA 200** (giá đóng cửa trên EMA 200 = tăng, dưới =
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài trước: [Bài 4: `SP`, `UT`, `CB` và sàn, trần (`2F`, `2C`, `LC`, `HF`)](/guide/indicators/wyckoff-wave-04-spring-upthrust-cb-va-san-tran/)
-- Bài sau: [Bài 6: Thực chiến cổ phiếu Việt Nam, crypto và kết hợp Point & Figure](/guide/indicators/wyckoff-wave-06-thuc-chien-vn-crypto-va-pnf/)
-- Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/)
+- Bài trước: [Bài 4: `SP`, `UT`, `CB` và sàn, trần (`2F`, `2C`, `LC`, `HF`)](/indicators/wyckoff-wave-04-spring-upthrust-cb-va-san-tran/)
+- Bài sau: [Bài 6: Thực chiến cổ phiếu Việt Nam, crypto và kết hợp Point & Figure](/indicators/wyckoff-wave-06-thuc-chien-vn-crypto-va-pnf/)
+- Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

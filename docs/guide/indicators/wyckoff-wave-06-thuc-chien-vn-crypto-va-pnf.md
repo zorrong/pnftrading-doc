@@ -10,7 +10,7 @@ sidebar:
 
 Sau khi đọc xong bài này, bạn sẽ có **danh sách kiểm 6 bước để tự đọc trọn một biểu đồ** (cổ phiếu Việt Nam và crypto), nhận ra **khi nào nên đứng ngoài**, và biết cách **kết hợp Point & Figure với Wyckoff Wave Signals** bằng đúng các tính năng hiện có của pnfTrading.
 
-> Cần tra nhanh ý nghĩa từng công tắc hay công thức? Xem [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/).
+> Cần tra nhanh ý nghĩa từng công tắc hay công thức? Xem [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/).
 
 ---
 
@@ -54,8 +54,8 @@ Vì sao đoạn `20/07 – 12/12` là **tình huống nên đứng ngoài**:
 
 pnfTrading cho phép đặt **Point & Figure** (lọc nhiễu thời gian, nhìn rõ cấu trúc cung cầu) ngay cạnh **Nến + Wyckoff Wave Signals** (đọc nỗ lực–kết quả từng nhịp):
 
-1. **Lọc danh sách trước bằng [Bộ lọc (Screener)](/guide/tools/screener/):** quét mẫu hình P&F, `RS P&F`, điểm Hình thái hoặc độ rộng BPI để chọn ra vài mã có cấu trúc P&F đáng chú ý.
-2. **Mở [Chart nhiều cửa sổ](/guide/charts/multi-window/):** bấm **`Layout`** → chọn **`2`** (2 cột đứng) → bấm **`Link all windows`** (nhóm `A`, đồng bộ `Symbol` và `Crosshair`).
+1. **Lọc danh sách trước bằng [Bộ lọc (Screener)](/tools/screener/):** quét mẫu hình P&F, `RS P&F`, điểm Hình thái hoặc độ rộng BPI để chọn ra vài mã có cấu trúc P&F đáng chú ý.
+2. **Mở [Chart nhiều cửa sổ](/charts/multi-window/):** bấm **`Layout`** → chọn **`2`** (2 cột đứng) → bấm **`Link all windows`** (nhóm `A`, đồng bộ `Symbol` và `Crosshair`).
    - **Cửa sổ trái (`PnF`):** bật đường xu hướng **45°**, mẫu hình, mục tiêu giá **`V-Count` / `H-Count`** hoặc `PnF Supply & Demand` để định hướng xu hướng chính và vùng cản lớn.
    - **Cửa sổ phải (`Candles` + `Wyckoff Wave`):** quan sát nỗ lực–kết quả, sàn/trần và tín hiệu khi giá tiến vào vùng quan trọng bên P&F.
 
@@ -76,7 +76,7 @@ pnfTrading cho phép đặt **Point & Figure** (lọc nhiễu thời gian, nhìn
 
 ### Những gì pnfTrading hiện chưa có cho Wyckoff Wave
 
-- **Cảnh báo ([Alerts](/guide/tools/alerts/)):** hiện chỉ hỗ trợ **mẫu hình P&F** (`Pattern contains`) và **giá vượt mức** (`Price breaks`) trên 7 khung (`5m`–`1W`), **chưa có cảnh báo tự động theo tín hiệu sóng Wyckoff**. Giải pháp thực tế là đặt cảnh báo **mức giá** ngay tại đường sàn/trần hoặc cực trị sóng để mở chart kiểm tra khi giá chạm tới.
+- **Cảnh báo ([Alerts](/tools/alerts/)):** hiện chỉ hỗ trợ **mẫu hình P&F** (`Pattern contains`) và **giá vượt mức** (`Price breaks`) trên 7 khung (`5m`–`1W`), **chưa có cảnh báo tự động theo tín hiệu sóng Wyckoff**. Giải pháp thực tế là đặt cảnh báo **mức giá** ngay tại đường sàn/trần hoặc cực trị sóng để mở chart kiểm tra khi giá chạm tới.
 - **Bộ lọc (`Screener`):** chưa có điều kiện quét trực tiếp tín hiệu Wyckoff Wave; nên lọc theo P&F / cung cầu trước rồi kiểm tra Wyckoff Wave ở bố cục 2 cửa sổ.
 
 ---
@@ -110,6 +110,6 @@ _Miễn trừ trách nhiệm: chuỗi bài viết và các biểu đồ lịch s
 
 **Điều hướng chuỗi bài:**
 
-- Bài trước: [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/guide/indicators/wyckoff-wave-05-hai-cach-vao-lenh-va-bo-loc/)
-- Về đầu chuỗi: [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/guide/indicators/wyckoff-wave-01-doc-thi-truong-bang-song/)
-- Tài liệu tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/)
+- Bài trước: [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/indicators/wyckoff-wave-05-hai-cach-vao-lenh-va-bo-loc/)
+- Về đầu chuỗi: [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/indicators/wyckoff-wave-01-doc-thi-truong-bang-song/)
+- Tài liệu tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

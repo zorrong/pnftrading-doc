@@ -9,7 +9,7 @@ lastUpdated: 2026-12-20
 ---
 Khi nhìn vào một biểu đồ nến mỗi sáng hoặc cuối tuần, câu hỏi khó nhất hiếm khi là "chỉ báo nào báo mua", mà là **hôm nay thị trường có khả năng đi theo xu hướng hay chỉ giằng co quanh vùng cũ, và vùng giá nào đang đóng vai trò trục cân bằng?** Đó là lý do nhiều trader dùng **CPR** (*Central Pivot Range* — vùng trục giá trung tâm) làm lớp bản đồ đầu tiên trước khi đọc hành động giá.
 
-Bài viết này tập trung vào **phương pháp đọc CPR**: bản chất của dải giá trị, ý nghĩa của độ rộng hẹp/rộng, quan hệ giữa các kỳ CPR liên tiếp, cách theo dõi `Virgin CPR`, `Camarilla` và hiện tượng nén giá, rồi ghép tất cả thành một quy trình 5 bước trên pnfTrading. Nếu bạn muốn tra cứu chi tiết từng nút bấm, bộ lọc, cột bảng hay bảng công thức đầy đủ trên app, xem trang hướng dẫn [CPR Scanner](/guide/tools/cpr-scanner/).
+Bài viết này tập trung vào **phương pháp đọc CPR**: bản chất của dải giá trị, ý nghĩa của độ rộng hẹp/rộng, quan hệ giữa các kỳ CPR liên tiếp, cách theo dõi `Virgin CPR`, `Camarilla` và hiện tượng nén giá, rồi ghép tất cả thành một quy trình 5 bước trên pnfTrading. Nếu bạn muốn tra cứu chi tiết từng nút bấm, bộ lọc, cột bảng hay bảng công thức đầy đủ trên app, xem trang hướng dẫn [CPR Scanner](/tools/cpr-scanner/).
 
 ---
 
@@ -42,7 +42,7 @@ Từ cùng bộ `H`, `L`, `C` đó, hệ thống mở rộng thêm hai lớp m�
 - **Hỗ trợ & kháng cự Pivot (`R1–R3`, `S1–S3`):** đo khoảng biên độ kỳ trước chiếu lên trên và xuống dưới Pivot.
 - **`Camarilla` (`H3`, `H4`, `L3`, `L4`):** neo quanh giá đóng cửa `C` theo hệ số `0,275` (`H3`/`L3`) và `0,55` (`H4`/`L4`) của biên độ `H − L`.
 
-Để xem bảng công thức chi tiết từng mốc, quy tắc tính điểm độ mạnh (`0–3`) và múi giờ chia kỳ trên pnfTrading, xem mục [Các khái niệm CPR dùng trong Scanner](/guide/tools/cpr-scanner/#các-khái-niệm-cpr-dùng-trong-scanner).
+Để xem bảng công thức chi tiết từng mốc, quy tắc tính điểm độ mạnh (`0–3`) và múi giờ chia kỳ trên pnfTrading, xem mục [Các khái niệm CPR dùng trong Scanner](/tools/cpr-scanner/#các-khái-niệm-cpr-dùng-trong-scanner).
 
 ---
 
@@ -125,13 +125,13 @@ Khi hai yếu tố **CPR hẹp** và **Camarilla co hẹp** hội tụ cùng lú
 
 ## 7. Quy trình 5 bước trên pnfTrading
 
-Để biến các khái niệm trên thành một thói quen lọc mã gọn gàng mỗi ngày hoặc mỗi cuối tuần (thay vì mở từng biểu đồ một cách ngẫu nhiên), bạn có thể áp dụng quy trình 5 bước sau. Cách bấm chi tiết từng nút và danh sách rổ mã nằm ở [hướng dẫn CPR Scanner](/guide/tools/cpr-scanner/):
+Để biến các khái niệm trên thành một thói quen lọc mã gọn gàng mỗi ngày hoặc mỗi cuối tuần (thay vì mở từng biểu đồ một cách ngẫu nhiên), bạn có thể áp dụng quy trình 5 bước sau. Cách bấm chi tiết từng nút và danh sách rổ mã nằm ở [hướng dẫn CPR Scanner](/tools/cpr-scanner/):
 
 1. **Quét tổng quan bằng `CPR Scanner`:** chọn rổ phù hợp (`VN30`, `VN100`, `HNX30` hoặc một nhóm ngành `VN · …`) và chọn `Daily` (theo dõi phiên tới) hoặc `Weekly` (kế hoạch tuần). Đọc thanh thống kê dưới cùng trước: nếu rổ đang `Thị trường tích lũy`, hãy hạ kỳ vọng vào các kèo breakout.
-2. **Thu gọn bằng bộ lọc:** dùng chip `Trending + Bullish` khi tìm nhóm đang giữ đà tăng, `CPR hẹp` hoặc `Nén giá (chờ breakout)` khi tìm mã đang siết chặt biên độ, và `Gần Virgin CPR` khi muốn xem mã sát vùng kiểm định cũ. Tham khảo quy tắc từng chip tại [mục Bộ lọc](/guide/tools/cpr-scanner/#bộ-lọc).
+2. **Thu gọn bằng bộ lọc:** dùng chip `Trending + Bullish` khi tìm nhóm đang giữ đà tăng, `CPR hẹp` hoặc `Nén giá (chờ breakout)` khi tìm mã đang siết chặt biên độ, và `Gần Virgin CPR` khi muốn xem mã sát vùng kiểm định cũ. Tham khảo quy tắc từng chip tại [mục Bộ lọc](/tools/cpr-scanner/#bộ-lọc).
 3. **Mở biểu đồ nến để kiểm tra cấu trúc:** bấm vào thẻ mã nổi bật để mở chart nến kèm CPR. Quan sát ít nhất 5–10 kỳ CPR gần nhất: dải đang nâng bậc hay chồng lấp? Khối lượng có hỗ trợ hay không? Có vùng `Virgin CPR` nào chắn sát ngay trên đầu không?
-4. **Đọc bảng CPR và bật/tắt lớp phụ trợ:** dùng 4 nút `S&R`, `CAM`, `BG`, `VIR` trên bảng góc trái (chi tiết tại [Bảng giao dịch CPR trên chart](/guide/tools/cpr-scanner/#bảng-giao-dịch-cpr-trên-chart)) để xem độ sạch của khoảng giá giữa `Entry`, `TGT-1`, `TGT-2` và `SL`, cùng hai thanh đo độ mạnh/độ rộng ở góc dưới phải.
-5. **Lập kế hoạch giao dịch riêng trước khi đặt lệnh:** ghi rõ điều kiện vào, mức vô hiệu (dừng lỗ), khối lượng tương ứng và điều kiện đứng ngoài. Nếu muốn xác nhận thêm góc nhìn xu hướng dài hơn, hãy chuyển sang biểu đồ Point & Figure (xem [Hướng dẫn sử dụng biểu đồ Point & Figure](/guide/point-and-figure/point-and-figure-chart-guide/)) hoặc đối chiếu thêm vùng giá trị trên [biểu đồ TPO](/guide/indicators/tpo-market-profile-guide/).
+4. **Đọc bảng CPR và bật/tắt lớp phụ trợ:** dùng 4 nút `S&R`, `CAM`, `BG`, `VIR` trên bảng góc trái (chi tiết tại [Bảng giao dịch CPR trên chart](/tools/cpr-scanner/#bảng-giao-dịch-cpr-trên-chart)) để xem độ sạch của khoảng giá giữa `Entry`, `TGT-1`, `TGT-2` và `SL`, cùng hai thanh đo độ mạnh/độ rộng ở góc dưới phải.
+5. **Lập kế hoạch giao dịch riêng trước khi đặt lệnh:** ghi rõ điều kiện vào, mức vô hiệu (dừng lỗ), khối lượng tương ứng và điều kiện đứng ngoài. Nếu muốn xác nhận thêm góc nhìn xu hướng dài hơn, hãy chuyển sang biểu đồ Point & Figure (xem [Hướng dẫn sử dụng biểu đồ Point & Figure](/point-and-figure/point-and-figure-chart-guide/)) hoặc đối chiếu thêm vùng giá trị trên [biểu đồ TPO](/indicators/tpo-market-profile-guide/).
 
 ---
 

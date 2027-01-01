@@ -10,8 +10,8 @@ lastUpdated: 2026-12-20
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
-The `Price Targets (V/H Count)` layer draws the targets that [V-Count](/en/guide/price-targets/v-count/)
-and [H-Count](/en/guide/price-targets/h-count/) produce straight onto the chart, along with each
+The `Price Targets (V/H Count)` layer draws the targets that [V-Count](/en/price-targets/v-count/)
+and [H-Count](/en/price-targets/h-count/) produce straight onto the chart, along with each
 target's status. The current design of the layer follows one principle: **few, but correct** — by
 default it only draws targets that are still "live", while achieved or negated targets only appear
 when you turn on the history toggle.
@@ -148,8 +148,8 @@ it can differ by one box. Another convention difference: some Dorsey, Wright & A
 multiplies by 2 instead of 3 for bearish targets, while pnfTrading uses the same `reversal` for both
 directions.
 
-The step-by-step counting details live in the [V-Count article](/en/guide/price-targets/v-count/)
-and the [H-Count article](/en/guide/price-targets/h-count/); the Price Targets layer is just a way
+The step-by-step counting details live in the [V-Count article](/en/price-targets/v-count/)
+and the [H-Count article](/en/price-targets/h-count/); the Price Targets layer is just a way
 to display the results of those two measurements on the chart.
 
 ## Limits you should know
@@ -175,7 +175,7 @@ Because only live targets are drawn by default. To see achieved and negated targ
 A V target needs a count column tall enough and starting from a confirmed extreme, then waits for
 price to cross the trigger level; an H target needs the accumulation zone to be wide enough per
 `Min H-Count width` and is live from birth. Details are in the
-[V-Count article](/en/guide/price-targets/v-count/) and the [H-Count article](/en/guide/price-targets/h-count/).
+[V-Count article](/en/price-targets/v-count/) and the [H-Count article](/en/price-targets/h-count/).
 
 ### Does lowering Min H-Count width make targets "easier to hit"?
 
@@ -191,15 +191,15 @@ history, and the width threshold are each user's local settings.
 
 ## Further reading
 
-- [V-Count: Price Targets from the Vertical Column](/en/guide/price-targets/v-count/) — the formula
+- [V-Count: Price Targets from the Vertical Column](/en/price-targets/v-count/) — the formula
   and conditions behind vertical targets.
-- [H-Count: Price Targets from Accumulation Width](/en/guide/price-targets/h-count/) — how width is
+- [H-Count: Price Targets from Accumulation Width](/en/price-targets/h-count/) — how width is
   counted and how the risk-reward filter works.
-- [P&F trading playbook](/en/guide/workflow/trading-playbook/) — where targets and stop losses go
+- [P&F trading playbook](/en/workflow/trading-playbook/) — where targets and stop losses go
   in the six-step workflow.
 - [P&F pattern stock screener](/tools/stock-selector/) — find symbols with V/H targets before opening
   the chart.
-- [P&F pattern filters and alerts](/en/guide/tools/pattern-screener-alerts/) — find patterns with
+- [P&F pattern filters and alerts](/en/tools/pattern-screener-alerts/) — find patterns with
   targets across the whole market.
 - [Open the P&F chart](/chart/) — turn on `Price Targets (V/H Count)` for the symbol you're watching.
 

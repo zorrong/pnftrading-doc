@@ -10,7 +10,7 @@ sidebar:
 
 Sau khi đọc xong bài này, bạn sẽ biết cách **nhìn giá như một chuỗi sóng nối tiếp nhau**, đặt hai con sóng cạnh nhau và chỉ ra được phe nào đang làm chủ, phe nào đang bị chặn lại.
 
-> Chuỗi 6 bài này hướng dẫn cách đọc thực tế cho người đã quen xem nến nhưng mới tiếp cận phân tích sóng Wyckoff. Danh sách đầy đủ từng tuỳ chọn cài đặt nằm tại [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/).
+> Chuỗi 6 bài này hướng dẫn cách đọc thực tế cho người đã quen xem nến nhưng mới tiếp cận phân tích sóng Wyckoff. Danh sách đầy đủ từng tuỳ chọn cài đặt nằm tại [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/).
 
 ---
 
@@ -102,5 +102,5 @@ Trên cổ phiếu Việt Nam khung ngày (`1D`), sóng thưa hơn chart ngắn 
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài sau: [Bài 2: Delta, mất cân bằng và cạn lực (`BI`, `NS`, `ND` và hai pane)](/guide/indicators/wyckoff-wave-02-delta-mat-can-bang-va-can-luc/)
-- Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/guide/indicators/wyckoff-wave-signals-guide/)
+- Bài sau: [Bài 2: Delta, mất cân bằng và cạn lực (`BI`, `NS`, `ND` và hai pane)](/indicators/wyckoff-wave-02-delta-mat-can-bang-va-can-luc/)
+- Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

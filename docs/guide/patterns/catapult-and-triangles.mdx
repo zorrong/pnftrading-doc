@@ -11,7 +11,7 @@ lastUpdated: 2026-12-20
 import CatapultTriangleDiagram from '../../../../components/academy/CatapultTriangleDiagram.astro';
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
-[Bài về mẫu hình bứt phá](/guide/patterns/breakout-patterns/) nói về các cấu trúc có **một mức**
+[Bài về mẫu hình bứt phá](/patterns/breakout-patterns/) nói về các cấu trúc có **một mức**
 để phá. Bài này nói về hai cấu trúc không có một mức duy nhất: **Catapult** — mức bị thử nhiều lần
 rồi bị phá sau một nhịp hồi, và **tam giác** — hai cạnh hội tụ nén giá lại rồi bùng nổ. Cả hai đều
 cần một cột phá vỡ để được xác nhận, và cả hai đều tính được mục tiêu bằng số ô.
@@ -55,7 +55,7 @@ pnfTrading tính cho mỗi mẫu hình ba mốc rõ ràng:
 | **Dừng lỗ** | 1 ô ở phía bên kia mức kháng cự/hỗ trợ của cấu trúc |
 | **Mục tiêu** | Đáy thấp nhất trong cả cấu trúc cộng thêm `số cột × reversal` ô |
 
-Mục tiêu của Catapult được đếm theo chiều ngang, giống cách của [H-Count](/guide/price-targets/h-count/):
+Mục tiêu của Catapult được đếm theo chiều ngang, giống cách của [H-Count](/price-targets/h-count/):
 đếm số cột của cả cấu trúc (từ đỉnh cơ sở đầu tiên tới cột xác nhận), nhân với reversal rồi cộng từ đáy
 thấp nhất của cấu trúc. Cấu trúc càng rộng thì mục tiêu càng xa. Điều đó cũng có nghĩa là **dừng lỗ và mục tiêu tăng cùng nhau** — một Catapult rộng không phải lúc
 nào cũng đáng giao dịch, vì khoảng dừng có thể quá lớn so với mục tiêu.
@@ -142,7 +142,7 @@ tụ nhân reversal. Hai công thức khác nhau nên cho hai cách chiếu mụ
 
 Có. Đổi box size là đổi thang ô, nên các đỉnh "trùng khớp" hay "hội tụ bằng nhau" đều phải tính
 lại. Cấu trúc có thể biến mất hoặc xuất hiện chỉ vì bạn đổi từ `ATR` sang `Fixed`. Chi tiết nằm ở
-[Box size & Reversal](/guide/basics/box-size-and-reversal/).
+[Box size & Reversal](/basics/box-size-and-reversal/).
 
 ## Xem thêm
 
@@ -150,17 +150,17 @@ lại. Cấu trúc có thể biến mất hoặc xuất hiện chỉ vì bạn �
   <Card title="Mẫu hình bứt phá (breakout)" icon="up-arrow">
     Double Top, Triple Top, Spread và Quadruple — nền tảng để hiểu Catapult.
 
-    [Đọc bài →](/guide/patterns/breakout-patterns/)
+    [Đọc bài →](/patterns/breakout-patterns/)
   </Card>
   <Card title="Mẫu hình đảo chiều và bẫy giá" icon="down-arrow">
     Bull Trap, Bear Trap, pole và nhóm mẫu hình đảo chiều.
 
-    [Đọc bài →](/guide/patterns/reversal-patterns-and-traps/)
+    [Đọc bài →](/patterns/reversal-patterns-and-traps/)
   </Card>
   <Card title="V-Count và H-Count" icon="right-arrow">
     Cách đếm mục tiêu giá mà Catapult và tam giác dựa trên.
 
-    [V-Count →](/guide/price-targets/v-count/) · [H-Count →](/guide/price-targets/h-count/)
+    [V-Count →](/price-targets/v-count/) · [H-Count →](/price-targets/h-count/)
   </Card>
   <Card title="Công cụ lọc cổ phiếu P&F" icon="magnifier">
     Quét thị trường theo mẫu hình thay vì chờ mẫu hình tự tới.
@@ -170,7 +170,7 @@ lại. Cấu trúc có thể biến mất hoặc xuất hiện chỉ vì bạn �
   <Card title="Hướng dẫn dùng biểu đồ P&F" icon="laptop">
     Cách bật lớp mẫu hình và đọc các nhãn trên chart pnfTrading.
 
-    [Đọc hướng dẫn →](/guide/point-and-figure/point-and-figure-chart-guide/)
+    [Đọc hướng dẫn →](/point-and-figure/point-and-figure-chart-guide/)
   </Card>
 </CardGrid>
 
