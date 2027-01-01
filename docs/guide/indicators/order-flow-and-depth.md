@@ -81,7 +81,7 @@ Trên máy tính, bảng `Order flow` gắn gọn bên phải màn hình (rộng
 - **`Combined from ...`:** cho biết dữ liệu đang gộp từ những sàn nào (ví dụ `Combined from Binance spot, Bybit spot, and OKX spot`).
 - **`TOTAL DELTA`:** tổng `Bought − Sold` của tất cả mức giá từ lúc `since HH:MM`.
 - **`BID / ASK RATIO`:** tỉ lệ giữa tổng lệnh chờ mua và tổng lệnh chờ bán, kèm thanh phần trăm (`bid% / ask%`). Chỉ số này **chỉ tính trong khoảng giá chung mà mọi sàn có dữ liệu đều phủ tới** (ghi ngay bên dưới, ví dụ `48,349 – 50,682 (shared across 3 exchanges)`). Trong vài giây đầu khi chờ sổ lệnh sâu hơn từ các sàn, ô này hiện `Loading depth…` (tối đa khoảng 10 giây).
-- **Chip trạng thái sàn:** chấm màu và nhãn `Live`, `Connecting`, `Refused`, `Error` hoặc `Offline`. Nếu cả 3 sàn lỗi hoặc quá 10 giây chưa có dữ liệu, bảng hiện `No exchange data` kèm nút `Retry`.
+- **Chip trạng thái sàn:** chấm màu và tên sàn (ví dụ `Binance spot`); rê chuột để xem trạng thái (`Live`, `Connecting`, `Refused`, `Error` hoặc `Offline`). Nếu cả 3 sàn lỗi hoặc quá 10 giây chưa có dữ liệu, bảng hiện `No exchange data` kèm nút `Retry`.
 - **Bước giá (`Box:` / `Step:`):**
   - Trên biểu đồ **P&F**: từng hàng khớp chính xác với biên ô của biểu đồ (`Box: 157`, `Box: 1%`, `Box: StockCharts` hoặc `Box: Chartcraft`).
   - Trên biểu đồ **khác P&F** (như nến): app tự chọn bước giá tròn theo vùng giá đang xem (ví dụ `Step: 10`).

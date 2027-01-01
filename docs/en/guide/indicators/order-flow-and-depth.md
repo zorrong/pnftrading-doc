@@ -81,7 +81,7 @@ On desktop, the `Order flow` panel docks on the right (`320 px` wide) with 6 col
 - **`Combined from ...`:** lists the exchanges included in the feed (e.g. `Combined from Binance spot, Bybit spot, and OKX spot`).
 - **`TOTAL DELTA`:** cumulative `Bought − Sold` across all price levels since `since HH:MM`.
 - **`BID / ASK RATIO`:** ratio of resting bids to resting asks with a split bar (`bid% / ask%`). Calculated **only within the price range shared by every exchange with a loaded book** (shown right underneath, e.g. `48,349 – 50,682 (shared across 3 exchanges)`). While deeper books are still loading (up to ~10 seconds), this shows `Loading depth…`.
-- **Exchange status chips:** dot and state label (`Live`, `Connecting`, `Refused`, `Error`, or `Offline`). If all exchanges fail or no data arrives within 10 seconds, the panel shows `No exchange data` with a `Retry` button.
+- **Exchange status chips:** colored dot and exchange name (e.g. `Binance spot`); hover to see the state (`Live`, `Connecting`, `Refused`, `Error`, or `Offline`). If all exchanges fail or no data arrives within 10 seconds, the panel shows `No exchange data` with a `Retry` button.
 - **Price step (`Box:` / `Step:`):**
   - On **P&F** charts, rows match the exact chart box boundaries (`Box: 157`, `Box: 1%`, `Box: StockCharts`, or `Box: Chartcraft`).
   - On **non-P&F** charts (such as candlesticks), the app picks a round `1/2/5 × 10^k` step from the visible range (e.g. `Step: 10`).
