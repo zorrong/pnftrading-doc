@@ -4,7 +4,7 @@ description: Bật, chỉnh và tắt chỉ báo trong tab Indicators của Char
 sidebar:
   order: 5
   label: 2.5 Chỉ báo
-lastUpdated: 2026-12-20
+lastUpdated: 2027-01-01
 ---
 
 Tab `Indicators` trong `Chart Config` bật tắt các lớp chỉ báo và overlay; mỗi chỉ báo có thể có cài đặt riêng ngay bên dưới.
@@ -34,7 +34,10 @@ Không có nút “xoá” riêng: tắt công tắc là cách gỡ chỉ báo k
 | `Channel Bands` | Nến | Dải kênh quanh Fair Value Trend | Tắt |
 | `CPR (Central Pivot Range)` | Nến | Dải `TC`/`P`/`BC`, `Virgin CPR`, `Camarilla`, `S&R` và `Setup` | Tắt |
 | `pnfTrading Target` | Nến | Mục tiêu giá theo thrust count | Bật |
-| `Wyckoff Wave Signals` | Nến | Sóng Wyckoff, nhãn volume/delta | Tắt |
+| `Wyckoff Wave Signals` | Nến | Sóng Wyckoff, nhãn volume/delta (thật hoặc ước lượng `~`), sàn/trần, tín hiệu | Tắt |
+| `Direction boxes` | Nến (`Order flow`) | Hộp chữ nhật gộp các nến cùng hướng liên tiếp phía dưới nến | Tắt |
+| `Wave / box histogram` | Nến (pane dưới) | Histogram tích luỹ theo sóng Wyckoff hoặc hộp hướng | Tắt |
+| `Order flow pane` | Nến (pane dưới) | `Average buy / sell`, `Average delta` (SMA) hoặc `Pace` | Tắt |
 | `Big Trade Detector` | Nến | Đánh dấu lệnh lớn theo σ volume | Tắt |
 | `pnfTrading SDz` | Nến | Vùng cung cầu SDz, BoS, FVG, OB | Tắt |
 | `BPR Zones` | P&F | Vùng balanced price range | Tắt |
@@ -44,7 +47,6 @@ Không có nút “xoá” riêng: tắt công tắc là cách gỡ chỉ báo k
 | `Show Volume` | Mọi loại | Histogram volume | Bật |
 | `Volume-by-Price` | Mọi loại | Volume phân bổ theo mức giá | Tắt |
 | `Volume Spike` | Mọi loại | Đánh dấu volume đột biến | Tắt |
-| `Order flow pane` | Nến | Pane Delta/CVD dưới chart | Tắt |
 
 Một số chỉ báo chỉ hiện khi chọn đúng loại chart. Ví dụ `BPR Zones` và `FTR Zones` không có trên biểu đồ nến.
 
@@ -53,14 +55,19 @@ Một số chỉ báo chỉ hiện khi chọn đúng loại chart. Ví dụ `BPR
 | Cài đặt | Thuộc chỉ báo | Ý nghĩa | Mặc định |
 | --- | --- | --- | --- |
 | `Waves` | Wyckoff | `ATR reversal` hoặc `Gann swing` | `ATR reversal` |
+| `Reversal % (0 = ATR)` | Wyckoff | Đảo chiều theo `%` giá (`0`–`50`, `0` là dùng ATR) | `0` |
+| `Wave price` / `Equal closes` | Wyckoff | `High / Low` hoặc `Close` (`First bar` / `Last bar`) | `High / Low` / `First bar` |
+| `Bars to turn a swing` | Wyckoff | Số nến đổi swing cho `Gann swing` (`2`–`10`) | `2` |
+| `Delta source` | Wyckoff | `Exchange data (default)`, `Exchange data + ticks`, `Estimate only` | `Exchange data (default)` |
 | `Effort` | Wyckoff | Nguồn volume cho tín hiệu | `Side volume (default)` |
 | `Signal filter` | Wyckoff | `None`, `Smart`, `Trend following`, `Countertrend` | `None` |
+| `Segments` / `Value` / `Bars show` / `Sign` | `Wave / box histogram` | Nguồn (`Waves`/`Boxes`), chỉ số (`Volume`, `Buy`/`Sell`, `Delta`, `Delta %`, `Length`, `Candles`, `E/R`), kiểu cột, dấu | `Waves` / `Volume` / `Segment total` / `As is` |
+| `Show` | `Order flow pane` | `Average buy / sell` (`5`), `Average delta` (`20`), `Pace` (`50`) | `Average delta` |
+| `Opacity (%)` / `Minimum candles` / `Show border` | `Direction boxes` | Độ mờ (`5`–`60`), số nến tối thiểu (`1`–`10`), hiện viền | `18` / `1` / Bật |
 | `Lookback` | Big Trade | Số nến tính trung bình volume | `5` |
 | `Sensitivity (σ)` | Big Trade | Ngưỡng lệnh lớn | `3` |
 | `Marker size` | Big Trade | `3 tiers` hoặc `By volume` | `3 tiers` |
 | `Session` | Big Trade | `All hours`, `Morning`, `Afternoon`, `Night` | `All hours` |
-| `Mode` | Order flow pane | `Delta`, `CVD` hoặc cả hai | Cả hai |
-| `Divergence` | Order flow pane | Đánh dấu phân kỳ delta/giá | Bật |
 
 ## CPR (Central Pivot Range)
 
