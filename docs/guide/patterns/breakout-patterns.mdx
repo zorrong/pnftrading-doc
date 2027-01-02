@@ -5,7 +5,7 @@ date: 2026-10-17
 sidebar:
   order: 1
   label: '3.1 Mẫu hình bứt phá (breakout)'
-lastUpdated: 2026-12-20
+lastUpdated: 2027-01-02
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -103,6 +103,19 @@ Tam giác trên P&F là cấu trúc **hội tụ** — biên độ các cột h�
 Điểm cần nhớ: tam giác **không tự nó cho biết hướng**. Cấu trúc hội tụ chỉ nói rằng biên độ đang bị
 nén; hướng đi là do cột phá vỡ quyết định. Với ascending triangle, mức kháng cự ngang là mức bạn dùng
 làm điểm kích hoạt — đúng cùng logic "1 ô trên kháng cự" như Double Top.
+
+## Cờ (Flag) và Shakeout
+
+pnfTrading còn nhận diện hai nhóm nữa trong `Advanced Patterns`:
+
+- **Flag Patterns**: sau một cột chạy mạnh (cán cờ), giá hồi trong một kênh gần song song rồi đi tiếp.
+  Với cờ tăng, cột `X` dài được nối bằng vài cột ngắn có đỉnh và đáy hạ dần; điểm cần theo dõi là lúc
+  một cột `X` vượt lên khỏi kênh. Cờ giảm là bản đối xứng. Hướng tính theo cán cờ.
+- **Shakeout Patterns**: giá phá đường 45° rồi đảo lại ngay, loại những người vừa thoát vị thế vì cú
+  phá đó. Ví dụ giá thủng đường hỗ trợ tăng rồi nhanh chóng bật lên là một shakeout thiên về tăng.
+
+Cả hai cần bối cảnh. Một kênh hồi ăn gần hết cán cờ không còn là nhịp nghỉ, còn một cú phá đường 45°
+chỉ được gọi là shakeout sau khi giá đã đảo lại.
 
 ## Bảng tra nhanh
 

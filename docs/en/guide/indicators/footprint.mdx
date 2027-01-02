@@ -5,7 +5,7 @@ date: 2026-10-18
 sidebar:
   order: 1
   label: '7.1 Footprint chart: bid/ask, delta, POC'
-lastUpdated: 2026-12-20
+lastUpdated: 2027-01-02
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -119,6 +119,18 @@ in `Footprint & Order Flow`:
 The default imbalance threshold is `3.0` — the buy cell must be 3× the sell cell (300%) versus the
 diagonal neighbor before it counts as an imbalance. You can adjust this; drop it to 2.0 and signals
 get denser but noisier.
+
+## Divergence between price and delta
+
+A divergence is when price and delta tell different stories. Within one candle, that is the `Δ Div`
+label: price makes a new low while delta stays positive, so aggressive buying outweighed aggressive
+selling even though price fell. One explanation is that opposing orders are absorbing the move, but
+treat that as a hypothesis.
+
+Across several candles, compare the swings with the `Cum. Delta` row: price makes a higher high while
+cumulative delta at that high is lower than at the previous one, meaning the second push had less
+aggressive buying behind it. Before you trust a divergence, check for the `Real ticks` badge and wait
+for price structure to confirm. A strong trend can diverge several times in a row and keep going.
 
 ## Delta summary table under the chart
 

@@ -5,7 +5,7 @@ date: 2027-01-01
 sidebar:
   order: 4
   label: '7.4 Order flow và Depth'
-lastUpdated: 2027-01-01
+lastUpdated: 2027-01-02
 ---
 
 Nếu bạn mới làm quen với dữ liệu sổ lệnh, hãy hình dung đơn giản như sau:
@@ -62,6 +62,16 @@ Rê chuột vào nút để xem chú thích nhanh: `Order flow` (*Live combined 
 />
 
 Trên điện thoại, thanh `Depth` tự thu gọn để không che mất cột `X`/`O` mới nhất và vẫn giữ rõ hộp chú thích từng sàn.
+
+## `Depth` khác bản đồ nhiệt độ sâu thế nào
+
+Bản đồ nhiệt độ sâu thị trường (market depth heatmap) vẽ sổ lệnh theo **thời gian**: trục ngang là thời
+gian, trục dọc là giá, màu càng đậm hoặc sáng thì lệnh chờ ở đó càng lớn. Nhờ vậy người xem lần lại được
+một khối lệnh xuất hiện lúc nào, đứng bao lâu, bị khớp hay bị rút.
+
+Thanh `Depth` của pnfTrading chỉ cho thấy **trạng thái hiện tại**: mỗi mức giá một thanh, cập nhật trực
+tiếp và không giữ lại hình ảnh trước đó. Bảng `Order flow` có cộng dồn lệnh đã khớp (`Sold`, `Bought`)
+từ lúc mở, nhưng cột `Bid` và `Ask` vẫn là lệnh đang chờ ngay lúc xem. App hiện không có bản đồ nhiệt.
 
 ## Cách đọc bảng `Order flow`
 

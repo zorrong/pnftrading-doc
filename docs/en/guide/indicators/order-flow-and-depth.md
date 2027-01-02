@@ -5,7 +5,7 @@ date: 2027-01-01
 sidebar:
   order: 4
   label: '7.4 Order flow and Depth'
-lastUpdated: 2027-01-01
+lastUpdated: 2027-01-02
 ---
 
 If you are new to order book data, here is the simple way to think about the two tools:
@@ -62,6 +62,17 @@ Hover tooltips on the toolbar: `Order flow` (*Live combined order book & execute
 />
 
 On mobile, `Depth` bars automatically shrink so the latest `X`/`O` column stays uncovered and the coverage legend remains readable.
+
+## How `Depth` differs from a depth heatmap
+
+A market depth heatmap plots the order book **over time**: time runs across, price runs up, and a
+stronger color means more resting size there. That lets you trace when a block of orders appeared, how
+long it stayed, and whether it was filled or pulled.
+
+The pnfTrading `Depth` bars show only the **current state**: one bar per price level, updated live, with
+no picture of what was there before. The `Order flow` table does accumulate executed trades (`Sold`,
+`Bought`) from the moment you open it, but its `Bid` and `Ask` columns are still the orders resting right
+now. The app does not currently have a heatmap.
 
 ## Reading the `Order flow` table
 

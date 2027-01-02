@@ -5,7 +5,7 @@ date: 2026-10-17
 sidebar:
   order: 2
   label: '3.2 Mẫu hình đảo chiều và bẫy giá'
-lastUpdated: 2026-12-20
+lastUpdated: 2027-01-02
 ---
 
 import TrapPoleDiagram from '../../../../components/academy/TrapPoleDiagram.astro';
@@ -74,6 +74,12 @@ của cấu trúc. Một cấu trúc càng nhiều lần chạm thì biên dừn
 **High Pole** là một cột `X` vươn cao hơn đỉnh cột `X` liền trước **hơn 3 ô**, nhanh và dài hơn hẳn phần
 còn lại của biểu đồ. Pole chỉ thành cảnh báo khi cột `O` ngay sau đó **hồi xuống quá 50% số ô của chính
 cột pole** (ví dụ pole 10 ô, cột `O` giảm quá 5 ô). **Low Pole** là bản đối xứng phía dưới.
+
+Trên chart, cú chạy kiểu này (hay được gọi là spike) là một cột cao vọt khỏi các cột xung quanh. Lúc
+cột đang dài ra, bạn chưa biết đó là một pole hay một cú phá vỡ mạnh còn đi tiếp. Cột `O` kế tiếp mới
+trả lời: nếu nó lấy lại hơn nửa cột, phần lớn nhịp chạy đã bị bán ngược. Ví dụ số minh họa: đỉnh cột
+`X` trước ở ô `54`, cột `X` mới chạy từ ô `51` tới ô `62`, dài 12 ô. Cột `O` bắt đầu ở ô `61`; xuống
+tới `56` là đúng 6 ô, chưa đủ, phải xuống tới `55` (7 ô) mới tính là High Pole.
 
 Giá trị thực dụng của pole không nằm ở hướng giao dịch mà ở **quản trị rủi ro**:
 

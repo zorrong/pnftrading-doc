@@ -5,7 +5,7 @@ date: 2026-10-18
 sidebar:
   order: 1
   label: '7.1 Footprint chart: bid/ask, delta, POC'
-lastUpdated: 2026-12-20
+lastUpdated: 2027-01-02
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -111,6 +111,17 @@ tự động những cấu trúc sau. Tất cả đều bật sẵn và tắt đ
 Ngưỡng mất cân bằng mặc định là `3.0` — tức ô mua phải gấp 3 lần ô bán (300%) so với mức liền kề
 trên đường chéo mới được coi là imbalance. Bạn chỉnh được ngưỡng này; hạ xuống 2.0 thì tín hiệu dày
 hơn nhưng nhiễu hơn.
+
+## Phân kỳ giữa giá và delta
+
+Phân kỳ là lúc giá và delta kể hai chuyện khác nhau. Ở cấp một nến, đó là nhãn `Δ Div`: giá xuống đáy
+mới mà delta vẫn dương, tức lượng mua chủ động nhiều hơn lượng bán chủ động dù giá giảm. Một cách giải
+thích là có lực đối ứng đang hấp thụ, nhưng đây chỉ là giả thuyết.
+
+Ở cấp nhiều nến, bạn so các nhịp với dòng `Cum. Delta`: giá lập đỉnh cao hơn trong khi delta tích lũy ở
+đỉnh đó thấp hơn lần trước, nghĩa là nhịp tăng sau được ít lệnh mua chủ động hỗ trợ hơn. Trước khi tin
+vào phân kỳ, kiểm tra badge `Real ticks`, và chờ cấu trúc giá xác nhận. Xu hướng mạnh có thể phân kỳ
+nhiều lần liên tiếp mà vẫn đi tiếp.
 
 ## Bảng tổng hợp delta dưới chân biểu đồ
 

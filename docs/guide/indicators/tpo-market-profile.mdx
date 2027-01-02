@@ -5,7 +5,7 @@ date: 2026-10-18
 sidebar:
   order: 2
   label: '7.2 TPO và Market Profile'
-lastUpdated: 2026-12-20
+lastUpdated: 2027-01-02
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -142,6 +142,15 @@ POC`, `Volume VAH`, `Volume VAL`.
   height="1000"
   loading="lazy"
 />
+
+## Profile theo phiên và profile dài hạn
+
+Profile theo phiên (`Session`) trả lời câu hỏi ngắn: hôm nay thị trường chấp nhận vùng giá nào. Profile
+dài hơn (period `Week`, `Month`, hoặc nhiều phiên gộp lại) cho thấy vùng cân bằng lớn mà các phiên đó
+đang nằm trong. Nên đọc từ dài xuống ngắn: xem giá đang ở trong hay ngoài Value Area dài hạn, rồi mới
+dùng POC, `VAH`, `VAL` của phiên. Hai loại có thể lệch nhau, ví dụ giá vượt `VAH` của phiên nhưng vẫn
+nằm giữa Value Area của tuần. Nếu muốn đo theo khối lượng trên một đoạn giá bạn tự khoanh, xem
+[Volume Profile](/indicators/volume-profile/).
 
 ## Dùng TPO làm bối cảnh cho P&F
 

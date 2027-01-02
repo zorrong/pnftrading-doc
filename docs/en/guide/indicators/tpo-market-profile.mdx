@@ -5,7 +5,7 @@ date: 2026-10-18
 sidebar:
   order: 2
   label: '7.2 TPO and Market Profile'
-lastUpdated: 2026-12-20
+lastUpdated: 2027-01-02
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -149,6 +149,15 @@ add the `Volume POC`, `Volume VAH` and `Volume VAL` lines.
   height="1000"
   loading="lazy"
 />
+
+## Session profiles and longer-term profiles
+
+A `Session` profile answers a short question: which prices is the market accepting today? A longer
+profile (a `Week` or `Month` period, or several merged sessions) shows the larger balance area those
+sessions sit inside. Read from long to short: check whether price is inside or outside the long-term
+Value Area, then use the session POC, `VAH` and `VAL`. The two can disagree, for instance when price
+clears the session `VAH` while still sitting in the middle of the weekly Value Area. To measure value
+by volume over a stretch you select yourself, see [Volume Profile](/en/indicators/volume-profile/).
 
 ## Using TPO as context for P&F
 
