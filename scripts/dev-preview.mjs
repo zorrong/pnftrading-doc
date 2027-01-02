@@ -1,12 +1,11 @@
 import { spawnSync } from 'node:child_process';
 
-// Xem thử tại máy: domain gốc, bật tiếng Anh và hiện cả bài đang chờ biên tập.
+// Xem thử tại máy: domain gốc và hiện cả bài đang chờ biên tập.
 const env = {
   ...process.env,
   DOCS_SITE: 'http://localhost:4321',
   DOCS_BASE: '/',
   DOCS_NOINDEX: '1',
-  DOCS_EN_ENABLED: '1',
   DOCS_PREVIEW: '1',
 };
 

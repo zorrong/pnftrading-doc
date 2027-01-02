@@ -72,6 +72,20 @@ const siteName = getAcademyUi('siteName', isEn ? 'en' : 'vi');
       object-fit: contain;
       object-position: 0 50%;
     }
-
+    @media (max-width: 24rem) {
+      .site-title {
+        gap: 0.5rem;
+        font-size: 1.0625rem;
+      }
+      .site-title img {
+        height: 1.75rem;
+      }
+    }
+    @media (max-width: 21.5rem) {
+      .site-title {
+        gap: 0.375rem;
+        font-size: 0.9rem;
+      }
+    }
   }
 </style>

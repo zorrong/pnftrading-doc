@@ -1,0 +1,14 @@
+/* ============================================================
+   Tự co giãn theo màn hình, dùng chung cho mọi trang.
+   --screen: bề rộng màn hình, giới hạn theo chiều cao (khoảng 2:1) để
+   màn hình siêu rộng hoặc cửa sổ thấp không làm chữ và khung quá to.
+   Mốc chuẩn là 1440px (90rem): dưới mốc giữ cỡ chữ gốc, trên mốc
+   chữ tăng dần và khung nội dung giãn theo tỉ lệ màn hình.
+   ============================================================ */
+:root {
+  --screen: min(100vw, 205vh);
+  --guide-width: max(75rem, calc(var(--screen) * 0.834));
+}
+html {
+  font-size: clamp(100%, calc(100% + (min(100vw, 205vh) - 90rem) * 0.0052), 175%);
+}

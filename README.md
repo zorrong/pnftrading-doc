@@ -28,7 +28,7 @@ Cấu trúc thư mục nội dung (`docs/`, `assets/`, `src-assets/`, `component
 | `dev`  | Làm việc và xem thử. Push lên `dev` chỉ chạy CI (kiểm tra và build), không deploy.                              |
 | `main` | Bản đang chạy tại `guide.pnftrading.com`. Mọi push lên `main` đều tự deploy, nên chỉ gộp từ `dev` khi đã duyệt. |
 
-Xem thử toàn bộ site tại máy, gồm cả tiếng Anh và các bài đang chờ biên tập: chạy `npm run preview:full` rồi mở `http://localhost:4321/`.
+Xem thử toàn bộ site tại máy, gồm cả các bài đang chờ biên tập: chạy `npm run preview:full` rồi mở `http://localhost:4321/`.
 
 ## Quy ước đường dẫn
 
@@ -71,7 +71,7 @@ Thư mục staging `.astro-site/` và đầu ra `dist/` đều nằm trong `.git
 Workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) tự động chạy mỗi khi push lên `main` (hoặc kích hoạt tay bằng `workflow_dispatch`):
 
 1. Chạy `npm ci`, `npm run check` và `npm run format:check`.
-2. Build site tĩnh bằng `npm run build`. Nút VI/EN và các trang `/en/` chỉ bật khi đặt Repository Variable `DOCS_EN_ENABLED` = `1`. Các biến môi trường mặc định cho GitHub Pages:
+2. Build site tĩnh bằng `npm run build`. Các biến môi trường mặc định cho GitHub Pages:
    - `DOCS_SITE=https://zorrong.github.io`
    - `DOCS_BASE=/pnftrading-doc`
    - `DOCS_NOINDEX=1` (gắn `<meta name="robots" content="noindex, nofollow" />` trên mọi trang và `robots.txt` với `Disallow: /` để tránh trùng lặp SEO với `pnftrading.com`).

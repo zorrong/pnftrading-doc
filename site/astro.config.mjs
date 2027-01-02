@@ -131,7 +131,7 @@ const integrations = [
       { icon: 'telegram', label: 'Telegram', href: 'https://t.me/pnftrading' },
       { icon: 'link', label: 'pnftrading.com', href: MAIN_SITE_ORIGIN },
     ],
-    customCss: ['./src/styles/academy.css'],
+    customCss: ['./src/styles/scale.css', './src/styles/academy.css'],
     components: {
       Header: './src/components/starlight/Header.astro',
       SiteTitle: './src/components/starlight/SiteTitle.astro',

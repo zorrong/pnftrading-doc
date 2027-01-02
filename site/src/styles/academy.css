@@ -536,24 +536,43 @@ time {
   --sl-color-gray-4: #8b9bb0;
 }
 
-/* Trang không có sidebar: nội dung và đầu trang cùng một khung 75rem */
+/* Trang không có sidebar: nội dung và đầu trang cùng một khung co giãn (xem scale.css) */
 :root[data-theme]:not([data-has-sidebar]) {
-  --sl-content-width: 75rem;
+  --sl-content-width: var(--guide-width);
 }
 html:not([data-has-sidebar]):not([data-has-hero]) .content-panel:first-child:not(:only-child) {
   padding-bottom: 0;
 }
 html:not([data-has-sidebar]) header.header {
-  padding-inline: max(var(--sl-nav-pad-x), calc((100vw - 75rem) / 2));
+  padding-inline: max(var(--sl-nav-pad-x), calc((100% - var(--guide-width)) / 2));
+}
+html:not([data-has-sidebar]) .sl-markdown-content > :is(p, ul, ol) {
+  max-width: 52rem;
 }
 
-/* Ô tìm kiếm trong đầu trang */
+/* Ô tìm kiếm trong đầu trang: chỉ còn biểu tượng khi thiếu chỗ */
 @media (min-width: 50rem) {
   .gn site-search button[data-open-modal] {
-    width: 11.5rem;
+    width: 2.75rem;
     height: 2.5rem;
+    justify-content: center;
     border: 1px solid #334155;
     border-radius: 8px;
     background: var(--academy-field);
+  }
+  .gn site-search button[data-open-modal] > :is(span, kbd) {
+    display: none;
+  }
+}
+@media (min-width: 80rem) {
+  .gn site-search button[data-open-modal] {
+    width: 11.5rem;
+    justify-content: flex-start;
+  }
+  .gn site-search button[data-open-modal] > span {
+    display: block;
+  }
+  .gn site-search button[data-open-modal] > kbd {
+    display: inline-flex;
   }
 }

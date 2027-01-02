@@ -3,9 +3,9 @@
  * Giữ đồng bộ với apps/website/src/config/academy.mjs trong pnftradingChart.
  */
 
-// Cờ bật/tắt tiếng Anh, mặc định tắt giống pnftradingChart. Bật bằng biến DOCS_EN_ENABLED=1.
-// Khi tắt: locale 'en' vẫn khai báo nhưng ẩn nút VI/EN và noindex các trang /en/.
-export const ACADEMY_EN_ENABLED = process.env.DOCS_EN_ENABLED === '1';
+// Site tài liệu luôn có hai ngôn ngữ: hiện nút VI/EN và cho phép index các trang /en/ đã dịch.
+// Trang chưa dịch vẫn hiện bản tiếng Việt kèm thông báo và không được index.
+export const ACADEMY_EN_ENABLED = true;
 
 // Chế độ xem thử (DOCS_PREVIEW=1): hiện cả mục và bài đang chờ biên tập. Không dùng khi deploy.
 export const DOCS_PREVIEW = process.env.DOCS_PREVIEW === '1';

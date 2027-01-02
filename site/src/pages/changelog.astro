@@ -1,4 +1,5 @@
 ---
+import '../styles/scale.css';
 import changelogRaw from '../data/changelog.md?raw';
 import {
   formatReleaseDate,
@@ -250,7 +251,7 @@ const releasesJson = JSON.stringify(releases);
       }
 
       .cl-topbar-inner {
-        max-width: 1200px;
+        max-width: var(--guide-width);
         margin: 0 auto;
         padding: 0.75rem 1.25rem;
         display: flex;
@@ -334,7 +335,7 @@ const releasesJson = JSON.stringify(releases);
       }
 
       .cl-shell {
-        max-width: 1200px;
+        max-width: var(--guide-width);
         margin: 0 auto;
         padding: 2.25rem 1.25rem 4.5rem;
       }
