@@ -1,0 +1,124 @@
+---
+title: 'Market Structure Shift (MSS) là gì, khác BOS và CHoCH'
+description: 'Market Structure Shift là cú đóng cửa mạnh phá đỉnh hoặc đáy gần nhất ngược hướng cũ, thường sau quét thanh khoản. Phân biệt với BOS và CHoCH.'
+date: 2027-01-02
+sidebar:
+  order: 6
+  label: 'Market Structure Shift'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Market Structure Shift (MSS) là lúc giá, thường sau khi quét thanh khoản, phá đỉnh hoặc đáy gần nhất **ngược hướng cũ** bằng một nhịp mạnh. Đây là dấu hiệu sớm cho thấy bên đang kiểm soát có thể đã đổi. Thuật ngữ này được dùng nhiều trong phương pháp ICT của Michael J. Huddleston.
+
+## Ba điều kiện
+
+<Steps>
+
+1. **Quét thanh khoản.** Giá vượt qua một đỉnh hoặc đáy cũ rồi không giữ được ở đó. Bài [thanh khoản](/ict/liquidity/) chỉ ra các mức này nằm đâu.
+2. **Nhịp mạnh (displacement).** Nhịp đi ngược lại có thân nến lớn, râu ngắn, mạnh hơn hẳn các nến trước.
+3. **Đóng cửa vượt đỉnh hoặc đáy gần nhất.** Đang giảm thì cần đóng cửa trên đỉnh thấp gần nhất. Đang tăng thì cần đóng cửa dưới đáy cao gần nhất.
+
+</Steps>
+
+Bước quét thường đi trước, nhưng không phải ai cũng bắt buộc. Hãy quyết định quy tắc của bạn trước khi mở biểu đồ.
+
+## Ví dụ MSS tăng
+
+<CandleSketch
+  id="mss-tang"
+  title="Quét đáy cũ rồi xuất hiện Market Structure Shift tăng"
+  caption="Số minh họa. Đáy 104 bị quét, sau đó một nến đóng cửa trên đỉnh 108."
+  candles={[[110,111,107,108],[108,108.5,104,105],[105,108,104.8,107.5],[107.5,107.8,105,105.5],[105.5,106,102,104.5],[104.5,107,104,106.8],[106.8,111,106.5,110.5],[110.5,112,108.5,111.5]]}
+  levels={[
+    { price: 104, from: 1, to: 4, label: 'Đáy cũ 104', tone: 'down' },
+    { price: 108, from: 2, to: 6, label: 'Đỉnh gần nhất 108', tone: 'warn' },
+  ]}
+  zones={[{ from: 5, to: 7, top: 108.5, bottom: 107, label: 'FVG', tone: 'up' }]}
+  marks={[
+    { bar: 4, side: 'below', label: '1. Quét' },
+    { bar: 6, side: 'above', label: '2. MSS' },
+  ]}
+/>
+
+Nến thứ 5 xuống tới 102, dưới đáy cũ 104, rồi đóng cửa lại phía trên. Hai nến sau, giá đóng cửa ở 110,5, cao hơn đỉnh 108. Cú đóng cửa đó là MSS. Nhịp mạnh này còn để lại một [Fair Value Gap](/ict/fair-value-gap/) từ 107 tới 108,5, vùng nhiều người chờ giá hồi về.
+
+## Tính bằng râu hay bằng giá đóng cửa?
+
+Guide này chỉ tính phá vỡ **theo giá đóng cửa**. Nến có râu vượt 108 nhưng đóng cửa phía dưới được xem là thêm một lần quét.
+
+| Quy ước | Được gì | Mất gì |
+| --- | --- | --- |
+| Đóng cửa vượt mức | Ít tín hiệu giả hơn | Xác nhận muộn, dừng lỗ thường rộng hơn |
+| Râu vượt mức | Có tín hiệu sớm | Nhiều cú chọc qua rồi quay đầu ngay |
+
+Chọn cách nào cũng được, miễn là áp dụng giống nhau trên mọi biểu đồ. Đổi qua đổi lại thì số liệu xem lại không còn ý nghĩa.
+
+## MSS, BOS và CHoCH
+
+| Thuật ngữ | Hướng phá | Thường được hiểu là |
+| --- | --- | --- |
+| BOS (break of structure, phá cấu trúc) | Cùng hướng đang chạy | Xu hướng vẫn tiếp diễn |
+| CHoCH (change of character) | Lần phá ngược hướng đầu tiên | Cảnh báo xu hướng có thể đang yếu đi |
+| MSS | Ngược hướng, sau cú quét, bằng nhịp mạnh | Cơ sở mạnh hơn để nói hướng đã đổi |
+
+<Aside type="caution" title="Tên gọi chưa thống nhất">
+Mỗi cộng đồng chia ba khái niệm này một kiểu. Nhiều người dùng CHoCH và MSS lẫn nhau, có người gọi mọi cú phá là BOS. Khi đọc biểu đồ của người khác, hãy hỏi họ đòi điều kiện gì cho từng nhãn.
+</Aside>
+
+## So với đảo chiều trên Point & Figure
+
+P&F cũng đợi giá vượt một đỉnh hoặc đáy trước đó rồi mới nói tới thay đổi, ví dụ mẫu [Signal Reversed](/patterns/signal-reversed/). Ý tưởng có nét chung: chuỗi đỉnh thấp dần, đáy thấp dần kết thúc khi một mốc bị phá. Quy tắc thì khác. P&F làm việc với ô và cột, bỏ qua thời gian. MSS đọc trên nến, đòi cú quét và nhịp mạnh. Có tín hiệu ở bên này không có nghĩa là bên kia cũng có.
+
+## Trên pnfTrading
+
+Lớp `pnfTrading SDz` trên biểu đồ nến vẽ vùng cung cầu, BoS, FVG và Order Block. Bật tại `Chart Settings`, tab `Indicators`. Nhãn BoS là phá cấu trúc theo cách app tính. Tài liệu app không nói tới nhãn MSS, nên bạn cần tự kiểm tra cú quét và nhịp mạnh.
+
+## Lỗi thường gặp
+
+- **Cú phá nhỏ nào cũng gọi là MSS.** Đỉnh hoặc đáy bị phá phải là mốc bạn chỉ ra được trên khung đang giao dịch.
+- **Bỏ qua nhịp mạnh.** Giá bò chậm qua mức với các nến chồng lên nhau là bằng chứng yếu.
+- **Quên khung thời gian lớn.** MSS tăng trên khung 5 phút nằm trong vùng cung khung ngày có thể hỏng sau vài nến.
+- **Coi MSS là điểm vào.** MSS cho biết điều gì vừa đổi. Vào ở đâu và sai ở đâu vẫn cần quy tắc riêng.
+
+## Câu hỏi thường gặp
+
+### Có bắt buộc quét thanh khoản trước không?
+
+Cách mô tả phổ biến có bước này, và nó giúp tách MSS khỏi một cú phá thông thường. Nếu bạn chấp nhận cả trường hợp không quét, hãy ghi riêng để so sánh.
+
+### Nên đọc ở khung nào?
+
+Chọn một khung lớn để định hướng và một khung nhỏ để tìm MSS. Ngày với 1 giờ, hay 1 giờ với 5 phút, chỉ là ví dụ.
+
+### Khi nào MSS bị hủy?
+
+Một quy tắc dễ áp dụng: giá đóng cửa vượt trở lại điểm cực của cú quét (102 trong ví dụ) thì ý tưởng đã sai.
+
+### Dùng cho cổ phiếu Việt Nam được không?
+
+Bạn đọc được cấu trúc trên mọi biểu đồ đủ thanh khoản. Biên độ trần sàn và thời gian hàng về làm bạn phản ứng chậm hơn, nên hãy thử trên đúng những mã bạn giao dịch.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Thanh khoản" icon="open-book">
+    Lệnh chờ được cho là nằm ở đâu, quét khác phá vỡ thật ra sao.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+  <Card title="Fair Value Gap" icon="right-arrow">
+    Khoảng trống ba nến mà nhịp mạnh hay để lại.
+
+    [Đọc bài →](/ict/fair-value-gap/)
+  </Card>
+  <Card title="Signal Reversed" icon="magnifier">
+    Mẫu P&F: xu hướng đều đặn bị một cột phá ngược.
+
+    [Đọc bài →](/patterns/signal-reversed/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

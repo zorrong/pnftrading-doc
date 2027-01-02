@@ -1,0 +1,140 @@
+---
+title: 'FVG strategy: steps from bias to exit'
+description: 'A step-by-step Fair Value Gap strategy: set a bias, wait for displacement, enter at the edge or CE, place the stop and target, then test it 20 times.'
+date: 2027-01-02
+sidebar:
+  order: 9
+  label: 'FVG strategy'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A basic FVG trade goes like this: decide which direction you favor, wait for a strong move that way to leave a Fair Value Gap, then enter when price pulls back into it, with a stop at the point where the idea is wrong and a target at the next obvious liquidity. For the definition and marking rules of the gap itself, read [Fair Value Gap](/en/ict/fair-value-gap/). The concept comes from the ICT method of Michael J. Huddleston.
+
+## The six steps
+
+<Steps>
+
+1. **Set a bias.** Use your [daily bias](/en/ict/daily-bias/) routine. No clear bias means no trade.
+2. **Wait for displacement.** A strong move in the bias direction that leaves an FVG, ideally one that also breaks a swing point.
+3. **Wait for the pullback.** Do not chase the candle that made the gap.
+4. **Enter** at the gap edge or at its midpoint (CE). Decide which before price arrives.
+5. **Place the stop** below the swing low that started the move (above the swing high for a short).
+6. **Set the target** at a level you can name, such as a previous high or low, before you enter.
+
+</Steps>
+
+## One complete trade
+
+<CandleSketch
+  id="fvg-trade"
+  title="A long trade on a bullish FVG with entry, stop and target"
+  caption="Illustrative numbers. The gap runs from 101.5 to 104.5; 115 is an older high from before this window."
+  candles={[[104,105,101,102],[102,103,99,100],[100,101.5,99.5,101],[101,108,100.8,107.5],[107.5,109,104.5,108],[108,110,107,109],[109,109.2,105,105.5],[105.5,106,102.8,104.5],[104.5,109,104,108.5],[108.5,113,108,112.5],[112.5,116,112,115]]}
+  zones={[{ from: 2, to: 7, top: 104.5, bottom: 101.5, label: 'FVG', tone: 'up' }]}
+  levels={[
+    { price: 115, from: 5, label: 'Target 115', tone: 'up' },
+    { price: 104.5, from: 5, label: 'Entry (edge) 104.5', tone: 'warn' },
+    { price: 103, from: 5, label: 'Entry (CE) 103', tone: 'neutral' },
+    { price: 98.5, from: 1, label: 'Stop 98.5', tone: 'down' },
+  ]}
+  marks={[
+    { bar: 3, side: 'above', label: 'Displacement' },
+    { bar: 7, side: 'below', label: 'Pullback' },
+  ]}
+/>
+
+## Edge or CE: what it does to R
+
+R is your reward divided by your risk. Same stop (98.5) and same target (115):
+
+| | Edge entry | CE entry |
+| --- | --- | --- |
+| Entry price | 104.5 | 103 |
+| Risk to stop | 6.0 | 4.5 |
+| Reward to target | 10.5 | 12.0 |
+| Reward / risk | 1.75R | 2.67R |
+| Chance of being filled | Higher | Lower |
+
+CE looks better on paper, but some of the strongest moves turn before reaching the midpoint and leave you out. Compare both in your own records, including the trades that never filled.
+
+Size the position from the stop distance, not from how confident you feel. See [risk management techniques](/en/risk-management/risk-management-techniques/).
+
+## When to cancel
+
+| Before entry | Action |
+| --- | --- |
+| A candle closes below the bottom of the gap | Cancel the order |
+| Price reaches the target without pulling back | Cancel, the move is done |
+| Your higher timeframe bias no longer holds | Cancel |
+| A major news release is due | Stand aside or follow your news rule |
+| Reward to the nearest obstacle is below your minimum | Skip the setup |
+
+Once you are in, the stop does the canceling. Moving it farther away changes the trade you planned.
+
+## Test it 20 times before using real money
+
+In pnfTrading, the `Lab` replays past candles so you can trade them without seeing what came next.
+
+<Steps>
+
+1. Open the candlestick chart of one symbol and write down your rules, including edge or CE.
+2. Click `Paper trade`, open `Trading Lab`, choose `Practice`, set `Start from` and `Start session`.
+3. Step forward candle by candle. Take only setups that match the written rules.
+4. Do this until you have 20 trades, then `End session` and `Export CSV`.
+5. Record each result in R, plus a note on whether you followed the rules.
+
+</Steps>
+
+`Practice` needs the PRO or VIP plan. Without it, you can scroll a chart back, hide the future by hand and keep the same log.
+
+For a sense of scale: at a fixed 1.75R win and 1R loss, 20 trades need at least 8 winners to end positive (`8 × 1.75 − 12 = +2R`). At 2.67R they need 6. This ignores fees and slippage, and 20 trades is a check of your process, too few to prove an edge.
+
+<Aside type="caution" title="Stock settlement">
+On Vietnamese stocks you cannot sell shares you just bought until they settle, so a stop may not be executable the same day. Account for that before using this on short timeframes.
+</Aside>
+
+## Common mistakes
+
+- Trading every gap, with no bias and no displacement.
+- Placing the stop just under the gap edge, where an ordinary wick reaches it.
+- Choosing the target after entry to make the ratio look good.
+- Switching between edge and CE depending on how the last trade went.
+
+## Frequently asked questions
+
+### Can I put the stop just beyond the gap instead?
+
+You can. It raises R and also raises how often you are stopped. Test it as a separate rule set.
+
+### What if there are several gaps in one move?
+
+Pick by a rule, for example the gap closest to the break of structure. Do not choose afterwards.
+
+### Should I take partial profit?
+
+That is a choice. If you do, include it in the test, because it changes the average R.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Fair Value Gap" icon="open-book">
+    Definition, CE, fills and invalidation.
+
+    [Read the article →](/en/ict/fair-value-gap/)
+  </Card>
+  <Card title="Daily Bias" icon="right-arrow">
+    Choosing a direction, and knowing when you have none.
+
+    [Read the article →](/en/ict/daily-bias/)
+  </Card>
+  <Card title="Risk management" icon="warning">
+    Position size, stops and loss limits.
+
+    [Read the article →](/en/risk-management/risk-management-techniques/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative.

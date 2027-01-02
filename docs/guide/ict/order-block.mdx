@@ -1,0 +1,141 @@
+---
+title: Order Block là gì
+description: 'Order Block là nến ngược chiều cuối cùng trước nhịp mạnh phá cấu trúc. Cách chọn nến, kẻ vùng, lọc vùng yếu và đặt điểm dừng lỗ.'
+date: 2027-01-02
+sidebar:
+  order: 11
+  label: Order Block
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Order Block tăng là cây nến giảm cuối cùng trước một nhịp tăng mạnh phá cấu trúc. Order Block giảm là cây nến tăng cuối cùng trước một nhịp giảm mạnh tương tự. Người giao dịch đánh dấu cây nến đó thành một vùng rồi chờ xem giá phản ứng ra sao khi quay lại.
+
+Khái niệm này thuộc phương pháp Inner Circle Trader (ICT) do Michael J. Huddleston giảng dạy. Cách giải thích quen thuộc là tổ chức đã gom hàng trong cây nến đó. Đây là lý giải của phương pháp. Biểu đồ giá không cho biết ai đặt lệnh nào, và chưa có dữ liệu lệnh nào chứng minh việc gom hàng diễn ra tại đó.
+
+## Chọn cây nến nào
+
+Bắt đầu từ nhịp mạnh, rồi đi ngược về cây nến.
+
+<Steps>
+
+1. Tìm một nhịp mạnh (displacement): thân nến lớn, râu ngắn, vượt trội so với các nến xung quanh.
+2. Kiểm tra nhịp đó có đóng cửa vượt đỉnh hoặc đáy gần nhất không. Đó là [phá cấu trúc](/ict/market-structure-shift/).
+3. Lùi lại cây nến cuối cùng đóng cửa ngược chiều trước khi nhịp mạnh bắt đầu.
+4. Kẻ vùng từ đáy tới đỉnh của cây nến đó.
+
+</Steps>
+
+<CandleSketch
+  id="ob-tang"
+  title="Order Block tăng và lần giá quay lại"
+  caption="Nến giảm cuối cùng trước nhịp đóng cửa trên đỉnh cũ. Số minh họa."
+  candles={[[104,108,103.5,107],[107,107.5,103,104],[104,105,101.5,102],[102,102.5,99,100],[100,106,99.8,105.5],[105.5,111,105,110.5],[110.5,111.5,106,107],[107,107.5,101.2,103],[103,109,102.5,108.5]]}
+  zones={[{ from: 3, top: 102.5, bottom: 99, label: 'Order Block', tone: 'up' }]}
+  levels={[{ price: 108, from: 0, label: 'Đỉnh cũ 108' }, { price: 101, from: 3, label: '50% thân 101', tone: 'warn' }]}
+  marks={[{ bar: 3, side: 'below', label: 'Nến OB' }, { bar: 5, side: 'above', label: 'Phá cấu trúc' }, { bar: 7, side: 'below', label: 'Quay lại' }]}
+/>
+
+<CandleSketch
+  id="ob-giam"
+  title="Order Block giảm"
+  caption="Trường hợp đối xứng: nến tăng cuối cùng trước nhịp đóng cửa dưới đáy cũ. Số minh họa."
+  candles={[[106,106.5,102,103],[103,107,102.5,106],[106,108.5,105,108],[108,111,107.5,110],[110,110.2,104,104.5],[104.5,105,99,99.5],[99.5,104,98.5,103],[103,108.8,102.5,107],[107,107.5,101,101.5]]}
+  zones={[{ from: 3, top: 111, bottom: 107.5, label: 'Order Block', tone: 'down' }]}
+  levels={[{ price: 102, from: 0, label: 'Đáy cũ 102' }, { price: 109, from: 3, label: '50% thân 109', tone: 'warn' }]}
+  marks={[{ bar: 3, side: 'above', label: 'Nến OB' }, { bar: 5, side: 'below', label: 'Phá cấu trúc' }, { bar: 7, side: 'above', label: 'Quay lại' }]}
+/>
+
+## Biên vùng và mean threshold
+
+Ở ví dụ tăng, cây nến mở cửa `102`, đóng cửa `100`, dao động từ `99` tới `102,5`. Vùng là `99` đến `102,5`.
+
+Mean threshold là điểm giữa của **thân nến**, không phải của cả cây nến: `(102 + 100) / 2 = 101`. Nếu lấy giữa toàn biên độ bạn sẽ ra `100,75`. Ví dụ giảm tính tương tự: thân từ `108` đến `110`, mean threshold `109`.
+
+Vào ở đâu trong vùng làm thay đổi cả tỉ lệ lời lỗ lẫn khả năng khớp lệnh. Với dừng lỗ `98,5` và mục tiêu tại đỉnh của nhịp mạnh `111,5`:
+
+| Điểm vào | Rủi ro | Khoảng tới mục tiêu | Bội số R | Khớp trong hình |
+| --- | --- | --- | --- | --- |
+| Mép trên vùng, `102,5` | `4` | `9` | `2,25R` | Có |
+| Mean threshold, `101` | `2,5` | `10,5` | `4,2R` | Không, đáy chỉ tới `101,2` |
+
+Điểm vào sâu hơn trông đẹp hơn nhiều trên giấy, nhưng trong ví dụ này nó không khớp.
+
+## Ba điều kiện lọc
+
+Trên biểu đồ có rất nhiều nến trông giống Order Block. Chỉ giữ vùng đạt cả ba điều kiện.
+
+| Điều kiện | Cách kiểm tra | Bỏ vùng khi |
+| --- | --- | --- |
+| Có nhịp mạnh | Nến rời vùng lớn hơn hẳn các nến gần đó | Giá lững thững đi ra bằng nến nhỏ chồng lên nhau |
+| Có phá cấu trúc | Một cây nến **đóng cửa** vượt đỉnh hoặc đáy trước | Chỉ có râu nến chọc qua |
+| Vùng còn mới | Giá chưa quay lại từ khi rời đi | Vùng đã bị chạm, hoặc đã có nến đóng cửa xuyên qua |
+
+Một [Fair Value Gap](/ict/fair-value-gap/) do cùng nhịp đó để lại thường được dùng thêm để kiểm tra. Bài [kết hợp OB và FVG](/ict/order-block-and-fair-value-gap/) nói rõ nó giúp được gì và không giúp được gì.
+
+## Điểm vào, dừng lỗ và điều kiện hủy
+
+Với Order Block tăng:
+
+- **Điểm vào:** khi giá quay lại vùng, tại mép trên hoặc tại mean threshold. Có người chờ thêm một lần [chuyển cấu trúc](/ict/market-structure-shift/) ở khung nhỏ.
+- **Dừng lỗ:** ngay dưới đáy vùng.
+- **Mục tiêu:** đỉnh gần nhất phía trên, chọn trước khi vào lệnh.
+- **Hủy:** có nến đóng cửa dưới vùng. Nếu vùng hỏng đi sau một lần quét thanh khoản, hãy xem nó như một [Breaker Block](/ict/breaker-block/) tiềm năng.
+
+Order Block giảm thì đảo ngược từng dòng.
+
+## Bật lớp Order Blocks trên pnfTrading
+
+Mở `Chart Settings`, chọn tab `Indicators` rồi bật [`Order Blocks`](/charts/indicators/). Lớp này mặc định tắt, dùng được trên cả biểu đồ Point & Figure và biểu đồ nến. Riêng biểu đồ nến còn có `pnfTrading SDz`, vẽ OB cùng vùng cung cầu, phá cấu trúc và Fair Value Gap.
+
+Hãy coi các vùng app vẽ là danh sách để bắt đầu. Đối chiếu từng vùng với ba điều kiện ở trên, vì app chưa chắc chọn nến theo đúng quy tắc bạn làm bằng tay. Trên P&F, bạn có thể so với [vùng cung cầu P&F](/supply-demand/pnf-supply-demand/), loại vùng dựng từ số cột và số ô với ngưỡng công bố rõ.
+
+## Lỗi thường gặp
+
+- **Đánh dấu mọi cây nến ngược chiều.** Không có nhịp mạnh và phá cấu trúc thì đó chỉ là nến hồi bình thường.
+- **Coi râu nến chọc qua là phá vỡ.** Hãy chờ giá đóng cửa.
+- **Dùng lại vùng cũ.** Mỗi lần giá quay lại, lý do để theo dõi vùng lại yếu đi.
+- **Bỏ qua khung lớn.** Vùng tăng trên khung 5 phút nằm trong xu hướng giảm khung ngày là đang đi ngược nhịp lớn.
+- **Xem câu chuyện tổ chức gom hàng là bằng chứng.** Vùng chỉ là quy tắc cho biết nhìn ở đâu và sai ở đâu. Muốn biết nó có ích không, bạn phải tự ghi lại lệnh của mình.
+
+## Câu hỏi thường gặp
+
+### Lấy cả râu hay chỉ lấy thân nến?
+
+Bài này lấy toàn bộ cây nến, từ đáy tới đỉnh, làm vùng và lấy thân nến để tính mean threshold. Có người chỉ kẻ phần thân. Chọn một cách và giữ nguyên để số liệu ghi chép so được với nhau.
+
+### Trước nhịp mạnh có nhiều nến ngược chiều thì sao?
+
+Lấy cây cuối cùng. Một số người gộp cả cụm, đổi lại vùng rộng hơn và dừng lỗ xa hơn.
+
+### Order Block có giống vùng cầu không?
+
+Hai thứ có phần trùng nhau. Vùng cầu được kẻ quanh một nền đi ngang. Order Block tăng chỉ là một cây nến và bắt buộc phải có phá cấu trúc.
+
+### Khung thời gian nào tốt nhất?
+
+Chưa có khung nào được chứng minh là tốt nhất. Cách làm phổ biến là đánh dấu vùng ở khung lớn và canh điểm vào ở khung nhỏ.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Breaker Block" icon="right-arrow">
+    Vùng đã hỏng được dùng lại ra sao.
+
+    [Đọc bài →](/ict/breaker-block/)
+  </Card>
+  <Card title="Kết hợp OB và FVG" icon="open-book">
+    Dùng khoảng trống của cùng nhịp giá để thu hẹp điểm vào.
+
+    [Đọc bài →](/ict/order-block-and-fair-value-gap/)
+  </Card>
+  <Card title="Vùng cung cầu P&F" icon="magnifier">
+    Vùng có quy tắc đếm được bằng cột và ô.
+
+    [Đọc bài →](/supply-demand/pnf-supply-demand/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Mọi mức giá trong bài là số minh họa.

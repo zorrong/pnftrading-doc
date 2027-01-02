@@ -1,0 +1,138 @@
+---
+title: 'A 30-minute strategy: zone, sweep, then entry'
+description: 'A compact routine on the 30-minute chart: take direction from the daily, mark a zone, wait for a sweep and a close back, and cap trades per day.'
+date: 2027-01-02
+sidebar:
+  order: 23
+  label: 'A 30-minute strategy'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A workable 30-minute routine has five parts: a direction taken from the daily chart, a supply or demand zone marked on the 30-minute chart, a sweep of a nearby high or low followed by a close back, a stop and target set before entry, and a daily trade limit. If one part is missing, you skip the trade. The sweep idea comes from Michael J. Huddleston's Inner Circle Trader (ICT) material; the rules below are a plain version you can test.
+
+## What each timeframe does
+
+| Chart | Job | Decided when |
+| --- | --- | --- |
+| Daily | Direction: long only, short only, or stand aside | Before your session, after the last daily close |
+| 30-minute | Zone, sweep, entry, stop | While you trade |
+| Daily and 30-minute highs and lows | Targets | Before entry |
+
+Take the direction from your [daily bias](/en/ict/daily-bias/). If you cannot state it in one sentence, that is a no-trade day. The examples below are long trades. For shorts, mirror every rule.
+
+## Step 1: mark the zone
+
+On the 30-minute chart, find a short pause (the base) that came right before a strong move in the daily direction. For a long, the base sits before a sharp rally and becomes a demand zone, drawn from the lowest low to the highest high of the base candles. The full method is in [how to draw supply and demand zones](/en/supply-demand/how-to-draw-zones/).
+
+Keep one or two zones, the nearest fresh ones under price. A zone that price has already cut through with a close is gone.
+
+## Step 2: wait for the sweep
+
+Price often returns to a zone by first taking out an obvious low just above or inside it, where stop orders sit. That is the event you wait for, described in [liquidity](/en/ict/liquidity/):
+
+1. Mark the swing low near the zone before price gets there.
+2. Wait for a 30-minute candle to trade below it.
+3. Require that the same or the next candle closes back above it.
+4. Require that no candle closes below the bottom of the zone.
+
+A touch of the zone with no sweep is not a setup under these rules. You will miss some moves this way, and that is the price of having a clear trigger.
+
+## One scenario, candle by candle
+
+The figure uses illustrative numbers. Candles two and three form the base, the rally that follows creates the demand zone at 100 to 101.5, and price later dips under the 101.8 swing low.
+
+<CandleSketch
+  id="thirty-minute-scenario"
+  title="Demand zone, sweep of a swing low, close back above and entry"
+  caption="30-minute candles. Entry only after the sweep candle closes back above the swing low. Illustrative numbers."
+  candles={[[102,102.4,101,101.2],[101.2,101.5,100,100.4],[100.4,101.3,100.2,101],[101,104.8,100.9,104.5],[104.5,108,104.2,107.4],[107.4,107.6,104.5,104.9],[104.9,105.2,101.8,102.6],[102.6,104.4,102.4,104],[104,104.2,102.2,102.4],[102.4,102.7,100.7,102.3],[102.3,105,102.1,104.7],[104.7,108.3,104.4,108]]}
+  zones={[{ from: 1, top: 101.5, bottom: 100, label: 'Demand', tone: 'up' }]}
+  levels={[{ price: 108, from: 4, label: 'Target 108', tone: 'up' }, { price: 102.3, from: 9, label: 'Entry 102.3' }, { price: 101.8, from: 6, label: 'Swing low 101.8', tone: 'warn' }, { price: 99.8, from: 9, label: 'Stop 99.8', tone: 'down' }]}
+  marks={[{ bar: 9, side: 'below', label: 'Sweep' }]}
+/>
+
+The numbers work out like this:
+
+| Item | Value |
+| --- | --- |
+| Entry (close of the sweep candle) | 102.3 |
+| Stop (a little under the zone) | 99.8 |
+| Risk per unit | 2.5 |
+| Target (previous high) | 108 |
+| Reward per unit | 5.7 |
+| Reward to risk | 2.28 R |
+
+With a 10,000 account and 1% risk, you can lose 100, so the size is 100 / 2.5 = 40 units, before fees and slippage.
+
+## The if/then rule table
+
+Each line can be answered with yes or no after the fact, which is what makes the routine testable.
+
+| If | Then |
+| --- | --- |
+| The daily direction is unclear | Do not trade today |
+| There is no fresh zone on the right side | Do not trade |
+| Price reaches the zone with no sweep | Wait |
+| A candle closes below the zone | Delete the zone |
+| A sweep happens and price closes back above the low | Enter at that close |
+| The target is closer than 2 R | Skip |
+| A major news release is due within 30 minutes | No new entry |
+| You have taken 2 trades today | Stop for the day |
+| Your first trade lost and the second setup breaks a rule | Stop for the day |
+
+The 2 R floor, the 30-minute news buffer and the two-trade cap are starting values. Change them only after reviewing a batch of trades, never in the middle of one.
+
+## This is not the 30-minute opening range breakout
+
+The names look alike. The [Opening Range Breakout](/en/price-action/opening-range-breakout/) takes the high and low of the first 30 minutes of a session and trades a break out of that range. The routine here can happen at any hour you choose to trade, and it enters after a failed break into a zone, in the direction of the daily chart.
+
+## Limits to know
+
+- A sweep that closes back can still fail on the next candle. The stop is there for that case.
+- Zones are judgment calls. Write down how you draw them and keep it the same.
+- On thin instruments, one large order can create a wick that means little.
+- If your market does not let you sell on the day you buy, the intraday exits here do not apply as written.
+- Replay past candles and log at least 30 trades before using real money. A [forex trading journal](/en/ict/forex-trading-journal/) layout works for any market.
+
+## Frequently asked questions
+
+### Can I use 15 minutes instead?
+
+Yes, as a separate test. Smaller candles give more sweeps, more noise and a larger share of cost per trade. Do not mix results from both.
+
+### What if price sweeps the low twice?
+
+Treat the second sweep as a new setup only if the zone still holds and it counts toward your two trades.
+
+### Should I move the stop to break even?
+
+Only if that is written into the rules before entry. Moving it by feel changes the system you tested.
+
+### What time of day works best?
+
+The rules do not assume one. Record the entry time in your log and let your own results show it.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Daily Bias" icon="right-arrow">
+    Set the direction before you open the 30-minute chart.
+
+    [Read the article →](/en/ict/daily-bias/)
+  </Card>
+  <Card title="How to draw zones" icon="pencil">
+    Find the base and set the edges the same way every time.
+
+    [Read the article →](/en/supply-demand/how-to-draw-zones/)
+  </Card>
+  <Card title="Liquidity" icon="open-book">
+    Where stop orders cluster and how sweeps look.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices and account figures here are illustrative.

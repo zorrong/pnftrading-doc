@@ -1,0 +1,143 @@
+---
+title: 'A forex trading journal that helps you fix mistakes'
+description: 'What to record for every trade, how to turn the log into average R and expectancy, how leverage drains a small account, and the legal position in Vietnam.'
+date: 2027-01-02
+sidebar:
+  order: 24
+  label: 'Forex trading journal'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+A journal fixes mistakes when every trade is recorded the same way, the result is measured in R (multiples of the amount you risked), and you review the log in batches to find which habit costs the most. Half of each entry is written before the trade, so you cannot rewrite your reasons afterward.
+
+<Aside type="caution" title="If you live in Vietnam">
+At a government press conference in late 2020, [the State Bank of Vietnam said](https://baochinhphu.vn/nhnn-canh-bao-cac-nha-dau-tu-tham-gia-san-forex-bat-hop-phap-102283693.htm) (in Vietnamese) that it had not licensed any forex trading platform, that only permitted credit institutions may offer foreign exchange services, and that people should not take part. Penalties for foreign exchange violations now follow [Decree 340/2025/ND-CP](https://moj.gov.vn/portal/tin-tuc/infographic/mua-ban-vang-mieng-khong-co-giay-phep-san-xuat-kinh-doanh-se-bi-tich-thu-tmbc2f3877.html) (in Vietnamese), in force since February 9, 2026. Check the current text before doing anything. This page is not legal advice. You can practice the journal method on a demo account or on past data.
+</Aside>
+
+## The template
+
+Copy these columns into a spreadsheet. One row per trade.
+
+| Column | What to write | When |
+| --- | --- | --- |
+| Date and time | Entry time, with the time zone | Before |
+| Pair | For example `EUR/USD` | Before |
+| Bias | Long, short or none, with one reason | Before |
+| Model | The setup name from your plan | Before |
+| Entry | Planned and actual price | Before and after |
+| Stop loss | The price that proves you wrong | Before |
+| Target | Where you plan to exit | Before |
+| R | Net result divided by the planned risk | After |
+| Screenshot | Chart at entry and at exit | Both |
+| Lesson | One sentence, plus whether you followed the plan (yes or no) | After |
+
+The model names and the plan itself belong in a [trading plan](/en/risk-management/trading-plan/). Bias is covered in [daily bias](/en/ict/daily-bias/).
+
+## How to work out R
+
+For a long trade, R = (exit − entry) / (entry − stop). For a short, R = (entry − exit) / (stop − entry). An illustrative long at 1.0850 with a stop at 1.0830 risks 20 pips. Exit at 1.0890 and you made 40 pips, which is 2 R before costs. If spread and commission add up to 2 pips, the net figure is 38 / 20 = 1.9 R. Record the net figure.
+
+R lets you compare trades of different sizes and pairs on one scale.
+
+## Ten trades, worked through
+
+All numbers below are illustrative.
+
+| # | Model | Followed plan | R |
+| --- | --- | --- | --- |
+| 1 | Sweep | Yes | −1 |
+| 2 | Sweep | Yes | +2 |
+| 3 | FVG | Yes | −1 |
+| 4 | FVG | No | −1 |
+| 5 | Sweep | Yes | +3 |
+| 6 | FVG | No | −1 |
+| 7 | Sweep | Yes | +1.5 |
+| 8 | Sweep | Yes | −1 |
+| 9 | FVG | Yes | −0.5 |
+| 10 | FVG | Yes | +2 |
+
+- Total: +3 R over 10 trades, so the average is +0.3 R.
+- Winners: 4 trades, average +2.125 R. Losers: 6 trades, average −0.917 R.
+- Expectancy: (4/10 × 2.125) − (6/10 × 0.917) = +0.3 R per trade. It matches the plain average, as it should.
+
+## Turn the numbers into a fix
+
+Now split the log. The five Sweep trades total +4.5 R, or +0.9 R each. The five FVG trades total −1.5 R. The two trades that broke the plan lost 2 R between them, and the other eight made +5 R.
+
+So the first fix is simple to state: no entries outside the written rules. The FVG result deserves watching, but five trades cannot judge a setup. Note also that removing the single +3 R trade takes the total to zero. With a sample this small, one trade decides the answer.
+
+Review on a fixed schedule, for example every 30 trades:
+
+<Steps>
+
+1. Compute average R for the whole batch, then by model, pair and hour.
+2. Count the trades marked "no" and add up their R.
+3. Open the screenshots of the three worst trades and look for the shared step that failed.
+4. Change one rule only, and write down the date of the change.
+
+</Steps>
+
+## How leverage drains a small account
+
+Leverage lets you control a position much larger than your money. If you use all of it, the loss on your account is the price move times the leverage:
+
+| Leverage used | A 0.5% move against you costs | Move that wipes out the account |
+| --- | --- | --- |
+| 5:1 | 2.5% | 20% |
+| 30:1 | 15% | 3.33% |
+| 100:1 | 50% | 1% |
+| 500:1 | All of it, and more on paper | 0.2% |
+
+Brokers usually close positions before the account reaches zero. As one reference point, the EU regulator ESMA [capped retail leverage at 30:1 on major currency pairs and set a 50% margin close-out rule](https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options) in 2018.
+
+Risk per trade matters just as much. Ten losses in a row at 1% each leave about 90.4% of the account. At 10% each they leave about 34.9%, and getting back to the start then takes a gain of roughly 187%. Position sizing is covered in [three risk techniques](/en/risk-management/risk-management-techniques/). Add a column for leverage used, so you can see whether your worst days came with your largest positions.
+
+## Common mistakes
+
+- Filling in the bias and reason after the result is known.
+- Logging only money, which hides the effect of changing position size.
+- Skipping the trades you are ashamed of.
+- Changing three rules at once, so you cannot tell which one mattered.
+- Judging a setup on a handful of trades.
+
+## Frequently asked questions
+
+### Spreadsheet, app or paper?
+
+Anything you will fill in every time. A spreadsheet makes the grouping and averages easy.
+
+### Should I record trades I did not take?
+
+Yes, in a separate tab. It shows whether your filters remove bad trades or good ones.
+
+### How many trades before I trust expectancy?
+
+Thirty is a common first checkpoint, and it is still a small sample. Recheck as the log grows, and across different market conditions.
+
+### Does demo data count?
+
+It tests whether the rules are clear and whether you follow them. Fills, costs and stress differ with real money.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Writing a trading plan" icon="pencil">
+    The rules your journal is checked against.
+
+    [Read the article →](/en/risk-management/trading-plan/)
+  </Card>
+  <Card title="Three risk techniques" icon="warning">
+    Position size, stop placement and loss limits.
+
+    [Read the article →](/en/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Dealing with losses" icon="open-book">
+    What to do after a losing run.
+
+    [Read the article →](/en/risk-management/dealing-with-losses/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. Trading with leverage can lose money quickly, and the figures here are illustrative.

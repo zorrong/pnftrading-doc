@@ -1,0 +1,117 @@
+---
+title: Rejection Block
+description: 'Rejection block là vùng râu dài tại đỉnh hoặc đáy. Lấy mức giá nào, khác Order Block và pin bar ra sao, và khi nào nên bỏ qua.'
+date: 2027-01-02
+sidebar:
+  order: 13
+  label: Rejection Block
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Rejection block là phần râu của một cây nến râu dài tại đỉnh hoặc đáy. Ở đỉnh, vùng đi từ mép trên thân nến tới đầu râu trên. Ở đáy, vùng đi từ mép dưới thân nến tới đầu râu dưới.
+
+Thuật ngữ này thuộc phương pháp Inner Circle Trader của Michael J. Huddleston. Ý tưởng là giá đã lên hoặc xuống tới đó, bị đẩy ngược ngay trong cùng cây nến, và có thể phản ứng lại khi quay về.
+
+## Lấy phần nào của râu nến
+
+Các nguồn không thống nhất về biên vùng.
+
+| Quy ước | Vùng tại đỉnh | Nguồn dùng |
+| --- | --- | --- |
+| Mép thân tới đầu râu, một cây nến | Mép trên thân tới đỉnh của chính cây đó | [LuxAlgo](https://www.luxalgo.com/library/concept/rejection-block/), [innercircletrader.net](https://innercircletrader.net/id/tutorial/ict-rejection-block/) |
+| Giá đóng cửa trước đó tới đầu râu | Giá đóng của nến tăng cuối cùng trước khi đảo chiều tới đỉnh cao nhất | [LiteFinance](https://www.litefinance.org/blog/for-beginners/what-is-ict-rejection-block/) |
+
+Bài này chọn cách đầu tiên. Nó chỉ cần một cây nến, hai người kẻ sẽ ra cùng một vùng, và khớp với điều mắt thấy: đoạn biên độ mà thân nến không giữ được.
+
+## Đọc ví dụ
+
+<CandleSketch
+  id="rejection-dinh"
+  title="Rejection block tại đỉnh"
+  caption="Vùng đi từ mép trên thân nến tới đầu râu. Số minh họa."
+  candles={[[100,103,99.5,102.5],[102.5,106,102,105.5],[105.5,108,105,107],[107,107.5,104.5,105],[105,107,104,106.5],[106.5,112,105.8,106],[106,106.5,102,102.5],[102.5,103,99,100],[100,104,99.8,103.5],[103.5,108.5,103,104],[104,104.5,98,98.5]]}
+  zones={[{ from: 5, top: 112, bottom: 106.5, label: 'Rejection Block', tone: 'down' }]}
+  levels={[{ price: 108, from: 2, label: 'Đỉnh cũ 108' }, { price: 109.25, from: 5, label: 'Giữa vùng 109,25', tone: 'warn' }]}
+  marks={[{ bar: 5, side: 'above', label: 'Râu dài' }, { bar: 9, side: 'below', label: 'Quay lại' }]}
+/>
+
+Cây nến được đánh dấu mở cửa `106,5`, lên tới `112` và đóng cửa `106`. Vùng là `106,5` đến `112`. Râu trên dài `5,5` trên tổng biên độ `6,2`, gần `89%`. Đỉnh này còn vượt đỉnh cũ `108` rồi nến đóng cửa lại bên dưới, nên nhiều khả năng các lệnh dừng phía trên đã bị quét.
+
+Giá giảm, rồi hồi lên `108,5`. Mức đó nằm trong vùng nhưng dưới điểm giữa `109,25`. Nến đóng cửa trở lại dưới vùng và giá đi xuống tiếp.
+
+## So với Order Block và pin bar
+
+| | Rejection block | [Order Block](/ict/order-block/) | [Pin bar](/price-action/pin-bar/) |
+| --- | --- | --- | --- |
+| Đánh dấu cái gì | Phần râu nến | Cả một cây nến ngược chiều | Một cây nến dùng làm tín hiệu |
+| Cần phá cấu trúc | Định nghĩa không đòi hỏi | Có, theo cách dùng trong guide | Không |
+| Hành động lúc nào | Khi giá quay lại | Khi giá quay lại | Thường ngay sau khi nến đóng |
+
+Rejection block nhiều khi là một pin bar được đọc lần thứ hai. Lúc vừa xuất hiện, pin bar là tín hiệu; còn block là vùng bạn giữ lại để dùng về sau.
+
+## Điểm vào, dừng lỗ và mục tiêu
+
+Với block giảm:
+
+- **Điểm vào:** khi giá quay lại, tại mép dưới `106,5` hoặc tại điểm giữa `109,25`. Vào ở giữa thì rủi ro nhỏ hơn nhưng ít khớp hơn. Trong ví dụ, giá chỉ hồi tới `108,5` nên lệnh đặt ở giữa không khớp.
+- **Dừng lỗ:** trên đầu râu, tại `112,5`.
+- **Mục tiêu:** một đáy cũ phía dưới, chọn từ trước. Giả sử `97`.
+
+Vào tại `106,5` thì rủi ro là `6`, khoảng tới `97` là `9,5`, xấp xỉ `1,6R`. Vùng râu nến thường rộng, dừng lỗ xa, nên khối lượng phải nhỏ lại.
+
+Block tăng tại đáy thì đảo ngược từng dòng.
+
+## Khi nào bỏ qua
+
+- Râu ngắn so với các nến gần đó. Nhiều người mượn quy ước của pin bar: râu dài ít nhất hai phần ba biên độ.
+- Cây nến nằm giữa biên độ, xa mọi đỉnh, đáy hay mức [thanh khoản](/ict/liquidity/).
+- Đã có thân nến đóng cửa vượt đầu râu. Vùng đã hỏng.
+- Râu do tin tức gây ra, chênh lệch giá mua bán giãn rộng. Dừng lỗ cần thiết thường quá lớn so với mục tiêu.
+- Xu hướng khung lớn đi ngược lại mà chưa có [chuyển cấu trúc](/ict/market-structure-shift/) nào cho thấy sắp quay đầu.
+
+## Giới hạn phải biết
+
+Một cây nến đơn lẻ là bằng chứng yếu. Râu nến cho biết giá đã đi tới đâu rồi quay lại, không cho biết vì sao. Vì mỗi người dạy định nghĩa một kiểu, kết quả người khác công bố cho một phiên bản không áp sang phiên bản khác được. Hãy viết ra quy tắc bạn dùng và giữ nguyên trong suốt thời gian ghi lệnh.
+
+## Câu hỏi thường gặp
+
+### Có cần xuống khung nhỏ không?
+
+Không bắt buộc. Có người xuống khung nhỏ và chờ chuyển cấu trúc ngay trong vùng. Cách này lọc được một số lệnh, đổi lại cũng lỡ một số lần khớp.
+
+### Rejection block có bắt buộc phải quét đỉnh hoặc đáy cũ không?
+
+Định nghĩa ở đây không bắt buộc. Tuy vậy, một râu dài vượt qua đỉnh hoặc đáy cũ rồi đóng cửa quay lại cho bạn thêm một lý do cụ thể để theo dõi vùng, giống cây nến trong ví dụ trên.
+
+### Hai râu nến liền nhau gộp thành một block được không?
+
+Được. Lấy đầu râu cao nhất làm biên trên, mép thân cao nhất làm biên dưới, và ghi chú rằng bạn đã gộp.
+
+### pnfTrading có lớp rejection block không?
+
+Danh sách chỉ báo chưa có lớp này. Bạn tự đánh dấu vùng bằng công cụ vẽ.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Order Block là gì" icon="open-book">
+    Vùng dựng từ cả một cây nến.
+
+    [Đọc bài →](/ict/order-block/)
+  </Card>
+  <Card title="Pin Bar" icon="right-arrow">
+    Cây nến râu dài được đọc như tín hiệu.
+
+    [Đọc bài →](/price-action/pin-bar/)
+  </Card>
+  <Card title="Thanh khoản trong ICT" icon="magnifier">
+    Vì sao vị trí của râu nến quan trọng.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Mọi mức giá trong bài là số minh họa.

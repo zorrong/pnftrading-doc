@@ -1,0 +1,108 @@
+---
+title: 'Kill Zones: Á, London, New York'
+description: 'Giờ Kill Zone theo ICT: Á 20:00–00:00, London 02:00–05:00, New York 07:00–10:00, London đóng cửa 10:00–12:00 giờ NY, kèm giờ Việt Nam.'
+date: 2027-01-02
+sidebar:
+  order: 15
+  label: 'Kill Zones'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Kill Zone là khung giờ cố định, tính theo giờ New York, mà người giao dịch theo ICT tập trung quan sát: Á 20:00–00:00, London 02:00–05:00, New York 07:00–10:00 và London đóng cửa 10:00–12:00. Đổi sang giờ Việt Nam, bạn cộng 11 giờ khi Mỹ đang dùng giờ mùa hè và cộng 12 giờ trong phần còn lại của năm. Khái niệm này do Michael J. Huddleston, người giảng dạy dưới tên Inner Circle Trader (ICT), đưa ra.
+
+## Bảng giờ
+
+| Kill Zone | New York | Việt Nam, mùa hè Mỹ (NY + 11) | Việt Nam, mùa đông Mỹ (NY + 12) |
+| --- | --- | --- | --- |
+| Á | 20:00–00:00 | 07:00–11:00 | 08:00–12:00 |
+| London | 02:00–05:00 | 13:00–16:00 | 14:00–17:00 |
+| New York | 07:00–10:00 | 18:00–21:00 | 19:00–22:00 |
+| London đóng cửa | 10:00–12:00 | 21:00–23:00 | 22:00–00:00 |
+
+Khung Á bắt đầu vào buổi tối hôm trước ở New York, lúc đó ở Việt Nam đã là sáng của ngày giao dịch.
+
+Đây là các mốc phổ biến, không sàn nào quy định. Nguồn khác có thể chia khác: [LuxAlgo](<https://www.luxalgo.com/library/concept/killzones/>) chẳng hạn cho khung Á kết thúc lúc 22:00 và thêm một khung buổi chiều New York. Bạn chọn một bộ mốc, ghi lại và giữ nguyên trong suốt thời gian kiểm chứng.
+
+## Khi đồng hồ đổi giờ
+
+Giờ mùa hè của Mỹ [kéo dài từ Chủ nhật thứ hai của tháng 3 tới Chủ nhật đầu tiên của tháng 11](<https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst>). Năm 2027 là từ 14/3 tới 7/11. Việt Nam không đổi giờ nên chỉ phía New York dịch chuyển.
+
+Châu Âu đổi vào ngày khác: Chủ nhật cuối cùng của tháng 3 và tháng 10. Vì vậy có vài tuần lệch nhau (năm 2027 là 14/3 tới 28/3 và 31/10 tới 7/11), khi đó London mở cửa muộn hơn thường lệ một giờ nếu nhìn trên đồng hồ New York. Bảng trên vẫn đổi đúng từ giờ New York sang giờ Việt Nam. Thứ thay đổi là vị trí của giờ mở cửa London thật bên trong khung.
+
+## Mỗi khung thường dùng để làm gì
+
+| Khung | Người giao dịch ICT thường tìm gì | Điều khung giờ không bảo đảm |
+| --- | --- | --- |
+| Á | Một biên độ hình thành, có đỉnh và đáy rõ | Giá sẽ yên tĩnh; tin từ Nhật, Trung Quốc hay Úc vẫn có thể đẩy giá đi xa |
+| London | Giá chạy qua một phía của biên độ Á, đôi khi tạo đỉnh hoặc đáy ngày | Nhịp đầu tiên là nhịp giả |
+| New York | Đi tiếp hướng của London hoặc đảo lại; giờ công bố số liệu Mỹ | Một hướng đi |
+| London đóng cửa | Nhịp hồi hoặc chậm lại sau khi ngày đã mở rộng biên độ | Một cú đảo chiều |
+
+Hãy coi đây là các thói quen cần tự kiểm trên biểu đồ của bạn. Hai mô hình dựng trên các khung này là [quét thanh khoản phiên Á](/ict/asian-session-liquidity-sweep/) và [Judas Swing](/ict/judas-swing/).
+
+## Cách dùng một khung giờ
+
+<Steps>
+
+1. Chốt hướng ưu tiên trước khi khung mở, ví dụ bằng [Daily Bias](/ict/daily-bias/).
+2. Đánh dấu các mức giá có thể tìm tới: đỉnh và đáy phiên Á, đỉnh và đáy ngày trước. Đó là những nơi được giả định có [thanh khoản](/ict/liquidity/).
+3. Trong khung, chờ đúng mô hình của bạn. Riêng giờ giấc chưa phải là điểm vào.
+4. Hết khung mà không có mô hình thì ghi lại và dừng.
+
+</Steps>
+
+## Crypto và cổ phiếu Việt Nam
+
+Các khung này được xây quanh forex và hợp đồng tương lai chỉ số. Crypto giao dịch suốt ngày đêm nên bạn áp được cùng giờ, nhưng cần kiểm xem đồng coin bạn theo dõi có thật sự biến động mạnh hơn trong các khung đó không, kể cả cuối tuần.
+
+Cổ phiếu Việt Nam thì khác. [Sàn HOSE giao dịch](<https://fpts.com.vn/customer-service/securities-trading/stock-trading-guide/trading-regulations/hose-trading-regulations/>) từ 09:00 tới 14:45, nghỉ trưa 11:30–13:00. Quy ra giờ New York là 22:00–03:45 vào mùa hè Mỹ và 21:00–02:45 vào mùa đông, nên không bao giờ chạm khung New York. Với HOSE, đồng hồ của chính sàn là mốc hữu ích hơn: đợt khớp lệnh mở cửa (09:00–09:15), hai phiên liên tục và đợt đóng cửa (14:30–14:45).
+
+## Giới hạn phải biết
+
+- **Khung giờ không phải tín hiệu.** Nó chỉ thu hẹp thời gian bạn cần quan sát.
+- **Biến động không đều.** Ngày lễ hay tuần vắng có thể khiến cả khung đi ngang.
+- **Tin tức lấn át thói quen.** Lúc công bố số liệu, spread có thể giãn và dừng lỗ bị trượt giá.
+- **Chọn giờ sau khi biết kết quả sẽ làm số đẹp hơn thật.** Cố định khung trước, rồi đếm mọi ngày, kể cả ngày không có gì.
+- **Giấc ngủ cũng là rủi ro.** Mùa đông, khung London đóng cửa kéo tới nửa đêm giờ Việt Nam.
+
+## Câu hỏi thường gặp
+
+### Kill Zone New York là mấy giờ Việt Nam?
+
+07:00–10:00 New York ứng với 18:00–21:00 ở Việt Nam từ giữa tháng 3 tới đầu tháng 11, và 19:00–22:00 trong thời gian còn lại.
+
+### Có cần giao dịch đủ mọi Kill Zone không?
+
+Không. Nhiều người chọn một khung hợp lịch sinh hoạt rồi học cách một thị trường chạy trong khung đó.
+
+### Trong khung giờ nên xem khung thời gian nào?
+
+Thường là 1 tới 15 phút để vào lệnh, còn các mức thì đánh dấu trên khung lớn hơn.
+
+### Có giống bốn quý trong ngày không?
+
+Không. [Quarterly Theory](/ict/quarterly-theory/) chia ngày thành bốn phần đều nhau, mỗi phần 6 giờ, còn Kill Zone là các khung ngắn và dài không bằng nhau.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Quét thanh khoản phiên Á" icon="right-arrow">
+    Đánh dấu biên độ Á và chờ một phía bị lấy.
+
+    [Đọc bài →](/ict/asian-session-liquidity-sweep/)
+  </Card>
+  <Card title="Judas Swing" icon="warning">
+    Nhịp đi sớm ngược hướng của ngày và cách xác nhận.
+
+    [Đọc bài →](/ict/judas-swing/)
+  </Card>
+  <Card title="Power of 3" icon="open-book">
+    Tích lũy, thao túng, phân phối trong một ngày.
+
+    [Đọc bài →](/ict/power-of-3/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giờ giao dịch và hành vi thị trường có thể thay đổi; hãy tự kiểm trên thị trường của bạn trước khi hành động.

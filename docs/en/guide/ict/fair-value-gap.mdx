@@ -1,0 +1,151 @@
+---
+title: 'Fair Value Gap (FVG): what it is and how to mark it'
+description: 'A Fair Value Gap is a three-candle imbalance where the outer wicks do not meet. How to mark bullish and bearish FVGs, the CE level, fills and invalidation.'
+date: 2027-01-02
+sidebar:
+  order: 8
+  label: 'Fair Value Gap'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A Fair Value Gap (FVG) is a price band inside a fast three-candle move that the first and third candles never both touched. Price crossed it mostly in one direction, through the middle candle. Traders mark the band as an area to watch when price returns. The name is best known from the ICT method of Michael J. Huddleston.
+
+## The rule in one table
+
+| | Condition | Zone |
+| --- | --- | --- |
+| Bullish FVG | High of candle 1 **below** the low of candle 3 | From candle 1 high to candle 3 low |
+| Bearish FVG | Low of candle 1 **above** the high of candle 3 | From candle 3 high to candle 1 low |
+
+If the two wicks touch or overlap, there is no FVG. A related case, where the wicks overlap but the middle candle is huge, is the [Implied Fair Value Gap](/en/ict/implied-fair-value-gap/).
+
+## Bullish and bearish examples
+
+### Bullish FVG
+
+<CandleSketch
+  id="fvg-bullish"
+  title="Bullish Fair Value Gap with a partial fill"
+  caption="Illustrative numbers. Candle 1 high is 102, candle 3 low is 105, so the zone is 102 to 105."
+  candles={[[100,102,99,101],[101,108,100.5,107.5],[107.5,110,105,109],[109,109.5,104,105],[105,106,103,105.5],[105.5,111,105,110]]}
+  zones={[{ from: 0, top: 105, bottom: 102, label: 'Bullish FVG', tone: 'up' }]}
+  levels={[{ price: 103.5, from: 0, label: 'CE 103.5', tone: 'neutral' }]}
+  marks={[{ bar: 1, side: 'above', label: 'Candle 2' }, { bar: 4, side: 'below', label: 'Fill' }]}
+/>
+
+In the chart, the pullback first reaches 104 and later 103, below the midpoint, but never touches 102. The zone is partly filled and still holds.
+
+### Bearish FVG
+
+<CandleSketch
+  id="fvg-bearish"
+  title="Bearish Fair Value Gap that is later closed through"
+  caption="Illustrative numbers. The zone is 105 to 108. The last candle closes above it."
+  candles={[[110,111,108,109],[109,109.5,102,102.5],[102.5,105,100,101],[101,106,100.5,105.5],[105.5,109.5,105,109]]}
+  zones={[{ from: 0, top: 108, bottom: 105, label: 'Bearish FVG', tone: 'down' }]}
+  levels={[{ price: 106.5, from: 0, label: 'CE 106.5', tone: 'neutral' }]}
+  marks={[{ bar: 1, side: 'above', label: 'Candle 2' }, { bar: 4, side: 'above', label: 'Invalid' }]}
+/>
+
+Here price returns and the last candle closes at 109, above the top of the zone at 108. The bearish gap no longer counts.
+
+## Consequent encroachment (CE)
+
+CE is the midpoint of the gap: `(top + bottom) / 2`. In the bullish example it is `(105 + 102) / 2 = 103.5`. Some traders wait for CE instead of the first edge, which gives a better price and fewer fills. The [FVG strategy article](/en/ict/fair-value-gap-strategy/) compares the two.
+
+## Partial fill, full fill, invalidation
+
+| State (bullish FVG) | What price does | What many traders do |
+| --- | --- | --- |
+| Untouched | Stays above the top edge | Keep the zone |
+| Partial fill | Trades into the zone, stays above the bottom | Keep the remaining part |
+| Full fill | Reaches the bottom edge | Treat the imbalance as traded |
+| Invalidated | **Closes** below the bottom edge | Delete the zone, or watch it in reverse |
+
+For a bearish gap, flip top and bottom. A real gap that is closed through and then acts from the other side is often called an Inversion FVG.
+
+<Aside type="caution" title="A gap is not a promise">
+Price does not have to come back. In a strong trend, gaps can stay open for a long time or for good. An FVG tells you where to watch, not what will happen.
+</Aside>
+
+## FVG is not an overnight gap
+
+| | Fair Value Gap | Overnight (opening) gap |
+| --- | --- | --- |
+| Candles involved | Three | Two consecutive candles |
+| Did price trade there? | Yes, inside candle 2 | No |
+| Typical cause | A fast move within trading hours | News or orders while the market was closed |
+
+Daily charts of Vietnamese stocks show plenty of overnight gaps. Do not label them FVG unless the three-candle condition also holds.
+
+## How to mark one
+
+<Steps>
+
+1. Find a candle with an unusually large body.
+2. Look at the candle on each side. Compare their wicks, not their bodies.
+3. If they do not meet, draw the zone between the two wick ends and add the midpoint.
+4. Wait for candle 3 to close. Until then the gap can still disappear.
+
+</Steps>
+
+### Let pnfTrading draw it
+
+Open `Chart Settings`, tab `Indicators`, and turn on `pnfTrading SDz`. On the candlestick chart the layer draws supply and demand zones, BoS, FVG and order blocks. It is off by default. To mark a zone by hand, use the `Rectangle` drawing tool.
+
+## Which gaps deserve attention
+
+Many gaps appear on any chart. These questions help you keep only a few:
+
+| Question | Why it matters |
+| --- | --- |
+| Did the move break a swing point? | A gap made during a [Market Structure Shift](/en/ict/market-structure-shift/) has a structural reason behind it |
+| Is it in line with the higher timeframe? | Trading against it asks price to fight the larger move |
+| Is it in the cheaper or dearer half of the range? | Buyers usually prefer the [discount](/en/ict/premium-discount/) half, sellers the premium half |
+| Has it been visited already? | Many traders give a fresh zone more weight |
+
+## Common mistakes
+
+- Marking every tiny gap on a 1-minute chart. Small gaps appear constantly and most carry little information.
+- Measuring from candle bodies. The rule uses wick ends.
+- Keeping zones that were already closed through.
+- Reading an FVG without direction. A bullish gap inside a higher timeframe downtrend deserves less trust.
+
+## Frequently asked questions
+
+### Which timeframe gives the best gaps?
+
+There is no single answer. Larger timeframes give fewer, wider zones, which means a wider stop. Choose by how long you plan to hold.
+
+### Does the middle candle's color matter?
+
+A bullish gap normally comes from a strong up candle and a bearish one from a strong down candle. The condition itself compares candles 1 and 3.
+
+### How long does an FVG stay valid?
+
+Many traders keep it until it is closed through or until the structure that created it has clearly changed. Pick a rule and write it down.
+
+## Further reading
+
+<CardGrid>
+  <Card title="FVG strategy" icon="right-arrow">
+    Bias, entry, stop and target built around a gap.
+
+    [Read the article →](/en/ict/fair-value-gap-strategy/)
+  </Card>
+  <Card title="Implied FVG" icon="magnifier">
+    When the wicks overlap but the middle candle still stands out.
+
+    [Read the article →](/en/ict/implied-fair-value-gap/)
+  </Card>
+  <Card title="Market Structure Shift" icon="open-book">
+    The break that often arrives together with a new gap.
+
+    [Read the article →](/en/ict/market-structure-shift/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative.

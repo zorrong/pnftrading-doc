@@ -1,0 +1,140 @@
+---
+title: 'Power of 3 (PO3)'
+description: 'ICT Power of 3 splits a day or week into accumulation, manipulation and distribution (AMD): what each phase looks like, and its limits.'
+date: 2027-01-02
+sidebar:
+  order: 18
+  label: 'Power of 3'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+Power of 3 (PO3) describes a trading period in three phases: accumulation, manipulation and distribution, often shortened to AMD. On a bullish day price first moves in a tight range near the open, then dips below it, then travels up for most of the day. The concept is credited to [Michael J. Huddleston](<https://fxopen.com/blog/en/what-is-ict-po3-and-how-do-traders-use-it/amp/>), the Inner Circle Trader (ICT).
+
+## The three phases
+
+| Phase | What the chart does | What you do |
+| --- | --- | --- |
+| Accumulation | Small range around the opening price | Mark the range high and low |
+| Manipulation | A push out of the range, against the later direction | Watch; wait for the push to fail |
+| Distribution | A sustained move the other way, leaving the range | Manage a position taken after confirmation |
+
+Here "distribution" means the expansion leg, where price delivers its move. "Manipulation" is the model's label. It is not evidence that anyone is steering the market.
+
+## One day, three phases
+
+<CandleSketch
+  id="po3"
+  title="One day split into accumulation, manipulation and distribution"
+  caption="A bullish day in illustrative numbers."
+  candles={[[100,101,99.2,100.5],[100.5,101.2,99.5,99.8],[99.8,100.8,99.3,100.3],[100.3,100.5,96.5,97.2],[97.2,99.8,97,99.5],[99.5,102.5,99.3,102.2],[102.2,105,101.8,104.6],[104.6,106,103.5,104],[104,108,103.8,107.5],[107.5,107.8,106,106.8]]}
+  spans={[
+    { from: 0, to: 2, label: 'Accumulation' },
+    { from: 3, to: 4, label: 'Manipulation' },
+    { from: 5, to: 9, label: 'Distribution' },
+  ]}
+  levels={[{ price: 100, label: 'Open', tone: 'warn' }]}
+/>
+
+Price opens at `100` and holds between `99.2` and `101.2`. It then drops to `96.5`, turns, and climbs to `108` before closing at `106.8`. The drop is the [Judas Swing](/en/ict/judas-swing/).
+
+## PO3 inside a single candle
+
+Compress that day into one daily candle and the phases are still there:
+
+| Candle part | Value | Size | Phase it reflects |
+| --- | --- | --- | --- |
+| Open | 100 | | Accumulation happens around it |
+| Lower wick | 96.5 to 100 | 3.5 | Manipulation |
+| Body | 100 to 106.8 | 6.8 | Distribution |
+| Upper wick | 106.8 to 108 | 1.2 | Giveback before the close |
+
+The full range is `11.5`, and the lower wick is about 30% of it. A bearish day mirrors this: a short upper wick from the manipulation, then a long falling body.
+
+A candle alone does not tell you the order of events. A bar with the same open, high, low and close could have rallied first and dipped later. Check a lower timeframe.
+
+## Day and week
+
+| | Daily PO3 | Weekly PO3 |
+| --- | --- | --- |
+| Reference | Midnight New York open | Weekly open |
+| Accumulation | Often the Asia window | Often early in the week |
+| Manipulation | Often London | A low or high set before midweek, commonly |
+| Distribution | London and New York | The rest of the week |
+
+These placements are tendencies, not a schedule. Session hours are in [Kill Zones](/en/ict/kill-zones/), and [Quarterly Theory](/en/ict/quarterly-theory/) offers another way to cut the same time.
+
+## Compared with Wyckoff accumulation
+
+Richard Wyckoff's [accumulation schematic](<https://chartschool.stockcharts.com/table-of-contents/market-analysis/wyckoff-analysis-articles/the-wyckoff-method-a-tutorial>) also has a range followed by a move, and its "spring" dips under support before returning, which looks like the manipulation leg.
+
+| | PO3 | Wyckoff accumulation |
+| --- | --- | --- |
+| Typical span | Hours to a week | Weeks to more than a year |
+| Main evidence | Time of day, open price, structure | Price and volume inside the range |
+| False break | Built into the model | A spring is common but not required |
+| "Distribution" means | The expansion after the false move | A separate topping range where large holders sell |
+
+The last row causes the most confusion. The two methods use one word for different things.
+
+## Using it in real time
+
+<Steps>
+
+1. Set a [daily bias](/en/ict/daily-bias/) and write down what would prove it wrong.
+2. Mark the open and the early range.
+3. If price leaves the range against your bias, wait for it to close back and break structure.
+4. Enter only after that, with the stop loss beyond the manipulation extreme.
+5. If price keeps going against you, the phases you expected are not there. Stand aside.
+
+</Steps>
+
+## Limits
+
+- **Clear in hindsight, unclear live.** Almost any finished day with a wick can be labeled AMD.
+- **You cannot know when accumulation ends.** A second push out of the range is common.
+- **Some days skip phases.** Price may trend from the open, or never leave the range.
+- **The bias does the heavy lifting.** If it is wrong, the "manipulation" was the real move.
+- **Count the failures.** Log every day you expected AMD, not only those that delivered.
+
+## Frequently asked questions
+
+### What does AMD stand for?
+
+Accumulation, manipulation, distribution: the three phases of PO3 in order.
+
+### Does PO3 work on any timeframe?
+
+Traders apply it to weeks, days and shorter blocks. The smaller the block, the more noise, so test each one separately.
+
+### Is the manipulation phase always a sweep?
+
+It usually takes a nearby high or low, but a move against the open that takes nothing obvious is also described this way by some traders. Choose a definition and keep it.
+
+### Where is the entry?
+
+PO3 is a map of the day, not an entry rule. Pair it with a confirmation such as an MSS.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Judas Swing" icon="warning">
+    The manipulation leg in detail.
+
+    [Read the article →](/en/ict/judas-swing/)
+  </Card>
+  <Card title="Quarterly Theory" icon="setting">
+    Splitting time into four parts.
+
+    [Read the article →](/en/ict/quarterly-theory/)
+  </Card>
+  <Card title="Kill Zones" icon="right-arrow">
+    The hours behind each phase.
+
+    [Read the article →](/en/ict/kill-zones/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices are illustrative.

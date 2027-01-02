@@ -1,0 +1,134 @@
+---
+title: 'Quét thanh khoản phiên Á'
+description: 'Giao dịch khi biên độ phiên Á bị quét: đánh dấu đỉnh đáy Á, chờ London lấy một phía, xác nhận bằng MSS rồi vào lệnh tại FVG.'
+date: 2027-01-02
+sidebar:
+  order: 16
+  label: 'Quét thanh khoản phiên Á'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Quét thanh khoản phiên Á là mô hình đảo chiều: London đẩy giá vượt một phía của biên độ Á, không trụ được ngoài đó rồi quay đầu. Bạn không vào lệnh ngay lúc quét. Bạn chờ cấu trúc thị trường chuyển hướng (MSS), rồi vào khi giá hồi về Fair Value Gap (FVG) mà cú quay đầu để lại. Trình tự này thuộc cách tiếp cận ICT của Michael J. Huddleston.
+
+## Đánh dấu biên độ phiên Á
+
+Dùng [Kill Zone](/ict/kill-zones/) phiên Á: 20:00–00:00 giờ New York, tức 07:00–11:00 giờ Việt Nam khi Mỹ dùng giờ mùa hè và 08:00–12:00 trong thời gian còn lại. Khung đóng thì kẻ hai đường ở giá cao nhất và thấp nhất. Người ta giả định lệnh dừng nằm ngay ngoài hai mức này, nên chúng được theo dõi như [thanh khoản](/ict/liquidity/). Bạn không nhìn thấy các lệnh đó; đây là suy luận từ biểu đồ.
+
+## Trình tự
+
+<Steps>
+
+1. **Quét.** Trong khoảng 02:00–05:00 giờ New York, giá đi qua đỉnh hoặc đáy phiên Á.
+2. **Quay lại.** Giá trở vào trong biên độ thay vì tích lại bên ngoài.
+3. **MSS.** Một nến mạnh đóng cửa vượt đỉnh hoặc đáy gần nhất theo hướng ngược lại. Xem [Market Structure Shift](/ict/market-structure-shift/).
+4. **FVG.** Nhịp đó để lại khoảng trống giữa nến thứ nhất và nến thứ ba. Xem [Fair Value Gap](/ict/fair-value-gap/).
+5. **Vào lệnh.** Đặt lệnh trong khoảng trống, dừng lỗ ngoài điểm xa nhất của cú quét.
+
+</Steps>
+
+Thiếu một bước thì không có lệnh. Quét đáy dẫn tới kịch bản mua; quét đỉnh dẫn tới kịch bản bán, mọi bước làm ngược lại.
+
+## Ví dụ từng bước
+
+<CandleSketch
+  id="asia-sweep"
+  title="Biên độ phiên Á, London quét đáy, MSS và điểm vào tại FVG"
+  caption="Nến đã giản lược, số minh họa."
+  candles={[[104,106,103,105],[105,108,104,107],[107,107.5,104,104.5],[104.5,105,102,103],[103,105.5,102.5,105],[105,106,103,103.5],[103.5,104,100.5,101.5],[101.5,103.5,101,103],[103,107,102.8,106.8],[106.8,108,105,107.2],[107.2,107.4,104.1,105],[105,109,104.8,108.6],[108.6,112.3,108,112]]}
+  spans={[{ from: 0, to: 4, label: 'Phiên Á' }, { from: 5, to: 12, label: 'London' }]}
+  zones={[{ from: 7, top: 105, bottom: 103.5, label: 'FVG', tone: 'up' }]}
+  levels={[
+    { price: 112, label: 'Đỉnh ngày trước', tone: 'up' },
+    { price: 108, label: 'Đỉnh phiên Á' },
+    { price: 102, label: 'Đáy phiên Á' },
+    { price: 100, from: 6, label: 'Dừng lỗ', tone: 'down' },
+  ]}
+  marks={[
+    { bar: 6, side: 'below', label: 'Quét đáy' },
+    { bar: 8, side: 'above', label: 'MSS' },
+    { bar: 10, side: 'below', label: 'Vào lệnh' },
+  ]}
+/>
+
+Biên độ Á chạy từ `102` tới `108`, rộng 6 điểm. London đẩy xuống `100,5` rồi đóng cửa trở vào trong. Nến mạnh tiếp theo đóng ở `106,8`, vượt đỉnh gần nhất tại `106`: đó là MSS. Nhịp này để lại FVG tăng từ `103,5` tới `105`, điểm giữa là `104,25`.
+
+| Mục | Giá | Khoảng cách từ điểm vào | Bội số R |
+| --- | --- | --- | --- |
+| Điểm vào (giữa FVG) | 104,25 | | |
+| Dừng lỗ | 100 | rủi ro 4,25 | -1R |
+| Mục tiêu 1: đỉnh phiên Á | 108 | 3,75 | khoảng 0,88R |
+| Mục tiêu 2: đỉnh ngày trước | 112 | 7,75 | khoảng 1,82R |
+
+Hãy để ý mục tiêu 1. Đi tới phía bên kia của biên độ ở đây lãi ít hơn số đã đặt vào rủi ro, nên hoặc bạn có một mục tiêu xa hơn với lý do rõ ràng, hoặc bỏ qua.
+
+## Khi biên độ Á quá rộng
+
+Biên độ rộng nghĩa là phần lớn quãng đường trong ngày có thể đã đi rồi, còn dừng lỗ thì nằm xa. Đặt giới hạn trước khi giao dịch. Một cách kiểm được: so biên độ Á với biên độ ngày trung bình (ADR) của 20 ngày gần nhất, vượt một nửa thì bỏ. Con số một nửa là giả định khởi đầu, không phải ngưỡng được công bố.
+
+Với ADR 14 điểm, giới hạn là 7. Biên độ 6 điểm ở trên đạt. Biên độ 10 điểm thì không.
+
+## Bảng kiểm trước khi đặt lệnh
+
+| Câu hỏi | Đạt khi |
+| --- | --- |
+| Biên độ có nằm trong giới hạn? | Có |
+| Cú quét xảy ra trong khung London? | Có |
+| Có nến đóng cửa vượt đỉnh hoặc đáy gần nhất? | Tính giá đóng cửa, râu không đủ |
+| Có FVG không? | Nến 1 và nến 3 không chồng nhau |
+| Hướng có khớp [Daily Bias](/ict/daily-bias/) không? | Khớp, nếu không thì bỏ |
+| Lợi nhuận tới mục tiêu có lý do đã đủ mức bạn yêu cầu? | Quyết định từ trước |
+
+## Lỗi thường gặp
+
+- **Vào lệnh ngay khi giá thủng đường kẻ.** Lúc đó cú quét và cú phá vỡ thật trông giống hệt nhau.
+- **Tính râu nến là MSS.** Hãy chờ nến đóng.
+- **Xê dịch giờ phiên Á cho khớp biểu đồ.** Cố định giờ rồi giữ nguyên.
+- **Bị dừng lỗ rồi đánh tiếp cú quét thứ hai.** Định trước số lệnh tối đa trong ngày.
+- **Bỏ qua lịch tin.** Một lần công bố số liệu có thể quét cả hai phía trong vài phút.
+
+## Giới hạn phải biết
+
+Giá thường phá một phía rồi đi luôn. Có ngày không phía nào bị chạm, có ngày cả hai phía đều bị lấy. Hình trên là một trường hợp gọn được chọn để minh họa các bước, nên nó không cho biết mô hình đúng bao nhiêu lần. Hãy ghi lại mọi ngày đủ điều kiện trên thị trường của bạn trước khi đặt tiền.
+
+## Câu hỏi thường gặp
+
+### Cú quét có bắt buộc xảy ra trong phiên London không?
+
+Trong mô hình này thì có. Cú phá trong phiên New York vẫn có thể đáng chú ý, nhưng nên ghi thành mô hình khác để số liệu không bị trộn.
+
+### Không có FVG thì làm gì?
+
+Bỏ qua. Cố vào ở một mức khác nghĩa là bạn đã đổi mô hình đang kiểm.
+
+### Có giống Judas Swing không?
+
+Hai khái niệm giao nhau. [Judas Swing](/ict/judas-swing/) là nhịp giả đầu ngày, đo theo hướng của ngày và giá mở cửa nửa đêm; cú quét phiên Á thì đo theo biên độ Á.
+
+### Dùng khung thời gian nào?
+
+Đánh dấu biên độ trên khung 15 phút, đọc MSS và FVG trên khung 1 tới 5 phút. Giữ nguyên cặp khung trong suốt thời gian kiểm chứng.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Kill Zones" icon="setting">
+    Giờ các phiên theo New York và Việt Nam.
+
+    [Đọc bài →](/ict/kill-zones/)
+  </Card>
+  <Card title="Market Structure Shift" icon="right-arrow">
+    Khi nào một cú quay đầu được coi là đã xác nhận.
+
+    [Đọc bài →](/ict/market-structure-shift/)
+  </Card>
+  <Card title="Judas Swing" icon="warning">
+    Nhịp giả nhìn từ giá mở cửa nửa đêm.
+
+    [Đọc bài →](/ict/judas-swing/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa, chỉ để cho thấy cách đọc mô hình.

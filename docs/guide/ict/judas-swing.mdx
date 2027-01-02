@@ -1,0 +1,122 @@
+---
+title: 'Judas Swing'
+description: 'Judas Swing theo ICT là nhịp đi sớm ngược bias, thường trong 00:00–05:00 giờ New York, lấy thanh khoản rồi quay đầu. Cách nhận ra.'
+date: 2027-01-02
+sidebar:
+  order: 17
+  label: 'Judas Swing'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Judas Swing là nhịp đi đầu ngày ngược với hướng mà ngày đó đi sau đó. Nó thường được mô tả trong khoảng 00:00 tới 05:00 giờ New York, lấy giá mở cửa nửa đêm làm mốc: giá lấy thanh khoản ở phía sai rồi quay đầu. Tên gọi và ý tưởng đến từ [Michael J. Huddleston](<https://www.luxalgo.com/library/concept/judas-swing/>), tức Inner Circle Trader (ICT).
+
+## Hai mốc cần có
+
+- **Giá mở cửa nửa đêm:** giá lúc 00:00 giờ New York, tức 11:00 giờ Việt Nam khi Mỹ dùng giờ mùa hè và 12:00 trong thời gian còn lại.
+- **Daily Bias:** kỳ vọng của bạn cho ngày hôm đó, đặt từ trước. Xem [Daily Bias](/ict/daily-bias/).
+
+Bias tăng thì bạn theo dõi một cú giảm xuống dưới giá mở nửa đêm. Bias giảm thì theo dõi cú tăng lên trên mốc đó. Không có bias thì không có "phía sai", và bạn không gọi tên được nhịp này.
+
+Khung giờ trong các tài liệu không thống nhất. Nhiều mô tả đặt phiên bản London quanh 02:00–05:00, tức [Kill Zone](/ict/kill-zones/) London, và có người tìm thêm một nhịp tương tự lúc New York mở cửa.
+
+## Cần thấy những gì
+
+| Điều kiện | Ngày tăng | Ngày giảm |
+| --- | --- | --- |
+| Nhịp đầu | Đi xuống, dưới giá mở nửa đêm | Đi lên, trên giá mở nửa đêm |
+| Thanh khoản bị lấy | Một đáy cũ, như đáy ngày trước hoặc đáy phiên Á | Một đỉnh cũ |
+| Quay đầu | Không trụ được bên dưới, đóng cửa trở lại | Không trụ được bên trên, đóng cửa trở lại |
+| Xác nhận | MSS hướng lên | MSS hướng xuống |
+
+## Ví dụ
+
+<CandleSketch
+  id="judas"
+  title="Giá mở nửa đêm, cú giảm thủng đáy ngày trước rồi quay đầu đi lên"
+  caption="Mỗi nến một giờ, bắt đầu từ 00:00 giờ New York. Số minh họa."
+  candles={[[100,100.6,99.4,99.8],[99.8,100.9,99.3,99.5],[99.5,99.7,98,98.3],[98.3,98.6,96.4,97.3],[97.3,99,96.9,98.7],[98.7,101.6,98.5,101.3],[101.3,103,100.8,102.6],[102.6,104.5,102,104.2]]}
+  levels={[
+    { price: 100.9, from: 1, to: 5, label: 'Đỉnh gần nhất' },
+    { price: 100, label: 'Giá mở nửa đêm', tone: 'warn' },
+    { price: 97, label: 'Đáy ngày trước', tone: 'down' },
+  ]}
+  marks={[
+    { bar: 3, side: 'below', label: 'Judas Swing' },
+    { bar: 5, side: 'above', label: 'MSS' },
+  ]}
+/>
+
+Ngày mở ở `100` và bias là tăng. Giá trôi xuống, tới nến 03:00 thì chạm `96,4`, dưới đáy ngày trước tại `97`, rồi đóng ở `97,3`. Hai giờ sau một nến mạnh đóng ở `101,3`, vượt đỉnh gần nhất tại `100,9`. Lần đóng cửa đó là [Market Structure Shift](/ict/market-structure-shift/) (MSS). Tới lúc này mới gọi được cú giảm là Judas Swing.
+
+## Đi giả hay phá vỡ thật?
+
+Khi cây nến dưới `97` còn đang chạy, cả hai khả năng đều còn.
+
+| Diễn biến tiếp theo | Cách đọc hợp lý |
+| --- | --- |
+| Giá đóng cửa lại trên mức và phá cấu trúc đi lên | Nhịp giả, ý tưởng còn hiệu lực |
+| Giá nằm dưới, các nhịp hồi dừng ở `97` | Phá vỡ thật, bias tăng đã sai |
+| Giá giằng co quanh mức, không đóng cửa vượt đỉnh đáy nào | Chưa có thông tin, chờ thêm |
+
+Điểm vào, nếu quy tắc của bạn cho phép, đến sau MSS, thường là khi giá hồi về một Fair Value Gap, dừng lỗ nằm ngoài đáy của nhịp giả. Trong ví dụ, đáy đó là `96,4`.
+
+Hình dạng này không chỉ có trong ICT. Trên biểu đồ Point & Figure, cú phá vỡ thất bại được trình bày ở bài [mẫu hình đảo chiều và bẫy giá](/patterns/reversal-patterns-and-traps/).
+
+## Về chữ "bẫy"
+
+Tài liệu ICT hay nói tới bẫy, hoặc dòng tiền lớn dụ đám đông. Hãy coi đó là cách nói hình tượng. Biểu đồ cho thấy giá đã đi một hướng rồi quay lại. Nó không cho thấy ai mua bán hay ai có ý định gì.
+
+## Lỗi thường gặp
+
+- **Đánh ngược mọi nhịp đầu ngày.** Nhiều ngày giá đi thẳng một mạch từ lúc mở.
+- **Đặt bias sau khi giá đã quay đầu.** Ghi bias ra trước 00:00.
+- **Bỏ qua MSS.** Mua thẳng lúc đang giảm là đoán đáy.
+- **Lấy giá mở ngày của nền tảng.** Mốc đó có thể không phải 00:00 New York; kiểm lại múi giờ.
+- **Kéo giãn khung giờ.** Một cú đảo chiều buổi chiều là chuyện khác.
+
+## Giới hạn phải biết
+
+Judas Swing dễ thấy khi ngày đã xong và khó hơn nhiều khi đang diễn ra. Nó còn dựa trên một bias có thể sai. Hãy đếm số ngày có bias, bao nhiêu ngày xuất hiện đủ trình tự và bao nhiêu trong số đó tới mục tiêu. Không ghi chép thì bạn chỉ nhớ những ngày đẹp. Ghi cả giờ tạo đáy hoặc đỉnh để biết khung nào hợp với thị trường của bạn.
+
+## Câu hỏi thường gặp
+
+### Cú quét thanh khoản nào cũng là Judas Swing?
+
+Không. Cú [quét](/ict/liquidity/) có thể xảy ra ở bất cứ đâu. Judas Swing gắn với đầu phiên và với một nhịp ngược hướng của ngày.
+
+### Liên quan gì tới Power of 3?
+
+Nó là pha giữa, tức thao túng, trong [Power of 3](/ict/power-of-3/).
+
+### Dùng cho crypto được không?
+
+Thị trường chạy 24 giờ nào bạn cũng đánh dấu được 00:00 New York, nhưng phải kiểm xem hành vi này có xuất hiện ở đó không. Đừng mặc định là có.
+
+### Nên xem khung thời gian nào?
+
+Thường là 5 hoặc 15 phút cho nhịp giả và MSS. Hình trên dùng nến giờ chỉ để gọn.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Power of 3" icon="open-book">
+    Nhịp giả nằm ở đâu trong cả ngày.
+
+    [Đọc bài →](/ict/power-of-3/)
+  </Card>
+  <Card title="Kill Zones" icon="setting">
+    Giờ các phiên theo New York và Việt Nam.
+
+    [Đọc bài →](/ict/kill-zones/)
+  </Card>
+  <Card title="Mẫu hình đảo chiều và bẫy giá" icon="warning">
+    Phá vỡ thất bại trên biểu đồ Point & Figure.
+
+    [Đọc bài →](/patterns/reversal-patterns-and-traps/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

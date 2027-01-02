@@ -1,0 +1,186 @@
+---
+title: Quarterly Theory chia thời gian thành bốn phần thế nào
+description: 'Quarterly Theory chia năm, tháng, tuần, ngày và phiên thành bốn quý. Xem giờ New York, giờ Việt Nam, True Open và hai trình tự AMDX, XAMD.'
+date: 2027-01-02
+sidebar:
+  order: 19
+  label: 'Quarterly Theory'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Quarterly Theory chia một chu kỳ thời gian thành bốn phần bằng hoặc gần bằng nhau, gọi là Q1 đến
+Q4, rồi tiếp tục chia từng phần theo cách đó. Một ngày giao dịch thành bốn phiên 6 giờ, mỗi phiên
+thành bốn khung 90 phút. Giá mở cửa của Q2, gọi là True Open, là mức tham chiếu chính.
+
+Daye là người phổ biến phương pháp này trong cộng đồng ICT. Một
+[bài mô tả chỉ báo trên TradingView, làm cùng Daye](https://www.tradingview.com/script/n2aeO1GB-Daye-Quarterly-Theory-by-toodegrees/) trình bày đúng các cách chia dùng ở dưới.
+
+## Một quy tắc, lặp lại ở mọi cỡ
+
+| Chu kỳ | Bốn quý | Mở cửa Q2 (True Open) |
+| --- | --- | --- |
+| Năm | Mỗi quý ba tháng | Giá mở tháng 4 |
+| Tháng | Bốn tuần, đếm từ thứ Hai đầu tiên | Giá mở tuần thứ hai |
+| Tuần | Thứ Hai, Ba, Tư, Năm | Giá mở ngày thứ Ba |
+| Ngày | Bốn phiên 6 giờ | 00:00 giờ New York |
+| Phiên 6 giờ | Bốn khung 90 phút | Giá mở khung thứ hai |
+| Khung 90 phút | Bốn đoạn 22,5 phút | Giá mở đoạn thứ hai |
+
+Thứ Sáu nằm ngoài bốn quý của tuần và được xét riêng. Tháng nào có tuần thứ năm cũng phải xử lý
+tương tự.
+
+Chia lồng nhau là để có bối cảnh. Khung 90 phút nằm trong một phiên, phiên nằm trong ngày, ngày nằm
+trong tuần. Bạn đọc chu kỳ lớn trước rồi mới xuống chu kỳ nhỏ.
+
+## Bốn phiên trong một ngày
+
+Ngày bắt đầu lúc 18:00 giờ New York, khi futures Mỹ trên CME mở lại cho ngày giao dịch mới. Nhiều
+nền tảng forex lại chuyển ngày lúc 17:00, nên hãy xem nến ngày của bạn bắt đầu từ đâu. Giờ
+Việt Nam đi trước New York 11 tiếng vào mùa hè và 12 tiếng vào mùa đông.
+
+| Quý | Tên thường gọi | New York | Việt Nam, mùa hè | Việt Nam, mùa đông |
+| --- | --- | --- | --- | --- |
+| Q1 | Á | 18:00–00:00 | 05:00–11:00 | 06:00–12:00 |
+| Q2 | London | 00:00–06:00 | 11:00–17:00 | 12:00–18:00 |
+| Q3 | New York sáng | 06:00–12:00 | 17:00–23:00 | 18:00–00:00 |
+| Q4 | New York chiều | 12:00–18:00 | 23:00–05:00 | 00:00–06:00 |
+
+Các phiên này rộng hơn [Kill Zone](/ict/kill-zones/). Kill Zone là cửa sổ ngắn mà người theo ICT
+chờ tín hiệu. Quý thì phủ kín đồng hồ, nên Kill Zone London (02:00–05:00) nằm trong Q2, còn Kill
+Zone New York (07:00–10:00) nằm trong Q3.
+
+## Khung 90 phút và True Open của phiên
+
+| Phiên | Bốn khung bắt đầu lúc (New York) | True Open của phiên |
+| --- | --- | --- |
+| Q1 | 18:00, 19:30, 21:00, 22:30 | 19:30 |
+| Q2 | 00:00, 01:30, 03:00, 04:30 | 01:30 |
+| Q3 | 06:00, 07:30, 09:00, 10:30 | 07:30 |
+| Q4 | 12:00, 13:30, 15:00, 16:30 | 13:30 |
+
+Đừng lẫn hai mức. True Open của **ngày** là giá lúc 00:00. True Open của **phiên London** là giá lúc
+01:30.
+
+## True Open: đường chia đôi chu kỳ
+
+Q1 tạo ra biên độ đầu tiên. Sau đó True Open cho bạn một mức giá để so: đang ở trên là giá cao so với
+lúc quý hai bắt đầu, đang ở dưới là giá thấp.
+
+Người có [bias ngày](/ict/daily-bias/) tăng thường ưu tiên mua dưới True Open, người có bias giảm ưu
+tiên bán phía trên. Mức này dùng để lọc. Tự nó không tạo ra điểm vào.
+
+Muốn đánh dấu, bạn kẻ một đường ngang tại giá mở đó và giữ tới hết chu kỳ. Trên pnfTrading, công cụ
+vẽ [`Horizontal Line`](/charts/drawing-tools/) làm được việc này.
+
+## AMDX và XAMD
+
+Mỗi quý mang một vai:
+
+- **A, tích lũy:** giá đi trong biên độ, thanh khoản dồn lại ở hai đầu.
+- **M, thao túng:** giá quét một đầu biên độ, thường là [Judas Swing](/ict/judas-swing/).
+- **D, phân phối:** nhịp đi chính theo một hướng.
+- **X:** đi tiếp nhịp đó hoặc đảo chiều.
+
+Có hai thứ tự. **AMDX** mở đầu bằng một Q1 yên ắng. **XAMD** mở đầu bằng X, nên tích lũy lùi sang Q2,
+thao túng sang Q3 và phân phối sang Q4. Khi dùng, bạn nhìn Q1: biên độ hẹp thì nghiêng về AMDX, còn
+Q1 đã chạy mạnh hoặc đảo chiều gắt thì nghiêng về XAMD. Bài mô tả trên TradingView cũng ghi rằng việc
+dịch thứ tự là do người đọc tự đánh giá.
+
+Ba chữ AMD chính là ý của [Power of 3](/ict/power-of-3/). Quarterly Theory thêm mốc đồng hồ cố định và
+một pha thứ tư.
+
+## Ví dụ: một ngày chia bốn
+
+<CandleSketch
+  id="quarterly-day-vi"
+  title="Một ngày giao dịch chia bốn quý, có True Open"
+  caption="Mỗi nến là 90 phút. Số minh họa, thứ tự AMDX."
+  candles={[[101,101.8,100.4,101.4],[101.4,102,100.6,100.9],[100.9,101.6,100.2,101.2],[101.2,101.7,100.5,101],
+    [101,101.4,99.9,100.2],[100.2,100.5,98.8,99.2],[99.2,100.4,98.6,100.1],[100.1,101.6,99.8,101.4],
+    [101.4,103,101.2,102.8],[102.8,104.6,102.5,104.4],[104.4,106,104,105.6],[105.6,106.2,104.8,105.2],
+    [105.2,105.5,103.9,104.3],[104.3,104.9,103.6,104.6],[104.6,105.4,104.2,105],[105,105.6,104.5,104.9]]}
+  spans={[
+    { from: 0, to: 3, label: 'Q1: A' },
+    { from: 4, to: 7, label: 'Q2: M' },
+    { from: 8, to: 11, label: 'Q3: D' },
+    { from: 12, to: 15, label: 'Q4: X' },
+  ]}
+  levels={[{ price: 101, from: 4, label: 'True Open', tone: 'warn' }]}
+  marks={[{ bar: 6, side: 'below', label: 'Judas Swing' }]}
+/>
+
+Q1 đi trong khoảng 100,2 đến 102. Q2 mở ở 101, đó là True Open, rồi rơi xuống 98,6, thấp hơn đáy Q1,
+trước khi đóng cửa trở lại trên 101. Q3 chạy lên 106,2. Q4 chững lại trong khoảng 103,6 đến 105,6,
+tức là đi ngang, chưa đảo chiều.
+
+## Đọc một ngày theo từng bước
+
+<Steps>
+
+1. Trước khi ngày mới bắt đầu, đặt bias từ biểu đồ ngày, kèm mức giá chứng tỏ bias sai.
+2. Hết Q1, đánh dấu đỉnh, đáy và ghi nhận: đi ngang hay đã có xu hướng.
+3. Lúc 00:00 giờ New York, đánh dấu True Open.
+4. Trong Q2, xem giá có quét một đầu biên độ Q1 rồi quay vào không.
+5. Chờ [phá cấu trúc đổi chiều (MSS)](/ict/market-structure-shift/) tính theo giá đóng cửa ở khung nhỏ
+   rồi mới hành động, đặt dừng lỗ bên ngoài đầu vừa bị quét.
+
+</Steps>
+
+## Giới hạn phải biết
+
+- **Gắn nhãn sau khi xong thì dễ.** Lúc Q1 còn đang chạy, bạn chưa biết ngày đó là AMDX hay XAMD.
+- **Quá nhiều cỡ chu kỳ.** Sáu tầng lồng nhau thì gần như lúc nào cũng có một tầng đồng ý với bạn.
+  Chọn hai tầng và ghi ra trước phiên.
+- **Thị trường có phiên ngắn.** Đồng hồ trên dành cho thị trường giao dịch gần như cả ngày đêm. Cổ
+  phiếu Việt Nam không giao dịch 24 giờ, nên khung 6 giờ và 90 phút không áp sang được.
+- **Tin tức.** Một số liệu lớn có thể xuyên qua mọi ranh giới quý.
+
+<Aside type="caution">
+Quarterly Theory là một cách sắp xếp thời gian. Không có gì buộc giá phải tích lũy, thao túng rồi
+phân phối đúng lịch. Hãy tự kiểm tra bằng ghi chép của bạn trước khi tin vào nó.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### Quarterly Theory có giống quarterly shift không?
+
+Không. Quarterly Theory chia mọi chu kỳ thành bốn phần. Còn
+[quarterly shift](/ict/quarterly-shifts-ipda/) là lần đổi hướng chính trên khung ngày mà người theo
+ICT chờ đợi mỗi ba đến bốn tháng.
+
+### Giao dịch trong ngày thì True Open nào quan trọng nhất?
+
+Bạn có thể bắt đầu với mức 00:00 giờ New York, sau đó dùng True Open của phiên mình giao dịch.
+
+### Có cần các đoạn 22,5 phút không?
+
+Lúc mới học thì chưa. Nắm ngày và khung 90 phút trước. Chia càng nhỏ, nhiễu càng nhiều.
+
+### Khi Mỹ đổi giờ thì sao?
+
+Giờ New York giữ nguyên, giờ Việt Nam lệch đi một tiếng.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Power of 3" icon="right-arrow">
+    Tích lũy, thao túng, phân phối gói trong một cây nến.
+
+    [Đọc bài →](/ict/power-of-3/)
+  </Card>
+  <Card title="Kill Zones" icon="open-book">
+    Khung giờ các phiên theo giờ New York và giờ Việt Nam.
+
+    [Đọc bài →](/ict/kill-zones/)
+  </Card>
+  <Card title="Quarterly Shifts và IPDA" icon="magnifier">
+    Khoảng nhìn 20, 40, 60 ngày trên khung ngày.
+
+    [Đọc bài →](/ict/quarterly-shifts-ipda/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong ví dụ là số minh họa.

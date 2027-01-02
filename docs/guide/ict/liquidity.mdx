@@ -1,0 +1,154 @@
+---
+title: Thanh khoản trong ICT
+description: 'Trong ICT, thanh khoản là các lệnh chờ, chủ yếu là dừng lỗ, được cho là nằm trên đỉnh và dưới đáy. Cách tìm và phân biệt quét với phá vỡ.'
+date: 2027-01-02
+sidebar:
+  order: 3
+  label: 'Thanh khoản'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Trong ICT, **thanh khoản** (liquidity) là một đám lệnh đang chờ mà giá có thể đi vào để khớp, chủ yếu
+là lệnh dừng lỗ và lệnh mua bán theo phá vỡ. Bạn tìm chúng ngay trên các đỉnh dễ thấy và ngay dưới
+các đáy dễ thấy. Cách gọi này đến từ phương pháp Inner Circle Trader của
+Michael J. Huddleston.
+
+## Khác nghĩa thanh khoản thông thường
+
+Ở những chỗ khác, “thanh khoản” nói về việc mua bán một tài sản dễ hay khó mà không làm giá xê dịch
+nhiều. Cổ phiếu khớp lệnh lớn mỗi phiên là cổ phiếu thanh khoản cao.
+
+| | Nghĩa thông thường | Nghĩa trong ICT |
+| --- | --- | --- |
+| Câu hỏi | Mua bán có dễ không? | Lệnh chờ có thể nằm ở đâu? |
+| Đo bằng | Khối lượng, chênh lệch giá, độ sâu sổ lệnh | Vị trí các đỉnh và đáy |
+| Hình dạng | Một con số | Một vùng giá trên biểu đồ |
+
+## Buy-side và sell-side
+
+Hãy nghĩ xem ai buộc phải hành động khi một mức bị vượt qua.
+
+- **Buy-side liquidity (BSL)** nằm trên các đỉnh. Người bán khống đặt dừng lỗ ở đó, và dừng lỗ của
+  vị thế bán là một lệnh mua. Người chờ mua theo phá vỡ cũng đợi ở đó.
+- **Sell-side liquidity (SSL)** nằm dưới các đáy. Dừng lỗ của người đang mua là lệnh bán, cộng thêm
+  người bán theo phá đáy.
+
+Nghiên cứu trên dữ liệu lệnh ngoại hối ủng hộ ý chung rằng dừng lỗ hay dồn cục. C. L. Osler thuộc
+Fed New York thấy
+[lệnh mua dừng lỗ thường tụ ngay trên số tròn, lệnh bán dừng lỗ tụ ngay dưới](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf),
+và giá có thể chạy nhanh bất thường ở nơi dừng lỗ tập trung, với hiệu ứng
+[đo được trong vài giờ chứ không kéo qua nhiều ngày](https://www.newyorkfed.org/research/staff_reports/sr150).
+Nghiên cứu này nói về ngoại hối và số tròn, không kiểm định các mức của ICT.
+
+## Tìm thanh khoản ở đâu
+
+<Steps>
+
+1. Đỉnh sóng và đáy sóng nổi bật trên khung bạn đang xem.
+2. **Đỉnh bằng** hoặc **đáy bằng**: từ hai lần quay đầu trở lên ở gần cùng một giá. Nhiều người cùng
+   nhìn thấy đường đó nên có thể nhiều dừng lỗ nằm ngay phía ngoài.
+3. Đỉnh, đáy ngày trước và tuần trước.
+4. Các mốc số tròn.
+
+</Steps>
+
+## Quét hay phá vỡ thật
+
+Khi giá chạm tới đám lệnh, có hai khả năng.
+
+**Quét thanh khoản** (sweep) là xuyên qua mức rồi quay lại. **Phá vỡ thật** (run) là vượt qua rồi đi
+tiếp. Trước hết là cú quét hai đỉnh bằng quanh `108`, dùng số minh họa:
+
+<CandleSketch
+  id="thanh-khoan-quet"
+  title="Giá quét đỉnh bằng rồi quay xuống"
+  caption="Râu nến lên 110, cao hơn 108, nhưng nến đóng cửa ở 105. Số minh họa."
+  candles={[[100,104,99,103],[103,108,102,105],[105,106,101,102],[102,108.1,101.5,104],[104,105,100,101],[101,107,100.5,106],[106,110,104,105],[105,105.5,99.4,100]]}
+  levels={[
+    { price: 108, from: 1, label: 'Đỉnh bằng (BSL)', tone: 'warn' },
+    { price: 99, label: 'Đáy (SSL)' },
+  ]}
+  marks={[{ bar: 6, side: 'above', label: 'Quét' }]}
+/>
+
+Còn đây là phá vỡ thật qua cùng mức đó:
+
+<CandleSketch
+  id="thanh-khoan-pha"
+  title="Giá đóng cửa trên đỉnh và đi tiếp"
+  caption="Nến phá vỡ đóng ở 111,5, nến sau vẫn giữ trên 108. Số minh họa."
+  candles={[[100,104,99,103],[103,108,102,105],[105,106,101,102],[102,108,101.5,104],[104,112,103.5,111.5],[111.5,115,108.5,114]]}
+  levels={[{ price: 108, from: 1, label: 'Đỉnh bằng', tone: 'warn' }]}
+  marks={[{ bar: 4, side: 'above', label: 'Phá vỡ thật' }]}
+/>
+
+| Dấu hiệu | Quét | Phá vỡ thật |
+| --- | --- | --- |
+| Giá đóng cửa của nến xuyên mức | Quay về trong mức | Nằm ngoài mức |
+| Các nến sau | Đi ngược lại | Giữ được ngoài mức |
+| Việc nên làm | Theo dõi khả năng đảo chiều | Đừng đánh ngược |
+
+Phải chờ nến đóng mới biết là trường hợp nào, và nến sau đó vẫn có thể lật lại.
+
+## Từ cú quét tới ý tưởng giao dịch
+
+Riêng cú quét mới là một quan sát. Người theo ICT thường chờ cấu trúc đổi sang hướng ngược lại rồi
+mới vào, đặt dừng lỗ ngoài đầu râu của cú quét. Cú quét đầu phiên khiến đám đông hiểu sai hướng trong
+ngày có tên riêng là [Judas Swing](/ict/judas-swing/). Muốn đoán giá có thể tìm tới đám lệnh nào tiếp
+theo, xem [thanh khoản trong và ngoài](/ict/internal-external-liquidity/).
+
+<Aside type="caution" title="Bạn không nhìn thấy lệnh dừng lỗ của người khác">
+Lệnh dừng chờ kích hoạt thường không hiển thị cho bạn. Mọi “vùng thanh khoản” trên biểu đồ là suy
+luận từ cấu trúc giá. Ngay cả [sổ lệnh và thanh Depth](/indicators/order-flow-and-depth/) cũng chỉ
+cho thấy lệnh giới hạn đang chờ, vốn là loại lệnh khác và có thể bị rút bất cứ lúc nào.
+</Aside>
+
+## Lỗi thường gặp
+
+- Đánh dấu mọi đỉnh đáy nhỏ tới mức biểu đồ chỉ còn toàn đường kẻ.
+- Cho rằng đám lệnh nào cũng phải bị lấy. Nhiều mức bị bỏ đó rất lâu.
+- Gọi là quét khi nến còn chưa đóng.
+- Gặp biến động nào cũng giải thích sau rằng “họ săn dừng lỗ”. Bạn hiếm khi biết ai đã giao dịch và
+  vì sao.
+
+## Câu hỏi thường gặp
+
+### Đỉnh bằng có cần bằng tuyệt đối không?
+
+Không. Đủ gần để bạn kẻ chung một đường là được. Hãy tự đặt mức sai lệch cho phép, ví dụ một phần nhỏ
+của biên độ nến trung bình, và giữ nguyên nó.
+
+### Quét thanh khoản có phải phá vỡ giả không?
+
+Hai tên cùng chỉ một hình dạng. Chữ “quét” kèm thêm lời giải thích là lệnh đã bị kích hoạt, điều bạn
+thường không kiểm chứng được.
+
+### Thanh khoản khung nào đáng chú ý hơn?
+
+Mức từ khung lớn được nhiều người theo dõi hơn nên thường có sức nặng hơn một đỉnh vừa tạo vài phút
+trước.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Thanh khoản trong và ngoài" icon="right-arrow">
+    Hai đầu biên độ, các khoảng trống bên trong và cách giá đi giữa chúng.
+
+    [Đọc bài →](/ict/internal-external-liquidity/)
+  </Card>
+  <Card title="Judas Swing" icon="open-book">
+    Nhịp đi giả ở đầu phiên.
+
+    [Đọc bài →](/ict/judas-swing/)
+  </Card>
+  <Card title="Order flow và Depth" icon="magnifier">
+    Sổ lệnh trên chart crypto cho thấy gì và không cho thấy gì.
+
+    [Đọc bài →](/indicators/order-flow-and-depth/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong hình là số minh họa.

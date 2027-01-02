@@ -1,0 +1,166 @@
+---
+title: 'Quarterly Shifts và dữ liệu IPDA: khoảng nhìn 20, 40, 60 ngày'
+description: 'Khoảng nhìn 20, 40, 60 ngày đánh dấu đỉnh đáy khung ngày mà người theo ICT xem là mục tiêu, và là khung để xét thị trường có đổi hướng theo quý.'
+date: 2027-01-02
+sidebar:
+  order: 20
+  label: 'Quarterly Shifts và IPDA'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Khoảng nhìn 20, 40 và 60 ngày dùng để tìm các đỉnh, đáy khung ngày mà giá có thể hướng tới tiếp theo.
+Bạn đánh dấu mức cao nhất, thấp nhất của 20, 40 và 60 ngày giao dịch gần nhất, rồi xem mức nào chưa bị
+lấy. IPDA (Interbank Price Delivery Algorithm) là tên ICT đặt cho cách giá được cho là "phân phối" giữa
+các mức đó. Đây là giả thuyết của phương pháp, không phải thuật toán đã được công bố, và bạn không có
+mã nguồn nào để kiểm chứng.
+
+Tên gọi và ý tưởng này của Michael J. Huddleston, thường gọi là ICT. Một
+[bài hướng dẫn ICT của bên thứ ba](https://innercircletrader.net/tutorials/ict-ipda/) tóm lại cách ông giảng.
+
+## Ba khoảng nhìn nghĩa là gì
+
+| Khoảng nhìn | Ước theo lịch | Cho bạn thấy |
+| --- | --- | --- |
+| 20 ngày giao dịch | Khoảng một tháng | Mục tiêu gần nhất |
+| 40 ngày giao dịch | Khoảng hai tháng | Biên độ trung hạn |
+| 60 ngày giao dịch | Khoảng ba tháng | Biên độ rộng của quý đang chạy |
+
+Ba cửa sổ lồng nhau: 40 ngày chứa 20 ngày gần nhất, 60 ngày chứa cả hai. Vì thế đỉnh 60 ngày không
+bao giờ thấp hơn đỉnh 20 ngày.
+
+Đếm ngày giao dịch, không đếm ngày lịch. Thị trường chạy cả cuối tuần như crypto thì bạn phải tự quy
+định nến nào được tính. Ghi quy định đó ra và giữ nguyên.
+
+## Cách đánh dấu đỉnh và đáy
+
+<Steps>
+
+1. Mở biểu đồ ngày, bắt đầu từ cây nến **đã đóng** gần nhất. Nến đang chạy không tính.
+2. Đếm lùi 20 nến. Kẻ một đường ngang ở đỉnh cao nhất và một đường ở đáy thấp nhất.
+3. Đếm tiếp tới 40 rồi 60, mỗi lần thêm hai mức cực trị mới.
+4. Ghi tên cửa sổ lên từng đường. Hai cửa sổ trùng một giá thì giữ một đường và ghi cả hai tên.
+5. Gạch bỏ mức giá đã đi xuyên qua. Mức đó đã được dùng.
+
+</Steps>
+
+Có hai cách chọn mốc đếm: đếm lại mỗi ngày để cửa sổ trượt theo, hoặc cố định từ ngày đầu tháng. Một
+[công cụ vẽ các khoảng này trên TradingView](https://www.tradingview.com/script/wVvKH6cA-ICT-IPDA-Lookback-Cast-forward/) cho chọn cả hai. Hãy chọn một cách, vì đổi qua đổi
+lại thì các mức cũng đổi. Trên biểu đồ pnfTrading, công cụ
+[`Horizontal Line`](/charts/drawing-tools/) dùng để kẻ các mức này.
+
+## Ví dụ: ba cửa sổ trên một biểu đồ
+
+Để 60 ngày nằm gọn trong một hình, mỗi nến dưới đây là một tuần gồm năm ngày giao dịch.
+
+<CandleSketch
+  id="ipda-20-40-60"
+  title="Đỉnh và đáy của ba khoảng 20, 40, 60 ngày"
+  caption="Nến tuần, mỗi nến gồm năm ngày giao dịch. Số minh họa."
+  candles={[[108,110,101,102],[102,104,96,99],[99,114,98,113],[113,120,111,115],
+    [115,116,108,109],[109,111,102,104],[104,107,100,105],[105,113,103,111],
+    [111,112,107,108],[108,109,103,105],[105,110,104,108],[108,111,106,110]]}
+  levels={[
+    { price: 120, from: 0, label: 'Đỉnh 60 ngày', tone: 'up' },
+    { price: 116, from: 4, label: 'Đỉnh 40 ngày', tone: 'up' },
+    { price: 112, from: 8, label: 'Đỉnh 20 ngày', tone: 'up' },
+    { price: 103, from: 8, label: 'Đáy 20 ngày', tone: 'down' },
+    { price: 100, from: 4, label: 'Đáy 40 ngày', tone: 'down' },
+    { price: 96, from: 0, label: 'Đáy 60 ngày', tone: 'down' },
+  ]}
+/>
+
+Giá đóng cửa gần nhất là 110.
+
+| Cửa sổ | Đỉnh | Đáy | Điểm giữa | Vị trí của 110 |
+| --- | --- | --- | --- | --- |
+| 20 ngày | 112 | 103 | 107,5 | 77,8% biên độ |
+| 40 ngày | 116 | 100 | 108 | 62,5% |
+| 60 ngày | 120 | 96 | 108 | 58,3% |
+
+Giá nằm trên điểm giữa của cả ba biên độ, theo cách gọi của ICT là vùng
+[premium](/ict/premium-discount/). Đỉnh chưa bị chạm gần nhất là 112, rồi 116, rồi 120. Đó là những
+nơi có thể đang đọng [thanh khoản](/ict/liquidity/). Chúng là ứng viên, không phải lời dự báo.
+
+## Dịch chuyển theo quý
+
+ICT cho rằng hướng chính trên khung ngày có thể đổi sau mỗi ba đến bốn tháng. Quãng này khoảng 60 đến
+80 ngày giao dịch, nên cửa sổ 60 ngày nhìn lùi được chừng một quý.
+
+Chữ "có thể" cần hiểu đúng nghĩa. Một xu hướng có khi chạy hai quý, có khi mới sáu tuần đã quay đầu.
+Thứ bạn cần tìm là bằng chứng:
+
+- một đỉnh hoặc đáy cũ trong cửa sổ 60 ngày bị quét, rồi giá không giữ được bên ngoài;
+- sau đó khung ngày có [MSS](/ict/market-structure-shift/), xác nhận bằng giá đóng cửa;
+- giá bắt đầu đi về đầu bên kia của biên độ.
+
+Giữa hai lần đổi hướng, phương pháp mô tả giá luân phiên giữa
+[thanh khoản ngoài và trong biên độ](/ict/internal-external-liquidity/): lấy một đỉnh hoặc đáy cũ, quay
+về một khoảng trống bên trong, rồi tìm tới cực trị tiếp theo.
+
+## Đưa vào bias ngày
+
+Mỗi tuần một lần, dùng ba khoảng này để gọi tên mức mà giá có vẻ đang hướng tới. Sau đó để
+[bias ngày](/ict/daily-bias/) quyết định hôm nay có ủng hộ không. Nêu rõ điều gì sẽ hủy ý tưởng, ví dụ
+nến ngày đóng dưới đáy 20 ngày trong khi mục tiêu của bạn là đỉnh 20 ngày.
+
+## Khác với Quarterly Theory
+
+| | Quarterly Shifts và IPDA | [Quarterly Theory](/ict/quarterly-theory/) |
+| --- | --- | --- |
+| Câu hỏi | Mức ngày nào đang được nhắm, hướng đã đổi chưa? | Đang ở phần nào của chu kỳ? |
+| Đo bằng | Ngày giao dịch và tháng | Bốn phần bằng nhau, từ năm xuống tới phút |
+| Công cụ chính | Đỉnh đáy 20, 40, 60 ngày | True Open và AMDX hoặc XAMD |
+
+## Giới hạn phải biết
+
+- **Không có cách nào xác nhận thuật toán.** Giá chạm đỉnh 40 ngày cũng là chuyện bình thường của một
+  thị trường đang có xu hướng.
+- **Quá nhiều mức.** Sáu đường trên dưới thì gần như chắc có một đường bị chạm.
+- **Nhìn lại thì rõ.** Lần đổi hướng theo quý hiện ra rõ trên biểu đồ cũ và mờ mịt khi đang hình thành.
+- **Con số chẵn.** Chưa có gì chứng minh 20, 40, 60 đặc biệt hơn 25 hay 55.
+
+<Aside type="caution">
+Dùng ba khoảng này để sắp xếp biểu đồ. Dừng lỗ và khối lượng vị thế của bạn không nên dựa vào niềm
+tin rằng giá phải tới một mức nào đó.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### Có cần chỉ báo riêng không?
+
+Không. Biểu đồ ngày và vài đường ngang là đủ.
+
+### Dùng cho cổ phiếu được không?
+
+Biểu đồ ngày nào cũng đánh dấu được các đỉnh đáy này. Riêng ý về phân phối giá liên ngân hàng
+mượn tên từ thị trường tiền tệ, nên đừng mặc định nó đúng với cổ phiếu.
+
+### Còn việc đếm tới 20, 40, 60 ngày về phía trước?
+
+Một số người còn đếm các con số đó về tương lai để đánh dấu ngày cần chú ý, gọi là cast forward. Hãy
+coi đó là lời nhắc xem lại biểu đồ, không phải ngày đảo chiều.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Daily Bias" icon="right-arrow">
+    Biến các mức này thành hướng ưu tiên cho hôm nay.
+
+    [Đọc bài →](/ict/daily-bias/)
+  </Card>
+  <Card title="Thanh khoản trong và ngoài" icon="open-book">
+    Giá đi giữa cực trị biên độ và các khoảng trống ra sao.
+
+    [Đọc bài →](/ict/internal-external-liquidity/)
+  </Card>
+  <Card title="Quarterly Theory" icon="magnifier">
+    Chia thời gian thành bốn phần, kèm True Open.
+
+    [Đọc bài →](/ict/quarterly-theory/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong ví dụ là số minh họa.

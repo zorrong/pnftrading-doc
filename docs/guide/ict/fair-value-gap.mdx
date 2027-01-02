@@ -1,0 +1,151 @@
+---
+title: 'Fair Value Gap (FVG) là gì và đánh dấu thế nào'
+description: 'Fair Value Gap là khoảng mất cân bằng ba nến khi râu nến 1 và nến 3 không chạm nhau. Cách đánh dấu FVG tăng, giảm, mức CE, lấp vùng và mất hiệu lực.'
+date: 2027-01-02
+sidebar:
+  order: 8
+  label: 'Fair Value Gap'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Fair Value Gap (FVG) là một dải giá nằm trong nhịp chạy nhanh ba nến, nơi râu của nến đầu và nến cuối không gặp nhau. Giá đi qua dải này gần như một chiều, bằng cây nến ở giữa. Người giao dịch khoanh lại để theo dõi khi giá quay về. Tên gọi này quen thuộc nhờ phương pháp ICT của Michael J. Huddleston.
+
+## Quy tắc trong một bảng
+
+| | Điều kiện | Vùng |
+| --- | --- | --- |
+| FVG tăng | Đỉnh nến 1 **thấp hơn** đáy nến 3 | Từ đỉnh nến 1 tới đáy nến 3 |
+| FVG giảm | Đáy nến 1 **cao hơn** đỉnh nến 3 | Từ đỉnh nến 3 tới đáy nến 1 |
+
+Hai râu chạm hoặc chồng lên nhau thì không có FVG. Trường hợp gần giống, râu chồng nhau nhưng nến giữa rất lớn, gọi là [Implied Fair Value Gap](/ict/implied-fair-value-gap/).
+
+## Ví dụ tăng và giảm
+
+### FVG tăng
+
+<CandleSketch
+  id="fvg-tang"
+  title="Fair Value Gap tăng được lấp một phần"
+  caption="Số minh họa. Đỉnh nến 1 là 102, đáy nến 3 là 105, vùng từ 102 tới 105."
+  candles={[[100,102,99,101],[101,108,100.5,107.5],[107.5,110,105,109],[109,109.5,104,105],[105,106,103,105.5],[105.5,111,105,110]]}
+  zones={[{ from: 0, top: 105, bottom: 102, label: 'FVG tăng', tone: 'up' }]}
+  levels={[{ price: 103.5, from: 0, label: 'CE 103,5', tone: 'neutral' }]}
+  marks={[{ bar: 1, side: 'above', label: 'Nến 2' }, { bar: 4, side: 'below', label: 'Lấp' }]}
+/>
+
+Trên hình, nhịp hồi trước hết về 104, sau đó xuống 103, thấp hơn điểm giữa nhưng chưa chạm 102. Vùng mới được lấp một phần và vẫn còn giữ.
+
+### FVG giảm
+
+<CandleSketch
+  id="fvg-giam"
+  title="Fair Value Gap giảm rồi bị đóng cửa vượt qua"
+  caption="Số minh họa. Vùng từ 105 tới 108. Nến cuối đóng cửa phía trên vùng."
+  candles={[[110,111,108,109],[109,109.5,102,102.5],[102.5,105,100,101],[101,106,100.5,105.5],[105.5,109.5,105,109]]}
+  zones={[{ from: 0, top: 108, bottom: 105, label: 'FVG giảm', tone: 'down' }]}
+  levels={[{ price: 106.5, from: 0, label: 'CE 106,5', tone: 'neutral' }]}
+  marks={[{ bar: 1, side: 'above', label: 'Nến 2' }, { bar: 4, side: 'above', label: 'Mất hiệu lực' }]}
+/>
+
+Ở ví dụ này giá quay lại và nến cuối đóng cửa ở 109, cao hơn mép trên 108. FVG giảm này không còn được tính.
+
+## Điểm giữa: consequent encroachment (CE)
+
+CE là điểm giữa của khoảng trống: `(mép trên + mép dưới) / 2`. Ở ví dụ tăng, CE là `(105 + 102) / 2 = 103,5`. Có người đợi giá về CE thay vì mép đầu tiên: giá vào đẹp hơn nhưng ít khi khớp hơn. Bài [chiến lược FVG](/ict/fair-value-gap-strategy/) so sánh hai cách.
+
+## Lấp một phần, lấp hết, mất hiệu lực
+
+| Trạng thái (FVG tăng) | Giá làm gì | Cách xử lý thường gặp |
+| --- | --- | --- |
+| Chưa chạm | Còn ở trên mép trên | Giữ vùng |
+| Lấp một phần | Đi vào vùng, chưa tới mép dưới | Giữ phần còn lại |
+| Lấp hết | Chạm tới mép dưới | Coi như khoảng trống đã được giao dịch |
+| Mất hiệu lực | **Đóng cửa** dưới mép dưới | Xóa vùng, hoặc theo dõi theo chiều ngược |
+
+Với FVG giảm thì đảo mép trên và mép dưới. Một FVG thật bị đóng cửa xuyên qua rồi phản ứng từ phía kia thường được gọi là Inversion FVG.
+
+<Aside type="caution" title="Khoảng trống không phải lời hẹn">
+Giá không nhất thiết quay lại. Trong xu hướng mạnh, có FVG để ngỏ rất lâu hoặc không bao giờ được lấp. FVG cho biết nên nhìn vào đâu, không cho biết chuyện gì sẽ xảy ra.
+</Aside>
+
+## FVG khác khoảng trống giá qua đêm
+
+| | Fair Value Gap | Gap qua đêm (gap mở cửa) |
+| --- | --- | --- |
+| Số nến liên quan | Ba | Hai nến liền nhau |
+| Giá có khớp trong dải đó không | Có, nằm trong nến 2 | Không |
+| Nguyên nhân hay gặp | Giá chạy nhanh trong giờ giao dịch | Tin tức, lệnh dồn lại khi thị trường đóng cửa |
+
+Biểu đồ ngày của cổ phiếu Việt Nam có nhiều gap qua đêm. Chỉ gọi là FVG khi điều kiện ba nến cũng thỏa.
+
+## Cách đánh dấu
+
+<Steps>
+
+1. Tìm cây nến có thân lớn bất thường.
+2. Nhìn hai nến hai bên, so râu với râu, đừng so thân.
+3. Nếu hai râu không gặp nhau, kẻ vùng giữa hai đầu râu và thêm điểm giữa.
+4. Đợi nến 3 đóng cửa. Trước đó khoảng trống vẫn có thể biến mất.
+
+</Steps>
+
+### Để pnfTrading vẽ giúp
+
+Mở `Chart Settings`, tab `Indicators`, bật `pnfTrading SDz`. Trên biểu đồ nến, lớp này vẽ vùng cung cầu, BoS, FVG và Order Block. Mặc định đang tắt. Xem thêm [danh sách chỉ báo](/charts/indicators/). Muốn tự khoanh vùng thì dùng công cụ `Rectangle`.
+
+## Khoảng trống nào đáng để ý
+
+Biểu đồ nào cũng có rất nhiều FVG. Mấy câu hỏi dưới đây giúp bạn giữ lại một ít:
+
+| Câu hỏi | Vì sao nên hỏi |
+| --- | --- |
+| Nhịp đó có phá đỉnh hoặc đáy nào không? | FVG sinh ra cùng một [Market Structure Shift](/ict/market-structure-shift/) có lý do cấu trúc đứng sau |
+| Có thuận với khung thời gian lớn không? | Đi ngược là đòi giá chống lại nhịp lớn hơn |
+| Nằm ở nửa rẻ hay nửa đắt của biên độ? | Bên mua thường chuộng nửa [discount](/ict/premium-discount/), bên bán chuộng nửa premium |
+| Đã bị giá ghé lại chưa? | Nhiều người coi trọng vùng còn mới hơn |
+
+## Lỗi thường gặp
+
+- Đánh dấu mọi khe nhỏ trên khung 1 phút. Khe nhỏ xuất hiện liên tục và phần lớn chẳng nói được gì.
+- Đo từ thân nến. Quy tắc tính theo đầu râu.
+- Giữ lại vùng đã bị đóng cửa xuyên qua.
+- Đọc FVG mà không xét hướng. FVG tăng nằm trong xu hướng giảm khung lớn đáng tin ít hơn.
+
+## Câu hỏi thường gặp
+
+### Khung nào cho FVG tốt nhất?
+
+Không có câu trả lời chung. Khung lớn cho ít vùng hơn nhưng rộng hơn, kéo theo dừng lỗ rộng. Chọn theo thời gian bạn định giữ lệnh.
+
+### Màu của nến giữa có quan trọng không?
+
+FVG tăng thường sinh ra từ nến tăng mạnh, FVG giảm từ nến giảm mạnh. Còn điều kiện thì so nến 1 với nến 3.
+
+### FVG còn hiệu lực bao lâu?
+
+Nhiều người giữ tới khi vùng bị đóng cửa xuyên qua, hoặc cấu trúc tạo ra nó đã đổi rõ ràng. Chọn một quy tắc và ghi lại.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Chiến lược FVG" icon="right-arrow">
+    Bias, điểm vào, dừng lỗ và mục tiêu quanh một khoảng trống.
+
+    [Đọc bài →](/ict/fair-value-gap-strategy/)
+  </Card>
+  <Card title="Implied FVG" icon="magnifier">
+    Khi râu chồng nhau nhưng nến giữa vẫn nổi bật.
+
+    [Đọc bài →](/ict/implied-fair-value-gap/)
+  </Card>
+  <Card title="Market Structure Shift" icon="open-book">
+    Cú phá thường đi cùng một FVG mới.
+
+    [Đọc bài →](/ict/market-structure-shift/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

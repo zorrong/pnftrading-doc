@@ -1,0 +1,126 @@
+---
+title: Kết hợp Order Block với Fair Value Gap
+description: 'Vì sao Order Block kèm Fair Value Gap được ưu tiên, cách dùng vùng chồng để vào lệnh, cây quyết định ngắn, một kịch bản thắng và một thua.'
+date: 2027-01-02
+sidebar:
+  order: 14
+  label: Kết hợp OB và FVG
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+[Order Block](/ict/order-block/) đi kèm [Fair Value Gap](/ict/fair-value-gap/) được ưu tiên vì khoảng trống cho thấy giá rời cây nến đó rất nhanh, và phần chung của hai vùng cho một điểm vào hẹp hơn. Có điều cả hai dấu hiệu sinh ra từ cùng một nhịp giá. Đó là một bằng chứng được mô tả hai lần, không phải hai xác nhận độc lập.
+
+Hai khái niệm này thuộc phương pháp Inner Circle Trader của Michael J. Huddleston.
+
+## Một nhịp giá, hai dấu hiệu
+
+Order Block là cây nến ngược chiều cuối cùng trước nhịp mạnh. Fair Value Gap là khoảng giá mà râu của ba cây nến liên tiếp trong nhịp đó chưa phủ tới. Với khoảng trống tăng, đỉnh nến 1 thấp hơn đáy nến 3.
+
+| Trong ví dụ | Cách tính | Vùng |
+| --- | --- | --- |
+| Order Block | Đáy và đỉnh của nến giảm cuối cùng | `99` đến `104` |
+| Fair Value Gap | Đỉnh nến 1 là `102`, đáy nến 3 là `105` | `102` đến `105` |
+| Phần chồng nhau | Đáy cao hơn và đỉnh thấp hơn trong hai vùng | `102` đến `104` |
+
+Hai vùng không phải lúc nào cũng chồng lên nhau. Khi chính cây Order Block là nến 1 của khoảng trống, khoảng trống bắt đầu đúng từ đỉnh block nên hai vùng chỉ chạm mép. Trường hợp này vẫn tính là có cả hai. Lấy mép của vùng này hoặc vùng kia làm mức, đừng cố tạo ra phần chồng.
+
+## Cây quyết định ngắn
+
+Hỏi lần lượt theo thứ tự.
+
+<Steps>
+
+1. Có nến nào đóng cửa vượt đỉnh hoặc đáy bằng nhịp mạnh không? Nếu không, dừng ở đây. Cả hai dấu hiệu đều chưa đáng giao dịch.
+2. **Có cả OB và FVG, chồng nhau:** vào trong phần chồng, dừng lỗ ở phía xa của Order Block.
+3. **Có cả hai, chỉ chạm hoặc tách rời:** lên kế hoạch vào ở vùng giá tới trước, và quyết định sẵn có vào tiếp ở vùng sâu hơn không.
+4. **Chỉ có Order Block:** giao dịch theo [quy tắc Order Block](/ict/order-block/), và hiểu rằng nhịp rời vùng chậm hơn.
+5. **Chỉ có FVG:** không thấy cây nến ngược chiều rõ ràng ở gốc. Dùng [chiến lược FVG](/ict/fair-value-gap-strategy/), dừng lỗ ngoài đỉnh hoặc đáy đã mở đầu nhịp.
+
+</Steps>
+
+## Kịch bản thắng
+
+<CandleSketch
+  id="chong-thang"
+  title="OB và FVG chồng nhau: kịch bản thắng"
+  caption="Giá quay lại vùng chồng, giữ được và đi tới đỉnh cũ 115. Số minh họa."
+  candles={[[104,107,103.5,106],[106,106.5,102.5,103],[103,104,99,100],[100,102,99.8,101.5],[101.5,109,101.3,108.5],[108.5,110,105,109],[109,109.5,104.5,105.5],[105.5,106,102.8,103.5],[103.5,109,103.2,108.5],[108.5,115.5,108,115]]}
+  zones={[{ from: 2, top: 104, bottom: 99, label: 'Order Block', tone: 'up' }, { from: 4, top: 105, bottom: 102, label: 'FVG', tone: 'neutral' }, { from: 5, top: 104, bottom: 102, label: 'Chồng nhau', tone: 'warn' }]}
+  levels={[{ price: 115, from: 5, label: 'Mục tiêu 115', tone: 'up' }, { price: 98.5, from: 5, label: 'Dừng lỗ 98,5', tone: 'down' }]}
+  marks={[{ bar: 2, side: 'below', label: 'Nến OB' }, { bar: 4, side: 'above', label: 'Nhịp mạnh' }, { bar: 7, side: 'above', label: 'Vào lệnh' }]}
+/>
+
+Điểm vào tại mép trên phần chồng, `104`. Dừng lỗ `98,5`, ngay dưới Order Block. Mục tiêu là đỉnh cũ `115`, đã biết trước khi vào lệnh. Rủi ro `5,5`, lời `11`, tức `2R`.
+
+So với các chỗ khác có thể vào, cùng dừng lỗ và mục tiêu:
+
+| Điểm vào | Rủi ro | Bội số R | Khớp |
+| --- | --- | --- | --- |
+| Mép trên FVG, `105` | `6,5` | khoảng `1,54R` | Có |
+| Mép trên phần chồng, `104` | `5,5` | `2R` | Có |
+| Mép dưới phần chồng, `102` | `3,5` | khoảng `3,71R` | Không, đáy chỉ tới `102,8` |
+
+## Kịch bản thua
+
+<CandleSketch
+  id="chong-thua"
+  title="Cùng các vùng đó: kịch bản thua"
+  caption="Lệnh khớp, giá xuyên qua cả hai vùng và chạm dừng lỗ. Số minh họa."
+  candles={[[104,107,103.5,106],[106,106.5,102.5,103],[103,104,99,100],[100,102,99.8,101.5],[101.5,109,101.3,108.5],[108.5,110,105,109],[109,109.5,104.5,105.5],[105.5,106,101,101.5],[101.5,102,97.5,98]]}
+  zones={[{ from: 2, top: 104, bottom: 99, label: 'Order Block', tone: 'up' }, { from: 4, top: 105, bottom: 102, label: 'FVG', tone: 'neutral' }, { from: 5, top: 104, bottom: 102, label: 'Chồng nhau', tone: 'warn' }]}
+  levels={[{ price: 98.5, from: 5, label: 'Dừng lỗ 98,5', tone: 'down' }]}
+  marks={[{ bar: 7, side: 'above', label: 'Vào lệnh' }, { bar: 8, side: 'below', label: 'Dính dừng lỗ' }]}
+/>
+
+Mọi thứ cho tới lúc giá quay lại đều y hệt. Lệnh khớp tại `104`, các nến sau cắt xuyên cả hai vùng, dừng lỗ `98,5` bị chạm và bạn mất `1R`. Tại thời điểm vào lệnh, biểu đồ không có gì giúp phân biệt hai trường hợp này.
+
+Block bị phá có thể trở thành [Breaker Block](/ict/breaker-block/) cho chiều ngược lại, nếu đủ trình tự của nó. Đó không phải lý do để nới dừng lỗ hay mua thêm vào lệnh đang lỗ.
+
+## Vì sao chồng vùng không phải xác nhận kép
+
+Khoảng trống xuất hiện vì các nến sau Order Block chạy nhanh. Phá cấu trúc cũng xảy ra vì đúng lý do ấy. Đếm block, khoảng trống và phá cấu trúc thành ba phiếu là đánh giá quá cao điều bạn biết. Bằng chứng lấy từ nơi khác mới bổ sung thêm, ví dụ xu hướng khung lớn hoặc một mức cũ đã có từ trước khi nhịp này bắt đầu.
+
+## Giới hạn phải biết
+
+- Vùng vào càng hẹp thì bội số R càng đẹp và càng ít khớp. Ghi cả những lệnh bị lỡ, nếu không kết quả của bạn sẽ đẹp hơn thực tế.
+- Biểu đồ đánh dấu sau khi mọi chuyện đã xảy ra làm vùng nào cũng có vẻ hiển nhiên. Hãy đánh dấu trước khi giá quay lại.
+- Lớp `Order Blocks` trên pnfTrading đánh dấu block, còn trên biểu đồ nến `pnfTrading SDz` hiện thêm Fair Value Gap. Đối chiếu vùng app vẽ với quy tắc của bạn.
+
+## Câu hỏi thường gặp
+
+### OB hay FVG xuất hiện trước?
+
+Cây Order Block có trước về thời gian. Khoảng trống hình thành trong nhịp mạnh ngay sau đó.
+
+### Giá lấp hết khoảng trống trước khi tới block thì sao?
+
+Khoảng trống bị lấp không làm block mất hiệu lực. Block chỉ hỏng khi có nến đóng cửa vượt phía xa của nó.
+
+### Có nên đặt dừng lỗ ngay dưới phần chồng không?
+
+Làm vậy dừng lỗ sát hơn nhiều. Bài này vẫn đặt dưới Order Block, vì đó mới là mức cho biết cách đọc đã sai.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Order Block là gì" icon="open-book">
+    Cách chọn cây nến và lọc vùng.
+
+    [Đọc bài →](/ict/order-block/)
+  </Card>
+  <Card title="Chiến lược FVG" icon="right-arrow">
+    Điểm vào chỉ dựa trên khoảng trống.
+
+    [Đọc bài →](/ict/fair-value-gap-strategy/)
+  </Card>
+  <Card title="Breaker Block" icon="magnifier">
+    Làm gì với một block đã bị phá.
+
+    [Đọc bài →](/ict/breaker-block/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Mọi mức giá trong bài là số minh họa.

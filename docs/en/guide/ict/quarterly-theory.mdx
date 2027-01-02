@@ -1,0 +1,189 @@
+---
+title: How Quarterly Theory splits time into four parts
+description: 'Quarterly Theory cuts each year, month, week, day and session into four quarters. See the New York times, True Open, and the AMDX and XAMD sequences.'
+date: 2027-01-02
+sidebar:
+  order: 19
+  label: 'Quarterly Theory'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+Quarterly Theory divides any time cycle into four equal or near-equal parts, Q1 to Q4, and then
+does the same to each part. A trading day becomes four 6-hour sessions, and each session becomes
+four 90-minute blocks. The opening price of Q2, called the True Open, is the main reference level.
+
+The method is associated with the trader Daye, who popularized it within the ICT community. A
+[TradingView script description written with his input](https://www.tradingview.com/script/n2aeO1GB-Daye-Quarterly-Theory-by-toodegrees/) lays out the same divisions used
+below.
+
+## One rule, repeated at every scale
+
+| Cycle | Four quarters | Opening of Q2 (True Open) |
+| --- | --- | --- |
+| Year | Blocks of three months | Open of April |
+| Month | Four weeks, counted from the first Monday | Open of the second week |
+| Week | Monday, Tuesday, Wednesday, Thursday | Open of Tuesday |
+| Day | Four 6-hour sessions | 00:00 New York time |
+| 6-hour session | Four 90-minute blocks | Open of the second block |
+| 90-minute block | Four blocks of 22.5 minutes | Open of the second block |
+
+Friday sits outside the four weekly quarters and is treated on its own. A month that holds a fifth
+week needs the same kind of exception.
+
+The point of the nesting is context. A 90-minute block sits inside a session, the session inside a
+day, the day inside a week. You read the larger cycle first and only then the smaller one.
+
+## The four sessions of a day
+
+The day starts at 18:00 New York time, when US futures on CME reopen for a new trading day. Many forex platforms roll the day at 17:00
+instead, so check where your daily candle starts. Vietnam is
+11 hours ahead of New York in the northern summer and 12 hours ahead in winter.
+
+| Quarter | Usual name | New York | Vietnam, summer | Vietnam, winter |
+| --- | --- | --- | --- | --- |
+| Q1 | Asia | 18:00–00:00 | 05:00–11:00 | 06:00–12:00 |
+| Q2 | London | 00:00–06:00 | 11:00–17:00 | 12:00–18:00 |
+| Q3 | New York AM | 06:00–12:00 | 17:00–23:00 | 18:00–00:00 |
+| Q4 | New York PM | 12:00–18:00 | 23:00–05:00 | 00:00–06:00 |
+
+These sessions are wider than [kill zones](/en/ict/kill-zones/). A kill zone is a short window where
+ICT traders look for setups. A quarter covers the whole clock, so the London kill zone
+(02:00–05:00) falls inside Q2, and the New York one (07:00–10:00) inside Q3.
+
+## 90-minute blocks and their True Open
+
+| Session | Four blocks start at (New York) | True Open of the session |
+| --- | --- | --- |
+| Q1 | 18:00, 19:30, 21:00, 22:30 | 19:30 |
+| Q2 | 00:00, 01:30, 03:00, 04:30 | 01:30 |
+| Q3 | 06:00, 07:30, 09:00, 10:30 | 07:30 |
+| Q4 | 12:00, 13:30, 15:00, 16:30 | 13:30 |
+
+Do not confuse the two levels. The True Open of the **day** is the 00:00 price. The True Open of the
+**London session** is the 01:30 price.
+
+## True Open: the line that splits the cycle
+
+Q1 builds a first range. The True Open then gives you one price to compare against: trade above it
+and price is high relative to where the second quarter began; trade below it and price is low.
+
+Traders who hold a bullish [daily bias](/en/ict/daily-bias/) usually prefer to buy under the True
+Open, and those with a bearish bias prefer to sell above it. The level is a filter. It does not
+produce an entry on its own.
+
+To mark it, draw a horizontal line at that opening price and leave it until the cycle ends. In
+pnfTrading, the `Horizontal Line` drawing tool does this job.
+
+## AMDX and XAMD
+
+Each quarter gets a role:
+
+- **A, accumulation:** price ranges and builds liquidity on both sides.
+- **M, manipulation:** price runs one side of that range, often the [Judas Swing](/en/ict/judas-swing/).
+- **D, distribution:** the main directional move.
+- **X:** either a continuation of that move or a reversal.
+
+Two orders are in use. **AMDX** starts with a quiet Q1. **XAMD** starts with X, so accumulation
+moves to Q2, manipulation to Q3 and distribution to Q4. In practice you look at Q1: a tight range
+points toward AMDX, while a strong trend or a sharp reversal in Q1 points toward XAMD. The TradingView
+description notes that choosing to shift the order is a judgment call.
+
+AMD is the same idea as [Power of 3](/en/ict/power-of-3/). Quarterly Theory adds fixed clock
+boundaries and a fourth phase.
+
+## Example: one day in four quarters
+
+<CandleSketch
+  id="quarterly-day-en"
+  title="One trading day split into four quarters with the True Open"
+  caption="Each candle is 90 minutes. Illustrative numbers, AMDX order."
+  candles={[[101,101.8,100.4,101.4],[101.4,102,100.6,100.9],[100.9,101.6,100.2,101.2],[101.2,101.7,100.5,101],
+    [101,101.4,99.9,100.2],[100.2,100.5,98.8,99.2],[99.2,100.4,98.6,100.1],[100.1,101.6,99.8,101.4],
+    [101.4,103,101.2,102.8],[102.8,104.6,102.5,104.4],[104.4,106,104,105.6],[105.6,106.2,104.8,105.2],
+    [105.2,105.5,103.9,104.3],[104.3,104.9,103.6,104.6],[104.6,105.4,104.2,105],[105,105.6,104.5,104.9]]}
+  spans={[
+    { from: 0, to: 3, label: 'Q1: A' },
+    { from: 4, to: 7, label: 'Q2: M' },
+    { from: 8, to: 11, label: 'Q3: D' },
+    { from: 12, to: 15, label: 'Q4: X' },
+  ]}
+  levels={[{ price: 101, from: 4, label: 'True Open', tone: 'warn' }]}
+  marks={[{ bar: 6, side: 'below', label: 'Judas Swing' }]}
+/>
+
+Q1 ranges between 100.2 and 102. Q2 opens at 101, which is the True Open, then drops to 98.6, under
+the Q1 low, before closing back above 101. Q3 runs up to 106.2. Q4 pauses between 103.6 and 105.6,
+which is sideways trading, not a reversal.
+
+## Reading a day step by step
+
+<Steps>
+
+1. Set a bias from the daily chart before the day starts, with a price that would prove it wrong.
+2. When Q1 ends, mark its high and low and label it: ranging or already trending.
+3. At 00:00 New York time, mark the True Open.
+4. In Q2, watch whether one side of the Q1 range is swept and price returns.
+5. Wait for a close-based [market structure shift](/en/ict/market-structure-shift/) on a lower
+   timeframe before acting, and place the stop loss beyond the swept extreme.
+
+</Steps>
+
+## Limits you should know
+
+- **Labels come easily after the fact.** While Q1 is forming, you do not yet know whether the day is
+  AMDX or XAMD.
+- **Too many scales.** With six nested cycles, one of them will almost always seem to agree with you.
+  Pick two and write them down before the session.
+- **Markets with short sessions.** The clock above was built for markets that trade nearly around the
+  clock. Vietnamese stocks do not trade 24 hours, so the 6-hour and 90-minute blocks do not transfer.
+- **News.** A major data release can run through any quarter boundary.
+
+<Aside type="caution">
+Quarterly Theory is a way to organize time. Nothing obliges price to accumulate, manipulate and
+distribute on schedule. Test it on your own records before you rely on it.
+</Aside>
+
+## Frequently asked questions
+
+### Is Quarterly Theory the same as quarterly shifts?
+
+No. Quarterly Theory cuts every cycle into four parts. A
+[quarterly shift](/en/ict/quarterly-shifts-ipda/) is a change of the main daily direction that ICT
+traders look for every three to four months.
+
+### Which True Open matters most for day trading?
+
+A practical start is the 00:00 New York level, then the True Open of the session you trade.
+
+### Do I need the 22.5-minute blocks?
+
+Not at the start. Learn the day and the 90-minute blocks first. Smaller blocks add noise quickly.
+
+### What happens when US clocks change?
+
+The New York times stay the same and the Vietnam times move by one hour.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Power of 3" icon="right-arrow">
+    Accumulation, manipulation and distribution inside one candle.
+
+    [Read the article →](/en/ict/power-of-3/)
+  </Card>
+  <Card title="Kill Zones" icon="open-book">
+    Session windows in New York and Vietnam time.
+
+    [Read the article →](/en/ict/kill-zones/)
+  </Card>
+  <Card title="Quarterly Shifts and IPDA" icon="magnifier">
+    The 20, 40 and 60-day lookback on the daily chart.
+
+    [Read the article →](/en/ict/quarterly-shifts-ipda/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in the example are illustrative.

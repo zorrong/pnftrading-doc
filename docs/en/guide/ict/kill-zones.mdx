@@ -1,0 +1,108 @@
+---
+title: 'Kill Zones: Asia, London, New York'
+description: 'ICT kill zones in New York time: Asia 20:00–00:00, London 02:00–05:00, New York 07:00–10:00, London close 10:00–12:00, plus Vietnam time.'
+date: 2027-01-02
+sidebar:
+  order: 15
+  label: 'Kill Zones'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+A Kill Zone is a fixed time window, quoted in New York time, where ICT traders concentrate their attention: Asia 20:00–00:00, London 02:00–05:00, New York 07:00–10:00 and London close 10:00–12:00. In Vietnam, add 11 hours while the US is on daylight saving time and 12 hours the rest of the year. The idea comes from Michael J. Huddleston, who teaches as the Inner Circle Trader (ICT).
+
+## The time table
+
+| Kill Zone | New York | Vietnam, US summer time (NY + 11) | Vietnam, US winter time (NY + 12) |
+| --- | --- | --- | --- |
+| Asia | 20:00–00:00 | 07:00–11:00 | 08:00–12:00 |
+| London | 02:00–05:00 | 13:00–16:00 | 14:00–17:00 |
+| New York | 07:00–10:00 | 18:00–21:00 | 19:00–22:00 |
+| London close | 10:00–12:00 | 21:00–23:00 | 22:00–00:00 |
+
+The Asia window starts on the New York evening of the previous date, which is already the morning of the trading day in Vietnam.
+
+These boundaries are the common ones, not a standard set by any exchange. Other write-ups move them: [LuxAlgo](<https://www.luxalgo.com/library/concept/killzones/>), for example, ends the Asia window at 22:00 and adds a New York afternoon window. Pick one set, write it down and keep it while you test.
+
+## When the clocks change
+
+US daylight saving time [runs from the second Sunday of March to the first Sunday of November](<https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst>). In 2027 that is March 14 to November 7. Vietnam does not change its clocks, so only the New York side moves.
+
+Europe switches on different dates: the last Sunday of March and of October. For a few weeks (March 14 to 28 and October 31 to November 7 in 2027), London opens one hour later than usual when measured on a New York clock. The table above still converts New York to Vietnam correctly. What shifts is where the real London open falls inside the window.
+
+## What each window is used for
+
+| Window | What ICT traders often look for | What it does not promise |
+| --- | --- | --- |
+| Asia | A range forming, with a clear high and low | That price stays quiet; news from Japan, China or Australia can move it |
+| London | A run on one side of the Asia range, sometimes the day high or low | That the first move is false |
+| New York | Continuation of the London move, or a reversal of it; US data releases | A direction |
+| London close | A pullback or slowdown after the day has expanded | A reversal |
+
+Read these as habits to check on your own chart. Two setups built on them are the [Asian session sweep](/en/ict/asian-session-liquidity-sweep/) and the [Judas Swing](/en/ict/judas-swing/).
+
+## How to use a window
+
+<Steps>
+
+1. Decide your directional idea before the window opens, for instance with a [daily bias](/en/ict/daily-bias/).
+2. Mark the levels price might reach for: the Asia high and low, and the previous day high and low. These are places where [liquidity](/en/ict/liquidity/) is assumed to rest.
+3. Inside the window, wait for your setup. Time alone is not an entry.
+4. If the window ends with no setup, record that and stop.
+
+</Steps>
+
+## Crypto and Vietnamese stocks
+
+The windows were built around forex and index futures. Crypto trades around the clock, so you can apply the same hours, but test whether your coin really moves more in them, weekends included.
+
+Vietnamese stocks are a different case. [HOSE trades](<https://fpts.com.vn/customer-service/securities-trading/stock-trading-guide/trading-regulations/hose-trading-regulations/>) from 09:00 to 14:45 Vietnam time, with a lunch break from 11:30 to 13:00. In New York time that is 22:00–03:45 in US summer and 21:00–02:45 in winter. It never meets the New York window. For HOSE, the exchange's own clock is the better guide: the opening auction (09:00–09:15), the two continuous sessions and the closing auction (14:30–14:45).
+
+## Limits to keep in mind
+
+- **A time window is not a signal.** It only narrows when you look.
+- **Volatility is uneven.** Holidays and quiet weeks can leave a whole window flat.
+- **News overrides habit.** A scheduled release can make the spread widen and stops slip.
+- **Choosing hours after the fact flatters results.** Fix the windows first, then count every day, including the ones with nothing.
+- **Your sleep matters.** In winter the London close window runs to midnight in Vietnam.
+
+## Frequently asked questions
+
+### What is the New York Kill Zone in Vietnam time?
+
+07:00–10:00 New York equals 18:00–21:00 in Vietnam from mid-March to early November, and 19:00–22:00 the rest of the year.
+
+### Do I have to trade every Kill Zone?
+
+No. Many traders choose one window that fits their schedule and learn how one market behaves in it.
+
+### Which timeframe should I use inside a window?
+
+Commonly 1 to 15 minutes for the entry, with the levels marked on a higher timeframe.
+
+### Is this the same as the four daily quarters?
+
+No. [Quarterly Theory](/en/ict/quarterly-theory/) cuts the day into four equal six-hour blocks, while Kill Zones are shorter windows of uneven length.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Asian session sweep" icon="right-arrow">
+    Mark the Asia range and wait for one side to be taken.
+
+    [Read the article →](/en/ict/asian-session-liquidity-sweep/)
+  </Card>
+  <Card title="Judas Swing" icon="warning">
+    The early move against the day direction, and how to confirm it.
+
+    [Read the article →](/en/ict/judas-swing/)
+  </Card>
+  <Card title="Power of 3" icon="open-book">
+    Accumulation, manipulation and distribution in one day.
+
+    [Read the article →](/en/ict/power-of-3/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. Trading hours and market behavior change; check your own market before acting.

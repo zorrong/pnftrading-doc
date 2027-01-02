@@ -1,0 +1,154 @@
+---
+title: Liquidity in ICT
+description: 'In ICT, liquidity means resting orders, mostly stop losses, assumed to sit above highs and below lows. Learn where to look and what a sweep is.'
+date: 2027-01-02
+sidebar:
+  order: 3
+  label: 'Liquidity'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+In ICT, **liquidity** means a pool of waiting orders that price can trade into, mostly stop losses
+and breakout entries. You look for it just above obvious highs and just below obvious lows. The
+usage comes from the Inner Circle Trader teaching of
+Michael J. Huddleston.
+
+## A different meaning from market liquidity
+
+Elsewhere, "liquidity" describes how easily something can be bought or sold without moving the price
+much. A stock with high daily volume is liquid.
+
+| | Everyday market meaning | ICT meaning |
+| --- | --- | --- |
+| Question | How easy is it to trade? | Where are orders probably waiting? |
+| Measured by | Volume, spread, order book depth | Position of highs and lows |
+| Looks like | A number | A price area on the chart |
+
+## Buy-side and sell-side
+
+Think about who has to act when a level is crossed.
+
+- **Buy-side liquidity (BSL)** sits above highs. Short sellers put their stop losses there, and a
+  stop on a short position is a buy order. Breakout buyers wait there too.
+- **Sell-side liquidity (SSL)** sits below lows. Buyers' stop losses there are sell orders, joined by
+  breakdown sellers.
+
+Research on currency dealing data supports the general idea that stops bunch together. C. L. Osler of
+the New York Fed found that
+[stop-loss buy orders tend to cluster just above round numbers and sell orders just below](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf),
+and that price can move unusually fast where stops are concentrated, an effect
+[measured over hours rather than days](https://www.newyorkfed.org/research/staff_reports/sr150).
+That study is about foreign exchange and round numbers, not about ICT levels.
+
+## Where to look
+
+<Steps>
+
+1. Swing highs and swing lows that stand out on your timeframe.
+2. **Equal highs** or **equal lows**: two or more turns at nearly the same price. Many people see
+   the same line, so many stops may sit just beyond it.
+3. The previous day high and low, and the previous week high and low.
+4. Round numbers.
+
+</Steps>
+
+## Sweep or run
+
+When price reaches a pool, two different things can follow.
+
+A **liquidity sweep** pierces the level and comes back. A **run** breaks through and keeps going.
+First, a sweep of equal highs near `108`, using illustrative numbers:
+
+<CandleSketch
+  id="thanh-khoan-quet"
+  title="Price sweeps equal highs and turns back down"
+  caption="The wick reaches 110, above 108, but the candle closes at 105. Illustrative numbers."
+  candles={[[100,104,99,103],[103,108,102,105],[105,106,101,102],[102,108.1,101.5,104],[104,105,100,101],[101,107,100.5,106],[106,110,104,105],[105,105.5,99.4,100]]}
+  levels={[
+    { price: 108, from: 1, label: 'Equal highs (BSL)', tone: 'warn' },
+    { price: 99, label: 'Low (SSL)' },
+  ]}
+  marks={[{ bar: 6, side: 'above', label: 'Sweep' }]}
+/>
+
+Then a run through the same level:
+
+<CandleSketch
+  id="thanh-khoan-pha"
+  title="Price closes above the highs and continues"
+  caption="The breakout candle closes at 111.5 and the next one holds above 108. Illustrative numbers."
+  candles={[[100,104,99,103],[103,108,102,105],[105,106,101,102],[102,108,101.5,104],[104,112,103.5,111.5],[111.5,115,108.5,114]]}
+  levels={[{ price: 108, from: 1, label: 'Equal highs', tone: 'warn' }]}
+  marks={[{ bar: 4, side: 'above', label: 'Run' }]}
+/>
+
+| Clue | Sweep | Run |
+| --- | --- | --- |
+| Close of the piercing candle | Back behind the level | Beyond the level |
+| Next candles | Move away in the opposite direction | Hold beyond the level |
+| What you do | Watch for a reversal | Do not fade it |
+
+You only know which one you got after the candle closes, and a later candle can still undo it.
+
+## From a sweep to a trade idea
+
+A sweep alone is an observation. ICT traders usually wait for a shift in structure in the opposite
+direction before entering, with the stop loss beyond the sweep's extreme. A sweep that happens early
+in a session and misleads the crowd about the day's direction has its own name, the
+[Judas Swing](/en/ict/judas-swing/). To decide which pool price may head to next, see
+[internal and external liquidity](/en/ict/internal-external-liquidity/).
+
+<Aside type="caution" title="You cannot see other people's stops">
+Stop orders waiting to trigger are generally not shown to you. Every "liquidity pool" on a chart is
+an inference from price structure. Even an [order book and depth view](/en/indicators/order-flow-and-depth/)
+shows resting limit orders, which are a different thing and can be cancelled at any moment.
+</Aside>
+
+## Common mistakes
+
+- Marking every small high and low until the chart is nothing but lines.
+- Assuming each pool must be taken. Many are left alone for a long time.
+- Calling it a sweep while the candle is still open.
+- Explaining any move after the fact with "they hunted stops". You rarely know who traded or why.
+
+## Frequently asked questions
+
+### Do equal highs have to match exactly?
+
+No. Close enough that a person would draw one line is fine. Set your own tolerance, such as a small
+fraction of the average candle range, and keep it.
+
+### Is a liquidity sweep the same as a false breakout?
+
+They describe the same shape. "Sweep" adds an explanation, that orders were triggered, which you
+usually cannot verify.
+
+### Which timeframe has the more important liquidity?
+
+Levels from higher timeframes are watched by more people and usually matter more than a high made a
+few minutes ago.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Internal and external liquidity" icon="right-arrow">
+    Range edges and the gaps inside, and how price moves between them.
+
+    [Read the article →](/en/ict/internal-external-liquidity/)
+  </Card>
+  <Card title="Judas Swing" icon="open-book">
+    The early false move of a session.
+
+    [Read the article →](/en/ict/judas-swing/)
+  </Card>
+  <Card title="Order flow and depth" icon="magnifier">
+    What the order book shows on crypto charts, and what it does not.
+
+    [Read the article →](/en/indicators/order-flow-and-depth/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in the charts are illustrative numbers.

@@ -1,0 +1,175 @@
+---
+title: Chu kỳ ba ngày theo Stacey Burke
+description: 'Stacey Burke đếm Ngày 1, 2, 3 theo cấu trúc giá: phá vỡ, ngày tín hiệu rồi cao trào. Cách đếm, vai trò của HOD, LOD và khi nào phải đếm lại.'
+date: 2027-01-02
+sidebar:
+  order: 21
+  label: 'Chu kỳ ba ngày'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Chu kỳ ba ngày đọc một nhịp đi thành ba bước trên khung ngày: Ngày 1 phá vỡ, Ngày 2 tạo tín hiệu, Ngày
+3 đẩy tới cao trào, nơi nhịp đó thường đuối. Số ngày được đếm theo cấu trúc giá, không theo thứ trong
+tuần.
+
+Phương pháp này của Stacey Burke, không thuộc ICT. Tài liệu gốc của ông là khóa học trả phí, nên bài
+dựa trên [bài đánh giá của bên thứ ba là EarnForex](https://www.earnforex.com/guides/stacey-burke-trading-methodology-review-does-it-really-work/). Hãy coi đây là bản tóm tắt của một bản tóm
+tắt, chi tiết có thể khác điều Burke giảng.
+
+## Vì sao đặt ở mục ICT
+
+Nó chung một cách nghĩ với ICT: đỉnh đáy hôm trước là nơi lệnh dồn lại, và giờ trong ngày có ý nghĩa.
+Nếu bạn đã đọc [thanh khoản](/ict/liquidity/) và [Kill Zone](/ict/kill-zones/), các ý ở đây sẽ quen.
+Tên gọi và quy tắc thì khác, nên đừng trộn hai phương pháp mà không để ý.
+
+## Cách đếm ba ngày
+
+| Ngày | Điều mở đầu hoặc đặc trưng | Bạn làm gì |
+| --- | --- | --- |
+| Ngày 1 | Giá phá đỉnh hoặc đáy ngày trước, hoặc một cú phá vỡ giả được xác nhận ở cực trị quan trọng của khung lớn | Ghi nhận hướng. Không giao dịch ngược trong ngày đó |
+| Ngày 2 | Thêm người tham gia vào nhịp, hoặc xuất hiện ngày tín hiệu | Đánh dấu đỉnh và đáy ngày tín hiệu |
+| Ngày 3 | Cú đẩy thứ ba, cao trào | Quan sát dấu hiệu kiệt sức. Đừng mặc định là có |
+
+**Ngày 1** là lúc giá thoát khỏi biên độ và kéo theo nhóm mua bán phá vỡ đầu tiên.
+
+**Ngày 2** thường cho ngày tín hiệu. Ba loại hay gặp:
+
+- **First Red Day:** sau một đợt tăng mạnh, ngày đầu tiên đóng cửa dưới giá mở cửa. Đây là lời báo để
+  tìm cơ hội bán.
+- **First Green Day:** sau một đợt giảm mạnh, ngày đầu tiên đóng cửa trên giá mở cửa. Đây là lời báo để
+  tìm cơ hội mua.
+- **Inside day:** cả ngày nằm gọn trong biên độ ngày trước.
+
+Ngày tín hiệu chưa phải điểm vào. Bạn vẫn chờ xác nhận ở khung nhỏ.
+
+**Ngày 3** kéo thêm đợt người thứ ba vào nhịp đi, và có thể kết thúc bằng một cú vọt gắt hoặc một cú
+rơi nhanh.
+
+Mỗi nến ngày đóng lúc 17:00 giờ New York, tức 04:00 giờ Việt Nam vào mùa hè và 05:00 vào mùa đông.
+Ngày của [Quarterly Theory](/ict/quarterly-theory/) bắt đầu muộn hơn một tiếng, nên hãy xem biểu đồ
+của bạn đóng nến lúc nào.
+
+Một ví dụ trong bài đánh giá: đáy tuần bị phá giả vào thứ Sáu thì thứ Sáu là Ngày 1, thứ Hai là Ngày 2,
+thứ Ba là Ngày 3.
+
+## HOD và LOD trong biên độ ngang
+
+HOD là đỉnh của ngày, LOD là đáy của ngày. Hai cực trị của hôm qua là mức tham chiếu chính trong phương
+pháp này.
+
+Khi giá còn đi ngang thì chưa đếm. Đánh dấu cạnh trên, cạnh dưới của biên độ rồi chờ. Cú vượt đỉnh hôm
+qua mà giữ được có thể mở ra Ngày 1 hướng lên. Cú vượt thất bại, đóng cửa quay vào trong, có thể là
+phá vỡ giả và chỉ hướng ngược lại. Xem [mô hình đảo chiều và bẫy giá](/patterns/reversal-patterns-and-traps/)
+để biết kiểu thất bại đó trông ra sao.
+
+## Ba ngày trên biểu đồ ngày
+
+<CandleSketch
+  id="three-day-vi"
+  title="Biên độ cũ, ba ngày tăng và một First Red Day"
+  caption="Nến ngày. Số minh họa."
+  candles={[[101,102.6,100.4,102],[102,102.8,100.8,101.2],[101.2,102.4,100.6,101.8],
+    [101.8,104.6,101.5,104.3],[104.3,106.4,103.8,106],[106,109.8,105.7,109],[109,109.4,106.6,107.2]]}
+  spans={[
+    { from: 3, to: 3, label: 'Ngày 1' },
+    { from: 4, to: 4, label: 'Ngày 2' },
+    { from: 5, to: 5, label: 'Ngày 3' },
+  ]}
+  zones={[{ from: 0, to: 2, top: 102.8, bottom: 100.4, label: 'Biên độ cũ', tone: 'warn' }]}
+  levels={[{ price: 102.4, from: 2, label: 'Đỉnh hôm trước', tone: 'up' }]}
+  marks={[{ bar: 6, side: 'above', label: 'First Red Day' }]}
+/>
+
+Biên độ chạy từ 100,4 đến 102,8. Ngày liền trước Ngày 1 có đỉnh 102,4. Ngày 1 phá cả hai đỉnh và đóng
+ở 104,3. Ngày 2 đóng ở 106. Ngày 3 vọt lên 109,8. Nến kế tiếp mở 109, đóng 107,2: lần đầu đóng dưới giá
+mở kể từ đợt tăng, tức một First Red Day.
+
+## Ba ngày cùng hướng: khi nào mới tìm đảo chiều
+
+Ba ngày cùng hướng chưa đủ để giao dịch ngược lại. Cần thêm:
+
+<Steps>
+
+1. Cú đẩy thứ ba chạm một mức bạn đã đánh dấu sẵn trên khung lớn.
+2. Một ngày tín hiệu đóng cửa ngược nhịp, ví dụ First Red Day sau đợt tăng.
+3. Khung nhỏ xác nhận trong khung giờ phiên. Bài đánh giá nêu 20:00–23:00 cho phiên Á, 02:00–05:00 cho
+   London và 08:00–11:00 cho New York, đều theo giờ New York.
+4. Bạn có mức đặt dừng lỗ, nằm ngoài cực trị của nhịp.
+
+</Steps>
+
+Thiếu một điều thì bỏ qua. Xu hướng mạnh có thể chạy xa hơn ba ngày rất nhiều.
+
+## Khi đếm sai
+
+Giả sử biên độ là 100,4 đến 102,8 và bạn gắn thứ Hai là Ngày 1:
+
+| Ngày | Giá làm gì (số minh họa) | Cách đếm |
+| --- | --- | --- |
+| Thứ Hai | Đỉnh 103,5, đóng 102 | Lúc đầu đọc là Ngày 1 hướng lên. Đóng cửa: đã quay vào biên độ |
+| Thứ Ba | Đóng ở 101 | Hủy cách đếm hướng lên. Thứ Hai giờ là cú phá vỡ giả tiềm năng |
+| Thứ Tư | Đóng ở 100,6, vẫn trong biên độ | Tiếp tục chờ nhịp đi xác nhận |
+
+Đừng gắn thứ Ba thành "Ngày 2 hướng lên" để giữ câu chuyện cũ. Hoặc cú thất bại hôm thứ Hai được xác
+nhận là Ngày 1 của nhịp giảm vì nó xảy ra ở cực trị quan trọng, hoặc chưa có gì để đếm.
+
+Tin lớn cũng có thể đếm lại từ đầu. Một quyết định của ngân hàng trung ương phá vỡ vùng tích lũy nhiều
+ngày có thể mở ra Ngày 1 mới.
+
+## Giới hạn phải biết
+
+- **Không có số liệu hiệu quả.** Bài đánh giá không thấy tỉ lệ đúng, cỡ mẫu hay mức sụt giảm nào cho
+  phương pháp.
+- **Nhìn lại rồi gắn nhãn.** Đánh số ba ngày trên biểu đồ đã xong dễ hơn nhiều so với lúc đang chạy.
+- **Khái niệm chủ quan.** Thế nào là "cực trị quan trọng" hay một biên độ gọn gàng tùy người vẽ.
+- **"Nhà giao dịch bị kẹt" là một cách kể.** Không có dữ liệu lệnh thì bạn không xác nhận được ai đang
+  kẹt ở đâu.
+
+<Aside type="caution">
+Dùng cách đếm để lên kế hoạch quan sát. Nó không cho biết ngày mai giá sẽ làm gì.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### Ngày 1 có bắt buộc là thứ Hai không?
+
+Không. Ngày 1 là ngày xảy ra cú phá vỡ hoặc phá vỡ giả được xác nhận, rơi vào thứ nào cũng được.
+
+### Chu kỳ ba ngày có giống Power of 3 không?
+
+Không. [Power of 3](/ict/power-of-3/) mô tả ba pha, thường gói trong một cây nến. Chu kỳ này đếm ba nến
+ngày riêng biệt.
+
+### Dùng cho cổ phiếu Việt Nam được không?
+
+Phương pháp được mô tả quanh giờ phiên New York. Nến ngày thì biểu đồ nào cũng đếm được, còn các quy
+tắc theo phiên không áp sang được.
+
+### Ngày 3 không đuối thì sao?
+
+Khi đó không có điểm đảo chiều nào để khai thác. Đừng đánh ngược xu hướng, chờ tín hiệu mới.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Daily Bias" icon="right-arrow">
+    Chọn hướng ưu tiên từ đỉnh đáy ngày trước.
+
+    [Đọc bài →](/ict/daily-bias/)
+  </Card>
+  <Card title="Kill Zones" icon="open-book">
+    Khung giờ các phiên theo giờ New York và giờ Việt Nam.
+
+    [Đọc bài →](/ict/kill-zones/)
+  </Card>
+  <Card title="Thanh khoản" icon="magnifier">
+    Vì sao đỉnh đáy cũ thu hút giá.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong ví dụ là số minh họa.

@@ -1,0 +1,137 @@
+---
+title: 'Implied Fair Value Gap: how it differs from FVG'
+description: 'An Implied Fair Value Gap uses wick midpoints when three candles leave no real gap. How to draw it, and how it differs from FVG and Inversion FVG.'
+date: 2027-01-02
+sidebar:
+  order: 10
+  label: 'Implied Fair Value Gap'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+An Implied Fair Value Gap is a zone drawn inside a very large middle candle when the wicks of the candles on both sides overlap, so no true [Fair Value Gap](/en/ict/fair-value-gap/) exists. The zone runs between the midpoints of those two wicks. It belongs to the ICT family of concepts from Michael J. Huddleston, and it is a newer, less standardized idea than the ordinary gap.
+
+## Conditions
+
+1. The middle candle has a large directional body.
+2. Candle 1 has a clear wick pointing into that body, and so does candle 3.
+3. The two outer candles overlap in price, so there is no real gap.
+4. The two wick midpoints still leave space between them.
+
+"Large" and "clear" have no official thresholds. Set your own and keep them. For example, someone might require the middle body to be at least twice each neighbor, which is a personal choice and nothing more.
+
+## Where the edges go
+
+| Direction | Bottom edge | Top edge |
+| --- | --- | --- |
+| Bullish | Midpoint of candle 1's **upper** wick | Midpoint of candle 3's **lower** wick |
+| Bearish | Midpoint of candle 3's **upper** wick | Midpoint of candle 1's **lower** wick |
+
+An upper wick runs from the top of the body to the high. A lower wick runs from the bottom of the body to the low. This wick-midpoint construction follows the common convention described by [LuxAlgo](https://www.luxalgo.com/library/concept/implied-fvg/).
+
+## A bullish example
+
+<CandleSketch
+  id="implied-fvg-bullish"
+  title="Bullish Implied Fair Value Gap between two wick midpoints"
+  caption="Illustrative numbers. The wicks overlap between 105 and 106; the zone is 104 to 109."
+  candles={[[99,101,98,100],[100,106,99,102],[102,116,101.5,115],[115,117,105,113],[113,114,110,111],[111,112,107,108.5],[108.5,115,108,114.5]]}
+  zones={[{ from: 1, top: 109, bottom: 104, label: 'Implied FVG', tone: 'up' }]}
+  levels={[{ price: 106.5, from: 1, label: 'CE 106.5', tone: 'neutral' }]}
+  marks={[
+    { bar: 1, side: 'above', label: '1' },
+    { bar: 2, side: 'above', label: '2' },
+    { bar: 3, side: 'above', label: '3' },
+    { bar: 5, side: 'below', label: 'Retest' },
+  ]}
+/>
+
+The arithmetic:
+
+| Step | Values | Result |
+| --- | --- | --- |
+| Candle 1 upper wick: body top 102, high 106 | `(102 + 106) / 2` | 104 |
+| Candle 3 lower wick: body bottom 113, low 105 | `(105 + 113) / 2` | 109 |
+| Check for a real gap | Candle 3 low 105 is below candle 1 high 106 | No FVG |
+| Zone midpoint (CE) | `(104 + 109) / 2` | 106.5 |
+
+On the chart the pullback passes the top edge at 109 and bottoms at 107, short of the midpoint at 106.5, then closes at 114.5. This is a favorable case drawn for illustration. Real price can run straight through the zone.
+
+## Draw it in four steps
+
+<Steps>
+
+1. Spot the oversized candle and confirm the outer wicks overlap.
+2. Mark the halfway point of candle 1's wick on the side facing candle 2.
+3. Do the same for candle 3.
+4. Join the two levels into a box, for example with the `Rectangle` tool, and wait for price to return.
+
+</Steps>
+
+The `pnfTrading SDz` layer is documented as drawing FVG. The documentation does not mention Implied Fair Value Gap, so draw this one by hand.
+
+## Implied FVG, FVG and Inversion FVG
+
+The letters "IFVG" are used for two different things: Implied Fair Value Gap and Inversion Fair Value Gap. Write the full name, and ask which one someone means.
+
+| | Fair Value Gap | Implied Fair Value Gap | Inversion Fair Value Gap |
+| --- | --- | --- | --- |
+| Real gap between candles 1 and 3? | Yes | No | Yes, at first |
+| How the zone is built | Between wick ends | Between wick midpoints | The old FVG |
+| What creates it | Fast move | Fast move with overlapping wicks | Price closes through an FVG |
+| Bullish version expects | Support | Support | Support, from a former bearish gap |
+
+Inversion Fair Value Gap shares its logic with the [Breaker Block](/en/ict/breaker-block/): a zone that failed is watched from the other side.
+
+## Using it
+
+Treat an Implied Fair Value Gap as a secondary area to watch. A plain approach is to require the same things you would ask of an ordinary gap: a directional bias, a pullback into the zone, and a close-based invalidation (below 104 in the example). The [FVG strategy](/en/ict/fair-value-gap-strategy/) steps carry over.
+
+<Aside type="caution" title="A constructed zone">
+No price in this band was skipped. The edges come from a drawing convention, so two traders with different conventions will get different boxes. Give it less weight than a visible structure until your own records say otherwise.
+</Aside>
+
+## Common mistakes
+
+- Using the wick ends instead of the wick midpoints.
+- Calling every large candle an implied gap, even when the outer wicks are tiny.
+- Mixing up Implied Fair Value Gap with Inversion Fair Value Gap.
+- Keeping the zone after price has closed through it.
+
+## Frequently asked questions
+
+### What if there is a real gap between candles 1 and 3?
+
+Then it is an ordinary Fair Value Gap. Mark that instead.
+
+### What if the two midpoints cross over?
+
+Then there is no room for a zone, and there is no Implied Fair Value Gap.
+
+### Do I need to wait for candle 3 to close?
+
+Yes. Its lower or upper wick is part of the calculation and can change until the close.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Fair Value Gap" icon="open-book">
+    The visible three-candle gap this idea is derived from.
+
+    [Read the article →](/en/ict/fair-value-gap/)
+  </Card>
+  <Card title="FVG strategy" icon="right-arrow">
+    Entry, stop and target around a gap.
+
+    [Read the article →](/en/ict/fair-value-gap-strategy/)
+  </Card>
+  <Card title="Breaker Block" icon="random">
+    What happens when a zone fails and changes role.
+
+    [Read the article →](/en/ict/breaker-block/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative.

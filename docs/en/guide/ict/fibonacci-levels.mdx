@@ -1,0 +1,160 @@
+---
+title: 'ICT Fibonacci levels: how to set them'
+description: 'Set ICT Fibonacci levels from the start to the end of a swing: 0.5 splits the range, 0.62 to 0.79 is the OTE zone, negative levels mark targets.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: 'ICT Fibonacci levels'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+Anchor the tool on one swing so that `0` sits where the swing ended and `1` where it started. You
+then read how much of the move price has given back: past `0.5` it is in the better half for an
+entry, and `0.62` to `0.79` is what ICT calls **OTE**, Optimal Trade Entry. This setup belongs to the
+Inner Circle Trader method of
+Michael J. Huddleston.
+
+## The levels
+
+| Level | Meaning |
+| --- | --- |
+| `0` | End of the swing |
+| `0.5` | Midpoint, the line between premium and discount |
+| `0.62` | Start of the OTE zone |
+| `0.705` | Middle of the OTE zone |
+| `0.79` | Deep end of the OTE zone |
+| `1` | Start of the swing |
+
+Two of them relate to the Fibonacci sequence, where the ratio of neighboring numbers approaches
+0.618: `0.62` is that figure rounded, and `0.79` is close to its square root, about 0.786. The `0.5`
+level is a plain half, and `0.705` is simply the average of `0.62` and `0.79`. Treat the set as a
+measuring convention.
+
+## Where to anchor
+
+<Steps>
+
+1. Pick a swing that moved with displacement and broke earlier structure.
+2. **Up swing:** drag from the swing low to the swing high.
+3. **Down swing:** drag from the swing high to the swing low.
+4. Check the labels: `0` should be at the end of the move and `1` at its start. Charting tools differ,
+   so if they are reversed, drag the other way.
+
+</Steps>
+
+The formulas, with range = high minus low:
+
+| | Up swing | Down swing |
+| --- | --- | --- |
+| Retracement level `r` | `high − r × range` | `low + r × range` |
+| Target level `-e` | `high + e × range` | `low − e × range` |
+
+## OTE on an up swing
+
+With illustrative numbers, the swing runs from `100` to `150`, a range of `50`.
+
+<CandleSketch
+  id="fibonacci-ote"
+  title="Price retraces into the 0.62 to 0.79 zone after an up swing"
+  caption="The pullback bottoms at 113, inside OTE, then moves past the old high. Illustrative numbers."
+  candles={[[103,106,100,105],[105,118,104,117],[117,133,115,131],[131,146,129,144],[144,150,140,142],[142,143,128,130],[130,131,117,120],[120,122,113,121],[121,138,120,136],[136,155,135,153]]}
+  zones={[{ from: 5, top: 119, bottom: 110.5, label: 'OTE 0.62 to 0.79', tone: 'up' }]}
+  levels={[
+    { price: 163.5, from: 4, label: '-0.27 = 163.5' },
+    { price: 150, from: 4, label: '0 = 150', tone: 'warn' },
+    { price: 125, label: '0.5 = 125' },
+    { price: 114.75, from: 5, label: '0.705 = 114.75', tone: 'up' },
+    { price: 100, label: '1 = 100', tone: 'warn' },
+  ]}
+/>
+
+| Level | Up swing `100` to `150` | Down swing `150` to `100` |
+| --- | --- | --- |
+| `0.5` | `125` | `125` |
+| `0.62` | `119` | `131` |
+| `0.705` | `114.75` | `135.25` |
+| `0.79` | `110.5` | `139.5` |
+| `-0.27` | `163.5` | `86.5` |
+| `-0.62` | `181` | `69` |
+
+Why OTE is in discount for a buy: any retracement deeper than `0.5` of an up swing lies below its
+midpoint. See [premium and discount](/en/ict/premium-discount/).
+
+## Targets beyond the swing
+
+The negative levels `-0.27` and `-0.62` are a widely used convention for targets past the end of the
+swing. The old high or low at `0` is the first and nearest objective.
+
+Take the up swing: entry at `114.75`, stop loss at `99`, just under the swing low. Risk is `15.75`.
+
+| Target | Distance from entry | Multiple of risk |
+| --- | --- | --- |
+| `150` (level 0) | `35.25` | 2.24 R |
+| `163.5` (level -0.27) | `48.75` | 3.10 R |
+
+A farther target gives a bigger multiple on paper and is reached less often.
+
+## Drawing it on pnfTrading
+
+The left toolbar of the chart has a `Fibonacci` tool for retracements. It requires the PRO or VIP
+plan. Click it, then drag from the start of the swing to its end. Select the drawing to adjust it,
+or press `Delete` to remove it.
+
+If a level you want, such as `0.705` or a target level, is not on your drawing, calculate it with the
+formulas above and mark it with `Horizontal Line`, which is free.
+
+Drawings are saved per symbol, data source, timeframe and box settings, so switching any of those
+shows a different set.
+
+<Aside type="caution" title="The zone is a place to look, not a signal">
+Price can stop at `0.5`, cut through `0.79` or never come back. Wait for your own trigger inside the
+zone, for example a reaction at a [Fair Value Gap](/en/ict/fair-value-gap/), and set the stop loss
+before you enter.
+</Aside>
+
+## Common mistakes
+
+- Anchoring on a weak, choppy swing that broke nothing.
+- Mixing wicks and closes between the two anchors.
+- Re-dragging until a level lines up with where price already turned.
+- Buying in OTE against a clearly bearish higher timeframe.
+
+## Frequently asked questions
+
+### Should the anchors be on wicks or bodies?
+
+Wicks are the common choice. Use the same rule at both ends and on every chart you review.
+
+### Is 0.705 better than 0.62 or 0.79?
+
+It is only the middle of the zone. An order there can miss a shallow pullback and can be stopped by a
+deep one like any other.
+
+### Which timeframe should the swing come from?
+
+The one where you set your direction. The entry can then be refined one or two timeframes lower.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Premium and discount" icon="right-arrow">
+    Pick the dealing range before you measure any level inside it.
+
+    [Read the article →](/en/ict/premium-discount/)
+  </Card>
+  <Card title="Fair Value Gap" icon="open-book">
+    A common thing to look for inside the OTE zone.
+
+    [Read the article →](/en/ict/fair-value-gap/)
+  </Card>
+  <Card title="Order Block" icon="magnifier">
+    Another level traders compare with the OTE zone.
+
+    [Read the article →](/en/ict/order-block/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers.

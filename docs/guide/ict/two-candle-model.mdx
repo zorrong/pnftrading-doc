@@ -1,0 +1,145 @@
+---
+title: 'Mô hình hai nến: hai cây vừa đóng gợi ý gì'
+description: 'So cây nến vừa đóng với cây trước đó: đóng vượt ra ngoài, quét rồi quay vào, hay nằm trọn bên trong. Mỗi trường hợp cho một kịch bản để theo dõi.'
+date: 2027-01-02
+sidebar:
+  order: 22
+  label: 'Mô hình hai nến'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Đọc cây nến vừa đóng theo cây liền trước, bạn biết nên canh phía nào ở cây kế tiếp. Đóng cửa vượt đỉnh hoặc đáy cũ thì canh đi tiếp. Chọc qua rồi đóng lại bên trong thì canh phía ngược lại. Nằm gọn bên trong thì chưa có phía nào. Đây là các kịch bản có điểm vô hiệu, và kịch bản nào cũng có thể hỏng.
+
+## Gọi tên hai cây nến và cây kế tiếp
+
+Dùng ba ký hiệu cho khỏi lẫn:
+
+| Ký hiệu | Là cây nào | Lấy gì từ nó |
+| --- | --- | --- |
+| C1 | Cây cũ hơn trong hai cây đã đóng | Đỉnh và đáy, tạo thành biên độ tham chiếu |
+| C2 | Cây vừa đóng | Đã đi tới đâu và đóng ở đâu |
+| C3 | Cây đang chạy | Nơi kịch bản diễn ra hoặc hỏng |
+
+Hãy chờ C2 đóng hẳn. Một cây đang nằm trên đỉnh C1 ở giữa phiên vẫn có thể kết thúc bên trong biên độ, và cách đọc sẽ đảo ngược. Cách này dùng được ở mọi khung, nhưng nến ngày và nến tuần ít nhiễu hơn nến 1 phút.
+
+## Trường hợp A: C2 đóng cửa vượt ra ngoài C1
+
+C2 đóng cửa trên đỉnh C1. Bên mua đã đẩy giá qua biên cũ và giữ được tới lúc đóng nến, nên bạn canh phía tăng: C3 có vượt đỉnh C2 không? Chiều ngược lại là đóng cửa dưới đáy C1, khi đó canh giá xuống dưới đáy C2.
+
+Nếu C3 rơi trở lại và đóng trong biên độ C1 thì cú phá vỡ không giữ được, kịch bản yếu đi.
+
+<CandleSketch
+  id="two-candle-close-beyond"
+  title="C2 đóng cửa trên đỉnh C1"
+  caption="Trường hợp A. C3 vẽ một cách kịch bản có thể diễn ra. Số minh họa."
+  candles={[[101,104,100,103],[103,107,102.5,106.5],[106.5,109,105.5,108]]}
+  levels={[{ price: 104, label: 'Đỉnh C1', tone: 'up' }, { price: 100, label: 'Đáy C1' }]}
+  marks={[{ bar: 0, side: 'above', label: 'C1' }, { bar: 1, side: 'above', label: 'C2' }, { bar: 2, side: 'above', label: 'C3' }]}
+/>
+
+## Trường hợp B: C2 quét một phía rồi đóng lại bên trong
+
+C2 vượt lên trên đỉnh C1 rồi đóng cửa dưới đỉnh đó. Giá đã chạm tới cụm lệnh nằm phía trên mà không trụ được. Người ta hay gọi đây là [quét thanh khoản](/ict/liquidity/) (liquidity sweep). Phía cần canh đổi sang chiều giảm, về đáy C1.
+
+Nếu C2 quét đáy C1 rồi đóng trở lại phía trên thì canh đỉnh C1. Điểm vô hiệu là đầu râu nến: C3 vượt qua đó thì bỏ kịch bản.
+
+<CandleSketch
+  id="two-candle-sweep"
+  title="C2 quét đỉnh C1 rồi đóng lại bên trong"
+  caption="Trường hợp B. Râu nến trên đỉnh C1 không giữ được. Số minh họa."
+  candles={[[101,105,100,104],[104,107,102,102.5],[102.5,103.5,99.5,100.5]]}
+  levels={[{ price: 105, label: 'Đỉnh C1', tone: 'down' }, { price: 100, label: 'Đáy C1', tone: 'warn' }]}
+  marks={[{ bar: 0, side: 'above', label: 'C1' }, { bar: 1, side: 'above', label: 'C2 quét' }, { bar: 2, side: 'above', label: 'C3' }]}
+/>
+
+## Trường hợp C: C2 nằm trọn trong C1
+
+Đỉnh C2 không cao hơn đỉnh C1 và đáy C2 không thấp hơn đáy C1. Đây là nến trong (inside bar). Biên độ co lại, chưa bên nào thắng, nên bạn không nghiêng về phía nào. Đánh dấu đỉnh, đáy C1 và chờ một cây đóng cửa ra ngoài, rồi đọc cây đó như trường hợp A. Nếu nó chỉ chọc ra rồi đóng lại bên trong thì đọc như trường hợp B.
+
+<CandleSketch
+  id="two-candle-inside"
+  title="C2 nằm trong biên độ của C1"
+  caption="Trường hợp C. Chưa chọn phía cho tới khi có nến rời biên độ C1. Số minh họa."
+  candles={[[101,108,100,106],[105,106.5,102.5,103.5],[103.5,105.5,103,104.5]]}
+  levels={[{ price: 108, label: 'Đỉnh C1' }, { price: 100, label: 'Đáy C1' }]}
+  marks={[{ bar: 0, side: 'above', label: 'C1' }, { bar: 1, side: 'above', label: 'C2 trong' }, { bar: 2, side: 'above', label: 'C3' }]}
+/>
+
+Thỉnh thoảng còn gặp dạng C2 vượt cả đỉnh lẫn đáy C1. Nếu nó đóng cửa ngoài biên độ C1, đọc như trường hợp A theo chiều đó. Nếu đóng bên trong, cả hai phía đã bị quét và cặp nến này nên bỏ qua.
+
+## Đặt cách đọc vào bối cảnh
+
+Cùng một cặp nến nhưng ở chỗ khác nhau thì ý nghĩa khác nhau. Trước khi hành động, kiểm tra:
+
+1. [Daily Bias](/ict/daily-bias/) của bạn. Cặp nến tăng kiểu A cùng hướng với bias đáng chú ý hơn cặp đi ngược.
+2. Vị trí. Cú quét đỉnh C1 ngay dưới kháng cự khung lớn có lý do đi kèm. Cùng râu nến đó ở giữa biên độ thì yếu hơn nhiều.
+3. Khoảng trống còn lại. Nếu mức đang canh chỉ cách vài bước giá, lệnh có thể không đáng so với dừng lỗ.
+
+Thêm cây thứ ba vào sẽ có thêm thông tin, xem [mẫu hình 3 nến](/price-action/three-bar-patterns/).
+
+## Tự đếm thử bằng Lab
+
+Đừng tin sẵn trường hợp nào. Hãy đếm trên đúng mã và khung bạn giao dịch.
+
+<Steps>
+
+1. Mở chart, mở `Trading Lab` và chọn `Practice` (xem [hướng dẫn Lab](/tools/lab/)). Chế độ này cần [gói PRO hoặc VIP](/getting-started/plans-and-features/). Chưa có gói thì cuộn về nến cũ và che phần bên phải màn hình.
+2. Chọn `Start from` rồi bấm `Start session`.
+3. Mỗi lần nến đóng, gắn nhãn cho cặp: A tăng, A giảm, B quét đỉnh, B quét đáy, C hoặc quét hai phía.
+4. Trước khi tua tiếp, ghi rõ thế nào là đúng: với A tăng là C3 vượt đỉnh C2, với B quét đỉnh là C3 xuống dưới đáy C2.
+5. Đi thêm một nến, đánh dấu đúng hay sai. Làm tới khi mỗi trường hợp có ít nhất 30 mẫu.
+
+</Steps>
+
+Sau đó so với mức nền: một cây bất kỳ, không lọc gì, vượt đỉnh cây trước bao nhiêu lần? Giả sử theo số minh họa, A tăng đúng 18 trên 30 lần (60%) còn mức nền là 16 trên 30 (khoảng 53%). Chênh hai trường hợp ở cỡ mẫu này hoàn toàn có thể do may rủi, nên cần nhiều mẫu hơn hẳn mới tin được.
+
+## Lỗi thường gặp
+
+- Đọc C2 khi nó chưa đóng.
+- Coi việc nghiêng về một phía là tín hiệu để vào lệnh ngay mà không đặt dừng lỗ.
+- Đổi tiêu chí đúng sai sau khi đã thấy C3.
+- Dùng khung quá nhỏ, nơi spread có thể lớn ngang cả cây nến.
+- Chỉ đếm những ví dụ chạy đúng.
+
+## Câu hỏi thường gặp
+
+### Tính theo râu hay thân nến?
+
+Đỉnh và đáy tính cả râu. Phân biệt A với B là nhìn giá đóng cửa của C2 so với hai mức đó.
+
+### Màu nến có quan trọng không?
+
+Kém quan trọng hơn vị trí đóng cửa. C2 màu xanh mà quét đỉnh C1 rồi đóng lại bên trong vẫn là trường hợp B.
+
+### Có giống mẫu nến nhấn chìm (engulfing) không?
+
+Không. Nhấn chìm so hai thân nến. Cách đọc này so giá đóng cửa và râu của C2 với cả biên độ C1. Xem [các mẫu nến cần biết](/price-action/candlestick-patterns/).
+
+### Nó có cho biết giá đi bao xa không?
+
+Không. Nó chỉ nêu một phía và một mức gần để canh. Mục tiêu và khối lượng lệnh lấy từ kế hoạch của bạn.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Daily Bias" icon="right-arrow">
+    Cách chọn phía cần canh trong ngày.
+
+    [Đọc bài →](/ict/daily-bias/)
+  </Card>
+  <Card title="Thanh khoản" icon="open-book">
+    Vì sao đỉnh, đáy hút giá và thế nào là một cú quét.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+  <Card title="Mẫu hình 3 nến" icon="puzzle">
+    Thêm cây nến thứ ba vào cách đọc.
+
+    [Đọc bài →](/price-action/three-bar-patterns/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá và số đếm trong bài là số minh họa.

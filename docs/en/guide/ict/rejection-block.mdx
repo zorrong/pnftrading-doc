@@ -1,0 +1,117 @@
+---
+title: Rejection Block
+description: 'A rejection block is the wick zone of a long-wicked candle at a high or low. Which prices to use, how it differs from an Order Block, when to skip.'
+date: 2027-01-02
+sidebar:
+  order: 13
+  label: Rejection Block
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A rejection block is the wick area of a long-wicked candle at a swing high or low. At a high, the zone runs from the top of the candle body to the top of the wick. At a low, it runs from the bottom of the body to the bottom of the wick.
+
+The term belongs to the Inner Circle Trader method of Michael J. Huddleston. The idea is that price went to those levels, was pushed back within the same candle, and may react there again.
+
+## Which part of the wick to use
+
+Sources do not agree on the edges.
+
+| Convention | Zone at a high | Used by |
+| --- | --- | --- |
+| Body edge to wick tip, one candle | Top of that candle's body to its high | [LuxAlgo](https://www.luxalgo.com/library/concept/rejection-block/), [innercircletrader.net](https://innercircletrader.net/id/tutorial/ict-rejection-block/) |
+| Prior close to wick tip | Close of the last up candle before the reversal to the highest high | [LiteFinance](https://www.litefinance.org/blog/for-beginners/what-is-ict-rejection-block/) |
+
+This article uses the first one. It needs a single candle, two people will draw the same lines, and it matches what you see: the part of the range that the body did not hold.
+
+## Reading the example
+
+<CandleSketch
+  id="rejection-dinh"
+  title="Bearish rejection block at a high"
+  caption="The zone runs from the top of the body to the tip of the wick. Illustrative numbers."
+  candles={[[100,103,99.5,102.5],[102.5,106,102,105.5],[105.5,108,105,107],[107,107.5,104.5,105],[105,107,104,106.5],[106.5,112,105.8,106],[106,106.5,102,102.5],[102.5,103,99,100],[100,104,99.8,103.5],[103.5,108.5,103,104],[104,104.5,98,98.5]]}
+  zones={[{ from: 5, top: 112, bottom: 106.5, label: 'Rejection Block', tone: 'down' }]}
+  levels={[{ price: 108, from: 2, label: 'Old high 108' }, { price: 109.25, from: 5, label: 'Midpoint 109.25', tone: 'warn' }]}
+  marks={[{ bar: 5, side: 'above', label: 'Long wick' }, { bar: 9, side: 'below', label: 'Return' }]}
+/>
+
+The marked candle opens at `106.5`, reaches `112` and closes at `106`. The zone is `106.5` to `112`. The wick is `5.5` out of a total range of `6.2`, close to `89%`. The high also goes through the old high at `108` and the candle closes back under it, so stops above that level were likely taken.
+
+Price falls, then returns to `108.5`. That is inside the zone but below its midpoint at `109.25`. It closes back under the zone and continues down.
+
+## Rejection block, Order Block and pin bar
+
+| | Rejection block | [Order Block](/en/ict/order-block/) | [Pin bar](/en/price-action/pin-bar/) |
+| --- | --- | --- | --- |
+| What you mark | The wick area | A whole opposite candle | A candle used as a signal |
+| Needs a break of structure | Not by definition | Yes, in this guide | No |
+| When you act | On a later return | On a later return | Often right after the candle closes |
+
+A rejection block is often a pin bar read a second time. The pin bar is the signal when it prints; the block is the zone you keep for later.
+
+## Entry, stop and target
+
+For a bearish block:
+
+- **Entry:** on the return, at the lower edge `106.5` or at the midpoint `109.25`. The midpoint gives a smaller risk and fills less often. Here the return stopped at `108.5`, so a midpoint order was never filled.
+- **Stop loss:** above the wick tip, at `112.5`.
+- **Target:** an old low below, chosen in advance. Say `97`.
+
+With entry `106.5`, risk is `6` and the distance to `97` is `9.5`, about `1.6R`. Wick zones are wide, so the stop is far and the position must be smaller.
+
+For a bullish block at a low, reverse each line.
+
+## When to skip it
+
+- The wick is short compared with nearby candles. Many traders borrow the pin bar convention that the wick should be at least two thirds of the range.
+- The candle sits in the middle of a range, away from any swing high, swing low or [liquidity](/en/ict/liquidity/) level.
+- A candle body has already closed beyond the wick tip. The zone has failed.
+- The wick came from a news spike with a very wide spread. The stop needed is often too large for the target.
+- The trend on the higher timeframe points the other way, with no [structure shift](/en/ict/market-structure-shift/) to suggest a turn.
+
+## Limits to keep in mind
+
+A single candle is weak evidence on its own. A wick shows where price went and came back, not why. Because the definition varies between teachers, results quoted for one version do not carry over to another. Write down the rule you use and keep it fixed while you record trades.
+
+## Frequently asked questions
+
+### Do I need a lower timeframe?
+
+No. Some traders drop to a lower timeframe and wait for a structure shift inside the zone. It filters some entries and also costs some fills.
+
+### Does the wick have to sweep an old high or low?
+
+Not under the definition used here. A wick that runs past an old level and closes back does give you one more concrete reason to watch the zone, as the example candle does.
+
+### Can two neighboring wicks form one block?
+
+Yes. Use the highest tip as the upper edge and the highest body top as the lower edge, and note that you merged them.
+
+### Is there a rejection block layer in pnfTrading?
+
+The indicator list has no layer for it. Mark the zone yourself with the drawing tools.
+
+## Further reading
+
+<CardGrid>
+  <Card title="What is an Order Block" icon="open-book">
+    The zone built from a whole candle.
+
+    [Read the article →](/en/ict/order-block/)
+  </Card>
+  <Card title="Pin Bar" icon="right-arrow">
+    The long-wicked candle read as a signal.
+
+    [Read the article →](/en/price-action/pin-bar/)
+  </Card>
+  <Card title="Liquidity in ICT" icon="magnifier">
+    Why the location of the wick matters.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. All prices in this article are illustrative numbers.

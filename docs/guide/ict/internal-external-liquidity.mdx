@@ -1,0 +1,143 @@
+---
+title: Thanh khoản trong và ngoài biên độ
+description: 'Thanh khoản ngoài là đỉnh và đáy của biên độ, thanh khoản trong chủ yếu là các FVG bên trong. Xem giá thường đi giữa hai nhóm này ra sao.'
+date: 2027-01-02
+sidebar:
+  order: 4
+  label: 'Thanh khoản trong và ngoài'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Giả định làm việc là giá đi luân phiên: sau khi vào một khoảng trống bên trong biên độ, giá thường
+tìm tới đỉnh hoặc đáy ở rìa; sau khi lấy được rìa, giá thường quay vào trong. Rìa biên độ gọi là
+**thanh khoản ngoài** (external range liquidity, ERL), phần nằm giữa là **thanh khoản trong**
+(internal range liquidity, IRL). Khung tư duy này thuộc phương pháp ICT của
+Michael J. Huddleston.
+
+## ERL và IRL
+
+| | ERL | IRL |
+| --- | --- | --- |
+| Là gì | Đỉnh và đáy của biên độ | Chủ yếu là Fair Value Gap trong biên độ, thêm các mức bên trong |
+| Vị trí | Ở hai rìa | Giữa hai rìa |
+| Thường dùng làm | Mục tiêu | Vùng tìm điểm vào |
+
+[Fair Value Gap](/ict/fair-value-gap/) (FVG) là khoảng trống tạo bởi ba nến. Với FVG tăng, đỉnh nến 1
+thấp hơn đáy nến 3 và vùng FVG nằm giữa hai mức đó. Điểm giữa vùng gọi là CE. Nghĩa của chữ “thanh
+khoản” ở đây được giải thích trong bài [thanh khoản](/ict/liquidity/).
+
+## Từ trong ra ngoài và ngược lại
+
+- **IRL tới ERL:** giá lùi vào một khoảng trống, phản ứng rồi hướng ra rìa biên độ.
+- **ERL tới IRL:** giá lấy một đỉnh hoặc đáy, chững lại rồi quay về một khoảng trống bên trong.
+
+Ví dụ dưới dùng số minh họa. Biên độ từ `100` tới `120`. Nến thứ hai có đỉnh `106`, nến thứ tư có đáy
+`109`, để lại một FVG tăng từ `106` tới `109`.
+
+<CandleSketch
+  id="irl-erl-fvg"
+  title="Giá quay vào Fair Value Gap rồi lấy đỉnh biên độ"
+  caption="Đáy nhịp hồi là 107,5, đúng điểm giữa FVG. Sau đó giá vượt 120. Số minh họa."
+  candles={[[103,104,100,101],[101,106,100.5,105],[105,114,103.8,113],[113,117,109,116],[116,120,113.5,117],[117,117.5,111,112],[112,115,107.5,111],[111,119,110.5,118.5],[118.5,123,114.5,122]]}
+  zones={[{ from: 1, top: 109, bottom: 106, label: 'FVG (IRL)', tone: 'up' }]}
+  levels={[
+    { price: 120, from: 4, label: 'Đỉnh biên độ (ERL)', tone: 'warn' },
+    { price: 100, label: 'Đáy biên độ (ERL)', tone: 'warn' },
+  ]}
+  marks={[
+    { bar: 6, side: 'above', label: '1. Vào IRL' },
+    { bar: 8, side: 'above', label: '2. Tới ERL' },
+  ]}
+/>
+
+Khi `120` đã bị lấy, bạn lại nhìn vào trong: nhịp tăng vừa rồi để lại khoảng trống nào?
+
+## Đọc hướng đi
+
+<Steps>
+
+1. Đánh dấu đỉnh và đáy biên độ.
+2. Đánh dấu các khoảng trống bên trong mà giá chưa lấp.
+3. Xem giá vừa chạm gì gần nhất: rìa hay khoảng trống.
+4. Nêu ứng viên tiếp theo ở nhóm còn lại, cùng mức giá sẽ huỷ ý tưởng.
+
+</Steps>
+
+Trong ví dụ, sau khi giá nhúng vào FVG thì ứng viên là `120`. Nến đóng dưới `106` nghĩa là khoảng
+trống đã thất bại, còn đóng dưới `100` là chính biên độ bị phá.
+
+Chiều giảm thì ngược lại. Trong biên độ từ `100` tới `120`, nếu giá vừa quét `120` rồi quay xuống,
+bạn nhìn vào trong để tìm các khoảng trống phía dưới. Sau một nhịp bật vào FVG giảm nằm phía trên, đáy
+biên độ `100` trở thành ứng viên, và nến đóng vượt trên FVG đó sẽ huỷ ý tưởng.
+
+## Ghép hai khung thời gian
+
+Một cách ghép thường gặp:
+
+| Bước | Khung | Câu hỏi |
+| --- | --- | --- |
+| Vẽ bản đồ | D1 | Hai rìa ERL và các FVG ngày nằm ở đâu? |
+| Chờ | D1 | Giá đã tới một FVG ngày hoặc quét một rìa ngày chưa? |
+| Kích hoạt | H1 hoặc M15 | Cấu trúc đã đổi theo hướng bạn đợi chưa? |
+| Mục tiêu | D1 | Đám thanh khoản tiếp theo trên bản đồ là gì? |
+
+Với số ở trên, khung ngày cho vùng `106` tới `109` và mục tiêu `120`. Trên M15, bạn chờ
+[Market Structure Shift](/ict/market-structure-shift/) theo hướng lên ngay trong vùng đó. Vào ở `108`,
+dừng lỗ `105,5`, mục tiêu `120` nghĩa là rủi ro `2,5` để nhắm `12`, tức 4,8 R chưa tính phí.
+
+Nên xem thêm [Premium và Discount](/ict/premium-discount/). Điểm giữa biên độ là `110`, nên FVG này
+nằm trong discount, hợp với ý tưởng mua.
+
+<Aside type="note" title="Cách gọi dùng chung trong các bài ICT">
+ERL là đỉnh và đáy của biên độ. IRL là FVG và các mức nằm bên trong. Cả hai đều phụ thuộc vào biên độ
+bạn vẽ, nên hãy nói rõ biên độ trước.
+</Aside>
+
+## Giới hạn phải biết
+
+- Sự luân phiên là khuynh hướng mà người theo ICT giả định, giá không bắt buộc tuân theo.
+- Một biên độ có thể chứa vài khoảng trống. Chọn đúng cái chỉ dễ khi đã nhìn lại.
+- Xu hướng mạnh có thể lấy liên tiếp nhiều rìa mà hồi rất nông hoặc không quay về khoảng trống nào.
+- Bội số R đẹp trên giấy không cho biết mục tiêu được chạm thường xuyên đến đâu.
+
+## Câu hỏi thường gặp
+
+### Order Block có phải thanh khoản trong không?
+
+Nó là một mức nằm trong biên độ nên có thể đưa vào bản đồ bên trong. Phần lớn cách giải thích IRL đặt
+Fair Value Gap lên đầu.
+
+### Phải lấp hết khoảng trống rồi mới nhắm ra rìa không?
+
+Lấp một phần là chuyện thường. Có người chờ tới CE, có người chỉ cần chạm mép. Chọn một quy tắc rồi
+kiểm tra lại trên biểu đồ quá khứ.
+
+### Giá phá một rìa thì biên độ ra sao?
+
+Nếu giá đóng cửa vượt ra ngoài và tạo sóng mới, hãy vẽ biên độ mới theo sóng đó. Rìa cũ không còn là
+ERL của bạn, dù giá vẫn có thể phản ứng khi quay lại đó.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Thanh khoản" icon="right-arrow">
+    Buy-side, sell-side và cách phân biệt quét với phá vỡ thật.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+  <Card title="Fair Value Gap" icon="open-book">
+    Khoảng trống ba nến, thành phần chính của thanh khoản trong.
+
+    [Đọc bài →](/ict/fair-value-gap/)
+  </Card>
+  <Card title="Premium và Discount" icon="magnifier">
+    Xem khoảng trống nằm ở nửa nào của biên độ.
+
+    [Đọc bài →](/ict/premium-discount/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

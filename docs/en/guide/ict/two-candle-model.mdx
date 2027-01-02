@@ -1,0 +1,145 @@
+---
+title: 'The two-candle model: what the last two candles suggest'
+description: 'Compare the last closed candle with the one before it: closed beyond, swept and came back, or stayed inside. Each gives a scenario to watch.'
+date: 2027-01-02
+sidebar:
+  order: 22
+  label: 'The two-candle model'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+The last closed candle, read against the one before it, tells you which side to watch next. A close beyond the previous high or low points to follow-through, a poke beyond it that closes back inside points to the other side, and a candle that stays inside gives no side yet. These are scenarios with an invalidation point, and any one of them can fail.
+
+## Name the two candles and the next one
+
+Use three labels so the rules stay clear:
+
+| Label | What it is | What you take from it |
+| --- | --- | --- |
+| C1 | The older of the two closed candles | Its high and low, which form the reference range |
+| C2 | The candle that just closed | Where it traded and where it closed |
+| C3 | The candle now forming | The place where the scenario plays out or fails |
+
+Wait for C2 to close. A candle that sits above the C1 high halfway through the period can still end back inside the range, which flips the reading. The method works on any timeframe, but daily and weekly candles carry less noise than one-minute candles.
+
+## Case A: C2 closes beyond C1
+
+C2 closes above the C1 high. Buyers pushed past the old range and held there until the close, so the side to watch is up: can C3 trade above the C2 high? The mirror case is a close below the C1 low, where you watch for a move under the C2 low.
+
+The idea weakens if C3 falls back and closes inside the C1 range, because the breakout did not hold.
+
+<CandleSketch
+  id="two-candle-close-beyond"
+  title="C2 closes above the high of C1"
+  caption="Case A. C3 shows one way the scenario can play out. Illustrative numbers."
+  candles={[[101,104,100,103],[103,107,102.5,106.5],[106.5,109,105.5,108]]}
+  levels={[{ price: 104, label: 'C1 high', tone: 'up' }, { price: 100, label: 'C1 low' }]}
+  marks={[{ bar: 0, side: 'above', label: 'C1' }, { bar: 1, side: 'above', label: 'C2' }, { bar: 2, side: 'above', label: 'C3' }]}
+/>
+
+## Case B: C2 sweeps one side and closes back inside
+
+C2 trades above the C1 high, then closes below that high. Price reached for the orders resting above and could not stay there. This is often called a [liquidity sweep](/en/ict/liquidity/). The side to watch flips: down, toward the C1 low.
+
+If C2 swept the C1 low and closed back above it, watch the C1 high instead. The invalidation point is the tip of the wick: once C3 trades beyond it, drop the scenario.
+
+<CandleSketch
+  id="two-candle-sweep"
+  title="C2 sweeps the high of C1 and closes back inside"
+  caption="Case B. The wick above the C1 high failed to hold. Illustrative numbers."
+  candles={[[101,105,100,104],[104,107,102,102.5],[102.5,103.5,99.5,100.5]]}
+  levels={[{ price: 105, label: 'C1 high', tone: 'down' }, { price: 100, label: 'C1 low', tone: 'warn' }]}
+  marks={[{ bar: 0, side: 'above', label: 'C1' }, { bar: 1, side: 'above', label: 'C2 sweep' }, { bar: 2, side: 'above', label: 'C3' }]}
+/>
+
+## Case C: C2 stays inside C1
+
+The C2 high is not above the C1 high and the C2 low is not below the C1 low. Traders call this an inside bar. The range got smaller and neither side won, so you take no lean. Mark the C1 high and low and wait for a candle to close outside them, then read that candle as Case A. A poke outside that closes back in reads as Case B.
+
+<CandleSketch
+  id="two-candle-inside"
+  title="C2 sits inside the range of C1"
+  caption="Case C. No side until a candle leaves the C1 range. Illustrative numbers."
+  candles={[[101,108,100,106],[105,106.5,102.5,103.5],[103.5,105.5,103,104.5]]}
+  levels={[{ price: 108, label: 'C1 high' }, { price: 100, label: 'C1 low' }]}
+  marks={[{ bar: 0, side: 'above', label: 'C1' }, { bar: 1, side: 'above', label: 'C2 inside' }, { bar: 2, side: 'above', label: 'C3' }]}
+/>
+
+One more shape shows up now and then: C2 breaks both the C1 high and the C1 low. If it closes outside the C1 range, read it as Case A in that direction. If it closes back inside, both sides were swept and the pair is best skipped.
+
+## Put the reading in context
+
+The same pair of candles means different things in different places. Before acting on it, check:
+
+1. Your [daily bias](/en/ict/daily-bias/). A Case A up candle that agrees with it is a cleaner setup than one that fights it.
+2. The location. A sweep of the C1 high right under a higher-timeframe resistance has a reason behind it. The same wick in the middle of a range has much less.
+3. The room left. If the level you are watching is only a few ticks away, the trade may not pay for its stop.
+
+Reading three candles together adds more information. See [three-bar patterns](/en/price-action/three-bar-patterns/).
+
+## Count it yourself in the Lab
+
+Do not take any of the three cases on trust. Count them on the symbol and timeframe you trade.
+
+<Steps>
+
+1. Open the chart, open `Trading Lab` and choose `Practice`. This mode needs the PRO or VIP plan. Without it, scroll through old candles and cover the right side of the screen.
+2. Pick `Start from`, then press `Start session`.
+3. At each close, label the pair A up, A down, B high, B low, C or both sides.
+4. Before stepping forward, note what counts as a hit: for A up, C3 trades above the C2 high; for B high, C3 trades below the C2 low.
+5. Step one candle and mark hit or miss. Keep going until each case has at least 30 samples.
+
+</Steps>
+
+Then compare with a baseline: how often does any candle trade above the high before it, with no filter at all? Suppose, with illustrative numbers, A up hits 18 times out of 30 (60%) while the baseline is 16 out of 30 (about 53%). A gap of two cases is well within chance at this sample size, so you would need far more samples before trusting it.
+
+## Common mistakes
+
+- Reading C2 before it closes.
+- Treating the lean as a signal to enter at market with no stop.
+- Changing the definition of a hit after seeing C3.
+- Using very low timeframes, where spread can be as large as the candle itself.
+- Counting only the examples that worked.
+
+## Frequently asked questions
+
+### Do I use wicks or bodies?
+
+The high and low include the wicks. The test for Case A or B is the C2 close relative to those two prices.
+
+### Does candle color matter?
+
+Much less than the close location. A green C2 that swept the C1 high and closed back inside is still Case B.
+
+### Is this the same as an engulfing pattern?
+
+No. Engulfing compares candle bodies. This reading compares the C2 close and wicks with the whole C1 range. See [candlestick patterns](/en/price-action/candlestick-patterns/).
+
+### Can it tell me how far price will go?
+
+No. It only names a side and a nearby level to watch. Targets and position size come from your own plan.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Daily Bias" icon="right-arrow">
+    How to choose the side you watch for the day.
+
+    [Read the article →](/en/ict/daily-bias/)
+  </Card>
+  <Card title="Liquidity" icon="open-book">
+    Why highs and lows attract price, and what a sweep is.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+  <Card title="Three-bar patterns" icon="puzzle">
+    Add a third candle to the reading.
+
+    [Read the article →](/en/price-action/three-bar-patterns/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices and counts here are illustrative.

@@ -1,0 +1,159 @@
+---
+title: Cài mức Fibonacci theo ICT
+description: 'Cài Fibonacci theo ICT từ đầu tới cuối con sóng: 0,5 chia đôi biên độ, 0,62 tới 0,79 là vùng OTE, các mức âm dùng làm mục tiêu.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: 'Mức Fibonacci theo ICT'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Bạn đặt công cụ lên một con sóng sao cho mức `0` nằm ở điểm kết thúc và mức `1` nằm ở điểm bắt đầu.
+Khi đó các mức cho biết giá đã trả lại bao nhiêu phần con sóng: qua `0,5` là vào nửa thuận lợi hơn để
+tìm điểm vào, còn đoạn `0,62` tới `0,79` được ICT gọi là **OTE** (Optimal Trade Entry). Cách cài này
+thuộc phương pháp Inner Circle Trader của
+Michael J. Huddleston.
+
+## Bảng mức
+
+| Mức | Ý nghĩa |
+| --- | --- |
+| `0` | Điểm kết thúc con sóng |
+| `0.5` | Điểm giữa, ranh giới premium và discount |
+| `0.62` | Mép đầu vùng OTE |
+| `0.705` | Giữa vùng OTE |
+| `0.79` | Mép sâu của vùng OTE |
+| `1` | Điểm bắt đầu con sóng |
+
+Hai mức trong nhóm có liên hệ với dãy Fibonacci, nơi tỷ số hai số liền nhau tiến dần về 0,618:
+`0,62` là số đó làm tròn, còn `0,79` gần với căn bậc hai của nó, khoảng 0,786. Mức `0,5` đơn giản là
+một nửa, còn `0,705` là trung bình cộng của `0,62` và `0,79`. Hãy coi cả bộ là một quy ước đo.
+
+## Kéo từ đâu tới đâu
+
+<Steps>
+
+1. Chọn con sóng có nhịp mạnh (displacement) và phá được cấu trúc trước đó.
+2. **Sóng tăng:** kéo từ đáy sóng lên đỉnh sóng.
+3. **Sóng giảm:** kéo từ đỉnh sóng xuống đáy sóng.
+4. Nhìn lại nhãn: `0` phải ở cuối sóng, `1` ở đầu sóng. Mỗi công cụ vẽ một kiểu, nên nếu bị ngược thì
+   kéo theo chiều còn lại.
+
+</Steps>
+
+Công thức, với biên độ bằng đỉnh trừ đáy:
+
+| | Sóng tăng | Sóng giảm |
+| --- | --- | --- |
+| Mức hồi `r` | `đỉnh − r × biên độ` | `đáy + r × biên độ` |
+| Mức mục tiêu `-e` | `đỉnh + e × biên độ` | `đáy − e × biên độ` |
+
+## OTE trên một sóng tăng
+
+Lấy số minh họa: sóng đi từ `100` tới `150`, biên độ `50`.
+
+<CandleSketch
+  id="fibonacci-ote"
+  title="Giá hồi vào vùng 0,62 tới 0,79 sau một sóng tăng"
+  caption="Nhịp hồi tạo đáy 113 trong vùng OTE rồi vượt đỉnh cũ. Số minh họa."
+  candles={[[103,106,100,105],[105,118,104,117],[117,133,115,131],[131,146,129,144],[144,150,140,142],[142,143,128,130],[130,131,117,120],[120,122,113,121],[121,138,120,136],[136,155,135,153]]}
+  zones={[{ from: 5, top: 119, bottom: 110.5, label: 'OTE 0,62 tới 0,79', tone: 'up' }]}
+  levels={[
+    { price: 163.5, from: 4, label: '-0,27 = 163,5' },
+    { price: 150, from: 4, label: '0 = 150', tone: 'warn' },
+    { price: 125, label: '0,5 = 125' },
+    { price: 114.75, from: 5, label: '0,705 = 114,75', tone: 'up' },
+    { price: 100, label: '1 = 100', tone: 'warn' },
+  ]}
+/>
+
+| Mức | Sóng tăng `100` tới `150` | Sóng giảm `150` tới `100` |
+| --- | --- | --- |
+| `0.5` | `125` | `125` |
+| `0.62` | `119` | `131` |
+| `0.705` | `114,75` | `135,25` |
+| `0.79` | `110,5` | `139,5` |
+| `-0.27` | `163,5` | `86,5` |
+| `-0.62` | `181` | `69` |
+
+Vì sao OTE là vùng rẻ khi mua: mọi nhịp hồi sâu hơn `0,5` của sóng tăng đều nằm dưới điểm giữa sóng.
+Xem [Premium và Discount](/ict/premium-discount/).
+
+## Mục tiêu ngoài con sóng
+
+Hai mức âm `-0,27` và `-0,62` là quy ước phổ biến để đặt mục tiêu vượt qua điểm cuối con sóng. Đỉnh
+hoặc đáy cũ tại mức `0` là đích đầu tiên và gần nhất.
+
+Với sóng tăng ở trên: điểm vào `114,75`, dừng lỗ `99` ngay dưới đáy sóng. Rủi ro là `15,75`.
+
+| Mục tiêu | Khoảng cách từ điểm vào | Bội số rủi ro |
+| --- | --- | --- |
+| `150` (mức 0) | `35,25` | 2,24 R |
+| `163,5` (mức -0,27) | `48,75` | 3,10 R |
+
+Mục tiêu càng xa thì bội số trên giấy càng lớn và càng ít khi được chạm.
+
+## Vẽ trên pnfTrading
+
+Thanh công cụ bên trái biểu đồ có công cụ `Fibonacci` để đo mức hồi, cần gói PRO hoặc VIP. Bạn bấm
+vào công cụ rồi kéo từ điểm đầu tới điểm cuối con sóng. Bấm vào hình để chỉnh, nhấn `Delete` để xoá.
+Xem thêm trang [Công cụ vẽ](/charts/drawing-tools/).
+
+Nếu hình vẽ không có mức bạn cần, chẳng hạn `0,705` hoặc mức mục tiêu, hãy tính theo công thức ở trên
+rồi đánh dấu bằng `Horizontal Line`, công cụ dùng được ở gói FREE.
+
+Bản vẽ được lưu theo mã, nguồn dữ liệu, khung thời gian và thiết lập box, nên đổi một trong các mục
+đó là bạn thấy một bộ hình khác.
+
+<Aside type="caution" title="Vùng này là chỗ để quan sát, chưa phải tín hiệu">
+Giá có thể dừng ở `0,5`, xuyên thủng `0,79` hoặc không bao giờ hồi về. Hãy chờ tín hiệu của riêng bạn
+trong vùng, ví dụ phản ứng tại một [Fair Value Gap](/ict/fair-value-gap/), và đặt dừng lỗ trước khi
+vào lệnh.
+</Aside>
+
+## Lỗi thường gặp
+
+- Đo trên con sóng yếu, giằng co, chưa phá được gì.
+- Một đầu lấy râu nến, đầu kia lấy giá đóng cửa.
+- Kéo đi kéo lại tới khi có mức trùng với chỗ giá đã quay đầu.
+- Mua trong OTE khi khung lớn đang giảm rõ ràng.
+
+## Câu hỏi thường gặp
+
+### Nên đặt điểm kéo ở râu nến hay thân nến?
+
+Thường dùng râu nến. Giữ cùng một quy tắc cho cả hai đầu và cho mọi biểu đồ bạn xem lại.
+
+### Mức 0,705 có tốt hơn 0,62 hay 0,79 không?
+
+Nó chỉ là điểm giữa vùng. Lệnh đặt ở đó có thể lỡ nhịp hồi nông và vẫn bị dừng lỗ khi giá hồi quá
+sâu.
+
+### Nên đo con sóng ở khung nào?
+
+Khung bạn dùng để xác định hướng. Sau đó có thể tinh chỉnh điểm vào ở khung thấp hơn một đến hai bậc.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Premium và Discount" icon="right-arrow">
+    Chọn dealing range trước khi đo bất kỳ mức nào bên trong.
+
+    [Đọc bài →](/ict/premium-discount/)
+  </Card>
+  <Card title="Fair Value Gap" icon="open-book">
+    Thứ thường được tìm trong vùng OTE.
+
+    [Đọc bài →](/ict/fair-value-gap/)
+  </Card>
+  <Card title="Order Block" icon="magnifier">
+    Một mức khác hay được đối chiếu với vùng OTE.
+
+    [Đọc bài →](/ict/order-block/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

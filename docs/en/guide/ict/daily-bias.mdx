@@ -1,0 +1,145 @@
+---
+title: What is Daily Bias and how to set it
+description: 'Set an ICT daily bias with three questions, the previous day high and low, and a clear condition that tells you the idea is wrong.'
+date: 2027-01-02
+sidebar:
+  order: 1
+  label: 'Daily Bias'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A daily bias is the direction you favor for today: up, down or neither. You get it from three
+questions about the daily chart: where price has just taken liquidity, which level it is likely
+heading to, and how the last daily candle closed. The term comes from the ICT (Inner Circle Trader)
+teaching of Michael J. Huddleston.
+
+## Three questions before the session
+
+<Steps>
+
+1. **Where has price taken liquidity?** Look for a recent high or low that was pierced, where stop
+   orders were probably resting. See [liquidity](/en/ict/liquidity/).
+2. **Where is it heading?** Name one level that has not been reached yet: an old high, an old low or
+   a gap left by a fast move.
+3. **How did the daily candle close?** Beyond yesterday's range, or back inside it after poking out?
+
+</Steps>
+
+If you cannot answer the second question with a specific price, you do not have a bias yet.
+
+## Previous day high and low
+
+The previous day high (PDH) and previous day low (PDL) are the two reference points most traders
+start with. Compare the latest closed daily candle with the one before it:
+
+| How the latest candle behaved | Common reading | What cancels it |
+| --- | --- | --- |
+| Closed above the prior high | Lean up | A close back below that candle's low |
+| Closed below the prior low | Lean down | A close back above that candle's high |
+| Pierced the prior low, closed back inside | Lean up | A close below the new low |
+| Pierced the prior high, closed back inside | Lean down | A close above the new high |
+| Stayed entirely inside the prior range | No bias | Wait for a side to break |
+| Took both the high and the low, closed in the middle | No bias | Wait for the next close |
+
+These are rules of thumb for forming a hypothesis. They do not tell you that the next candle will
+follow.
+
+On a 24-hour market such as forex or crypto, where one day ends and the next begins depends on your
+data source, so PDH and PDL can differ between two charts. Pick one source and stay with it.
+
+## A worked example
+
+The chart below uses illustrative numbers. The day before yesterday had a low of `102`. Yesterday
+fell to `100.5`, then closed at `106.5`, back inside that day's range.
+
+<CandleSketch
+  id="daily-bias-pdh-pdl"
+  title="Yesterday sweeps the prior low and closes back inside the range"
+  caption="Daily candles, illustrative numbers. Today's PDH and PDL come from the last candle."
+  candles={[[100,106,99,105],[105,111,104,110],[110,112,106,107],[107,108,102,103],[103,107.5,100.5,106.5]]}
+  levels={[
+    { price: 112, from: 2, label: 'Old high 112' },
+    { price: 107.5, from: 4, label: 'PDH 107.5', tone: 'up' },
+    { price: 102, from: 3, label: 'Prior low 102', tone: 'warn' },
+    { price: 100.5, from: 4, label: 'PDL 100.5', tone: 'down' },
+  ]}
+  marks={[{ bar: 4, side: 'below', label: 'Sweep' }]}
+/>
+
+Reading it: sell-side liquidity under `102` was taken, price was rejected, and the unreached
+targets sit above at `107.5` and then `112`. The bias is up. It is wrong if a daily candle closes
+below `100.5`.
+
+## Write the scenario with its failure point
+
+A usable bias fits in one line: *direction, target, condition that cancels it*. For the example:
+"Up toward `107.5`, then `112`; cancelled by a daily close under `100.5`."
+
+Then check location. The swing from `99` to `112` has a midpoint of `105.5`. Price at `106.5` is
+slightly above it, in [premium](/en/ict/premium-discount/), so buying right at the open means paying
+the expensive half of the range. One option is to wait for a pullback under `105.5` that holds above
+`100.5`, then look for your entry on a lower timeframe. The
+[two-candle model](/en/ict/two-candle-model/) is one way to read that.
+
+## When you have no bias
+
+Stay out, or at least do not force a direction, when:
+
+- The last candle sat inside the previous one, or swept both ends.
+- Price is stuck around the middle of a wide range with no untouched level nearby.
+- The daily chart and the weekly chart point to opposite targets that are both close.
+- A major scheduled news release is about to land and the level you care about is within its reach.
+
+<Aside type="caution" title="A bias is a hypothesis">
+Write down the price that proves you wrong before the session starts. If it prints, drop the idea.
+Flipping to the opposite bias immediately is a separate decision that needs its own three answers.
+</Aside>
+
+## Common mistakes
+
+- Deciding the direction first, then hunting for levels that agree with it.
+- Reading an unfinished daily candle as if it had closed.
+- Treating a target as a promise. Price can turn well before it gets there.
+- Having a direction but no stop loss, so the bias quietly becomes a reason to hold a loser.
+
+## Frequently asked questions
+
+### Which timeframe sets the daily bias?
+
+The daily chart, with the weekly chart for context. Lower timeframes are for timing an entry after
+the direction is set.
+
+### Does daily bias work for stocks?
+
+The three questions apply to any daily chart. Markets with price limits or overnight gaps need extra
+care, because price may jump past your level without trading at it.
+
+### Can the bias change during the day?
+
+Your cancel condition can be hit during the day. If you defined it as a daily close, wait for the
+close. Your stop loss still works in real time.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Liquidity" icon="right-arrow">
+    What sits above highs and below lows, and how a sweep differs from a real breakout.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+  <Card title="Premium and discount" icon="open-book">
+    Check whether price is in the expensive or cheap half of its range.
+
+    [Read the article →](/en/ict/premium-discount/)
+  </Card>
+  <Card title="The two-candle model" icon="magnifier">
+    A compact way to read what the latest candle says about the previous one.
+
+    [Read the article →](/en/ict/two-candle-model/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers.

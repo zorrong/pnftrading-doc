@@ -1,0 +1,143 @@
+---
+title: 'Nhật ký giao dịch forex: ghi thế nào để sửa được lỗi'
+description: 'Các cột cần ghi cho mỗi lệnh, cách tính R trung bình và kỳ vọng từ nhật ký, đòn bẩy làm tài khoản nhỏ mất nhanh ra sao và lưu ý pháp lý tại Việt Nam.'
+date: 2027-01-02
+sidebar:
+  order: 24
+  label: 'Nhật ký giao dịch forex'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Nhật ký giúp sửa lỗi khi lệnh nào cũng được ghi cùng một kiểu, kết quả đo bằng R (bội số của số tiền bạn chấp nhận mất), và bạn xem lại theo từng loạt để tìm ra thói quen nào tốn tiền nhất. Một nửa mỗi dòng được viết trước khi vào lệnh, nhờ vậy bạn không sửa được lý do sau khi biết kết quả.
+
+<Aside type="caution" title="Nếu bạn ở Việt Nam">
+Tại họp báo Chính phủ cuối năm 2020, [Ngân hàng Nhà nước cho biết](https://baochinhphu.vn/nhnn-canh-bao-cac-nha-dau-tu-tham-gia-san-forex-bat-hop-phap-102283693.htm) chưa cấp phép cho sàn Forex nào, chỉ tổ chức tín dụng được phép mới cung ứng dịch vụ ngoại hối, và khuyến cáo người dân không tham gia. Việc xử phạt vi phạm về ngoại hối hiện theo [Nghị định 340/2025/NĐ-CP](https://moj.gov.vn/portal/tin-tuc/infographic/mua-ban-vang-mieng-khong-co-giay-phep-san-xuat-kinh-doanh-se-bi-tich-thu-tmbc2f3877.html), có hiệu lực từ 9/2/2026. Hãy tra văn bản hiện hành trước khi làm bất cứ việc gì. Bài này không phải tư vấn pháp lý. Bạn có thể tập ghi nhật ký trên tài khoản demo hoặc dữ liệu quá khứ.
+</Aside>
+
+## Mẫu nhật ký
+
+Chép các cột này vào bảng tính. Mỗi lệnh một dòng.
+
+| Cột | Ghi gì | Lúc nào |
+| --- | --- | --- |
+| Ngày giờ | Giờ vào lệnh, kèm múi giờ | Trước |
+| Cặp tiền | Ví dụ `EUR/USD` | Trước |
+| Bias | Mua, bán hoặc không, kèm một lý do | Trước |
+| Mô hình | Tên kiểu vào lệnh trong kế hoạch | Trước |
+| Điểm vào | Giá dự định và giá khớp thật | Trước và sau |
+| Dừng lỗ | Mức giá chứng tỏ bạn sai | Trước |
+| Mục tiêu | Nơi định thoát | Trước |
+| R | Kết quả ròng chia cho rủi ro dự tính | Sau |
+| Ảnh | Chart lúc vào và lúc thoát | Cả hai |
+| Bài học | Một câu, cộng với có làm đúng kế hoạch không | Sau |
+
+Tên mô hình và quy tắc nằm trong [kế hoạch giao dịch](/risk-management/trading-plan/). Cách xác định bias xem ở bài [Daily Bias](/ict/daily-bias/).
+
+## Cách tính R
+
+Lệnh mua: R = (giá thoát − giá vào) / (giá vào − dừng lỗ). Lệnh bán: R = (giá vào − giá thoát) / (dừng lỗ − giá vào). Ví dụ minh họa: mua ở 1,0850, dừng lỗ 1,0830 là rủi ro 20 pip. Thoát ở 1,0890 được 40 pip, tức 2 R trước phí. Nếu spread và hoa hồng cộng lại 2 pip thì kết quả ròng là 38 / 20 = 1,9 R. Hãy ghi số ròng.
+
+Nhờ R, bạn so được các lệnh khác khối lượng và khác cặp tiền trên cùng một thang.
+
+## Ví dụ với 10 lệnh
+
+Toàn bộ số dưới đây là số minh họa.
+
+| # | Mô hình | Đúng kế hoạch | R |
+| --- | --- | --- | --- |
+| 1 | Quét | Có | −1 |
+| 2 | Quét | Có | +2 |
+| 3 | FVG | Có | −1 |
+| 4 | FVG | Không | −1 |
+| 5 | Quét | Có | +3 |
+| 6 | FVG | Không | −1 |
+| 7 | Quét | Có | +1,5 |
+| 8 | Quét | Có | −1 |
+| 9 | FVG | Có | −0,5 |
+| 10 | FVG | Có | +2 |
+
+- Tổng: +3 R sau 10 lệnh, trung bình +0,3 R.
+- Lệnh lời: 4 lệnh, trung bình +2,125 R. Lệnh lỗ: 6 lệnh, trung bình −0,917 R.
+- Kỳ vọng: (4/10 × 2,125) − (6/10 × 0,917) = +0,3 R mỗi lệnh. Bằng đúng trung bình cộng, và phải như vậy.
+
+## Từ con số ra việc cần sửa
+
+Giờ tách nhật ký ra. Năm lệnh Quét được tổng +4,5 R, tức +0,9 R mỗi lệnh. Năm lệnh FVG tổng −1,5 R. Hai lệnh phá kế hoạch mất cộng lại 2 R, tám lệnh còn lại được +5 R.
+
+Vậy việc sửa đầu tiên rất rõ: không vào lệnh ngoài quy tắc đã viết. Kết quả của FVG đáng theo dõi, nhưng năm lệnh chưa đủ để phán một kiểu vào lệnh. Cũng để ý rằng chỉ cần bỏ lệnh +3 R là tổng về 0. Mẫu nhỏ thế này thì một lệnh quyết định cả câu trả lời.
+
+Hãy xem lại theo lịch cố định, chẳng hạn cứ 30 lệnh một lần:
+
+<Steps>
+
+1. Tính R trung bình của cả loạt, rồi theo mô hình, cặp tiền và giờ vào lệnh.
+2. Đếm các lệnh ghi "Không" và cộng R của chúng.
+3. Mở ảnh của ba lệnh tệ nhất, tìm bước chung đã hỏng.
+4. Chỉ đổi một quy tắc, và ghi ngày đổi.
+
+</Steps>
+
+## Đòn bẩy làm tài khoản nhỏ mất nhanh ra sao
+
+Đòn bẩy cho bạn giữ vị thế lớn hơn nhiều số tiền đang có. Nếu dùng hết mức, phần lỗ trên tài khoản bằng biến động giá nhân với đòn bẩy:
+
+| Đòn bẩy đã dùng | Giá đi ngược 0,5% làm bạn mất | Biến động đủ xóa tài khoản |
+| --- | --- | --- |
+| 5:1 | 2,5% | 20% |
+| 30:1 | 15% | 3,33% |
+| 100:1 | 50% | 1% |
+| 500:1 | Toàn bộ, trên giấy còn hơn | 0,2% |
+
+Sàn thường đóng lệnh trước khi tài khoản về 0. Để tham chiếu, cơ quan quản lý chứng khoán châu Âu ESMA đã [giới hạn đòn bẩy cho khách lẻ ở 30:1 với các cặp tiền chính và đặt ngưỡng đóng lệnh khi ký quỹ còn 50%](https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options) từ năm 2018.
+
+Rủi ro mỗi lệnh cũng quan trọng không kém. Thua liền mười lệnh, mỗi lệnh 1%, tài khoản còn khoảng 90,4%. Mỗi lệnh 10% thì còn khoảng 34,9%, và muốn về lại vạch xuất phát phải lãi khoảng 187%. Cách tính khối lượng lệnh có trong bài [ba kỹ thuật quản trị rủi ro](/risk-management/risk-management-techniques/). Nên thêm cột đòn bẩy đã dùng để xem những ngày tệ nhất có trùng với lúc bạn vào vị thế lớn nhất không.
+
+## Lỗi thường gặp
+
+- Điền bias và lý do sau khi đã biết kết quả.
+- Chỉ ghi tiền lời lỗ, làm mờ ảnh hưởng của việc đổi khối lượng.
+- Bỏ qua những lệnh bạn thấy xấu hổ.
+- Đổi ba quy tắc một lúc, nên không biết cái nào có tác dụng.
+- Đánh giá một kiểu vào lệnh chỉ sau vài lệnh.
+
+## Câu hỏi thường gặp
+
+### Dùng bảng tính, ứng dụng hay sổ giấy?
+
+Cái nào bạn chịu ghi đều đặn. Bảng tính tiện cho việc nhóm và tính trung bình.
+
+### Có nên ghi cả lệnh đã bỏ qua?
+
+Nên, ở một trang riêng. Nó cho biết bộ lọc của bạn đang loại lệnh xấu hay lệnh tốt.
+
+### Bao nhiêu lệnh thì tin được kỳ vọng?
+
+Ba mươi là mốc kiểm tra đầu tiên hay dùng, và vẫn là mẫu nhỏ. Tính lại khi nhật ký dài thêm và qua nhiều kiểu thị trường.
+
+### Dữ liệu demo có giá trị không?
+
+Có, để kiểm tra quy tắc đã rõ chưa và bạn có làm theo không. Khớp lệnh, chi phí và áp lực với tiền thật thì khác.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Lập kế hoạch giao dịch" icon="pencil">
+    Bộ quy tắc để đối chiếu với nhật ký.
+
+    [Đọc bài →](/risk-management/trading-plan/)
+  </Card>
+  <Card title="Ba kỹ thuật quản trị rủi ro" icon="warning">
+    Khối lượng lệnh, vị trí dừng lỗ và giới hạn thua.
+
+    [Đọc bài →](/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Đối mặt với thua lỗ" icon="open-book">
+    Làm gì sau một chuỗi lệnh thua.
+
+    [Đọc bài →](/risk-management/dealing-with-losses/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giao dịch có đòn bẩy có thể mất tiền rất nhanh, và các con số trong bài là số minh họa.

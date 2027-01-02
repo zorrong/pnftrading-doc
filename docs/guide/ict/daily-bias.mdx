@@ -1,0 +1,141 @@
+---
+title: Daily Bias là gì và cách xác định
+description: 'Xác định Daily Bias theo ICT bằng ba câu hỏi, đỉnh và đáy ngày trước, kèm điều kiện rõ ràng cho biết khi nào nhận định của bạn đã sai.'
+date: 2027-01-02
+sidebar:
+  order: 1
+  label: 'Daily Bias'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Daily Bias là hướng bạn ưu tiên cho phiên hôm nay: tăng, giảm hoặc chưa rõ. Để tìm nó, bạn trả lời
+ba câu hỏi trên biểu đồ ngày: giá vừa lấy thanh khoản ở đâu, đang hướng tới vùng nào và nến ngày gần
+nhất đóng cửa ra sao. Khái niệm này nằm trong phương pháp ICT (Inner Circle Trader) của
+Michael J. Huddleston.
+
+## Ba câu hỏi trước khi vào phiên
+
+<Steps>
+
+1. **Giá đã lấy thanh khoản ở đâu?** Tìm một đỉnh hoặc đáy gần đây vừa bị xuyên qua, nơi nhiều khả
+   năng có lệnh dừng lỗ nằm chờ. Xem thêm [thanh khoản](/ict/liquidity/).
+2. **Giá đang hướng tới vùng nào?** Chỉ ra một mức chưa được chạm: đỉnh cũ, đáy cũ hoặc khoảng trống
+   do một nhịp chạy nhanh để lại.
+3. **Nến ngày đóng cửa thế nào?** Đóng hẳn ra ngoài biên độ hôm trước, hay thò ra rồi quay vào?
+
+</Steps>
+
+Nếu câu thứ hai bạn không trả lời được bằng một mức giá cụ thể thì bạn chưa có bias.
+
+## Đỉnh và đáy ngày trước (PDH, PDL)
+
+PDH (previous day high) là đỉnh ngày trước, PDL (previous day low) là đáy ngày trước. Đây là hai mốc
+nhiều người dùng đầu tiên. Lấy nến ngày vừa đóng so với nến liền trước nó:
+
+| Nến vừa đóng làm gì | Cách đọc thường dùng | Điều kiện huỷ |
+| --- | --- | --- |
+| Đóng cửa trên đỉnh nến trước | Nghiêng tăng | Có nến đóng lại dưới đáy của nến đó |
+| Đóng cửa dưới đáy nến trước | Nghiêng giảm | Có nến đóng lại trên đỉnh của nến đó |
+| Xuyên đáy nến trước rồi đóng lại bên trong | Nghiêng tăng | Đóng cửa dưới đáy mới |
+| Xuyên đỉnh nến trước rồi đóng lại bên trong | Nghiêng giảm | Đóng cửa trên đỉnh mới |
+| Nằm trọn trong biên độ nến trước | Không có bias | Chờ một phía bị phá |
+| Lấy cả đỉnh lẫn đáy, đóng ở giữa | Không có bias | Chờ thêm một nến đóng |
+
+Đây là quy tắc kinh nghiệm để đặt giả thuyết. Chúng không cho biết chắc nến kế tiếp sẽ đi theo.
+
+Với thị trường chạy 24 giờ như forex hay crypto, mốc cắt ngày tuỳ vào nguồn dữ liệu, nên PDH và PDL
+trên hai biểu đồ có thể lệch nhau. Hãy chọn một nguồn và dùng thống nhất.
+
+## Ví dụ từng bước
+
+Hình dưới dùng số minh họa. Hôm kia có đáy `102`. Hôm qua giá rơi xuống `100,5` rồi đóng cửa ở
+`106,5`, tức quay lại trong biên độ của hôm kia.
+
+<CandleSketch
+  id="daily-bias-pdh-pdl"
+  title="Nến hôm qua quét đáy hôm kia rồi đóng lại trong biên độ"
+  caption="Nến ngày, số minh họa. PDH và PDL của hôm nay lấy từ nến cuối."
+  candles={[[100,106,99,105],[105,111,104,110],[110,112,106,107],[107,108,102,103],[103,107.5,100.5,106.5]]}
+  levels={[
+    { price: 112, from: 2, label: 'Đỉnh cũ 112' },
+    { price: 107.5, from: 4, label: 'PDH 107,5', tone: 'up' },
+    { price: 102, from: 3, label: 'Đáy hôm kia 102', tone: 'warn' },
+    { price: 100.5, from: 4, label: 'PDL 100,5', tone: 'down' },
+  ]}
+  marks={[{ bar: 4, side: 'below', label: 'Quét đáy' }]}
+/>
+
+Cách đọc: thanh khoản sell-side dưới `102` đã bị lấy, giá bị đẩy ngược lên, còn các đích chưa chạm
+nằm phía trên ở `107,5` rồi `112`. Bias là tăng. Nhận định sai nếu có nến ngày đóng dưới `100,5`.
+
+## Viết kịch bản kèm điều kiện sai
+
+Một bias dùng được gói trong một dòng: *hướng, đích, điều kiện huỷ*. Với ví dụ trên: “Tăng tới
+`107,5`, sau đó `112`; huỷ nếu nến ngày đóng dưới `100,5`.”
+
+Sau đó xem vị trí giá. Sóng từ `99` lên `112` có điểm giữa `105,5`. Giá `106,5` đang nằm hơi trên
+mức đó, tức vùng [premium](/ict/premium-discount/), nên mua ngay đầu phiên là mua ở nửa đắt của biên
+độ. Một cách xử lý là chờ giá lùi xuống dưới `105,5` mà vẫn giữ trên `100,5`, rồi tìm điểm vào ở
+khung nhỏ hơn. [Mô hình hai nến](/ict/two-candle-model/) là một cách đọc đoạn này.
+
+## Khi nào không có bias
+
+Nên đứng ngoài, hoặc ít nhất đừng ép mình chọn hướng, khi:
+
+- Nến gần nhất nằm trong nến trước, hoặc đã quét cả hai đầu.
+- Giá kẹt quanh giữa một biên độ rộng và gần đó không còn mức nào chưa chạm.
+- Khung ngày và khung tuần chỉ về hai đích ngược nhau, đích nào cũng gần.
+- Sắp có tin lớn theo lịch và mức bạn quan tâm nằm trong tầm dao động của tin.
+
+<Aside type="caution" title="Bias chỉ là giả thuyết">
+Ghi mức giá chứng minh bạn sai trước khi phiên bắt đầu. Giá tới đó thì bỏ ý tưởng. Đảo ngay sang
+hướng ngược lại là một quyết định khác, cần trả lời lại cả ba câu hỏi.
+</Aside>
+
+## Lỗi thường gặp
+
+- Chọn hướng trước rồi mới đi tìm mức giá ủng hộ.
+- Đọc nến ngày chưa đóng như thể đã đóng.
+- Coi đích là điều chắc chắn. Giá có thể quay đầu từ rất lâu trước khi tới đó.
+- Có hướng nhưng không có dừng lỗ, để bias thành lý do ôm lệnh thua.
+
+## Câu hỏi thường gặp
+
+### Xác định Daily Bias trên khung nào?
+
+Khung ngày, thêm khung tuần để có bối cảnh. Khung nhỏ chỉ dùng để canh điểm vào sau khi đã có hướng.
+
+### Daily Bias dùng được cho cổ phiếu không?
+
+Ba câu hỏi áp dụng được cho mọi biểu đồ ngày. Thị trường có biên độ giá trần sàn hoặc hay nhảy giá
+qua đêm cần cẩn thận hơn, vì giá có thể vượt qua mức của bạn mà không khớp tại đó.
+
+### Bias có thể đổi trong ngày không?
+
+Điều kiện huỷ có thể bị chạm trong phiên. Nếu bạn định nghĩa nó theo giá đóng cửa ngày thì chờ đóng
+cửa. Còn dừng lỗ vẫn có hiệu lực ngay lúc giá chạm.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Thanh khoản" icon="right-arrow">
+    Bên trên các đỉnh và bên dưới các đáy có gì, quét khác phá vỡ thật ra sao.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+  <Card title="Premium và Discount" icon="open-book">
+    Kiểm tra giá đang ở nửa đắt hay nửa rẻ của biên độ.
+
+    [Đọc bài →](/ict/premium-discount/)
+  </Card>
+  <Card title="Mô hình hai nến" icon="magnifier">
+    Cách đọc gọn xem nến mới nhất nói gì về nến trước đó.
+
+    [Đọc bài →](/ict/two-candle-model/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

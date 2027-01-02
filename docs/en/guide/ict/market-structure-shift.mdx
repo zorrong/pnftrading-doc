@@ -1,0 +1,124 @@
+---
+title: 'Market Structure Shift (MSS): meaning, BOS and CHoCH'
+description: 'A Market Structure Shift is a strong close through the latest swing against the old trend, usually after a sweep. How it differs from BOS and CHoCH.'
+date: 2027-01-02
+sidebar:
+  order: 6
+  label: 'Market Structure Shift'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A Market Structure Shift (MSS) is the moment price, usually after sweeping liquidity, breaks the latest swing high or low **against the old direction** with a strong move. It is an early sign that the side in control may have changed. The term is used widely in the ICT method created by Michael J. Huddleston.
+
+## Three conditions
+
+<Steps>
+
+1. **A liquidity sweep.** Price pushes beyond an old high or low, then fails to hold there. See [liquidity](/en/ict/liquidity/) for where those levels sit.
+2. **Displacement.** The move the other way has large bodies and small wicks, clearly stronger than the candles before it.
+3. **A close through the latest swing.** In a downtrend, that is a close above the most recent lower high. In an uptrend, a close below the most recent higher low.
+
+</Steps>
+
+The sweep is what usually comes first, though not everyone requires it. Decide before you look at a chart whether your own rules do.
+
+## A bullish example
+
+<CandleSketch
+  id="mss-bullish"
+  title="Sweep of an old low followed by a bullish Market Structure Shift"
+  caption="Illustrative numbers. The low at 104 is swept, then a candle closes above the swing high at 108."
+  candles={[[110,111,107,108],[108,108.5,104,105],[105,108,104.8,107.5],[107.5,107.8,105,105.5],[105.5,106,102,104.5],[104.5,107,104,106.8],[106.8,111,106.5,110.5],[110.5,112,108.5,111.5]]}
+  levels={[
+    { price: 104, from: 1, to: 4, label: 'Old low 104', tone: 'down' },
+    { price: 108, from: 2, to: 6, label: 'Swing high 108', tone: 'warn' },
+  ]}
+  zones={[{ from: 5, to: 7, top: 108.5, bottom: 107, label: 'FVG', tone: 'up' }]}
+  marks={[
+    { bar: 4, side: 'below', label: '1. Sweep' },
+    { bar: 6, side: 'above', label: '2. MSS' },
+  ]}
+/>
+
+Candle 5 dips to 102, under the old low at 104, and closes back above it. Two candles later price closes at 110.5, above the swing high at 108. That close is the MSS. The strong move also leaves a [Fair Value Gap](/en/ict/fair-value-gap/) from 107 to 108.5, an area many traders watch for a pullback.
+
+## Wick or close?
+
+This guide counts a break **only on the close**. A wick that pokes above 108 and closes back below is treated as one more sweep, not a shift.
+
+| Convention | What you gain | What you give up |
+| --- | --- | --- |
+| Close beyond the level | Fewer false signals | A later confirmation, often a wider stop |
+| Wick beyond the level | Earlier signal | Many pokes that reverse right away |
+
+Whichever you choose, use it the same way on every chart, or your review results will mean nothing.
+
+## MSS, BOS and CHoCH
+
+| Term | Direction of the break | What it usually says |
+| --- | --- | --- |
+| BOS (break of structure) | Same as the current trend | The trend is still running |
+| CHoCH (change of character) | First break against the trend | A warning that the trend may be tiring |
+| MSS | Against the trend, after a sweep, with displacement | A stronger case that direction has changed |
+
+<Aside type="caution" title="The names are not standardized">
+Different communities draw these lines differently. Many people use CHoCH and MSS as synonyms, and some call every break a BOS. When you read someone else's chart, ask what they require for each label.
+</Aside>
+
+## Compared with a reversal on Point & Figure
+
+P&F also waits for price to take out an earlier extreme before calling a change, as in [Signal Reversed](/en/patterns/signal-reversed/). The idea is related: a run of lower highs and lower lows ends when one of them is broken. The rules are different. P&F works with boxes and columns and ignores time, while MSS is read from candles and asks for a sweep and displacement. A signal in one does not imply a signal in the other.
+
+## In pnfTrading
+
+The `pnfTrading SDz` layer on the candlestick chart draws supply and demand zones, BoS, FVG and order blocks. Turn it on under `Chart Settings`, tab `Indicators`. A BoS marker is a break of structure as the app calculates it. The app documentation does not describe an MSS label, so check the sweep and the displacement yourself.
+
+## Common mistakes
+
+- **Calling any small break an MSS.** The swing you break should be one you can point to on the timeframe you trade.
+- **Skipping displacement.** A slow drift through the level with overlapping candles is weak evidence.
+- **Ignoring the higher timeframe.** A bullish MSS on a 5-minute chart inside a daily supply zone can fail within a few candles.
+- **Treating it as an entry.** MSS tells you what changed. Where to enter and where you are wrong still need their own rules.
+
+## Frequently asked questions
+
+### Do I always need a liquidity sweep first?
+
+Common descriptions include it, and it helps separate an MSS from an ordinary break. If you accept shifts without a sweep, record them separately so you can compare.
+
+### Which timeframe should I use?
+
+Pick one higher timeframe for direction and one lower timeframe to look for the shift. Daily with 1-hour, or 1-hour with 5-minute, are examples, not requirements.
+
+### When is an MSS invalidated?
+
+A practical rule: if price closes back beyond the extreme made by the sweep (102 in the example), the idea is wrong.
+
+### Does it work on Vietnamese stocks?
+
+You can read structure on any liquid chart. Daily price limits and settlement rules change how quickly you can act, so test it on the symbols you actually trade.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Liquidity" icon="open-book">
+    Where resting orders are assumed to sit, and sweep versus run.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+  <Card title="Fair Value Gap" icon="right-arrow">
+    The three-candle gap that displacement often leaves behind.
+
+    [Read the article →](/en/ict/fair-value-gap/)
+  </Card>
+  <Card title="Signal Reversed" icon="magnifier">
+    A Point & Figure pattern where an orderly trend is broken by one column.
+
+    [Read the article →](/en/patterns/signal-reversed/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative.

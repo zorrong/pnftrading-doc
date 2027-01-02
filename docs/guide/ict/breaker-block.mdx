@@ -1,0 +1,127 @@
+---
+title: Breaker Block
+description: 'Breaker Block là Order Block bị phá sau khi quét thanh khoản, dùng lại từ phía kia. Bốn bước, điểm vào, dừng lỗ và điều kiện hủy.'
+date: 2027-01-02
+sidebar:
+  order: 12
+  label: Breaker Block
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Breaker Block là một [Order Block](/ict/order-block/) đã bị phá sau một lần quét thanh khoản và được dùng lại từ phía bên kia. Ở chiều tăng, giá quét một đáy cũ, đảo chiều, phá lên qua một Order Block giảm, rồi coi vùng đó là hỗ trợ. Chiều giảm đối xứng hoàn toàn.
+
+Tên gọi này đến từ phương pháp Inner Circle Trader của Michael J. Huddleston. Đây là cách đặt tên cho một hình dạng trên biểu đồ, không phải phép đo lệnh của bất kỳ ai.
+
+## Trình tự bốn bước
+
+Thứ tự các sự kiện quyết định tên gọi, nên hãy đánh số chúng.
+
+<Steps>
+
+1. Một Order Block giảm hình thành: cây nến tăng cuối cùng trước một nhịp đẩy xuống.
+2. Nhịp đó đi xuống dưới một đáy cũ và lấy các lệnh dừng lỗ nằm ở đó (quét thanh khoản).
+3. Giá đảo chiều bằng nhịp mạnh và **đóng cửa** trên đỉnh của Order Block.
+4. Giá quay lại đúng vùng đó từ phía trên và kiểm tra nó như một hỗ trợ.
+
+</Steps>
+
+<CandleSketch
+  id="breaker-tang"
+  title="Breaker Block tăng qua bốn bước"
+  caption="1: nến tăng trước nhịp giảm. 2: quét đáy cũ. 3: đóng cửa trên vùng. 4: kiểm tra lại từ phía trên. Số minh họa."
+  candles={[[106,106.5,101,102],[102,103,100,100.5],[100.5,104,100.2,103.5],[103.5,107,103,106.5],[106.5,106.8,102,102.5],[102.5,103,98,101],[101,105.5,100.8,105],[105,111,104.5,110.5],[110.5,111,107.5,108],[108,108.5,105.5,107.5],[107.5,113,107,112.5]]}
+  zones={[{ from: 3, top: 107, bottom: 103, label: 'Breaker', tone: 'up' }]}
+  levels={[{ price: 100, from: 1, label: 'Đáy cũ 100' }]}
+  marks={[{ bar: 3, side: 'above', label: '1. OB giảm' }, { bar: 5, side: 'below', label: '2. Quét đáy' }, { bar: 7, side: 'above', label: '3. Phá lên' }, { bar: 9, side: 'below', label: '4. Kiểm tra lại' }]}
+/>
+
+Trong hình, cây nến tăng dao động từ `103` đến `107`. Nhịp giảm xuống tới `98`, thấp hơn đáy cũ `100`. Sau đó một cây nến đóng cửa tại `110,5`, trên `107`. Giá hồi về `105,5`, nằm trong vùng, rồi đi lên tiếp.
+
+Breaker Block giảm: giá quét một đỉnh cũ, đảo chiều, đóng cửa dưới cây nến giảm cuối cùng của nhịp tăng, rồi kiểm tra lại vùng đó từ phía dưới.
+
+## Breaker Block khác mitigation block ở đâu
+
+Lúc giá kiểm tra lại, hai loại nhìn rất giống nhau. Khác biệt nằm ở bước 2.
+
+| | Breaker Block | Mitigation block |
+| --- | --- | --- |
+| Trước khi đảo chiều | Giá quét đáy hoặc đỉnh cũ | Giá không chạm tới được |
+| Ví dụ tăng, đáy cũ `100` | Nhịp giảm xuống `98` | Nhịp giảm dừng ở `101`, đáy cao hơn |
+| Sau đó | Đóng cửa xuyên vùng, kiểm tra lại | Đóng cửa xuyên vùng, kiểm tra lại |
+
+Nhiều người đánh giá Breaker cao hơn vì lần quét cho thấy [thanh khoản](/ict/liquidity/) chờ sẵn đã bị lấy trước khi giá quay đầu. Đó là quan điểm của phương pháp. Hãy kiểm tra bằng sổ ghi lệnh của bạn trước khi tăng khối lượng vì nó.
+
+## Điểm vào, dừng lỗ và mục tiêu
+
+Dùng hình chiều tăng ở trên:
+
+- **Điểm vào:** khi giá quay lại vùng, ví dụ tại mép trên `107`.
+- **Dừng lỗ:** dưới vùng, tại `102,5`, hoặc dưới đáy quét, tại `97,5`.
+- **Mục tiêu:** một đỉnh cũ phía trên, chọn từ trước. Giả sử đỉnh đó ở `116`.
+
+| Dừng lỗ | Rủi ro | Khoảng tới `116` | Bội số R |
+| --- | --- | --- | --- |
+| Dưới vùng, `102,5` | `4,5` | `9` | `2R` |
+| Dưới đáy quét, `97,5` | `9,5` | `9` | khoảng `0,95R` |
+
+Dừng lỗ gần cho bội số R gấp đôi nhưng cũng dễ bị chạm hơn. Chọn kiểu nào trước khi vào lệnh, rồi tính khối lượng theo mức rủi ro.
+
+## Khi nào hủy
+
+Bỏ ý định nếu gặp một trong các trường hợp:
+
+- Khi kiểm tra lại, có nến đóng cửa dưới vùng. Vai trò hỗ trợ không được giữ.
+- Bước 3 chỉ là râu nến vượt `107`, không có giá đóng cửa.
+- Giá đạt mục tiêu trước khi quay lại. Nhịp đó đã đi xong.
+- Không có bước quét. Hãy gọi nó là mitigation block và đánh giá riêng.
+- Nến đảo chiều nhỏ và chồng lên nhau, chưa đủ để coi là [chuyển cấu trúc](/ict/market-structure-shift/).
+
+## Lỗi thường gặp
+
+- **Bắt đầu đọc từ lúc kiểm tra lại.** Đánh số bước 1 đến 3 trước. Thiếu một bước thì không phải Breaker.
+- **Đánh dấu nhầm nến.** Ở chiều tăng, vùng là cây nến tăng trước nhịp giảm quét đáy, không phải cây nến giảm gần đáy.
+- **Đi ngược khung lớn.** Breaker tăng nằm ngay dưới một vùng cung khung ngày thì không còn nhiều chỗ để chạy.
+- **Dời dừng lỗ sau khi vào.** Mức đã chọn bị chạm nghĩa là cách đọc của bạn đang sai.
+
+## Câu hỏi thường gặp
+
+### Bước quét có cần nến đóng cửa dưới đáy cũ không?
+
+Không. Râu nến vượt qua mức là đủ để chạm các lệnh dừng ở đó. Bước 3 thì khác: bài này yêu cầu giá đóng cửa.
+
+### Giá có thể kiểm tra Breaker nhiều lần không?
+
+Có. Nhiều người chỉ giao dịch lần quay lại đầu tiên, vì ở những lần sau một phần lệnh tại đó đã được khớp.
+
+### Order Block nào bị phá cũng là Breaker sao?
+
+Không. Thiếu bước quét trước khi đảo chiều thì đó là mitigation block. Thiếu nhịp mạnh thì đó chỉ là một vùng không giữ được.
+
+### Xem các vùng này trên pnfTrading ở đâu?
+
+Lớp `Order Blocks` trong tab `Indicators` đánh dấu Order Block. Việc vùng nào đã thành Breaker thì bạn tự xét theo trình tự ở trên.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Order Block là gì" icon="open-book">
+    Vùng xuất phát của một Breaker.
+
+    [Đọc bài →](/ict/order-block/)
+  </Card>
+  <Card title="Market Structure Shift" icon="right-arrow">
+    Phân biệt đảo chiều thật với một nhịp hồi.
+
+    [Đọc bài →](/ict/market-structure-shift/)
+  </Card>
+  <Card title="Thanh khoản trong ICT" icon="magnifier">
+    Lệnh dừng thường được cho là nằm ở đâu.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Mọi mức giá trong bài là số minh họa.

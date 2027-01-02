@@ -1,0 +1,141 @@
+---
+title: What is an Order Block
+description: 'An Order Block is the last opposite candle before a strong move that breaks structure. How to pick it, draw the zone, filter it and place a stop.'
+date: 2027-01-02
+sidebar:
+  order: 11
+  label: Order Block
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A bullish Order Block is the last down candle before a strong move up that breaks structure. A bearish Order Block is the last up candle before a strong move down that does the same. Traders mark that candle as a zone and wait to see how price behaves when it comes back.
+
+The term comes from the Inner Circle Trader (ICT) method taught by Michael J. Huddleston. The usual story is that large players built positions inside that candle. That is the method's explanation. A price chart does not show who sent which order, and nothing on it proves that accumulation happened there.
+
+## Which candle to pick
+
+Start from the move, then walk backward to the candle.
+
+<Steps>
+
+1. Find a strong move (displacement): large bodies, small wicks, clearly bigger than the candles around it.
+2. Check that the move closed beyond the nearest swing high or swing low. That is the [break of structure](/en/ict/market-structure-shift/).
+3. Go back to the last candle that closed in the opposite direction before the move began.
+4. Draw the zone from that candle's low to its high.
+
+</Steps>
+
+<CandleSketch
+  id="ob-tang"
+  title="Bullish Order Block and the return to it"
+  caption="The last down candle before the move that closed above the old high. Illustrative numbers."
+  candles={[[104,108,103.5,107],[107,107.5,103,104],[104,105,101.5,102],[102,102.5,99,100],[100,106,99.8,105.5],[105.5,111,105,110.5],[110.5,111.5,106,107],[107,107.5,101.2,103],[103,109,102.5,108.5]]}
+  zones={[{ from: 3, top: 102.5, bottom: 99, label: 'Order Block', tone: 'up' }]}
+  levels={[{ price: 108, from: 0, label: 'Old high 108' }, { price: 101, from: 3, label: '50% body 101', tone: 'warn' }]}
+  marks={[{ bar: 3, side: 'below', label: 'OB candle' }, { bar: 5, side: 'above', label: 'Structure break' }, { bar: 7, side: 'below', label: 'Return' }]}
+/>
+
+<CandleSketch
+  id="ob-giam"
+  title="Bearish Order Block"
+  caption="The mirror case: the last up candle before the move that closed below the old low. Illustrative numbers."
+  candles={[[106,106.5,102,103],[103,107,102.5,106],[106,108.5,105,108],[108,111,107.5,110],[110,110.2,104,104.5],[104.5,105,99,99.5],[99.5,104,98.5,103],[103,108.8,102.5,107],[107,107.5,101,101.5]]}
+  zones={[{ from: 3, top: 111, bottom: 107.5, label: 'Order Block', tone: 'down' }]}
+  levels={[{ price: 102, from: 0, label: 'Old low 102' }, { price: 109, from: 3, label: '50% body 109', tone: 'warn' }]}
+  marks={[{ bar: 3, side: 'above', label: 'OB candle' }, { bar: 5, side: 'below', label: 'Structure break' }, { bar: 7, side: 'above', label: 'Return' }]}
+/>
+
+## Zone edges and the mean threshold
+
+In the bullish example, the candle opened at `102`, closed at `100`, and ranged from `99` to `102.5`. The zone is `99` to `102.5`.
+
+The mean threshold is the midpoint of the **body**, not of the whole candle: `(102 + 100) / 2 = 101`. The midpoint of the full range would be `100.75`. The bearish example works the same way: body `108` to `110`, mean threshold `109`.
+
+Where you enter inside the zone changes both the reward and the chance of being filled. With a stop at `98.5` and a target at the high of the move, `111.5`:
+
+| Entry | Risk | Reward to target | R multiple | Filled in the figure |
+| --- | --- | --- | --- | --- |
+| Top of zone, `102.5` | `4` | `9` | `2.25R` | Yes |
+| Mean threshold, `101` | `2.5` | `10.5` | `4.2R` | No, the low was `101.2` |
+
+The deeper entry looks far better on paper, yet in this example it never trades.
+
+## Three filters
+
+A chart is full of candles that could be called an Order Block. Keep a zone only if it passes all three.
+
+| Filter | How to check | Drop the zone when |
+| --- | --- | --- |
+| Displacement | Candles leaving the zone are clearly larger than recent ones | Price drifts away in small overlapping candles |
+| Break of structure | A candle **closes** beyond the prior swing high or low | Only a wick crosses the level |
+| Fresh zone | Price has not returned to it since the move | It has already been tested, or a candle closed through it |
+
+A [Fair Value Gap](/en/ict/fair-value-gap/) left by the same move is a common extra check. See [combining OB and FVG](/en/ict/order-block-and-fair-value-gap/) for what it adds and what it does not.
+
+## Entry, stop and invalidation
+
+For a bullish Order Block:
+
+- **Entry:** on the return into the zone, either at the top edge or at the mean threshold. Some traders wait for a [structure shift](/en/ict/market-structure-shift/) on a lower timeframe first.
+- **Stop loss:** just below the low of the zone.
+- **Target:** the nearest high above, chosen before you enter.
+- **Invalidation:** a candle closes below the zone. If the failed zone follows a liquidity sweep, read it as a possible [Breaker Block](/en/ict/breaker-block/).
+
+Reverse each line for a bearish Order Block.
+
+## Turning on the Order Blocks layer in pnfTrading
+
+Open `Chart Settings`, choose the `Indicators` tab and switch on `Order Blocks`. The layer is off by default and works on both Point & Figure and candle charts. On candle charts, `pnfTrading SDz` also draws Order Blocks along with supply and demand zones, break of structure and Fair Value Gaps.
+
+Treat the drawn zones as a starting list. Check each one against the three filters above, because the app may not choose candles by the same rule you use by hand. On P&F, compare them with [P&F supply and demand zones](/en/supply-demand/pnf-supply-demand/), which are built from columns and boxes with stated thresholds.
+
+## Common mistakes
+
+- **Marking every opposite candle.** Without displacement and a break of structure it is an ordinary pullback candle.
+- **Calling a wick a break.** Wait for the close.
+- **Reusing an old zone.** Each return weakens the reason to watch it.
+- **Ignoring the higher timeframe.** A bullish zone on a 5-minute chart inside a daily downtrend is working against the larger move.
+- **Treating the institutional story as evidence.** The zone is a rule for where to look and where you are wrong. Only your own recorded trades can tell you whether it helps.
+
+## Frequently asked questions
+
+### Do I use the wicks or only the body?
+
+This article uses the full candle, low to high, for the zone, and the body for the mean threshold. Some traders draw only the body. Pick one and keep it, so your records can be compared.
+
+### What if several opposite candles appear before the move?
+
+Use the last one. Some traders merge the whole cluster, which gives a wider zone and a wider stop.
+
+### Is an Order Block the same as a demand zone?
+
+They overlap. A demand zone is drawn around a sideways base. A bullish Order Block is a single candle and requires a break of structure.
+
+### Which timeframe works best?
+
+No timeframe is proven best. A common routine is to mark zones on a higher timeframe and time entries on a lower one.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Breaker Block" icon="right-arrow">
+    What happens to a zone after it fails.
+
+    [Read the article →](/en/ict/breaker-block/)
+  </Card>
+  <Card title="Combining OB and FVG" icon="open-book">
+    Using the gap from the same move to narrow the entry.
+
+    [Read the article →](/en/ict/order-block-and-fair-value-gap/)
+  </Card>
+  <Card title="P&F supply and demand zones" icon="magnifier">
+    Zones with rules you can count in columns and boxes.
+
+    [Read the article →](/en/supply-demand/pnf-supply-demand/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. All prices in this article are illustrative numbers.

@@ -1,0 +1,127 @@
+---
+title: Breaker Block
+description: 'A Breaker Block is a failed Order Block used from the other side after a liquidity sweep. The four steps, entry, stop, and when to cancel it.'
+date: 2027-01-02
+sidebar:
+  order: 12
+  label: Breaker Block
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A Breaker Block is an [Order Block](/en/ict/order-block/) that failed after a liquidity sweep and is now used from the other side. In the bullish case, price takes out an old low, reverses, breaks up through a bearish Order Block, and then treats that zone as support. The bearish case is the mirror image.
+
+The name comes from the Inner Circle Trader method of Michael J. Huddleston. It is a way of naming a pattern on the chart, not a measurement of anyone's orders.
+
+## The sequence, in order
+
+The order of events decides the name, so number them.
+
+<Steps>
+
+1. A bearish Order Block forms: the last up candle before a push down.
+2. That push goes below an old low and takes the stops resting there (a liquidity sweep).
+3. Price reverses with displacement and **closes** above the top of the Order Block.
+4. Price returns to the same zone from above and tests it as support.
+
+</Steps>
+
+<CandleSketch
+  id="breaker-tang"
+  title="Bullish Breaker Block in four steps"
+  caption="1: the up candle before the drop. 2: the sweep of the old low. 3: a close above the zone. 4: the retest from above. Illustrative numbers."
+  candles={[[106,106.5,101,102],[102,103,100,100.5],[100.5,104,100.2,103.5],[103.5,107,103,106.5],[106.5,106.8,102,102.5],[102.5,103,98,101],[101,105.5,100.8,105],[105,111,104.5,110.5],[110.5,111,107.5,108],[108,108.5,105.5,107.5],[107.5,113,107,112.5]]}
+  zones={[{ from: 3, top: 107, bottom: 103, label: 'Breaker', tone: 'up' }]}
+  levels={[{ price: 100, from: 1, label: 'Old low 100' }]}
+  marks={[{ bar: 3, side: 'above', label: '1. Bearish OB' }, { bar: 5, side: 'below', label: '2. Sweep' }, { bar: 7, side: 'above', label: '3. Break' }, { bar: 9, side: 'below', label: '4. Retest' }]}
+/>
+
+In the figure, the up candle ranges from `103` to `107`. The drop reaches `98`, below the old low at `100`. A later candle closes at `110.5`, above `107`. The return reaches `105.5`, inside the zone, and price turns up again.
+
+For a bearish Breaker Block: price sweeps an old high, reverses, closes below the last down candle of the rally, and later retests that zone from below.
+
+## Breaker Block versus mitigation block
+
+The two look alike on the retest. The difference is step 2.
+
+| | Breaker Block | Mitigation block |
+| --- | --- | --- |
+| Before the reversal | Price sweeps the old low or high | Price fails to reach it |
+| Bullish example, old low `100` | Drop reaches `98` | Drop stops at `101`, a higher low |
+| Then | Close through the zone, retest | Close through the zone, retest |
+
+Many traders give more weight to the Breaker because the sweep shows that resting [liquidity](/en/ict/liquidity/) was taken before the turn. That preference is part of the method. Test it on your own records before sizing up on it.
+
+## Entry, stop and target
+
+Using the bullish figure:
+
+- **Entry:** on the return into the zone, for example at the top edge `107`.
+- **Stop loss:** below the zone, at `102.5`, or below the sweep low, at `97.5`.
+- **Target:** an old high above, chosen in advance. Say it sits at `116`.
+
+| Stop | Risk | Reward to `116` | R multiple |
+| --- | --- | --- | --- |
+| Below the zone, `102.5` | `4.5` | `9` | `2R` |
+| Below the sweep, `97.5` | `9.5` | `9` | about `0.95R` |
+
+The tighter stop doubles the R multiple and is hit more easily. Decide which one you use before the trade, and size the position from the risk.
+
+## When the setup is off
+
+Cancel the idea if any of these happens:
+
+- A candle closes below the zone on the retest. The support role did not hold.
+- Step 3 was only a wick above `107`, with no close.
+- Price reaches the target before it comes back. The move has already played out.
+- There was no sweep. Label it a mitigation block and judge it separately.
+- The reversal candles are small and overlapping, so there is no [structure shift](/en/ict/market-structure-shift/) worth the name.
+
+## Common mistakes
+
+- **Starting from the retest.** Number steps 1 to 3 first. If one is missing, it is not a Breaker.
+- **Marking the wrong candle.** In the bullish case the zone is the up candle before the drop that swept the low, not a down candle near the bottom.
+- **Fighting the higher timeframe.** A bullish Breaker under a daily supply zone has little room to run.
+- **Moving the stop after entry.** If the level you chose is hit, the reading was wrong for now.
+
+## Frequently asked questions
+
+### Does the sweep need a candle to close below the old low?
+
+No. A wick beyond the level is enough to take the stops there. The break in step 3 is different: this article asks for a close.
+
+### Can price test a Breaker more than once?
+
+It can. The first return is the one most traders act on, because later visits come after some orders at that level have already been filled.
+
+### Is every broken Order Block a Breaker?
+
+No. Without the sweep before the reversal it is a mitigation block, and without displacement it is just a zone that did not hold.
+
+### Where can I see the zones in pnfTrading?
+
+The `Order Blocks` layer in the `Indicators` tab marks Order Blocks. Breaker status is something you work out from the sequence above.
+
+## Further reading
+
+<CardGrid>
+  <Card title="What is an Order Block" icon="open-book">
+    The zone a Breaker starts from.
+
+    [Read the article →](/en/ict/order-block/)
+  </Card>
+  <Card title="Market Structure Shift" icon="right-arrow">
+    How to tell a real turn from a pullback.
+
+    [Read the article →](/en/ict/market-structure-shift/)
+  </Card>
+  <Card title="Liquidity in ICT" icon="magnifier">
+    Where resting stops are assumed to sit.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. All prices in this article are illustrative numbers.

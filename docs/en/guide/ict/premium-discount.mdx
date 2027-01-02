@@ -1,0 +1,160 @@
+---
+title: Premium and Discount zones
+description: 'Premium and discount tell you if price is expensive or cheap inside the current dealing range: above 50% is premium, below 50% is discount.'
+date: 2027-01-02
+sidebar:
+  order: 2
+  label: 'Premium and Discount'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+To know whether price is expensive or cheap, take the current range from low to high and split it in
+half. Above the 50% line is **premium**, below it is **discount**. The line itself is called
+equilibrium. This vocabulary belongs to the ICT (Inner Circle Trader) method of
+Michael J. Huddleston.
+
+## The dealing range
+
+The **dealing range** is the swing you measure: one clear swing low and one clear swing high that
+price is currently working between. Everything else follows from those two points.
+
+<Steps>
+
+1. Choose the timeframe you trade from, for example the 4-hour or daily chart.
+2. Find the latest swing that moved with force and broke earlier structure.
+3. Mark its lowest and highest prices, wicks included.
+4. Compute equilibrium: `(high + low) / 2`.
+
+</Steps>
+
+For a range from `100` to `120`, equilibrium is `110`.
+
+<CandleSketch
+  id="premium-discount-chia-doi"
+  title="A range from 100 to 120 split at 110"
+  caption="Price has rallied to 120 and pulled back to 106, inside discount. Illustrative numbers."
+  candles={[[101,104,100,103],[103,110,102,109],[109,116,108,115],[115,120,113,114],[114,115,107,108],[108,111,105,106]]}
+  zones={[
+    { from: 0, top: 120, bottom: 110, label: 'Premium', tone: 'down' },
+    { from: 0, top: 110, bottom: 100, label: 'Discount', tone: 'up' },
+  ]}
+  levels={[{ price: 110, label: 'Equilibrium 110' }]}
+/>
+
+## How to use the two halves
+
+The idea is simple: look for buys in the cheaper half and sells in the expensive half.
+
+| Your directional view | Preferred area | Area to be patient in |
+| --- | --- | --- |
+| Up | Discount | Premium |
+| Down | Premium | Discount |
+
+The view on direction comes first, for instance from your [daily bias](/en/ict/daily-bias/). Being
+in discount is not a buy signal. In a strong downtrend, price can look cheap against the last range
+and keep falling into a new one.
+
+A quick position figure helps: `(price − low) / (high − low)`. Price at `106` in a `100` to `120`
+range sits at `30%`, so it is in discount.
+
+For a short idea the reading flips. Suppose price fell from `120` to `100` and is now bouncing. A
+bounce to `113` has recovered `65%` of the range, so it is in premium and worth watching for a sell.
+A bounce that stalls at `106` is still in discount, where selling gives a poor location.
+
+## Choose the wrong range, get the wrong answer
+
+Here one chart holds two ranges. The large one runs from `80` to `120`. A smaller, more recent one
+runs from `96` to `112`. The last close is `102`.
+
+<CandleSketch
+  id="premium-discount-hai-bien-do"
+  title="The same price is premium in one range and discount in another"
+  caption="Price 102 is above the large midpoint 100 but below the small midpoint 104. Illustrative numbers."
+  candles={[[84,86,80,85],[85,98,84,97],[97,110,96,109],[109,120,108,117],[117,118,104,105],[105,106,96,98],[98,109,97,108],[108,112,106,107],[107,108,101,102]]}
+  levels={[
+    { price: 120, from: 3, label: 'Large high 120' },
+    { price: 112, from: 7, label: 'Small high 112', tone: 'warn' },
+    { price: 104, from: 5, label: 'Small EQ 104', tone: 'warn' },
+    { price: 100, label: 'Large EQ 100' },
+    { price: 96, from: 5, label: 'Small low 96', tone: 'warn' },
+    { price: 80, label: 'Large low 80' },
+  ]}
+/>
+
+| Range | Equilibrium | Position of 102 | Verdict |
+| --- | --- | --- | --- |
+| `80` to `120` | `100` | `55%` | Premium |
+| `96` to `112` | `104` | `37.5%` | Discount |
+
+Neither is a calculation error. They answer different questions. A trader holding for weeks reads the
+large range; a trader working the latest swing reads the small one. Decide which range matches your
+holding time **before** you look at where price sits, and write the two prices down.
+
+## When to redraw
+
+Redraw when price closes beyond either end of the range and builds a new swing. Until then, keep the
+same two points. Moving them every few candles lets you justify any trade.
+
+<Aside type="caution" title="Not a valuation">
+Premium and discount here only describe position inside a price range. They say nothing about a
+company's earnings, assets or fair value. A stock in ICT discount can still be expensive on
+fundamentals.
+</Aside>
+
+## Finer levels inside each half
+
+Many ICT traders narrow the search further. For a buy after an up swing, they watch the zone where
+price has given back 62% to 79% of the swing, which sits well inside discount. The setup and the
+levels are covered in [ICT Fibonacci levels](/en/ict/fibonacci-levels/).
+
+You can also compare the halves with what sits inside them. Gaps in the lower half and untouched
+highs above give a direction of travel, as described in
+[internal and external liquidity](/en/ict/internal-external-liquidity/).
+
+## Limits you should know
+
+- Two people can pick different swing points and reach opposite conclusions.
+- The 50% line is a convention. Price owes it no reaction.
+- In a one-way trend, price may stay in premium for a long time while still rising.
+- The zones give location only. You still need a trigger, a stop loss and a target.
+
+## Frequently asked questions
+
+### Do I use wicks or closes for the range?
+
+Wicks are the usual choice because they are the prices that actually traded. Whatever you choose,
+apply it the same way every time.
+
+### Is equilibrium support or resistance?
+
+Treat it as a dividing line. Price often crosses it with no reaction at all.
+
+### Which timeframe should the range come from?
+
+One step or two above your entry timeframe. If you enter on a 15-minute chart, a range from the
+4-hour chart is a reasonable frame.
+
+## Further reading
+
+<CardGrid>
+  <Card title="ICT Fibonacci levels" icon="right-arrow">
+    The 0.62 to 0.79 zone, where to anchor the tool and how to mark targets.
+
+    [Read the article →](/en/ict/fibonacci-levels/)
+  </Card>
+  <Card title="Internal and external liquidity" icon="open-book">
+    How price tends to travel between range edges and the gaps inside.
+
+    [Read the article →](/en/ict/internal-external-liquidity/)
+  </Card>
+  <Card title="Daily Bias" icon="magnifier">
+    Settle the direction before deciding what counts as cheap or expensive.
+
+    [Read the article →](/en/ict/daily-bias/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers.

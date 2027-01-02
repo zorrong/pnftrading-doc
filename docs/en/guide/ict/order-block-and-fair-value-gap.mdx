@@ -1,0 +1,126 @@
+---
+title: Combining an Order Block with a Fair Value Gap
+description: 'Why an Order Block with a Fair Value Gap is preferred, how to use the overlap for entry, a short decision tree, and one winning and one losing case.'
+date: 2027-01-02
+sidebar:
+  order: 14
+  label: Combining OB and FVG
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+An [Order Block](/en/ict/order-block/) with a [Fair Value Gap](/en/ict/fair-value-gap/) is preferred because the gap shows the move away from the candle was fast, and the shared area gives a narrower place to enter. The two marks come from the same burst of price, though. They are one piece of evidence described twice, not two independent confirmations.
+
+Both concepts come from the Inner Circle Trader method of Michael J. Huddleston.
+
+## One move, two marks
+
+The Order Block is the last opposite candle before the move. The Fair Value Gap is the price area that three consecutive candles inside the move left untraded by their wicks. For a bullish gap, the high of candle 1 is below the low of candle 3.
+
+| In the example | Calculation | Zone |
+| --- | --- | --- |
+| Order Block | Low and high of the last down candle | `99` to `104` |
+| Fair Value Gap | High of candle 1 is `102`, low of candle 3 is `105` | `102` to `105` |
+| Overlap | Higher of the two lows, lower of the two highs | `102` to `104` |
+
+The two do not always overlap. If the Order Block candle is itself candle 1 of the gap, the gap starts at the top of the block, so the zones only touch. That still counts as having both. Use the gap edge or the block edge as your level, and do not invent an overlap.
+
+## A short decision tree
+
+Ask the questions in this order.
+
+<Steps>
+
+1. Did a candle close beyond a swing high or low with displacement? If not, stop. Neither mark is worth trading.
+2. **Both OB and FVG, overlapping:** use the overlap for the entry and the far side of the Order Block for the stop.
+3. **Both, only touching or apart:** plan the first entry at the zone price reaches first, and decide in advance whether you still take the deeper one.
+4. **Order Block only:** trade it by the [Order Block rules](/en/ict/order-block/), and treat the move as slower.
+5. **FVG only:** there is no clear opposite candle near the start. Follow an [FVG strategy](/en/ict/fair-value-gap-strategy/), with the stop beyond the swing that started the move.
+
+</Steps>
+
+## The winning case
+
+<CandleSketch
+  id="chong-thang"
+  title="Overlapping OB and FVG: the winning case"
+  caption="Price returns into the overlap, holds and reaches the old high at 115. Illustrative numbers."
+  candles={[[104,107,103.5,106],[106,106.5,102.5,103],[103,104,99,100],[100,102,99.8,101.5],[101.5,109,101.3,108.5],[108.5,110,105,109],[109,109.5,104.5,105.5],[105.5,106,102.8,103.5],[103.5,109,103.2,108.5],[108.5,115.5,108,115]]}
+  zones={[{ from: 2, top: 104, bottom: 99, label: 'Order Block', tone: 'up' }, { from: 4, top: 105, bottom: 102, label: 'FVG', tone: 'neutral' }, { from: 5, top: 104, bottom: 102, label: 'Overlap', tone: 'warn' }]}
+  levels={[{ price: 115, from: 5, label: 'Target 115', tone: 'up' }, { price: 98.5, from: 5, label: 'Stop 98.5', tone: 'down' }]}
+  marks={[{ bar: 2, side: 'below', label: 'OB candle' }, { bar: 4, side: 'above', label: 'Displacement' }, { bar: 7, side: 'above', label: 'Entry' }]}
+/>
+
+Entry is at the top of the overlap, `104`. The stop is `98.5`, just under the Order Block. The target is an old high at `115`, known before the trade. Risk is `5.5`, reward is `11`, so `2R`.
+
+Compare the other places you could have entered, with the same stop and target:
+
+| Entry | Risk | R multiple | Filled |
+| --- | --- | --- | --- |
+| Top of FVG, `105` | `6.5` | about `1.54R` | Yes |
+| Top of overlap, `104` | `5.5` | `2R` | Yes |
+| Bottom of overlap, `102` | `3.5` | about `3.71R` | No, the low was `102.8` |
+
+## The losing case
+
+<CandleSketch
+  id="chong-thua"
+  title="The same zones: the losing case"
+  caption="Price fills the entry, falls through both zones and hits the stop. Illustrative numbers."
+  candles={[[104,107,103.5,106],[106,106.5,102.5,103],[103,104,99,100],[100,102,99.8,101.5],[101.5,109,101.3,108.5],[108.5,110,105,109],[109,109.5,104.5,105.5],[105.5,106,101,101.5],[101.5,102,97.5,98]]}
+  zones={[{ from: 2, top: 104, bottom: 99, label: 'Order Block', tone: 'up' }, { from: 4, top: 105, bottom: 102, label: 'FVG', tone: 'neutral' }, { from: 5, top: 104, bottom: 102, label: 'Overlap', tone: 'warn' }]}
+  levels={[{ price: 98.5, from: 5, label: 'Stop 98.5', tone: 'down' }]}
+  marks={[{ bar: 7, side: 'above', label: 'Entry' }, { bar: 8, side: 'below', label: 'Stopped out' }]}
+/>
+
+Everything up to the return is identical. The entry at `104` fills, the next candles cut through both zones, and the stop at `98.5` is hit for a loss of `1R`. Nothing on the chart at the moment of entry told these two cases apart.
+
+The failed block may become a [Breaker Block](/en/ict/breaker-block/) for the other direction, if the sequence for it is complete. It is not a reason to widen the stop or to add to the losing position.
+
+## Why the overlap is not double confirmation
+
+The gap exists because the candles after the Order Block moved fast. The break of structure happened for the same reason. Counting the block, the gap and the break as three votes overstates what you know. Evidence from somewhere else adds more, for example the trend on a higher timeframe or an old level that was set before this move began.
+
+## Limits to keep in mind
+
+- A narrower entry zone means a better R multiple and fewer fills. Record missed trades too, or your results will look better than they were.
+- Charts marked after the fact make every zone look obvious. Mark zones before price returns.
+- The `Order Blocks` layer in pnfTrading marks blocks, and on candle charts `pnfTrading SDz` also shows Fair Value Gaps. Check what it draws against your own rules.
+
+## Frequently asked questions
+
+### Which comes first, the OB or the FVG?
+
+The Order Block candle comes first in time. The gap appears during the move that follows.
+
+### What if the gap is filled before price reaches the block?
+
+Filling the gap does not cancel the block. A candle closing beyond the far side of the block does.
+
+### Should the stop go under the overlap?
+
+That is a much tighter stop. This article keeps it under the Order Block, because that is the level where the reading is wrong.
+
+## Further reading
+
+<CardGrid>
+  <Card title="What is an Order Block" icon="open-book">
+    How to choose the candle and filter the zone.
+
+    [Read the article →](/en/ict/order-block/)
+  </Card>
+  <Card title="Fair Value Gap strategy" icon="right-arrow">
+    Entries built on the gap alone.
+
+    [Read the article →](/en/ict/fair-value-gap-strategy/)
+  </Card>
+  <Card title="Breaker Block" icon="magnifier">
+    What to do with a block that failed.
+
+    [Read the article →](/en/ict/breaker-block/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. All prices in this article are illustrative numbers.

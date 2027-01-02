@@ -1,0 +1,140 @@
+---
+title: 'Power of 3 (PO3)'
+description: 'Power of 3 theo ICT chia một ngày hoặc một tuần thành tích lũy, thao túng, phân phối (AMD): dấu hiệu từng pha và giới hạn.'
+date: 2027-01-02
+sidebar:
+  order: 18
+  label: 'Power of 3'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Power of 3 (PO3) mô tả một chu kỳ giao dịch qua ba pha: tích lũy, thao túng và phân phối, thường viết tắt là AMD. Trong một ngày tăng, giá đi trong biên độ hẹp quanh giá mở cửa, sau đó nhúng xuống dưới mốc này, rồi đi lên trong phần lớn thời gian còn lại. Khái niệm được ghi công cho [Michael J. Huddleston](<https://fxopen.com/blog/en/what-is-ict-po3-and-how-do-traders-use-it/amp/>), tức Inner Circle Trader (ICT).
+
+## Ba pha
+
+| Pha | Biểu đồ làm gì | Bạn làm gì |
+| --- | --- | --- |
+| Tích lũy | Biên độ nhỏ quanh giá mở cửa | Đánh dấu đỉnh và đáy biên độ |
+| Thao túng | Đẩy ra khỏi biên độ, ngược hướng về sau | Quan sát, chờ cú đẩy thất bại |
+| Phân phối | Đi một mạch theo hướng ngược lại, rời biên độ | Quản lý vị thế đã mở sau khi xác nhận |
+
+"Phân phối" ở đây là nhịp mở rộng, lúc giá đi phần chính của ngày. "Thao túng" là tên mà mô hình đặt cho pha giữa. Nó không chứng minh có ai đang điều khiển thị trường.
+
+## Một ngày, ba pha
+
+<CandleSketch
+  id="po3"
+  title="Một ngày chia thành tích lũy, thao túng và phân phối"
+  caption="Một ngày tăng, số minh họa."
+  candles={[[100,101,99.2,100.5],[100.5,101.2,99.5,99.8],[99.8,100.8,99.3,100.3],[100.3,100.5,96.5,97.2],[97.2,99.8,97,99.5],[99.5,102.5,99.3,102.2],[102.2,105,101.8,104.6],[104.6,106,103.5,104],[104,108,103.8,107.5],[107.5,107.8,106,106.8]]}
+  spans={[
+    { from: 0, to: 2, label: 'Tích lũy' },
+    { from: 3, to: 4, label: 'Thao túng' },
+    { from: 5, to: 9, label: 'Phân phối' },
+  ]}
+  levels={[{ price: 100, label: 'Giá mở cửa', tone: 'warn' }]}
+/>
+
+Giá mở ở `100` và nằm trong khoảng `99,2` tới `101,2`. Sau đó nó rơi xuống `96,5`, quay đầu, leo tới `108` và đóng cửa ở `106,8`. Cú rơi đó chính là [Judas Swing](/ict/judas-swing/).
+
+## PO3 trong một cây nến
+
+Gộp cả ngày trên thành một nến ngày, ba pha vẫn còn đó:
+
+| Phần của nến | Giá trị | Độ dài | Pha tương ứng |
+| --- | --- | --- | --- |
+| Giá mở cửa | 100 | | Tích lũy diễn ra quanh đây |
+| Râu dưới | 96,5 tới 100 | 3,5 | Thao túng |
+| Thân nến | 100 tới 106,8 | 6,8 | Phân phối |
+| Râu trên | 106,8 tới 108 | 1,2 | Trả lại một phần trước giờ đóng |
+
+Cả biên độ là `11,5`, râu dưới chiếm khoảng 30%. Ngày giảm thì ngược lại: râu trên ngắn do pha thao túng, rồi thân giảm dài.
+
+Riêng cây nến không cho biết thứ tự sự kiện. Một nến có cùng giá mở, cao, thấp, đóng vẫn có thể đã tăng trước rồi mới nhúng xuống. Hãy kiểm trên khung nhỏ hơn.
+
+## Ngày và tuần
+
+| | PO3 ngày | PO3 tuần |
+| --- | --- | --- |
+| Mốc | Giá mở nửa đêm New York | Giá mở tuần |
+| Tích lũy | Thường là khung Á | Thường là đầu tuần |
+| Thao túng | Thường là London | Đáy hoặc đỉnh tuần hay hình thành trước giữa tuần |
+| Phân phối | London và New York | Phần còn lại của tuần |
+
+Các vị trí này là xu hướng hay gặp, không phải lịch cố định. Giờ các phiên có ở bài [Kill Zones](/ict/kill-zones/), còn [Quarterly Theory](/ict/quarterly-theory/) là một cách khác để chia cùng quãng thời gian đó.
+
+## So với pha tích lũy của Wyckoff
+
+[Sơ đồ tích lũy](<https://chartschool.stockcharts.com/table-of-contents/market-analysis/wyckoff-analysis-articles/the-wyckoff-method-a-tutorial>) của Richard Wyckoff cũng gồm một vùng đi ngang rồi tới một nhịp đi xa, và cú "spring" trong đó nhúng dưới hỗ trợ rồi quay lại, trông rất giống pha thao túng.
+
+| | PO3 | Tích lũy Wyckoff |
+| --- | --- | --- |
+| Độ dài thường gặp | Vài giờ tới một tuần | Vài tuần tới hơn một năm |
+| Bằng chứng chính | Giờ trong ngày, giá mở cửa, cấu trúc | Giá và khối lượng trong vùng đi ngang |
+| Cú phá giả | Nằm sẵn trong mô hình | Spring hay gặp nhưng không bắt buộc |
+| "Phân phối" nghĩa là | Nhịp mở rộng sau cú giả | Một vùng tạo đỉnh riêng, nơi tay to bán ra |
+
+Dòng cuối gây nhầm nhiều nhất. Hai phương pháp dùng một chữ cho hai việc khác nhau.
+
+## Dùng khi thị trường đang chạy
+
+<Steps>
+
+1. Đặt [Daily Bias](/ict/daily-bias/) và ghi rõ điều gì sẽ chứng minh nó sai.
+2. Đánh dấu giá mở cửa và biên độ đầu phiên.
+3. Nếu giá rời biên độ ngược bias, chờ nó đóng cửa trở lại và phá cấu trúc.
+4. Chỉ vào lệnh sau đó, dừng lỗ ngoài điểm xa nhất của pha thao túng.
+5. Nếu giá cứ đi ngược bạn, các pha bạn chờ không có ở đó. Đứng ngoài.
+
+</Steps>
+
+## Giới hạn phải biết
+
+- **Nhìn lại thì rõ, đang chạy thì mờ.** Gần như ngày nào có râu nến, xong rồi, cũng dán được nhãn AMD.
+- **Không biết trước khi nào tích lũy kết thúc.** Một cú đẩy thứ hai ra khỏi biên độ là chuyện thường.
+- **Có ngày thiếu pha.** Giá có thể đi thẳng từ lúc mở, hoặc không hề rời biên độ.
+- **Bias gánh phần nặng nhất.** Bias sai thì nhịp "thao túng" mới là nhịp thật.
+- **Đếm cả lần sai.** Ghi mọi ngày bạn chờ AMD, không chỉ ngày nó diễn ra đúng.
+
+## Câu hỏi thường gặp
+
+### AMD là viết tắt của gì?
+
+Accumulation, manipulation, distribution: tích lũy, thao túng, phân phối, đúng thứ tự ba pha của PO3.
+
+### PO3 dùng được trên mọi khung thời gian không?
+
+Người ta áp dụng cho tuần, ngày và các khối ngắn hơn. Khối càng nhỏ càng nhiễu, nên kiểm riêng từng khung.
+
+### Pha thao túng có luôn là một cú quét không?
+
+Thường nó lấy một đỉnh hoặc đáy gần đó, nhưng có người cũng gọi nhịp ngược giá mở cửa là thao túng dù không lấy mức nào rõ ràng. Chọn một định nghĩa và giữ nguyên.
+
+### Điểm vào ở đâu?
+
+PO3 là bản đồ của cả ngày, chưa phải quy tắc vào lệnh. Hãy ghép nó với một xác nhận như MSS.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Judas Swing" icon="warning">
+    Chi tiết về pha thao túng.
+
+    [Đọc bài →](/ict/judas-swing/)
+  </Card>
+  <Card title="Quarterly Theory" icon="setting">
+    Chia thời gian thành bốn phần.
+
+    [Đọc bài →](/ict/quarterly-theory/)
+  </Card>
+  <Card title="Kill Zones" icon="right-arrow">
+    Giờ giấc đứng sau từng pha.
+
+    [Đọc bài →](/ict/kill-zones/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

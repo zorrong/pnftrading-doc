@@ -1,0 +1,137 @@
+---
+title: 'Implied Fair Value Gap khác FVG thường ở đâu'
+description: 'Implied Fair Value Gap dùng điểm giữa hai râu nến khi ba nến không để lại khoảng trống thật. Cách vẽ, và phân biệt với FVG và Inversion FVG.'
+date: 2027-01-02
+sidebar:
+  order: 10
+  label: 'Implied Fair Value Gap'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Implied Fair Value Gap là vùng vẽ bên trong một cây nến giữa rất lớn khi râu của hai nến hai bên chồng lên nhau, nên không có [Fair Value Gap](/ict/fair-value-gap/) thật. Vùng nằm giữa điểm giữa của hai râu đó. Nó thuộc nhóm khái niệm ICT của Michael J. Huddleston, ra đời sau và ít được chuẩn hóa hơn FVG thường.
+
+## Điều kiện
+
+1. Nến giữa có thân lớn, đi dứt khoát một hướng.
+2. Nến 1 có râu rõ chĩa vào phía thân đó, nến 3 cũng vậy.
+3. Hai nến ngoài chồng giá lên nhau, tức là không có khoảng trống thật.
+4. Điểm giữa hai râu vẫn còn cách nhau một khoảng.
+
+"Lớn" và "rõ" không có ngưỡng chính thức. Bạn tự đặt và giữ nguyên. Ví dụ, có người đòi thân nến giữa dài ít nhất gấp đôi mỗi thân bên cạnh. Con số đó chỉ là một lựa chọn cá nhân.
+
+## Hai mép vùng nằm ở đâu
+
+| Hướng | Mép dưới | Mép trên |
+| --- | --- | --- |
+| Tăng | Điểm giữa râu **trên** của nến 1 | Điểm giữa râu **dưới** của nến 3 |
+| Giảm | Điểm giữa râu **trên** của nến 3 | Điểm giữa râu **dưới** của nến 1 |
+
+Râu trên tính từ đỉnh thân tới đỉnh nến. Râu dưới tính từ đáy thân tới đáy nến. Cách lấy điểm giữa râu theo quy ước phổ biến mà [LuxAlgo mô tả](https://www.luxalgo.com/library/concept/implied-fvg/).
+
+## Ví dụ tăng
+
+<CandleSketch
+  id="implied-fvg-tang"
+  title="Implied Fair Value Gap tăng nằm giữa điểm giữa hai râu"
+  caption="Số minh họa. Hai râu chồng nhau từ 105 tới 106, vùng từ 104 tới 109."
+  candles={[[99,101,98,100],[100,106,99,102],[102,116,101.5,115],[115,117,105,113],[113,114,110,111],[111,112,107,108.5],[108.5,115,108,114.5]]}
+  zones={[{ from: 1, top: 109, bottom: 104, label: 'Implied FVG', tone: 'up' }]}
+  levels={[{ price: 106.5, from: 1, label: 'CE 106,5', tone: 'neutral' }]}
+  marks={[
+    { bar: 1, side: 'above', label: '1' },
+    { bar: 2, side: 'above', label: '2' },
+    { bar: 3, side: 'above', label: '3' },
+    { bar: 5, side: 'below', label: 'Kiểm tra lại' },
+  ]}
+/>
+
+Cách tính:
+
+| Bước | Số liệu | Kết quả |
+| --- | --- | --- |
+| Râu trên nến 1: đỉnh thân 102, đỉnh nến 106 | `(102 + 106) / 2` | 104 |
+| Râu dưới nến 3: đáy thân 113, đáy nến 105 | `(105 + 113) / 2` | 109 |
+| Kiểm tra khoảng trống thật | Đáy nến 3 là 105, thấp hơn đỉnh nến 1 là 106 | Không có FVG |
+| Điểm giữa vùng (CE) | `(104 + 109) / 2` | 106,5 |
+
+Nhìn trên hình: nhịp hồi đi qua mép trên 109 và xuống tới 107, chưa chạm điểm giữa 106,5, sau đó giá bật lên và đóng cửa ở 114,5. Đây là tình huống thuận lợi được vẽ ra để minh họa; ngoài thực tế giá có thể đi thẳng qua vùng.
+
+## Vẽ trong bốn bước
+
+<Steps>
+
+1. Tìm cây nến lớn vượt trội và xác nhận hai râu ngoài chồng nhau.
+2. Đánh dấu điểm giữa râu nến 1, phía hướng vào nến 2.
+3. Làm tương tự với nến 3.
+4. Nối hai mức thành một hộp, ví dụ bằng công cụ `Rectangle`, rồi chờ giá quay lại.
+
+</Steps>
+
+Tài liệu ghi lớp `pnfTrading SDz` vẽ FVG, không nhắc tới Implied Fair Value Gap, nên vùng này bạn tự vẽ.
+
+## Implied FVG, FVG và Inversion FVG
+
+Chữ viết tắt "IFVG" đang được dùng cho hai thứ khác nhau: Implied Fair Value Gap và Inversion Fair Value Gap. Nên viết đủ tên, và hỏi lại người kia đang nói cái nào.
+
+| | Fair Value Gap | Implied Fair Value Gap | Inversion Fair Value Gap |
+| --- | --- | --- | --- |
+| Có khoảng trống thật giữa nến 1 và 3? | Có | Không | Có, lúc ban đầu |
+| Vùng được dựng | Giữa hai đầu râu | Giữa điểm giữa hai râu | Chính là FVG cũ |
+| Điều tạo ra nó | Nhịp chạy nhanh | Nhịp chạy nhanh, râu chồng nhau | Giá đóng cửa xuyên qua một FVG |
+| Bản tăng được kỳ vọng làm | Hỗ trợ | Hỗ trợ | Hỗ trợ, từ một FVG giảm cũ |
+
+Inversion Fair Value Gap cùng lối nghĩ với [Breaker Block](/ict/breaker-block/): vùng đã thất bại được theo dõi từ phía ngược lại.
+
+## Dùng thế nào
+
+Hãy coi Implied Fair Value Gap là vùng theo dõi phụ. Cách đơn giản là đòi đúng những điều bạn đòi ở FVG thường: có bias, giá hồi vào vùng, và mức hủy tính theo giá đóng cửa (dưới 104 trong ví dụ). Các bước trong [chiến lược FVG](/ict/fair-value-gap-strategy/) dùng lại được.
+
+<Aside type="caution" title="Vùng được dựng theo quy ước">
+Không có mức giá nào trong dải này bị bỏ qua. Hai mép đến từ quy ước vẽ, nên người dùng quy ước khác sẽ ra hộp khác. Hãy đặt trọng số thấp hơn các cấu trúc nhìn thấy rõ, cho tới khi sổ ghi của bạn cho thấy điều khác.
+</Aside>
+
+## Lỗi thường gặp
+
+- Lấy đầu râu thay vì điểm giữa râu.
+- Nến lớn nào cũng gọi là implied gap, dù râu hai bên gần như không có.
+- Nhầm Implied Fair Value Gap với Inversion Fair Value Gap.
+- Giữ vùng sau khi giá đã đóng cửa xuyên qua.
+
+## Câu hỏi thường gặp
+
+### Nếu giữa nến 1 và nến 3 có khoảng trống thật thì sao?
+
+Đó là Fair Value Gap thường. Đánh dấu theo cách của FVG.
+
+### Nếu hai điểm giữa cắt qua nhau?
+
+Không còn chỗ cho vùng nào, nên không có Implied Fair Value Gap.
+
+### Có cần đợi nến 3 đóng cửa không?
+
+Cần. Râu của nến 3 nằm trong phép tính và còn đổi cho tới lúc đóng cửa.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Fair Value Gap" icon="open-book">
+    Khoảng trống ba nến nhìn thấy được, gốc của ý tưởng này.
+
+    [Đọc bài →](/ict/fair-value-gap/)
+  </Card>
+  <Card title="Chiến lược FVG" icon="right-arrow">
+    Điểm vào, dừng lỗ và mục tiêu quanh khoảng trống.
+
+    [Đọc bài →](/ict/fair-value-gap-strategy/)
+  </Card>
+  <Card title="Breaker Block" icon="random">
+    Chuyện gì xảy ra khi một vùng thất bại và đổi vai.
+
+    [Đọc bài →](/ict/breaker-block/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

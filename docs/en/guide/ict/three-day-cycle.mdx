@@ -1,0 +1,174 @@
+---
+title: The three-day cycle according to Stacey Burke
+description: 'Stacey Burke counts Day 1, 2 and 3 from price structure: breakout, signal day, then climax. Learn the count, HOD and LOD, and when to start over.'
+date: 2027-01-02
+sidebar:
+  order: 21
+  label: 'Three-day cycle'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+The three-day cycle reads a move as three daily steps: Day 1 breaks out, Day 2 builds a signal, and
+Day 3 pushes to a climax where the move often tires. The days are counted from price structure, not
+from the weekday.
+
+The method belongs to Stacey Burke and is not part of ICT. His original material is a paid course,
+so this article relies on a [third-party review by EarnForex](https://www.earnforex.com/guides/stacey-burke-trading-methodology-review-does-it-really-work/). Read it as a summary of a
+summary, and expect details to differ from what Burke teaches.
+
+## Why it sits in the ICT section
+
+It shares a way of thinking with ICT: yesterday's high and low are where orders gather, and the time
+of day matters. If you already read [liquidity](/en/ict/liquidity/) and
+[kill zones](/en/ict/kill-zones/), the ideas will feel familiar. The names and rules are different,
+so do not merge the two methods without noticing.
+
+## How to count the three days
+
+| Day | What starts or defines it | What you do |
+| --- | --- | --- |
+| Day 1 | Price breaks the previous day's high or low, or a false breakout is confirmed at a key higher timeframe extreme | Note the direction. Do not trade against it that day |
+| Day 2 | More traders join the move, or a signal day forms | Mark the signal day's high and low |
+| Day 3 | A third push, a climax | Watch for exhaustion. Do not assume it |
+
+**Day 1** is the break out of a range. It draws in the first group of breakout traders.
+
+**Day 2** often gives the signal day. Three common kinds:
+
+- **First Red Day:** after a strong run up, the first day that closes below its open. It is an alert
+  to look for a short.
+- **First Green Day:** after a strong fall, the first day that closes above its open. It is an alert
+  to look for a long.
+- **Inside day:** the whole day stays within the previous day's range.
+
+A signal day is not an entry. You still wait for confirmation on a lower timeframe.
+
+**Day 3** brings a third wave of traders into the move, which can end in a sharp squeeze or a fast
+drop.
+
+Each daily candle closes at 17:00 New York time, which is 04:00 in Vietnam during the northern
+summer and 05:00 in winter. The [Quarterly Theory](/en/ict/quarterly-theory/) day starts an hour
+later, so check which close your chart uses.
+
+An example from the review: a false break of the week's low on Friday makes Friday Day 1, Monday
+Day 2 and Tuesday Day 3.
+
+## HOD and LOD inside a range
+
+HOD is the high of the day and LOD is the low of the day. Yesterday's two extremes are the main
+daily reference levels in this method.
+
+While price stays sideways, there is no count yet. Mark the top and bottom of the range and wait.
+A push beyond yesterday's high that holds can start Day 1 upward. A push that fails and closes back
+inside may be a false breakout, which points the other way. See
+[reversal patterns and traps](/en/patterns/reversal-patterns-and-traps/) for how such failures look.
+
+## Three days on a daily chart
+
+<CandleSketch
+  id="three-day-en"
+  title="A range, three days of advance and a First Red Day"
+  caption="Daily candles. Illustrative numbers."
+  candles={[[101,102.6,100.4,102],[102,102.8,100.8,101.2],[101.2,102.4,100.6,101.8],
+    [101.8,104.6,101.5,104.3],[104.3,106.4,103.8,106],[106,109.8,105.7,109],[109,109.4,106.6,107.2]]}
+  spans={[
+    { from: 3, to: 3, label: 'Day 1' },
+    { from: 4, to: 4, label: 'Day 2' },
+    { from: 5, to: 5, label: 'Day 3' },
+  ]}
+  zones={[{ from: 0, to: 2, top: 102.8, bottom: 100.4, label: 'Old range', tone: 'warn' }]}
+  levels={[{ price: 102.4, from: 2, label: 'Prior high', tone: 'up' }]}
+  marks={[{ bar: 6, side: 'above', label: 'First Red Day' }]}
+/>
+
+The range runs from 100.4 to 102.8. The day before Day 1 has a high of 102.4. Day 1 breaks both
+highs and closes at 104.3. Day 2 closes at 106. Day 3 spikes to 109.8. The next candle opens at 109
+and closes at 107.2: the first close below the open after the run, so a First Red Day.
+
+## Three days one way: when to look for a reversal
+
+Three days in the same direction are not a reason to trade against the move. Look for more:
+
+<Steps>
+
+1. The third push reaches a level you marked on a higher timeframe before it got there.
+2. A signal day closes against the run, such as a First Red Day after an advance.
+3. A lower timeframe confirms during a session window. The review gives 20:00–23:00 for Asia,
+   02:00–05:00 for London and 08:00–11:00 for New York, all New York time.
+4. You have a price for the stop loss, beyond the extreme of the run.
+
+</Steps>
+
+If one is missing, skip it. A strong trend can run far past three days.
+
+## When the count is wrong
+
+Suppose the range is 100.4 to 102.8 and you label Monday as Day 1:
+
+| Day | What price does (illustrative) | Your count |
+| --- | --- | --- |
+| Monday | High 103.5, close 102 | First reading: Day 1 up. At the close: back inside the range |
+| Tuesday | Closes at 101 | The upward count is cancelled. Monday is now a possible false breakout |
+| Wednesday | Closes at 100.6, still inside | Keep waiting for the move to confirm |
+
+Do not relabel Tuesday as "Day 2 up" to keep the story alive. Either Monday's failure is confirmed
+as Day 1 of a move down, because it happened at a key extreme, or there is no count.
+
+Major news can also reset it. A central bank decision that breaks several days of consolidation may
+start a fresh Day 1.
+
+## Limits you should know
+
+- **No performance figures.** The review found no win rate, sample size or drawdown for the method.
+- **Hindsight.** Numbering three days on a finished chart is far easier than doing it live.
+- **Subjective terms.** A "key extreme" or a clean range depends on who draws it.
+- **Trapped traders are a story.** Without order data, you cannot confirm who is stuck where.
+
+<Aside type="caution">
+Use the count to plan what to watch. It does not tell you what price will do on the next day.
+</Aside>
+
+## Frequently asked questions
+
+### Does Day 1 have to be a Monday?
+
+No. It starts on whichever day the breakout or confirmed false breakout happens.
+
+### Is the three-day cycle the same as Power of 3?
+
+No. [Power of 3](/en/ict/power-of-3/) describes three phases, often inside one candle. This cycle
+counts three separate daily candles.
+
+### Can I use it on Vietnamese stocks?
+
+The review discusses a method built around New York session times. Daily candles can be counted on
+any chart, but the session rules do not carry over.
+
+### What if Day 3 never tires?
+
+Then the count has no reversal to offer. Stay out of countertrend trades and wait for a new signal.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Daily Bias" icon="right-arrow">
+    Choose a direction using yesterday's high and low.
+
+    [Read the article →](/en/ict/daily-bias/)
+  </Card>
+  <Card title="Kill Zones" icon="open-book">
+    Session windows in New York and Vietnam time.
+
+    [Read the article →](/en/ict/kill-zones/)
+  </Card>
+  <Card title="Liquidity" icon="magnifier">
+    Why old highs and lows attract price.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in the examples are illustrative.

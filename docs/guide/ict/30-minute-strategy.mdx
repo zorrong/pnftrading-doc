@@ -1,0 +1,138 @@
+---
+title: 'Chiến lược khung 30 phút: vùng, quét, rồi vào lệnh'
+description: 'Quy trình gọn trên khung 30 phút: lấy hướng từ khung ngày, đánh dấu vùng cung cầu, chờ quét và đóng cửa quay lại, giới hạn số lệnh mỗi ngày.'
+date: 2027-01-02
+sidebar:
+  order: 23
+  label: 'Chiến lược khung 30 phút'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Một quy trình khung 30 phút gọn gồm năm phần: hướng lấy từ khung ngày, vùng cung hoặc cầu đánh dấu trên khung 30 phút, cú quét qua đỉnh hoặc đáy gần đó rồi đóng cửa quay lại, dừng lỗ và mục tiêu đặt trước khi vào, và giới hạn số lệnh mỗi ngày. Thiếu một phần thì bỏ lệnh. Ý tưởng quét thanh khoản lấy từ tài liệu Inner Circle Trader (ICT) của Michael J. Huddleston; bộ quy tắc dưới đây là bản đơn giản để bạn tự kiểm.
+
+## Mỗi khung làm một việc
+
+| Khung | Việc | Quyết định lúc nào |
+| --- | --- | --- |
+| Ngày | Hướng: chỉ mua, chỉ bán, hoặc đứng ngoài | Trước phiên, sau khi nến ngày đã đóng |
+| 30 phút | Vùng, cú quét, điểm vào, dừng lỗ | Trong lúc giao dịch |
+| Đỉnh, đáy khung ngày và 30 phút | Mục tiêu | Trước khi vào lệnh |
+
+Hướng lấy từ [Daily Bias](/ict/daily-bias/). Nếu bạn không nói được nó trong một câu thì hôm đó không giao dịch. Ví dụ dưới đây là lệnh mua. Lệnh bán thì lật ngược từng quy tắc.
+
+## Bước 1: đánh dấu vùng
+
+Trên khung 30 phút, tìm đoạn nghỉ ngắn (nền) ngay trước một nhịp mạnh theo hướng khung ngày. Với lệnh mua, nền nằm trước cú bật tăng và trở thành vùng cầu, vẽ từ đáy thấp nhất tới đỉnh cao nhất của các nến trong nền. Cách làm đầy đủ ở bài [cách vẽ vùng cung cầu](/supply-demand/how-to-draw-zones/).
+
+Chỉ giữ một hoặc hai vùng còn mới, gần giá nhất ở phía dưới. Vùng đã bị giá đóng cửa xuyên qua thì xóa.
+
+## Bước 2: chờ cú quét
+
+Giá thường quay về vùng bằng cách lấy trước một đáy dễ thấy ngay trên hoặc trong vùng, nơi nhiều lệnh dừng nằm. Đó là sự kiện bạn chờ, được giải thích ở bài [thanh khoản](/ict/liquidity/):
+
+1. Đánh dấu đáy gần vùng từ trước khi giá tới.
+2. Chờ một nến 30 phút xuống thấp hơn đáy đó.
+3. Yêu cầu chính cây đó hoặc cây kế tiếp đóng cửa trở lại phía trên.
+4. Yêu cầu không cây nào đóng cửa dưới đáy vùng.
+
+Giá chỉ chạm vùng mà không quét thì theo bộ quy tắc này chưa phải lệnh. Bạn sẽ lỡ vài nhịp, đổi lại điều kiện vào lệnh rõ ràng.
+
+## Một kịch bản, từng nến
+
+Hình dùng số minh họa. Nến thứ hai và thứ ba tạo nền, cú bật sau đó sinh ra vùng cầu từ 100 tới 101,5, rồi giá chọc xuống dưới đáy 101,8.
+
+<CandleSketch
+  id="thirty-minute-scenario"
+  title="Vùng cầu, quét đáy gần vùng, đóng cửa trở lại và điểm vào"
+  caption="Nến 30 phút. Chỉ vào sau khi nến quét đóng cửa trở lại trên đáy cũ. Số minh họa."
+  candles={[[102,102.4,101,101.2],[101.2,101.5,100,100.4],[100.4,101.3,100.2,101],[101,104.8,100.9,104.5],[104.5,108,104.2,107.4],[107.4,107.6,104.5,104.9],[104.9,105.2,101.8,102.6],[102.6,104.4,102.4,104],[104,104.2,102.2,102.4],[102.4,102.7,100.7,102.3],[102.3,105,102.1,104.7],[104.7,108.3,104.4,108]]}
+  zones={[{ from: 1, top: 101.5, bottom: 100, label: 'Vùng cầu', tone: 'up' }]}
+  levels={[{ price: 108, from: 4, label: 'Mục tiêu 108', tone: 'up' }, { price: 102.3, from: 9, label: 'Điểm vào 102,3' }, { price: 101.8, from: 6, label: 'Đáy cũ 101,8', tone: 'warn' }, { price: 99.8, from: 9, label: 'Dừng lỗ 99,8', tone: 'down' }]}
+  marks={[{ bar: 9, side: 'below', label: 'Quét' }]}
+/>
+
+Các con số tính ra như sau:
+
+| Mục | Giá trị |
+| --- | --- |
+| Điểm vào (giá đóng cửa nến quét) | 102,3 |
+| Dừng lỗ (dưới vùng một chút) | 99,8 |
+| Rủi ro mỗi đơn vị | 2,5 |
+| Mục tiêu (đỉnh trước) | 108 |
+| Phần lời mỗi đơn vị nếu tới mục tiêu | 5,7 |
+| Tỷ lệ lời trên rủi ro | 2,28 R |
+
+Tài khoản 10.000, rủi ro 1% thì được phép mất 100, nên khối lượng là 100 / 2,5 = 40 đơn vị, chưa tính phí và trượt giá.
+
+## Bảng quy tắc nếu/thì
+
+Dòng nào cũng trả lời được có hay không khi xem lại, nhờ vậy quy trình mới kiểm được.
+
+| Nếu | Thì |
+| --- | --- |
+| Hướng khung ngày không rõ | Hôm nay không giao dịch |
+| Không có vùng còn mới đúng phía | Không giao dịch |
+| Giá tới vùng nhưng chưa quét | Chờ |
+| Một nến đóng cửa dưới vùng | Xóa vùng |
+| Có cú quét và nến đóng lại trên đáy cũ | Vào tại giá đóng cửa đó |
+| Mục tiêu gần hơn 2 R | Bỏ |
+| Sắp có tin lớn trong vòng 30 phút | Không mở lệnh mới |
+| Đã vào 2 lệnh trong ngày | Nghỉ |
+| Lệnh đầu thua và cơ hội thứ hai sai một quy tắc | Nghỉ |
+
+Mức tối thiểu 2 R, khoảng đệm 30 phút trước tin và giới hạn hai lệnh là giá trị khởi đầu. Chỉ đổi sau khi xem lại cả một loạt lệnh, đừng đổi giữa chừng.
+
+## Đừng nhầm với phá vỡ biên độ 30 phút đầu phiên
+
+Tên nghe giống nhau. [Opening Range Breakout](/price-action/opening-range-breakout/) lấy đỉnh và đáy của 30 phút đầu phiên rồi giao dịch theo hướng phá ra khỏi biên đó. Quy trình ở đây có thể xảy ra vào bất kỳ giờ nào bạn chọn giao dịch, và vào lệnh sau một cú phá vỡ giả vào vùng, theo hướng khung ngày.
+
+## Giới hạn phải biết
+
+- Cú quét đã đóng lại vẫn có thể hỏng ở cây sau. Dừng lỗ nằm đó cho trường hợp này.
+- Vẽ vùng có phần chủ quan. Ghi lại cách bạn vẽ và giữ nguyên.
+- Với mã thanh khoản mỏng, một lệnh lớn có thể tạo râu nến chẳng nói lên gì.
+- Nếu thị trường của bạn không cho bán ngay trong ngày mua, phần thoát lệnh trong ngày ở đây không áp dụng nguyên trạng được.
+- Phát lại nến cũ và ghi ít nhất 30 lệnh trước khi dùng tiền thật. Mẫu [nhật ký giao dịch forex](/ict/forex-trading-journal/) dùng được cho mọi thị trường.
+
+## Câu hỏi thường gặp
+
+### Dùng khung 15 phút được không?
+
+Được, nhưng coi là một phép thử riêng. Nến nhỏ cho nhiều cú quét hơn, nhiễu hơn và phí chiếm phần lớn hơn trong mỗi lệnh. Đừng gộp kết quả hai khung.
+
+### Giá quét đáy hai lần thì sao?
+
+Chỉ coi lần quét thứ hai là cơ hội mới khi vùng vẫn còn, và nó vẫn tính vào giới hạn hai lệnh.
+
+### Có nên dời dừng lỗ về hòa vốn?
+
+Chỉ khi điều đó đã viết trong quy tắc trước lúc vào lệnh. Dời theo cảm giác là đã đổi hệ thống mà bạn kiểm.
+
+### Nên giao dịch giờ nào?
+
+Bộ quy tắc không giả định giờ nào. Ghi giờ vào lệnh trong nhật ký và để kết quả của chính bạn trả lời.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Daily Bias" icon="right-arrow">
+    Xác định hướng trước khi mở chart 30 phút.
+
+    [Đọc bài →](/ict/daily-bias/)
+  </Card>
+  <Card title="Cách vẽ vùng cung cầu" icon="pencil">
+    Tìm nền và đặt biên vùng theo một cách cố định.
+
+    [Đọc bài →](/supply-demand/how-to-draw-zones/)
+  </Card>
+  <Card title="Thanh khoản" icon="open-book">
+    Lệnh dừng tụ ở đâu và cú quét trông ra sao.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá và số tài khoản trong bài là số minh họa.

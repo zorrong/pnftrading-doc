@@ -1,0 +1,159 @@
+---
+title: Vùng Premium và Discount
+description: 'Premium và Discount cho biết giá đang đắt hay rẻ so với biên độ hiện tại: trên mức 50% là premium, dưới 50% là discount. Kèm ví dụ số.'
+date: 2027-01-02
+sidebar:
+  order: 2
+  label: 'Premium và Discount'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Muốn biết giá đang đắt hay rẻ, bạn lấy biên độ hiện tại từ đáy tới đỉnh rồi chia đôi. Trên mức 50%
+là **Premium** (vùng đắt), dưới mức đó là **Discount** (vùng rẻ). Bản thân mức 50% gọi là equilibrium
+(điểm cân bằng). Bộ từ này thuộc phương pháp ICT (Inner Circle Trader) của
+Michael J. Huddleston.
+
+## Dealing range là gì
+
+**Dealing range** là con sóng bạn đem ra đo: một đáy và một đỉnh rõ ràng mà giá đang vận động ở giữa.
+Mọi kết luận phía sau đều phụ thuộc vào hai điểm này.
+
+<Steps>
+
+1. Chọn khung thời gian bạn dựa vào, ví dụ H4 hoặc D1.
+2. Tìm con sóng gần nhất chạy mạnh và phá được cấu trúc trước đó.
+3. Đánh dấu giá thấp nhất và cao nhất của sóng, tính cả râu nến.
+4. Tính điểm cân bằng: `(đỉnh + đáy) / 2`.
+
+</Steps>
+
+Biên độ từ `100` tới `120` thì điểm cân bằng là `110`.
+
+<CandleSketch
+  id="premium-discount-chia-doi"
+  title="Biên độ từ 100 tới 120 chia đôi tại 110"
+  caption="Giá tăng tới 120 rồi lùi về 106, nằm trong vùng discount. Số minh họa."
+  candles={[[101,104,100,103],[103,110,102,109],[109,116,108,115],[115,120,113,114],[114,115,107,108],[108,111,105,106]]}
+  zones={[
+    { from: 0, top: 120, bottom: 110, label: 'Premium', tone: 'down' },
+    { from: 0, top: 110, bottom: 100, label: 'Discount', tone: 'up' },
+  ]}
+  levels={[{ price: 110, label: 'Cân bằng 110' }]}
+/>
+
+## Dùng hai nửa biên độ thế nào
+
+Ý tưởng khá đơn giản: tìm lệnh mua ở nửa rẻ, tìm lệnh bán ở nửa đắt.
+
+| Hướng bạn đang nghiêng | Vùng ưu tiên | Vùng nên kiên nhẫn chờ |
+| --- | --- | --- |
+| Tăng | Discount | Premium |
+| Giảm | Premium | Discount |
+
+Hướng phải có trước, chẳng hạn từ [Daily Bias](/ict/daily-bias/). Giá nằm trong discount chưa phải
+tín hiệu mua. Khi xu hướng giảm mạnh, giá có thể trông rẻ so với biên độ cũ rồi vẫn rơi tiếp và tạo
+biên độ mới.
+
+Có thể tính nhanh vị trí của giá: `(giá − đáy) / (đỉnh − đáy)`. Giá `106` trong biên độ `100` tới
+`120` ở mức `30%`, tức thuộc discount.
+
+Với ý tưởng bán thì cách đọc đảo lại. Giả sử giá đã rơi từ `120` về `100` và đang bật lên. Nhịp bật
+tới `113` lấy lại `65%` biên độ, tức đã vào premium và đáng theo dõi để bán. Nhịp bật dừng ở `106` vẫn
+thuộc discount, bán ở đó thì vị trí xấu.
+
+## Chọn sai biên độ thì kết luận sai
+
+Biểu đồ sau chứa hai biên độ. Biên độ lớn chạy từ `80` tới `120`. Biên độ nhỏ, gần đây hơn, từ `96`
+tới `112`. Giá đóng cửa cuối là `102`.
+
+<CandleSketch
+  id="premium-discount-hai-bien-do"
+  title="Cùng một giá là premium ở biên độ này, discount ở biên độ kia"
+  caption="Giá 102 nằm trên điểm giữa lớn 100 nhưng dưới điểm giữa nhỏ 104. Số minh họa."
+  candles={[[84,86,80,85],[85,98,84,97],[97,110,96,109],[109,120,108,117],[117,118,104,105],[105,106,96,98],[98,109,97,108],[108,112,106,107],[107,108,101,102]]}
+  levels={[
+    { price: 120, from: 3, label: 'Đỉnh lớn 120' },
+    { price: 112, from: 7, label: 'Đỉnh nhỏ 112', tone: 'warn' },
+    { price: 104, from: 5, label: 'Giữa nhỏ 104', tone: 'warn' },
+    { price: 100, label: 'Giữa lớn 100' },
+    { price: 96, from: 5, label: 'Đáy nhỏ 96', tone: 'warn' },
+    { price: 80, label: 'Đáy lớn 80' },
+  ]}
+/>
+
+| Biên độ | Điểm cân bằng | Vị trí của 102 | Kết luận |
+| --- | --- | --- | --- |
+| `80` tới `120` | `100` | `55%` | Premium |
+| `96` tới `112` | `104` | `37,5%` | Discount |
+
+Cả hai đều tính đúng, chỉ là trả lời hai câu hỏi khác nhau. Người giữ lệnh vài tuần đọc biên độ lớn,
+người giao dịch con sóng mới nhất đọc biên độ nhỏ. Hãy chọn biên độ hợp với thời gian giữ lệnh
+**trước khi** xem giá đang ở đâu, và ghi hai mức đó ra.
+
+## Khi nào vẽ lại
+
+Vẽ lại khi giá đóng cửa vượt khỏi một đầu biên độ và hình thành con sóng mới. Trước lúc đó hãy giữ
+nguyên hai điểm. Cứ vài nến lại dời một lần thì lệnh nào bạn cũng biện minh được.
+
+<Aside type="caution" title="Đây không phải định giá cổ phiếu">
+Premium và Discount ở đây chỉ mô tả vị trí trong một biên độ giá. Chúng không nói gì về lợi nhuận,
+tài sản hay giá trị hợp lý của doanh nghiệp. Một cổ phiếu đang ở discount theo ICT vẫn có thể đắt
+theo phân tích cơ bản.
+</Aside>
+
+## Các mức chi tiết hơn trong mỗi nửa
+
+Nhiều người theo ICT thu hẹp thêm vùng tìm kiếm. Để mua sau một sóng tăng, họ theo dõi đoạn giá đã
+trả lại 62% tới 79% con sóng, nằm sâu trong discount. Cách cài và ý nghĩa từng mức có trong bài
+[mức Fibonacci theo ICT](/ict/fibonacci-levels/).
+
+Bạn cũng có thể xem trong mỗi nửa có gì. Khoảng trống giá ở nửa dưới và các đỉnh chưa chạm phía trên
+gợi ý hướng di chuyển, như bài
+[thanh khoản trong và ngoài](/ict/internal-external-liquidity/) trình bày.
+
+## Giới hạn phải biết
+
+- Hai người chọn hai con sóng khác nhau sẽ ra kết luận trái ngược.
+- Mức 50% là quy ước. Giá không có nghĩa vụ phản ứng tại đó.
+- Trong xu hướng một chiều, giá có thể ở premium rất lâu mà vẫn tăng.
+- Hai vùng chỉ cho biết vị trí. Bạn vẫn cần tín hiệu vào lệnh, dừng lỗ và mục tiêu.
+
+## Câu hỏi thường gặp
+
+### Đo biên độ theo râu nến hay giá đóng cửa?
+
+Thường dùng râu nến vì đó là mức giá đã thật sự khớp. Chọn cách nào thì lần nào cũng làm như vậy.
+
+### Điểm cân bằng có phải hỗ trợ hay kháng cự không?
+
+Hãy coi nó là đường chia đôi. Giá nhiều khi đi xuyên qua mà không phản ứng gì.
+
+### Nên lấy biên độ từ khung nào?
+
+Cao hơn khung vào lệnh một đến hai bậc. Vào lệnh ở M15 thì biên độ trên H4 là một khung tham chiếu
+hợp lý.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Mức Fibonacci theo ICT" icon="right-arrow">
+    Vùng 0,62 tới 0,79, cách đặt công cụ và đánh dấu mục tiêu.
+
+    [Đọc bài →](/ict/fibonacci-levels/)
+  </Card>
+  <Card title="Thanh khoản trong và ngoài" icon="open-book">
+    Giá thường đi giữa hai đầu biên độ và các khoảng trống bên trong ra sao.
+
+    [Đọc bài →](/ict/internal-external-liquidity/)
+  </Card>
+  <Card title="Daily Bias" icon="magnifier">
+    Chốt hướng trước rồi mới bàn giá nào là rẻ, giá nào là đắt.
+
+    [Đọc bài →](/ict/daily-bias/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

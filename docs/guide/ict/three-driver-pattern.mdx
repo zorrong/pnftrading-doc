@@ -1,0 +1,124 @@
+---
+title: 'Mẫu Three-Driver: nhận ra ba nhịp đẩy thế nào'
+description: 'Three-Driver là ba nhịp đẩy cùng hướng, mỗi nhịp lấy thêm đỉnh hoặc đáy. Các tỉ lệ thường dùng, cách xác nhận và dấu hiệu mẫu đã hỏng.'
+date: 2027-01-02
+sidebar:
+  order: 7
+  label: 'Three-Driver'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Three-Driver là ba nhịp đẩy cùng hướng vào một khu vực, nhịp sau tạo đỉnh cao hơn (hoặc đáy thấp hơn) một chút, xen giữa là hai nhịp hồi. Hình này gợi ý đà đi đang cạn dần. Nó chỉ thành ý tưởng giao dịch khi giá phá cấu trúc theo chiều ngược lại. Người theo ICT (Inner Circle Trader, phương pháp của Michael J. Huddleston) thường đọc mỗi nhịp đẩy là một lần lấy thêm [thanh khoản](/ict/liquidity/), dù bản thân hình ba nhịp có trước phương pháp này.
+
+## Cần thấy những gì
+
+<Steps>
+
+1. Một đà đi đã rõ. Không có gì để đảo thì ba cái gợn trong vùng đi ngang chẳng nói lên nhiều.
+2. Ba nhịp đẩy tách bạch, mỗi nhịp kết thúc xa hơn nhịp trước.
+3. Hai nhịp hồi sâu gần bằng nhau, tốt nhất là mất thời gian cũng gần bằng nhau.
+4. Nhịp thứ ba không vọt quá xa so với hai nhịp đầu.
+
+</Steps>
+
+Ở đáy thì ngược lại: ba nhịp đẩy xuống vùng hỗ trợ.
+
+## Ba nhịp đẩy lên
+
+<CandleSketch
+  id="ba-nhip-len"
+  title="Ba nhịp đẩy lên rồi phá đáy của nhịp hồi thứ hai"
+  caption="Số minh họa. Cú đóng cửa dưới 106,8 là xác nhận."
+  candles={[[101,103,100,102.5],[102.5,107,102,106.5],[106.5,110,106,109],[109,109.5,105.5,106],[106,106.5,103.8,104.8],[104.8,109,104.5,108.5],[108.5,111.7,108,110.5],[110.5,111,106.8,107.5],[107.5,111.5,107.2,111],[111,113,110,110.5],[110.5,111,107.5,108],[108,108.5,105,105.5]]}
+  levels={[{ price: 106.8, from: 7, label: 'Đáy hồi 2', tone: 'down' }]}
+  marks={[
+    { bar: 2, side: 'above', label: 'Đẩy 1' },
+    { bar: 6, side: 'above', label: 'Đẩy 2' },
+    { bar: 9, side: 'above', label: 'Đẩy 3' },
+    { bar: 11, side: 'below', label: 'Phá đáy' },
+  ]}
+/>
+
+Trên hình, đỉnh lần lượt là 110, 111,7 và 113: mỗi lần chỉ nhích thêm một đoạn ngắn hơn lần trước. Nến cuối đóng cửa ở 105,5, dưới đáy 106,8 của nhịp hồi thứ hai, và đó là lúc mẫu được xác nhận.
+
+## Các tỉ lệ thường được nhắc
+
+Bản có tỉ lệ cố định thường gọi là **Three Drives** trong nhóm mẫu harmonic. Mỗi nhịp hồi lấy lại khoảng 0,618 nhịp đẩy trước, và nhịp đẩy kế tiếp dài khoảng 1,27 hoặc 1,618 lần nhịp hồi đó. [Mô tả của LuxAlgo](https://www.luxalgo.com/library/concept/three-drives/) ghi rằng ý tưởng ba nhịp có trước, các tỉ lệ được giới harmonic gắn vào sau.
+
+Tính theo hình trên, có làm tròn:
+
+| Đoạn | Phép tính | Giá |
+| --- | --- | --- |
+| Đẩy 1 | Từ 100, tăng 10 | 110 |
+| Hồi 1 | 110 − 0,618 × 10 | 103,8 |
+| Đẩy 2 | 103,8 + 1,272 × 6,2 | 111,7 |
+| Hồi 2 | 111,7 − 0,618 × 7,9 | 106,8 |
+| Đẩy 3 | 106,8 + 1,272 × 4,9 | 113,0 |
+
+Với cặp 0,618 và 1,27, mỗi nhịp đẩy bằng khoảng 79% nhịp trước. Với 1,618, các nhịp gần như bằng nhau. Biểu đồ thật hiếm khi khớp từng con số, nên hãy định sẵn mức sai lệch bạn chấp nhận.
+
+## Three Drives và Three Indians có phải một?
+
+Hai tên này là họ hàng gần. Cuốn *Street Smarts* của Laurence Connors và Linda Bradford Raschke có mẫu đảo chiều cao trào tên Three Little Indians: ba đỉnh cân xứng báo hiệu lực mua đã cạn, chỉ vào sau khi giá quay xuống từ đỉnh cuối. Tác giả coi đây là mẫu đọc theo phán đoán, không quy thành điều kiện chính xác. Three Drives của harmonic thêm tỉ lệ. "Three-Driver" là một tên khác bạn sẽ gặp cho cùng hình dạng.
+
+## Xác nhận và hỏng mẫu
+
+| Tình huống | Cách đọc |
+| --- | --- |
+| Đóng cửa dưới đáy nhịp hồi thứ hai (mẫu ở đỉnh) | Được xác nhận |
+| Bản chặt hơn: nhịp mạnh phá đáy gần nhất | Đó là [Market Structure Shift](/ict/market-structure-shift/) |
+| Giá tiếp tục đóng cửa trên đỉnh thứ ba | Hỏng, xu hướng đang nối dài |
+| Nhịp thứ ba dài hơn hẳn hai nhịp đầu | Không phải mẫu này |
+| Hai nhịp hồi chênh nhau nhiều | Yếu, nên bỏ qua hoặc hạ mức tin cậy |
+
+Nếu vào theo xác nhận, chỗ thường dùng để nhận sai là bên ngoài đỉnh thứ ba. Trong ví dụ, vào ở giá đóng cửa 105,5 và dừng lỗ trên 113 nghĩa là rủi ro hơn 7,5 điểm, vì vậy hãy tính khối lượng từ khoảng cách đó.
+
+<Aside type="caution" title="Chỉ nhìn lại mới biết đâu là nhịp thứ ba">
+Khi nhịp thứ ba đang chạy, bạn không thể biết đó là nhịp cuối. Xu hướng mạnh thường có nhịp thứ tư, thứ năm. Chờ phá đáy thì mất một đoạn giá nhưng bớt được nhiều phần đoán mò.
+</Aside>
+
+## Giới hạn phải biết
+
+- Đỉnh và đáy được chọn bằng mắt, nên hai người có thể đếm ra ba nhịp khác nhau.
+- Nới sai lệch đủ rộng thì vùng đỉnh lộn xộn nào cũng gán được ba nhịp.
+- Mẫu ở khung nhỏ có khi chỉ là một quãng nghỉ trong xu hướng lớn.
+- Tỉ lệ mô tả hình dạng, không cho biết xác suất.
+
+## Câu hỏi thường gặp
+
+### Ba đỉnh có cần cao dần không?
+
+Theo dạng mô tả ở đây thì có. Ba đỉnh bằng nhau là một bức tranh khác: thanh khoản chờ phía trên một mức.
+
+### Tỉ lệ có cần khớp tuyệt đối không?
+
+Không. Nhiều người chấp nhận một dải, ví dụ nhịp hồi từ 0,618 tới 0,786. Hãy ghi dải đó ra giấy để không tự nới về sau.
+
+### Mẫu này chỉ dùng cho đảo chiều?
+
+Nó thường được đọc là dấu hiệu cạn đà. Nếu cú phá không đến, coi như xu hướng tiếp diễn và bỏ ý tưởng.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Market Structure Shift" icon="right-arrow">
+    Cú phá biến nghi ngờ cạn đà thành ý tưởng kiểm chứng được.
+
+    [Đọc bài →](/ict/market-structure-shift/)
+  </Card>
+  <Card title="Thanh khoản" icon="open-book">
+    Vì sao người ta để ý khu vực ngay ngoài đỉnh đáy cũ.
+
+    [Đọc bài →](/ict/liquidity/)
+  </Card>
+  <Card title="Fair Value Gap" icon="magnifier">
+    Vùng hồi hay được theo dõi sau nhịp đảo chiều.
+
+    [Đọc bài →](/ict/fair-value-gap/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

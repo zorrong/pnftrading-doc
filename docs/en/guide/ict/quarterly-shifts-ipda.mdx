@@ -1,0 +1,169 @@
+---
+title: Quarterly shifts and the 20, 40, 60-day IPDA ranges
+description: 'The 20, 40 and 60-day lookback marks the daily highs and lows that ICT traders treat as targets, and frames a possible quarterly shift in direction.'
+date: 2027-01-02
+sidebar:
+  order: 20
+  label: 'Quarterly Shifts and IPDA'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+The 20, 40 and 60-day lookback is used to find the daily highs and lows that price may head toward
+next. You mark the extremes of the last 20, 40 and 60 trading days, then ask which of them has not
+been taken yet. IPDA (Interbank Price Delivery Algorithm) is ICT's name for the way price is
+supposedly delivered between those levels. It is a hypothesis of the method, not a published
+algorithm, and you cannot inspect or verify any code behind it.
+
+The term and the idea come from Michael J. Huddleston, known as ICT. A
+[third-party ICT tutorial](https://innercircletrader.net/tutorials/ict-ipda/) summarizes how he teaches it.
+
+## What the three lookbacks mean
+
+| Lookback | Rough calendar length | What it frames |
+| --- | --- | --- |
+| 20 trading days | About one month | The nearest swing targets |
+| 40 trading days | About two months | The intermediate range |
+| 60 trading days | About three months | The wider range of the current quarter |
+
+The windows are nested: the 40-day window contains the last 20 days, and the 60-day window contains
+both. So the 60-day high is never lower than the 20-day high.
+
+Count trading days, not calendar days. Markets that trade on weekends, such as crypto, need a rule
+of your own about which candles count. Write it down and keep it.
+
+## How to mark the highs and lows
+
+<Steps>
+
+1. Open the daily chart and start from the last **closed** candle. The candle still forming is not
+   counted.
+2. Count back 20 candles. Draw a horizontal line at the highest high and another at the lowest low.
+3. Keep counting to 40 and then 60, adding the two new extremes each time.
+4. Label every line with its window. Where two windows share the same price, keep one line and write
+   both labels.
+5. Cross out levels price has already traded through. They have been used.
+
+</Steps>
+
+There are two ways to anchor the count. You can recount every day, so the window rolls forward, or
+fix it from the first day of the month. One [TradingView tool for these ranges](https://www.tradingview.com/script/wVvKH6cA-ICT-IPDA-Lookback-Cast-forward/) offers both.
+Pick one; switching between them moves your levels.
+
+## Example: three windows on one chart
+
+To fit 60 days in one picture, each candle below is one week of five trading days.
+
+<CandleSketch
+  id="ipda-20-40-60"
+  title="Highs and lows of the 20, 40 and 60-day windows"
+  caption="Weekly candles, each covering five trading days. Illustrative numbers."
+  candles={[[108,110,101,102],[102,104,96,99],[99,114,98,113],[113,120,111,115],
+    [115,116,108,109],[109,111,102,104],[104,107,100,105],[105,113,103,111],
+    [111,112,107,108],[108,109,103,105],[105,110,104,108],[108,111,106,110]]}
+  levels={[
+    { price: 120, from: 0, label: '60d high', tone: 'up' },
+    { price: 116, from: 4, label: '40d high', tone: 'up' },
+    { price: 112, from: 8, label: '20d high', tone: 'up' },
+    { price: 103, from: 8, label: '20d low', tone: 'down' },
+    { price: 100, from: 4, label: '40d low', tone: 'down' },
+    { price: 96, from: 0, label: '60d low', tone: 'down' },
+  ]}
+/>
+
+The last close is 110.
+
+| Window | High | Low | Midpoint | Where 110 sits |
+| --- | --- | --- | --- | --- |
+| 20 days | 112 | 103 | 107.5 | 77.8% of the range |
+| 40 days | 116 | 100 | 108 | 62.5% |
+| 60 days | 120 | 96 | 108 | 58.3% |
+
+Price is above the midpoint of all three ranges, which is
+[premium](/en/ict/premium-discount/) in ICT terms. The nearest untouched high is 112, then 116, then
+120. These are places where [liquidity](/en/ict/liquidity/) may rest. They are candidates, not
+forecasts.
+
+## The quarterly shift
+
+ICT teaches that the main direction on the daily chart can change roughly every three to four months.
+That is about 60 to 80 trading days, which is why the 60-day window reaches back about one quarter.
+
+Treat "can change" literally. A trend may run for two quarters, and a turn may come after six weeks.
+What you look for is evidence:
+
+- an old high or low from the 60-day window gets swept, then price fails to hold beyond it;
+- a [market structure shift](/en/ict/market-structure-shift/) follows on the daily chart, confirmed
+  by closes;
+- price starts heading toward the opposite side of the range.
+
+Between shifts, the method describes price as alternating between
+[external and internal range liquidity](/en/ict/internal-external-liquidity/): it takes an old high
+or low, returns to a gap inside the range, then seeks the next extreme.
+
+## Feeding it into a daily bias
+
+Use the ranges once a week to name the level price appears to be working toward. Then let your
+[daily bias](/en/ict/daily-bias/) decide whether today supports it. State what would cancel the idea,
+for example a daily close below the 20-day low when your target is the 20-day high.
+
+## Not the same as Quarterly Theory
+
+| | Quarterly shifts and IPDA | [Quarterly Theory](/en/ict/quarterly-theory/) |
+| --- | --- | --- |
+| Question | Which daily levels are in play, and has direction changed? | Which part of the cycle is this? |
+| Measured in | Trading days and months | Four equal parts, from a year down to minutes |
+| Main tool | Highs and lows of 20, 40, 60 days | True Open and AMDX or XAMD |
+
+## Limits you should know
+
+- **No way to confirm the algorithm.** Price reaching a 40-day high is also what an ordinary
+  trending market does.
+- **Levels are plentiful.** Six lines above and below almost guarantee that one gets touched.
+- **Hindsight.** A quarterly shift is obvious on an old chart and unclear while it is forming.
+- **Round numbers of days.** Nothing special is proven about 20, 40 or 60 as opposed to 25 or 55.
+
+<Aside type="caution">
+Use these ranges to organize a chart. Your stop loss and position size should not depend on the
+belief that price must reach any of them.
+</Aside>
+
+## Frequently asked questions
+
+### Do I need a special indicator?
+
+No. A daily chart and horizontal lines are enough.
+
+### Can I use it on stocks?
+
+You can mark the same highs and lows on any daily chart. The idea of interbank price delivery borrows its
+name from currency dealing, so do not assume it carries over to stocks.
+
+### What about looking forward 20, 40 and 60 days?
+
+Some traders also project those counts ahead as dates to watch, called cast forward. Treat them as
+reminders to review the chart, not as turning dates.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Daily Bias" icon="right-arrow">
+    Turn the levels into a direction for today.
+
+    [Read the article →](/en/ict/daily-bias/)
+  </Card>
+  <Card title="Internal and external liquidity" icon="open-book">
+    How price moves between range extremes and gaps.
+
+    [Read the article →](/en/ict/internal-external-liquidity/)
+  </Card>
+  <Card title="Quarterly Theory" icon="magnifier">
+    Splitting time into four parts, with True Open.
+
+    [Read the article →](/en/ict/quarterly-theory/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in the example are illustrative.

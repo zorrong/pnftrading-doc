@@ -1,0 +1,124 @@
+---
+title: 'Three-Driver pattern: how to spot three pushes'
+description: 'The Three-Driver pattern is three pushes in one direction, each taking a new high or low. Learn the ratios, the confirmation and what breaks the pattern.'
+date: 2027-01-02
+sidebar:
+  order: 7
+  label: 'Three-Driver'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+The Three-Driver pattern is three pushes in the same direction into one area, each making a slightly higher high (or lower low), with a pullback between them. It suggests the move may be running out of fuel. It only becomes a trade idea after price breaks structure the other way. Traders who follow ICT (Michael J. Huddleston's Inner Circle Trader method) often read each push as another grab at [liquidity](/en/ict/liquidity/), although the three-push shape itself is older than that method.
+
+## What to look for
+
+<Steps>
+
+1. An established move. Without something to reverse, three bumps in a range mean little.
+2. Three distinct drives, each ending beyond the previous one.
+3. Two pullbacks of similar depth and, ideally, similar duration.
+4. A third drive that does not run far away from the other two.
+
+</Steps>
+
+The mirror image applies at a bottom: three drives down into support.
+
+## Three drives up
+
+<CandleSketch
+  id="three-drives-up"
+  title="Three drives up followed by a break of the second pullback low"
+  caption="Illustrative numbers. The close below 106.8 is the confirmation."
+  candles={[[101,103,100,102.5],[102.5,107,102,106.5],[106.5,110,106,109],[109,109.5,105.5,106],[106,106.5,103.8,104.8],[104.8,109,104.5,108.5],[108.5,111.7,108,110.5],[110.5,111,106.8,107.5],[107.5,111.5,107.2,111],[111,113,110,110.5],[110.5,111,107.5,108],[108,108.5,105,105.5]]}
+  levels={[{ price: 106.8, from: 7, label: 'Pullback 2 low', tone: 'down' }]}
+  marks={[
+    { bar: 2, side: 'above', label: 'Drive 1' },
+    { bar: 6, side: 'above', label: 'Drive 2' },
+    { bar: 9, side: 'above', label: 'Drive 3' },
+    { bar: 11, side: 'below', label: 'Break' },
+  ]}
+/>
+
+In the chart the highs are 110, 111.7 and 113, and each one adds less than the last. The final candle closes at 105.5, under the 106.8 low of the second pullback, which confirms the pattern.
+
+## The ratios people quote
+
+The version with fixed ratios is usually called **Three Drives** in harmonic trading. Each pullback retraces about 0.618 of the drive before it, and the next drive reaches about 1.27 or 1.618 times the length of that pullback. [LuxAlgo's description](https://www.luxalgo.com/library/concept/three-drives/) notes that the three-push idea is older than the ratios, which harmonic authors added later.
+
+Using the chart above, rounded:
+
+| Leg | Calculation | Price |
+| --- | --- | --- |
+| Drive 1 | From 100, up 10 | 110 |
+| Pullback 1 | 110 − 0.618 × 10 | 103.8 |
+| Drive 2 | 103.8 + 1.272 × 6.2 | 111.7 |
+| Pullback 2 | 111.7 − 0.618 × 7.9 | 106.8 |
+| Drive 3 | 106.8 + 1.272 × 4.9 | 113.0 |
+
+With 0.618 and 1.27, each drive is about 79% of the one before. With 1.618 the drives stay almost equal. Real charts rarely hit these numbers exactly, so set your tolerance in advance.
+
+## Three Drives, Three Indians: are they the same?
+
+They are close relatives. *Street Smarts*, by Laurence Connors and Linda Bradford Raschke, includes a climax setup called Three Little Indians: three symmetrical peaks that point to exhaustion, traded only after price turns down from the last one. The authors present it as discretionary and do not reduce it to exact rules. Harmonic Three Drives adds ratios. "Three-Driver" is simply another name you will meet for the same shape.
+
+## Confirmation and failure
+
+| Situation | Reading |
+| --- | --- |
+| Close below the second pullback low (top pattern) | Confirmed |
+| Stronger version: displacement through the latest swing | A [Market Structure Shift](/en/ict/market-structure-shift/) |
+| Price keeps closing above the third high | Failed, the trend is extending |
+| Third drive far longer than the first two | Not this pattern |
+| Pullbacks very different in size | Weak, skip or downgrade |
+
+If you trade the confirmation, the usual place to admit you are wrong is beyond the third extreme. In the example, entering on the close at 105.5 with a stop above 113 risks more than 7.5 points, so size the position from that distance.
+
+<Aside type="caution" title="The third push is only visible afterwards">
+While the third drive is forming you cannot know it is the last one. A fourth and fifth push are common in strong trends. Waiting for the break costs some price and removes much of the guessing.
+</Aside>
+
+## Limits to keep in mind
+
+- Swing points are chosen by eye, so two people can count different drives on the same chart.
+- With enough tolerance, almost any choppy top can be labeled as three drives.
+- A pattern on a low timeframe can be a tiny pause inside a large trend.
+- Ratios describe a shape. They do not give a probability.
+
+## Frequently asked questions
+
+### Do the three highs need to be higher each time?
+
+In the form described here, yes. Three equal highs are a different picture: resting liquidity above one level.
+
+### Must the ratios match exactly?
+
+No. Many people accept a band, for example pullbacks between 0.618 and 0.786. Write your band down so you cannot widen it after the fact.
+
+### Is it only a reversal pattern?
+
+It is normally read as exhaustion. If the break never comes, treat the move as a continuing trend and drop the idea.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Market Structure Shift" icon="right-arrow">
+    The break that turns a suspicion of exhaustion into a testable idea.
+
+    [Read the article →](/en/ict/market-structure-shift/)
+  </Card>
+  <Card title="Liquidity" icon="open-book">
+    Why traders watch the area just beyond an old high or low.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+  <Card title="Fair Value Gap" icon="magnifier">
+    A common pullback area after the reversal leg.
+
+    [Read the article →](/en/ict/fair-value-gap/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative.

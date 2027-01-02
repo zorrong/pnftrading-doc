@@ -1,0 +1,134 @@
+---
+title: 'Asian session liquidity sweep'
+description: 'How to trade an Asian range sweep: mark the Asia high and low, wait for London to take one side, confirm with MSS, then enter at the FVG.'
+date: 2027-01-02
+sidebar:
+  order: 16
+  label: 'Asian session sweep'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+The Asian session sweep is a reversal setup: London pushes past one side of the Asia range, fails to hold there, and turns. You do not enter on the sweep itself. You wait for a market structure shift (MSS), then enter on a pullback into the Fair Value Gap (FVG) left by the turn. The sequence belongs to the ICT approach of Michael J. Huddleston.
+
+## Mark the Asia range
+
+Use the Asia [Kill Zone](/en/ict/kill-zones/): 20:00–00:00 New York, which is 07:00–11:00 in Vietnam during US daylight saving time and 08:00–12:00 otherwise. When the window closes, draw two lines: the highest price and the lowest price. Stops are assumed to sit just beyond them, which is why these levels are watched as [liquidity](/en/ict/liquidity/). You cannot see those orders; this is an inference from the chart.
+
+## The sequence
+
+<Steps>
+
+1. **Sweep.** During 02:00–05:00 New York, price trades beyond the Asia high or low.
+2. **Return.** It comes back inside the range instead of building there.
+3. **MSS.** A strong candle closes past the nearest swing point in the opposite direction. See [market structure shift](/en/ict/market-structure-shift/).
+4. **FVG.** That move leaves a gap between the first and third candle. See [Fair Value Gap](/en/ict/fair-value-gap/).
+5. **Entry.** Place the order inside the gap, with the stop beyond the sweep extreme.
+
+</Steps>
+
+If a step is missing, there is no trade. A sweep of the low leads to a long idea; a sweep of the high leads to a short one, with every step mirrored.
+
+## A worked example
+
+<CandleSketch
+  id="asia-sweep"
+  title="Asia range, London sweep of the low, MSS and entry at the FVG"
+  caption="Candles are simplified and the numbers are illustrative."
+  candles={[[104,106,103,105],[105,108,104,107],[107,107.5,104,104.5],[104.5,105,102,103],[103,105.5,102.5,105],[105,106,103,103.5],[103.5,104,100.5,101.5],[101.5,103.5,101,103],[103,107,102.8,106.8],[106.8,108,105,107.2],[107.2,107.4,104.1,105],[105,109,104.8,108.6],[108.6,112.3,108,112]]}
+  spans={[{ from: 0, to: 4, label: 'Asia' }, { from: 5, to: 12, label: 'London' }]}
+  zones={[{ from: 7, top: 105, bottom: 103.5, label: 'FVG', tone: 'up' }]}
+  levels={[
+    { price: 112, label: 'Prior day high', tone: 'up' },
+    { price: 108, label: 'Asia high' },
+    { price: 102, label: 'Asia low' },
+    { price: 100, from: 6, label: 'Stop loss', tone: 'down' },
+  ]}
+  marks={[
+    { bar: 6, side: 'below', label: 'Sweep' },
+    { bar: 8, side: 'above', label: 'MSS' },
+    { bar: 10, side: 'below', label: 'Entry' },
+  ]}
+/>
+
+The Asia range runs from `102` to `108`, so it is 6 points wide. London trades down to `100.5`, then closes back inside. The next strong candle closes at `106.8`, above the swing high at `106`: that is the MSS. It leaves a bullish FVG from `103.5` to `105`, with its midpoint at `104.25`.
+
+| Item | Price | Distance from entry | R multiple |
+| --- | --- | --- | --- |
+| Entry (FVG midpoint) | 104.25 | | |
+| Stop loss | 100 | 4.25 risked | -1R |
+| First target: Asia high | 108 | 3.75 | about 0.88R |
+| Second target: prior day high | 112 | 7.75 | about 1.82R |
+
+Note the first target. Reaching the other side of the range pays less than the amount risked here, so you either have a further target with a reason behind it, or you skip.
+
+## When the Asia range is too wide
+
+A wide range means much of the day's movement may already be spent, and the stop ends up far away. Set a limit before you trade. One testable version: compare the Asia range with the average daily range (ADR) of the last 20 days and skip when it exceeds half. The half is a starting assumption, not a published threshold.
+
+With an ADR of 14 points, the limit is 7. The 6-point range above passes. A 10-point range would not.
+
+## Checklist before the order
+
+| Question | Pass when |
+| --- | --- |
+| Is the range within your limit? | Yes |
+| Did the sweep happen in the London window? | Yes |
+| Did a candle close past the swing point? | Close, not only a wick |
+| Is there an FVG? | Candle 1 and candle 3 do not overlap |
+| Does the direction agree with your [daily bias](/en/ict/daily-bias/)? | Yes, or you skip |
+| Is the reward to a reasoned target at least what you require? | Decided in advance |
+
+## Common mistakes
+
+- **Entering on the break of the line.** At that moment a sweep and a real breakout look the same.
+- **Counting a wick as the MSS.** Wait for the close.
+- **Moving the Asia hours to fit the chart.** Fix them and leave them.
+- **Taking the second sweep as well after a stop out.** Decide your daily limit beforehand.
+- **Ignoring scheduled news.** A release can run both sides of the range within minutes.
+
+## Limits
+
+Price often breaks one side and keeps going. Some days neither side is touched, and some days both are. The picture above is a clean case chosen to show the steps, so it says nothing about how often the setup works. Record every qualifying day on your own market before risking money.
+
+## Frequently asked questions
+
+### Does the sweep have to happen in London?
+
+In this model, yes. A break during New York can still matter, but count it as a different setup so your records stay clean.
+
+### What if there is no FVG?
+
+Then skip. Forcing an entry at some other level changes the setup you are testing.
+
+### Is this the same as a Judas Swing?
+
+They overlap. A [Judas Swing](/en/ict/judas-swing/) is the false early move measured against the daily direction and the midnight open; the Asia sweep is measured against the Asia range.
+
+### Which timeframe works?
+
+Mark the range on 15 minutes and read the MSS and FVG on 1 to 5 minutes. Keep the pair fixed while testing.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Kill Zones" icon="setting">
+    Session hours in New York and Vietnam time.
+
+    [Read the article →](/en/ict/kill-zones/)
+  </Card>
+  <Card title="Market structure shift" icon="right-arrow">
+    What counts as a confirmed turn.
+
+    [Read the article →](/en/ict/market-structure-shift/)
+  </Card>
+  <Card title="Judas Swing" icon="warning">
+    The false move seen from the midnight open.
+
+    [Read the article →](/en/ict/judas-swing/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices are illustrative and only show how the setup is read.

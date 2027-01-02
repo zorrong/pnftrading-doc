@@ -1,0 +1,122 @@
+---
+title: 'Judas Swing'
+description: 'The ICT Judas Swing is an early move against the daily bias, often between 00:00 and 05:00 New York, that takes liquidity and then reverses.'
+date: 2027-01-02
+sidebar:
+  order: 17
+  label: 'Judas Swing'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A Judas Swing is an early move in the opposite direction to the one the day then takes. It is usually described between 00:00 and 05:00 New York time, measured from the midnight open: price takes the liquidity on the wrong side, then turns. The name and idea come from [Michael J. Huddleston](<https://www.luxalgo.com/library/concept/judas-swing/>), the Inner Circle Trader (ICT).
+
+## The two references
+
+- **Midnight open:** the price at 00:00 New York. That is 11:00 in Vietnam during US daylight saving time and 12:00 otherwise.
+- **Daily bias:** your expectation for the day, set beforehand. See [daily bias](/en/ict/daily-bias/).
+
+With a bullish bias you watch for a drop below the midnight open. With a bearish bias you watch for a rise above it. Without a bias there is no "wrong side", so you cannot name the move.
+
+Published time windows differ. Many descriptions place the London version around 02:00–05:00, the London [Kill Zone](/en/ict/kill-zones/), and some also look for a similar move at the New York open.
+
+## What to look for
+
+| Condition | Bullish day | Bearish day |
+| --- | --- | --- |
+| Early move | Down, below the midnight open | Up, above the midnight open |
+| Liquidity taken | A prior low, such as the previous day low or Asia low | A prior high |
+| Turn | Fails to hold below, closes back | Fails to hold above, closes back |
+| Confirmation | MSS upward | MSS downward |
+
+## An example
+
+<CandleSketch
+  id="judas"
+  title="Midnight open, a drop through the previous day low, then a turn up"
+  caption="One candle per hour from 00:00 New York. Illustrative numbers."
+  candles={[[100,100.6,99.4,99.8],[99.8,100.9,99.3,99.5],[99.5,99.7,98,98.3],[98.3,98.6,96.4,97.3],[97.3,99,96.9,98.7],[98.7,101.6,98.5,101.3],[101.3,103,100.8,102.6],[102.6,104.5,102,104.2]]}
+  levels={[
+    { price: 100.9, from: 1, to: 5, label: 'Swing high' },
+    { price: 100, label: 'Midnight open', tone: 'warn' },
+    { price: 97, label: 'Prev. day low', tone: 'down' },
+  ]}
+  marks={[
+    { bar: 3, side: 'below', label: 'Judas Swing' },
+    { bar: 5, side: 'above', label: 'MSS' },
+  ]}
+/>
+
+The day opens at `100` and the bias is up. Price drifts down, then the 03:00 candle reaches `96.4`, below the previous day low of `97`, and closes at `97.3`. Two hours later a strong candle closes at `101.3`, above the swing high at `100.9`. That close is the [market structure shift](/en/ict/market-structure-shift/) (MSS). Only now can the drop be called a Judas Swing.
+
+## False move or real breakdown?
+
+While the candle below `97` is forming, both outcomes are open.
+
+| What you see next | Reasonable reading |
+| --- | --- |
+| Price closes back above the level and breaks structure upward | False move, the idea is alive |
+| Price stays below, pullbacks stall at `97` | The break is real, the bullish bias is wrong |
+| Price chops around the level with no close past a swing point | No information, wait |
+
+An entry, if your rules allow one, comes after the MSS, commonly on a pullback into a Fair Value Gap, with the stop loss beyond the low of the swing. In the example that low is `96.4`.
+
+The same shape shows up outside ICT. On Point & Figure charts, a break that fails is covered in [reversal patterns and traps](/en/patterns/reversal-patterns-and-traps/).
+
+## A word on "trap"
+
+ICT material often speaks of traps or smart money luring the crowd. Treat that as imagery. A chart shows that price went one way and came back. It does not show who traded or what anyone intended.
+
+## Common mistakes
+
+- **Fading every early move.** Many days simply trend from the open.
+- **Setting the bias after the turn.** Write it down before 00:00.
+- **Skipping the MSS.** Buying the drop directly is a guess about the low.
+- **Using your platform's daily open.** It may not be 00:00 New York; check the time zone.
+- **Stretching the window.** A reversal in the afternoon is a different event.
+
+## Limits
+
+The Judas Swing is easy to spot once the day is over and much harder live. It depends on a bias that can be wrong. Keep a count of days with a bias, how many produced the sequence and how many of those reached the target. Without that record you only remember the clean ones. Note the time of the swing low or high too, so you learn which window fits your market.
+
+## Frequently asked questions
+
+### Is every liquidity sweep a Judas Swing?
+
+No. A [sweep](/en/ict/liquidity/) can happen anywhere. The Judas Swing is tied to the early part of the session and to a move against the day's direction.
+
+### How does it relate to Power of 3?
+
+It is the middle phase, manipulation, in [Power of 3](/en/ict/power-of-3/).
+
+### Can I use it on crypto?
+
+You can mark 00:00 New York on any 24-hour market, but test whether the behavior shows up there. Do not assume it carries over.
+
+### What timeframe should I use?
+
+Often 5 or 15 minutes for the swing and the MSS. Hourly candles are used above only to keep the picture small.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Power of 3" icon="open-book">
+    Where the false move sits in the full day.
+
+    [Read the article →](/en/ict/power-of-3/)
+  </Card>
+  <Card title="Kill Zones" icon="setting">
+    Session windows in New York and Vietnam time.
+
+    [Read the article →](/en/ict/kill-zones/)
+  </Card>
+  <Card title="Reversal patterns and traps" icon="warning">
+    Failed breakouts on Point & Figure charts.
+
+    [Read the article →](/en/patterns/reversal-patterns-and-traps/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices are illustrative.

@@ -1,0 +1,140 @@
+---
+title: 'Chiến lược FVG: các bước từ bias tới thoát lệnh'
+description: 'Giao dịch Fair Value Gap theo từng bước: chọn bias, chờ nhịp mạnh, vào ở mép hoặc CE, đặt dừng lỗ và mục tiêu, rồi tự thử 20 lệnh trước.'
+date: 2027-01-02
+sidebar:
+  order: 9
+  label: 'Chiến lược FVG'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Một lệnh FVG cơ bản đi như sau: chọn hướng ưu tiên, chờ một nhịp mạnh theo hướng đó để lại Fair Value Gap, vào khi giá hồi về vùng, dừng lỗ ở chỗ ý tưởng đã sai, mục tiêu ở vùng thanh khoản rõ ràng tiếp theo. Định nghĩa và cách đánh dấu nằm ở bài [Fair Value Gap](/ict/fair-value-gap/). Khái niệm này thuộc phương pháp ICT của Michael J. Huddleston.
+
+## Sáu bước
+
+<Steps>
+
+1. **Chọn bias.** Dùng quy trình [daily bias](/ict/daily-bias/) của bạn. Không rõ hướng thì không vào.
+2. **Chờ nhịp mạnh.** Giá chạy dứt khoát theo bias và để lại FVG, tốt hơn nữa nếu đồng thời phá một đỉnh hoặc đáy.
+3. **Chờ hồi.** Đừng đuổi theo cây nến vừa tạo khoảng trống.
+4. **Vào lệnh** ở mép vùng hoặc ở điểm giữa (CE). Chọn trước khi giá tới.
+5. **Đặt dừng lỗ** dưới đáy nơi nhịp mạnh bắt đầu (lệnh bán thì trên đỉnh).
+6. **Định mục tiêu** ở một mốc gọi tên được, ví dụ đỉnh hoặc đáy trước, trước khi vào.
+
+</Steps>
+
+## Một lệnh đầy đủ
+
+<CandleSketch
+  id="lenh-fvg"
+  title="Lệnh mua theo FVG tăng với điểm vào, dừng lỗ và mục tiêu"
+  caption="Số minh họa. Khoảng trống từ 101,5 tới 104,5; 115 là đỉnh cũ nằm trước đoạn này."
+  candles={[[104,105,101,102],[102,103,99,100],[100,101.5,99.5,101],[101,108,100.8,107.5],[107.5,109,104.5,108],[108,110,107,109],[109,109.2,105,105.5],[105.5,106,102.8,104.5],[104.5,109,104,108.5],[108.5,113,108,112.5],[112.5,116,112,115]]}
+  zones={[{ from: 2, to: 7, top: 104.5, bottom: 101.5, label: 'FVG', tone: 'up' }]}
+  levels={[
+    { price: 115, from: 5, label: 'Mục tiêu 115', tone: 'up' },
+    { price: 104.5, from: 5, label: 'Vào (mép) 104,5', tone: 'warn' },
+    { price: 103, from: 5, label: 'Vào (CE) 103', tone: 'neutral' },
+    { price: 98.5, from: 1, label: 'Dừng lỗ 98,5', tone: 'down' },
+  ]}
+  marks={[
+    { bar: 3, side: 'above', label: 'Nhịp mạnh' },
+    { bar: 7, side: 'below', label: 'Nhịp hồi' },
+  ]}
+/>
+
+## Vào ở mép hay ở CE: R thay đổi ra sao
+
+R là bội số rủi ro, tức lãi tính theo số lần khoản chấp nhận mất. Cùng dừng lỗ 98,5 và mục tiêu 115:
+
+| | Vào ở mép | Vào ở CE |
+| --- | --- | --- |
+| Giá vào | 104,5 | 103 |
+| Khoảng tới dừng lỗ | 6,0 | 4,5 |
+| Khoảng tới mục tiêu | 10,5 | 12,0 |
+| Lãi trên rủi ro | 1,75R | 2,67R |
+| Khả năng khớp | Cao hơn | Thấp hơn |
+
+CE trông đẹp hơn trên giấy, nhưng có những nhịp mạnh quay đầu trước khi về tới giữa vùng và bỏ bạn lại. Hãy so hai cách bằng sổ ghi của chính mình, tính cả những lệnh không khớp.
+
+Khối lượng tính từ khoảng cách dừng lỗ, không tính theo độ tự tin. Xem [kỹ thuật quản trị rủi ro](/risk-management/risk-management-techniques/).
+
+## Khi nào hủy
+
+| Trước khi khớp | Việc cần làm |
+| --- | --- |
+| Nến đóng cửa dưới mép dưới của vùng | Hủy lệnh chờ |
+| Giá tới mục tiêu mà chưa hồi | Hủy, nhịp đó đã xong |
+| Bias khung lớn không còn đúng | Hủy |
+| Sắp có tin lớn | Đứng ngoài hoặc làm theo quy tắc tin tức của bạn |
+| Khoảng tới cản gần nhất thấp hơn mức R tối thiểu | Bỏ qua thiết lập |
+
+Khi đã khớp thì dừng lỗ lo việc hủy. Dời nó ra xa là bạn đã đổi lệnh so với kế hoạch.
+
+## Tự thử 20 lần trước khi dùng tiền thật
+
+Trong pnfTrading, `Lab` phát lại nến quá khứ để bạn đặt lệnh mà chưa thấy đoạn sau.
+
+<Steps>
+
+1. Mở biểu đồ nến của một mã và viết ra quy tắc, kể cả chọn mép hay CE.
+2. Bấm `Paper trade`, trong `Trading Lab` chọn `Practice`, đặt `Start from` rồi `Start session`.
+3. Đi từng nến. Chỉ vào những thiết lập khớp đúng quy tắc đã viết.
+4. Làm tới khi đủ 20 lệnh, sau đó `End session` và `Export CSV`.
+5. Ghi kết quả mỗi lệnh theo R, kèm chú thích có làm đúng quy tắc không.
+
+</Steps>
+
+`Practice` cần gói PRO hoặc VIP, chi tiết ở trang [Lab](/tools/lab/). Không có gói này thì bạn kéo biểu đồ về quá khứ, tự che phần sau và ghi sổ y như vậy.
+
+Để hình dung: nếu mỗi lệnh thắng được đúng 1,75R và mỗi lệnh thua mất 1R, trong 20 lệnh cần ít nhất 8 lệnh thắng mới dương (`8 × 1,75 − 12 = +2R`). Với 2,67R thì cần 6 lệnh. Con số này chưa tính phí và trượt giá, và 20 lệnh chỉ đủ kiểm tra bạn có làm đúng quy trình, chưa đủ chứng minh phương pháp có lợi thế.
+
+<Aside type="caution" title="Thời gian hàng về">
+Với cổ phiếu Việt Nam, hàng vừa mua phải chờ về mới bán được, nên dừng lỗ có thể không thực hiện được trong ngày. Tính tới điều này trước khi áp dụng ở khung ngắn.
+</Aside>
+
+## Lỗi thường gặp
+
+- Khoảng trống nào cũng vào, không xét bias và nhịp mạnh.
+- Đặt dừng lỗ sát ngay ngoài mép vùng, nơi một râu nến bình thường cũng chạm tới.
+- Chọn mục tiêu sau khi vào lệnh cho tỉ lệ đẹp.
+- Lúc vào mép lúc vào CE tùy theo lệnh trước thắng hay thua.
+
+## Câu hỏi thường gặp
+
+### Đặt dừng lỗ ngay ngoài vùng FVG được không?
+
+Được. R tăng nhưng số lần bị chạm dừng cũng tăng. Hãy thử nó như một bộ quy tắc riêng.
+
+### Một nhịp có nhiều FVG thì chọn cái nào?
+
+Chọn theo quy tắc, ví dụ vùng gần điểm phá cấu trúc nhất. Đừng chọn sau khi đã biết kết quả.
+
+### Có nên chốt một phần?
+
+Tùy bạn. Nếu có, đưa luôn vào lúc thử, vì nó làm thay đổi R trung bình.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Fair Value Gap" icon="open-book">
+    Định nghĩa, CE, lấp vùng và mất hiệu lực.
+
+    [Đọc bài →](/ict/fair-value-gap/)
+  </Card>
+  <Card title="Daily Bias" icon="right-arrow">
+    Chọn hướng, và nhận ra lúc chưa có hướng.
+
+    [Đọc bài →](/ict/daily-bias/)
+  </Card>
+  <Card title="Quản trị rủi ro" icon="warning">
+    Cỡ vị thế, dừng lỗ và giới hạn thua.
+
+    [Đọc bài →](/risk-management/risk-management-techniques/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa.

@@ -1,0 +1,145 @@
+---
+title: Internal and external liquidity
+description: 'External liquidity is the high and low of a range, internal liquidity is mostly the Fair Value Gaps inside it. See how price moves between them.'
+date: 2027-01-02
+sidebar:
+  order: 4
+  label: 'Internal and external liquidity'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+The working idea is that price alternates: after reaching into a gap inside the range, it tends to
+look for a high or low at the edge, and after taking an edge, it tends to come back inside. The edges
+are called **external range liquidity (ERL)**; what sits inside is **internal range liquidity
+(IRL)**. The framework is part of the ICT method taught by
+Michael J. Huddleston.
+
+## ERL and IRL
+
+| | ERL | IRL |
+| --- | --- | --- |
+| What it is | The high and the low of the range | Mostly Fair Value Gaps inside the range, plus other inner levels |
+| Where | At the two edges | Between the edges |
+| Typical use | Target | Area to look for an entry |
+
+A [Fair Value Gap](/en/ict/fair-value-gap/) is a three-candle gap. In a bullish one, the high of
+candle 1 is below the low of candle 3, and the zone runs between those two prices. Its midpoint is
+called CE. For what "liquidity" means here, start with [liquidity](/en/ict/liquidity/).
+
+## From inside to outside and back
+
+- **IRL to ERL:** price pulls back into a gap, reacts, then heads for a range edge.
+- **ERL to IRL:** price takes a high or low, stalls, then returns toward a gap inside.
+
+The example below uses illustrative numbers. The range runs from `100` to `120`. Candle 2 has a high
+of `106` and candle 4 has a low of `109`, leaving a bullish gap from `106` to `109`.
+
+<CandleSketch
+  id="irl-erl-fvg"
+  title="Price returns into a Fair Value Gap, then takes the range high"
+  caption="The pullback low is 107.5, the midpoint of the gap. Price then moves above 120. Illustrative numbers."
+  candles={[[103,104,100,101],[101,106,100.5,105],[105,114,103.8,113],[113,117,109,116],[116,120,113.5,117],[117,117.5,111,112],[112,115,107.5,111],[111,119,110.5,118.5],[118.5,123,114.5,122]]}
+  zones={[{ from: 1, top: 109, bottom: 106, label: 'FVG (IRL)', tone: 'up' }]}
+  levels={[
+    { price: 120, from: 4, label: 'Range high (ERL)', tone: 'warn' },
+    { price: 100, label: 'Range low (ERL)', tone: 'warn' },
+  ]}
+  marks={[
+    { bar: 6, side: 'above', label: '1. Into IRL' },
+    { bar: 8, side: 'above', label: '2. To ERL' },
+  ]}
+/>
+
+Once `120` is taken, the framework turns your attention back inside: which gap did the latest rally
+leave behind?
+
+## Reading the direction
+
+<Steps>
+
+1. Mark the range high and low.
+2. Mark the gaps inside that price has not yet filled.
+3. Ask what price touched last: an edge or a gap.
+4. Name the next candidate on the other list, and the price that would cancel the idea.
+
+</Steps>
+
+In the example, after the dip into the gap the candidate is `120`. A close below `106` would mean the
+gap failed, and a close below `100` would break the range itself.
+
+The bearish version mirrors it. In a range from `100` to `120` where price has just swept `120` and
+turned down, look inside for the gaps below. After a bounce into a bearish gap overhead, the range
+low at `100` becomes the candidate, and a close above that gap cancels the idea.
+
+## Two timeframes together
+
+A common way to combine them:
+
+| Step | Timeframe | Question |
+| --- | --- | --- |
+| Map | Daily | Where are the ERL edges and the daily gaps? |
+| Wait | Daily | Has price reached a daily gap or swept a daily edge? |
+| Trigger | 1-hour or 15-minute | Has structure turned the way you expect? |
+| Target | Daily | What is the next pool on the map? |
+
+With the numbers above, the daily chart gives you the zone `106` to `109` and the target `120`. On
+the 15-minute chart you wait for a
+[market structure shift](/en/ict/market-structure-shift/) upward inside that zone. An entry at `108`
+with a stop at `105.5` and a target at `120` risks `2.5` to aim for `12`, which is 4.8 R before costs.
+
+Also check [premium and discount](/en/ict/premium-discount/). The midpoint of the range is `110`, so
+the gap sits in discount, which suits a long idea.
+
+<Aside type="note" title="Names used across these ICT articles">
+ERL means the high and low of the range. IRL means the Fair Value Gaps and other levels inside it.
+Both depend on which range you draw, so state the range first.
+</Aside>
+
+## Limits you should know
+
+- The alternation is a tendency that ICT traders assume, not a rule price must obey.
+- A range contains several gaps. Choosing the "right" one is easy only in hindsight.
+- A strong trend can take one edge after another with shallow or no return to a gap.
+- A high R multiple on paper says nothing about how often the target is reached.
+
+## Frequently asked questions
+
+### Is an Order Block internal liquidity?
+
+It is a level inside the range, so it can be treated as part of the inner map. Most explanations of
+IRL put Fair Value Gaps first.
+
+### Do I need a filled gap before targeting the edge?
+
+Partly filled is common. Some traders wait for CE, others accept the first touch. Choose one rule and
+test it on past charts.
+
+### What happens to the range after price breaks an edge?
+
+If price closes beyond it and builds a new swing, draw a new range from that swing. The old edge is
+no longer your ERL, although price may still react if it returns there.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Liquidity" icon="right-arrow">
+    Buy-side, sell-side, and how to tell a sweep from a run.
+
+    [Read the article →](/en/ict/liquidity/)
+  </Card>
+  <Card title="Fair Value Gap" icon="open-book">
+    The three-candle gap that makes up most of internal liquidity.
+
+    [Read the article →](/en/ict/fair-value-gap/)
+  </Card>
+  <Card title="Premium and discount" icon="magnifier">
+    Check which half of the range a gap sits in.
+
+    [Read the article →](/en/ict/premium-discount/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers.
