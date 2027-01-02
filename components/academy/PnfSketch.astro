@@ -1,0 +1,214 @@
+---
+/**
+ * Hình Point & Figure minh họa dựng từ dữ liệu: cột X/O, mức giá, đánh dấu.
+ * `extra` dùng cho cột trộn X và O của biểu đồ đảo chiều 1 ô cổ điển.
+ */
+import { FONT, place, spread, textWidth, toneColor, type Box, type Tone } from './sketch';
+
+interface Props {
+  id: string;
+  title: string;
+  caption?: string;
+  columns: { type: 'X' | 'O'; from: number; to: number; extra?: [number, 'X' | 'O'][] }[];
+  base?: number;
+  box?: number;
+  levels?: { row: number; edge?: 'top' | 'bottom'; label: string; tone?: Tone }[];
+  marks?: { col: number; side: 'above' | 'below'; label: string; tone?: Tone }[];
+}
+
+const { id, title, caption, columns, base, box = 1, levels = [], marks = [] } = Astro.props;
+const fail = (msg: string): never => {
+  throw new Error(`PnfSketch "${id}": ${msg}`);
+};
+if (!columns.length) fail('thiếu columns');
+
+const cols = columns.map((c, i) => {
+  if (c.to < c.from) fail(`cột ${i} có to nhỏ hơn from`);
+  const cells: [number, 'X' | 'O'][] = [
+    ...Array.from({ length: c.to - c.from + 1 }, (_, k): [number, 'X' | 'O'] => [
+      c.from + k,
+      c.type,
+    ]),
+    ...(c.extra ?? []),
+  ];
+  if (new Set(cells.map(([r]) => r)).size !== cells.length) fail(`cột ${i} có hai dấu trùng hàng`);
+  return cells;
+});
+if (!marks.every((m) => cols[m.col])) fail('marks.col nằm ngoài dãy cột');
+
+const rowsUsed = [...cols.flat().map(([r]) => r), ...levels.map((l) => l.row)];
+const rMin = Math.min(...rowsUsed);
+const rMax = Math.max(...rowsUsed);
+const rows = rMax - rMin + 1;
+const CELL = 24;
+const digits = base === undefined ? 0 : (String(box).split('.')[1]?.length ?? 0);
+const priceLabel = (row: number) => ((base ?? 0) + row * box).toFixed(digits);
+const axisW =
+  base === undefined ? 12 : Math.max(textWidth(priceLabel(rMax)), textWidth(priceLabel(rMin))) + 18;
+const every = rows > 16 ? 2 : 1;
+const gridRight = axisW + cols.length * CELL;
+const gutterX = gridRight + 22;
+
+const y0 = (row: number) => (rMax - row) * CELL;
+const midX = (col: number) => axisW + (col + 0.5) * CELL;
+const taken: Box[] = cols.map((cells, i) => {
+  const rs = cells.map(([r]) => r);
+  return {
+    x1: midX(i) - CELL / 2,
+    x2: midX(i) + CELL / 2,
+    y1: y0(Math.max(...rs)),
+    y2: y0(Math.min(...rs)) + CELL,
+  };
+});
+const placed = marks.map((m) => {
+  const up = m.side === 'above';
+  const half = textWidth(m.label) / 2;
+  const x = Math.max(half + 2, midX(m.col));
+  const y = place(x, up ? taken[m.col].y1 - 6 : taken[m.col].y2 + FONT + 3, m.label, up ? -1 : 1, taken);
+  return { ...m, x, y, half };
+});
+const minY = Math.min(0, ...placed.map((m) => m.y - FONT - 2));
+const maxY = Math.max(rows * CELL, ...placed.map((m) => m.y + 6));
+const top = 12 - minY;
+const height = top + maxY + 10;
+
+const gutter = spread(
+  levels.map((l) => ({
+    ...l,
+    tone: l.tone ?? ('warn' as Tone),
+    y: top + y0(l.row) + (l.edge === 'bottom' ? CELL : 0),
+  })),
+  top + 2,
+  height - 10
+);
+const width = Math.ceil(
+  Math.max(
+    gutterX + Math.max(0, ...gutter.map((g) => textWidth(g.label))) + 8,
+    ...placed.map((m) => m.x + m.half + 6)
+  )
+);
+---
+
+<figure class="sketch not-content">
+  <div class="sketch-scroll" tabindex="0" role="group" aria-label={title}>
+    <svg
+      viewBox={`0 0 ${width} ${Math.ceil(height)}`}
+      style={`min-width:${Math.round(Math.min(width, 620) * 0.8)}px;max-width:${Math.round(width * 1.25)}px`}
+      role="img"
+      aria-labelledby={`${id}-title`}
+      xmlns="http://www.w3.org/2000/svg"
+      font-size={FONT}
+    >
+      <title id={`${id}-title`}>{title}</title>
+      {
+        Array.from({ length: rows }, (_, i) => rMax - i).map((row) => (
+          <g>
+            {cols.map((_, c) => (
+              <rect
+                x={axisW + c * CELL}
+                y={top + y0(row)}
+                width={CELL}
+                height={CELL}
+                fill="none"
+                stroke="var(--sl-color-hairline)"
+              />
+            ))}
+            {base !== undefined && (row - rMin) % every === 0 && (
+              <text
+                x={axisW - 10}
+                y={top + y0(row) + CELL / 2 + 4}
+                text-anchor="end"
+                fill="var(--sl-color-gray-3)"
+              >
+                {priceLabel(row)}
+              </text>
+            )}
+          </g>
+        ))
+      }
+      {
+        gutter.map((g) => (
+          <g>
+            <line
+              x1={axisW}
+              x2={gridRight}
+              y1={g.y}
+              y2={g.y}
+              stroke={toneColor[g.tone]}
+              stroke-width="1.6"
+              stroke-dasharray="6 5"
+            />
+            <path
+              d={`M${gridRight} ${g.y} L${gutterX - 14} ${g.y} L${gutterX - 4} ${g.labelY}`}
+              fill="none"
+              stroke={toneColor[g.tone]}
+              stroke-opacity="0.45"
+            />
+            <text x={gutterX} y={g.labelY + 4} fill={toneColor[g.tone]}>
+              {g.label}
+            </text>
+          </g>
+        ))
+      }
+      {
+        cols.map((cells, c) =>
+          cells.map(([row, type]) => {
+            const x = axisW + c * CELL;
+            const yy = top + y0(row);
+            return type === 'X' ? (
+              <path
+                d={`M${x + 5} ${yy + 5} L${x + CELL - 5} ${yy + CELL - 5} M${x + CELL - 5} ${yy + 5} L${x + 5} ${yy + CELL - 5}`}
+                stroke="var(--sl-color-green-high)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            ) : (
+              <circle
+                cx={x + CELL / 2}
+                cy={yy + CELL / 2}
+                r={CELL / 2 - 5}
+                fill="none"
+                stroke="var(--sl-color-red-high)"
+                stroke-width="2.2"
+              />
+            );
+          })
+        )
+      }
+      {
+        placed.map((m) => (
+          <text x={m.x} y={top + m.y} text-anchor="middle" fill={toneColor[m.tone ?? 'warn']} font-weight="600">
+            {m.label}
+          </text>
+        ))
+      }
+    </svg>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .sketch {
+    margin: 1.5rem 0;
+    padding: 1rem 0.75rem 0.75rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 12px;
+    background: var(--sl-color-bg-inline-code);
+  }
+  .sketch-scroll {
+    overflow-x: auto;
+  }
+  .sketch svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+  .sketch figcaption {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm, 0.875rem);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>
