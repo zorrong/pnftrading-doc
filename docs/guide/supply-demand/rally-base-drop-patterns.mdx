@@ -1,0 +1,196 @@
+---
+title: 'Bốn mẫu hình Rally, Base, Drop'
+description: 'Phân biệt RBR, DBR, DBD, RBD trên nến và P&F: mẫu nào tạo vùng cầu hay vùng cung, mẫu nào đảo chiều, và điều gì làm từng mẫu hỏng.'
+date: 2027-01-02
+sidebar:
+  order: 4
+  label: '6.4 Rally, Base, Drop'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+import PnfSketch from '../../../../components/academy/PnfSketch.astro';
+
+
+Ba chữ cái cho biết giá **đi vào** nền thế nào và **rời** nền ra sao. Rally-Base-Rally và Drop-Base-Rally rời nền đi lên, tạo **vùng cầu**. Drop-Base-Drop và Rally-Base-Drop rời nền đi xuống, tạo **vùng cung**. DBR và RBD đảo chiều nhịp trước đó; RBR và DBD đi tiếp theo nhịp cũ.
+
+## Nhìn nhanh bốn mẫu
+
+| Mẫu | Vào nền | Rời nền | Loại vùng | Vai trò | Hỏng khi |
+| --- | --- | --- | --- | --- | --- |
+| **RBR** | Tăng | Tăng | Cầu | Tiếp diễn | Giá đóng cửa dưới vùng |
+| **DBR** | Giảm | Tăng | Cầu | Đảo chiều | Giá đóng cửa dưới vùng |
+| **DBD** | Giảm | Giảm | Cung | Tiếp diễn | Giá đóng cửa trên vùng |
+| **RBD** | Tăng | Giảm | Cung | Đảo chiều | Giá đóng cửa trên vùng |
+
+Chữ cuối quyết định cầu hay cung. So chữ đầu với chữ cuối thì biết tiếp diễn hay đảo chiều. Giá chưa rời nền thì chưa có mẫu nào, mới chỉ là một đoạn nghỉ.
+
+Vùng trên nến dưới đây lấy biên theo quy ước thân tới râu ở bài [cách vẽ vùng](/supply-demand/how-to-draw-zones/). Hình P&F đáp ứng điều kiện mặc định của app: có cột leg-in, nền từ hai tới bốn cột, và nhịp rời nền vượt xa biên nền. Ngưỡng cụ thể xem ở bài [vùng cung cầu P&F](/supply-demand/pnf-supply-demand/).
+
+## RBR: Rally, Base, Rally
+
+Giá tăng, nghỉ, rồi tăng tiếp. Nền là vùng cầu thuận theo nhịp đang chạy.
+
+<CandleSketch
+  id="rbr-candles"
+  title="RBR trên nến"
+  caption="Rally, nền, Rally. Số minh họa."
+  candles={[[100,104,99.5,103.5],[103.5,108,103,107.5],[107.5,108.5,106,106.5],[106.5,108,105.5,107.5],[107.5,108.3,106.2,107],[107,113,106.8,112.5],[112.5,117,112,116.5]]}
+  zones={[{ from: 2, top: 107.5, bottom: 105.5, label: 'Cầu 105,5-107,5', tone: 'up' }]}
+  marks={[{ bar: 3, side: 'above', label: 'Nền' }]}
+/>
+
+<PnfSketch
+  id="rbr-pnf"
+  title="RBR trên P&F"
+  caption="Box size 1, số minh họa."
+  base={50}
+  box={1}
+  columns={[{ type: 'X', from: 0, to: 9 }, { type: 'O', from: 5, to: 8 }, { type: 'X', from: 6, to: 9 }, { type: 'O', from: 5, to: 8 }, { type: 'X', from: 6, to: 14 }]}
+  levels={[{ row: 9, label: 'Biên trên nền' }, { row: 5, edge: 'bottom', label: 'Biên dưới nền' }]}
+/>
+
+**Điều làm mẫu hỏng:** nhịp rời nền chỉ nhích qua đỉnh nhịp tăng đầu, nền trôi xuống sâu vào nhịp tăng đó, hoặc sau này giá đóng cửa dưới vùng. Trên P&F, app chỉ giữ RBR khi nhịp rời nền vượt được cả cột leg-in.
+
+## DBR: Drop, Base, Rally
+
+Giá giảm, dừng lại, rồi rời nền đi lên. Nền là nơi nhịp giảm bị đảo ngược.
+
+<CandleSketch
+  id="dbr-candles"
+  title="DBR trên nến"
+  caption="Drop, nền, Rally. Số minh họa."
+  candles={[[116,116.5,111,111.5],[111.5,112,107,107.5],[107.5,108.5,106,107],[107,108.3,105.5,106.5],[106.5,108.2,106,107.5],[107.5,113,107,112.5],[112.5,117,112,116.5]]}
+  zones={[{ from: 2, top: 107.5, bottom: 105.5, label: 'Cầu 105,5-107,5', tone: 'up' }]}
+  marks={[{ bar: 3, side: 'above', label: 'Nền' }]}
+/>
+
+<PnfSketch
+  id="dbr-pnf"
+  title="DBR trên P&F"
+  caption="Box size 1, số minh họa."
+  base={50}
+  box={1}
+  columns={[{ type: 'O', from: 3, to: 12 }, { type: 'X', from: 4, to: 7 }, { type: 'O', from: 3, to: 6 }, { type: 'X', from: 4, to: 12 }]}
+  levels={[{ row: 7, label: 'Biên trên nền' }, { row: 3, edge: 'bottom', label: 'Biên dưới nền' }]}
+/>
+
+**Điều làm mẫu hỏng:** bật yếu rồi quay ngay vào nền, hoặc giá đóng cửa dưới vùng. Một DBR nằm trong xu hướng giảm lớn vẫn là vùng ngược xu hướng.
+
+## DBD: Drop, Base, Drop
+
+Giá giảm, nghỉ, rồi giảm tiếp. Nền là vùng cung thuận theo nhịp đang chạy.
+
+<CandleSketch
+  id="dbd-candles"
+  title="DBD trên nến"
+  caption="Drop, nền, Drop. Số minh họa."
+  candles={[[116,116.5,111,111.5],[111.5,112,107,107.5],[107.5,109,106.5,108.5],[108.5,109.5,107,107.5],[107.5,109,106.8,108],[108,108.2,102,102.5],[102.5,103,98,98.5]]}
+  zones={[{ from: 2, top: 109.5, bottom: 107.5, label: 'Cung 107,5-109,5', tone: 'down' }]}
+  marks={[{ bar: 3, side: 'below', label: 'Nền' }]}
+/>
+
+<PnfSketch
+  id="dbd-pnf"
+  title="DBD trên P&F"
+  caption="Box size 1, số minh họa."
+  base={50}
+  box={1}
+  columns={[{ type: 'O', from: 5, to: 14 }, { type: 'X', from: 6, to: 9 }, { type: 'O', from: 5, to: 8 }, { type: 'X', from: 6, to: 9 }, { type: 'O', from: 0, to: 8 }]}
+  levels={[{ row: 9, label: 'Biên trên nền' }, { row: 5, edge: 'bottom', label: 'Biên dưới nền' }]}
+/>
+
+**Điều làm mẫu hỏng:** nhịp rời nền không xuống rõ ràng dưới nhịp giảm đầu, hoặc sau này giá đóng cửa trên vùng. Trên P&F, app chỉ giữ DBD khi nhịp rời nền xuống dưới cả cột leg-in.
+
+## RBD: Rally, Base, Drop
+
+Giá tăng, chững lại, rồi rời nền đi xuống. Nền là nơi nhịp tăng bị đảo ngược.
+
+<CandleSketch
+  id="rbd-candles"
+  title="RBD trên nến"
+  caption="Rally, nền, Drop. Số minh họa."
+  candles={[[100,104,99.5,103.5],[103.5,108,103,107.5],[107.5,109,106.5,108.5],[108.5,109.5,107,107.5],[107.5,109,106.8,108],[108,108.2,102,102.5],[102.5,103,98,98.5]]}
+  zones={[{ from: 2, top: 109.5, bottom: 107.5, label: 'Cung 107,5-109,5', tone: 'down' }]}
+  marks={[{ bar: 3, side: 'below', label: 'Nền' }]}
+/>
+
+<PnfSketch
+  id="rbd-pnf"
+  title="RBD trên P&F"
+  caption="Box size 1, số minh họa."
+  base={50}
+  box={1}
+  columns={[{ type: 'X', from: 0, to: 9 }, { type: 'O', from: 5, to: 8 }, { type: 'X', from: 6, to: 9 }, { type: 'O', from: 0, to: 8 }]}
+  levels={[{ row: 9, label: 'Biên trên nền' }, { row: 5, edge: 'bottom', label: 'Biên dưới nền' }]}
+/>
+
+**Điều làm mẫu hỏng:** giảm một đoạn ngắn rồi leo trở lại, hoặc giá đóng cửa trên vùng. Một RBD ngược với xu hướng tăng mạnh ở khung lớn thường chỉ là đoạn nghỉ của xu hướng đó.
+
+## Vùng đảo chiều có quan trọng hơn không?
+
+Nhiều người xếp DBR và RBD trên RBR và DBD. Lý lẽ là ở nền đảo chiều, một phe đang đẩy giá thì phe kia giành lại với lực đủ để quay đầu, tức là quyền kiểm soát đổi tay ngay trên biểu đồ. Nền tiếp diễn chỉ cho thấy phe cũ đi tiếp, và cuối một xu hướng dài thì lực có thể đã vơi.
+
+Ý này có giới hạn:
+
+- Đó là một cách diễn giải. Bài này không có thống kê nào cho thấy nhóm nào giữ được nhiều hơn.
+- "Đảo chiều" được xác định bởi hai nhịp ngắn quanh một nền. Nhìn ở khung lớn, cùng DBR đó có thể chỉ là một gợn trong xu hướng giảm.
+- Vùng tiếp diễn thuận xu hướng khung lớn có thể là kế hoạch tốt hơn vùng đảo chiều ngược xu hướng.
+
+Mẫu nào cũng chấm bằng ba câu hỏi: rời nền mạnh tới đâu, giá ở trong nền bao lâu, vùng đã bị chạm chưa. Bối cảnh xu hướng xem bằng [đường 45 độ](/trendlines/45-degree-lines/).
+
+## Trên nến và trên P&F
+
+| Điểm | Nến | P&F |
+| --- | --- | --- |
+| Rally hay Drop | Một chuỗi nến lớn | Một cột `X` hoặc cột `O` |
+| Nền | Vài nến nhỏ | Vài cột ngắn trong một dải hẹp |
+| Biên | Quy ước thân hoặc râu của bạn | Biên ô của các cột nền |
+| Thời gian | Thấy được: đếm số nến | Không thấy: cột bỏ qua thời gian |
+| Phụ thuộc | Khung thời gian | Box size, reversal, nguồn giá |
+
+Hai biểu đồ có thể không khớp nhau. Vài nến nhỏ tạo nền rất rõ có khi nằm gọn trong một cột P&F, và ở box size đó không có vùng P&F nào. Đó là một thông tin, không phải lỗi.
+
+## Lỗi thường gặp
+
+- **Gọi tên mẫu khi chưa có nhịp rời nền.**
+- **Đọc chữ cái như tín hiệu.** `RBR` chỉ ghi lại rằng giá đã rời nền đi lên; [kế hoạch vào lệnh](/supply-demand/trading-tactics/) vẫn cần điều kiện kích hoạt, dừng lỗ và mục tiêu.
+- **Bỏ qua vị trí.** Vùng cầu nằm sát dưới một vùng cung lớn thì còn rất ít chỗ đi.
+- **Trộn khung.** Lấy nhịp vào, nền và nhịp rời nền trên cùng một biểu đồ.
+
+## Câu hỏi thường gặp
+
+### DBR khác gì mẫu hai đáy?
+
+Hai đáy là hai lần thử cùng một mức thấp. DBR là một nhịp giảm, một nền hẹp và một cú rời nền mạnh đi lên. Một nền có thể chứa cả hai, nhưng hai định nghĩa tách biệt. Xem thêm [mẫu hình đảo chiều và bẫy giá](/patterns/reversal-patterns-and-traps/).
+
+### Vùng bị phá rồi có đổi vai không?
+
+Một số người coi vùng cung bị phá là hỗ trợ, vùng cầu bị phá là kháng cự. Đó là một ý tưởng mới, cần kiểm tra với dừng lỗ riêng; mẫu ban đầu đã kết thúc.
+
+### Người mới nên bắt đầu với mẫu nào?
+
+Bắt đầu với vùng thuận xu hướng khung lớn: RBR trong xu hướng tăng, DBD trong xu hướng giảm. Bối cảnh như vậy dễ đọc hơn.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Cách vẽ vùng cung cầu" icon="pencil">
+    Bốn bước, quy ước biên và cách chấm vùng.
+
+    [Đọc bài →](/supply-demand/how-to-draw-zones/)
+  </Card>
+  <Card title="Vùng cung cầu P&F" icon="magnifier">
+    Ngưỡng và trạng thái vùng trong app.
+
+    [Đọc bài →](/supply-demand/pnf-supply-demand/)
+  </Card>
+  <Card title="Chiến thuật cung cầu" icon="right-arrow">
+    Ba cách vào, dừng lỗ, mục tiêu và R.
+
+    [Đọc bài →](/supply-demand/trading-tactics/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mức giá trong bài là số minh họa.

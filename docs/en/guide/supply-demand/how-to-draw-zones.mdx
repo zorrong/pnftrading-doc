@@ -1,0 +1,144 @@
+---
+title: 'How to Draw Supply and Demand Zones'
+description: 'Draw supply and demand zones the same way every time: find the departure, mark the base, fix both edges, grade the zone and wait for the retest.'
+date: 2027-01-02
+sidebar:
+  order: 2
+  label: '6.2 How to draw zones'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+
+To draw a zone consistently, start from the **strong move** and work backward: find the departure, find the small base right before it, put one edge on each side of that base, then wait for price to come back. Write your edge rule down once and use it on every chart. A zone that moves whenever you look at it again cannot be tested.
+
+## Four steps, in this order
+
+<Steps>
+
+1. **Find the departure.** Look for a run of large candles (or a long P&F column) that leaves an area quickly and with little overlap.
+2. **Find the base before it.** Step back to the small candles where price stalled just before that run. Stop at the last large candle on the left: that one is the move into the base.
+3. **Set two edges.** The **proximal edge** is the one price reaches first on its way back. The **distal edge** is the far one, beyond which you treat the zone as broken.
+4. **Wait for the retest.** Extend the zone to the right and do nothing until price returns.
+
+</Steps>
+
+A **demand zone** sits under a base that price left upward. A **supply zone** sits around a base that price left downward. The move into the base gives the zone its type, covered in [the four Rally, Base, Drop patterns](/en/supply-demand/rally-base-drop-patterns/).
+
+<CandleSketch
+  id="zone-drawn-right"
+  title="A demand zone drawn from its base"
+  caption="Three base candles, then a strong departure. The zone runs from the lowest wick to the highest body. Illustrative numbers."
+  candles={[[110,111,106,107],[107,107.5,102,103],[103,104.5,101,102],[102,104,100,103],[103,104.2,101.5,102.5],[102.5,110,102,109.5],[109.5,114,109,113.5],[113.5,114,109,110],[110,110.5,104.5,105],[105,108.5,102.5,108]]}
+  zones={[{ from: 2, top: 103, bottom: 100, label: 'Demand 100-103', tone: 'up' }]}
+  marks={[{ bar: 3, side: 'below', label: 'Base' }, { bar: 5, side: 'above', label: 'Departure' }, { bar: 9, side: 'below', label: 'First retest' }]}
+/>
+
+In this example the base is candles three to five. The lowest wick is `100` and the highest body top is `103`, so the zone is `100-103`. The departure closes above every high in the base, and the last candle dips to `102.5`, inside the zone, before closing back above it.
+
+## Candle edges: pick one rule
+
+Both rules below are reasonable. Mixing them is what causes trouble, because you will choose the wider one when you want to get filled and the narrower one when you want a small stop.
+
+| Rule | Demand zone | Supply zone | Trade-off |
+| --- | --- | --- | --- |
+| Body to wick | Highest body top down to lowest wick | Lowest body bottom up to highest wick | Narrower, smaller stop, some retests miss it |
+| Wick to wick | Highest wick down to lowest wick | Lowest wick up to highest wick | Wider, touched more often, larger stop |
+
+On the chart above, body to wick gives `100-103` and wick to wick gives `100-104.5`. This guide uses **body to wick** in its examples.
+
+## P&F edges: count boxes
+
+A P&F chart removes most of the choice. The base is a set of columns, and the zone runs from the bottom of its lowest box to the top of its highest box. There are no wicks or bodies to argue about, but the result depends on your [box size and reversal](/en/basics/box-size-and-reversal/), so record those with the zone.
+
+For a demand zone, the top is the proximal edge and the bottom is the distal edge. A supply zone is the mirror image.
+
+## Grade the zone on three things
+
+The scores below are a bookkeeping aid so that you judge every zone the same way. They are not a tested probability.
+
+| Criterion | 2 points | 1 point | 0 points |
+| --- | --- | --- | --- |
+| **Departure strength** (distance from the proximal edge, in zone heights) | 2 or more | 1 to under 2 | Under 1 |
+| **Time in the base** | 1 to 3 candles | 4 to 6 candles | 7 or more |
+| **Freshness** | Not touched yet | Touched once | Touched twice or more |
+
+In the first chart the zone is `3` points tall. The departure reaches `114`, which is `11` points above `103`, or about `3.7` zone heights. The base has three candles and the zone had not been touched when price came back, so it scores `6` out of `6` going into that retest. After the retest it drops to `5`.
+
+## A zone drawn wrong, then fixed
+
+<CandleSketch
+  id="zone-drawn-wrong"
+  title="The same candles with the zone drawn wrong"
+  caption="The top edge was pulled up into the departure candle, so an ordinary pause counts as a retest. Illustrative numbers."
+  candles={[[110,111,106,107],[107,107.5,102,103],[103,104.5,101,102],[102,104,100,103],[103,104.2,101.5,102.5],[102.5,110,102,109.5],[109.5,114,109,113.5],[113.5,114,109,110],[110,110.5,104.5,105],[105,108.5,102.5,108]]}
+  zones={[{ from: 2, top: 109.5, bottom: 100, label: 'Wrong: 100-109.5', tone: 'down' }]}
+  marks={[{ bar: 7, side: 'below', label: 'False "retest"', tone: 'down' }]}
+/>
+
+Here the top edge was stretched to the close of the first departure candle. Three things go wrong at once:
+
+- The pullback to `109` now looks like a retest, although price never came near the base.
+- An entry at `109.5` with a stop at `99.5` risks `10` points to reach the old high at `114`, only `4.5` points away. That is `0.45R`.
+- The same target from the corrected zone (entry `103`, stop `99.5`) is `11` points for `3.5` of risk, about `3.1R`.
+
+The fix is to go back to step two: the departure candles are the evidence for the zone, and they stay outside it.
+
+## Compare with the zones the app draws
+
+pnfTrading has two automatic layers, both in the `Indicators` tab of `Chart Settings`.
+
+| Layer | Chart type | Use it to check |
+| --- | --- | --- |
+| `PnF Supply & Demand` | P&F | Whether your column base qualifies, and whether the zone is `fresh`, `tested` or `breached` |
+| `pnfTrading SDz` | Candles only | Where the app puts candle zones compared with yours |
+
+The P&F layer has fixed thresholds for the leg-in, the base and the departure, listed on [P&F supply and demand zones](/en/supply-demand/pnf-supply-demand/). On that layer the solid line is the proximal edge and the dashed line is the distal edge. The app can also trim a tall base (`Zone Max Boxes`), so its rectangle may be shorter than the one you counted by hand.
+
+Draw yours first, then switch the layer on. If you look at the app's zone first, you will tend to copy it. A mismatch is worth a minute: check the edge rule, the box size and whether the departure was really long enough.
+
+## Common mistakes
+
+- **Starting from the base.** Every sideways patch looks like a zone until you require a departure.
+- **Swallowing the leg-in or the departure** into the zone, as in the second chart.
+- **Redrawing after price arrives.** Moving an edge to include the latest low turns a broken zone into a "held" one.
+- **Keeping broken zones.** A close beyond the distal edge ends the zone under this guide's rule.
+- **Filling the chart.** Keep the nearest good zone above price and below price, then add more only if you use them.
+
+## Frequently asked questions
+
+### Which timeframe should I draw on?
+
+Draw on the higher timeframe first, then on the one you trade. A small zone that sits inside a higher timeframe zone of the same type has more behind it than one floating alone.
+
+### How many candles can a base have?
+
+There is no universal limit. This guide gives full marks to one to three candles and none to seven or more, because a long stay starts to look like an ordinary range.
+
+### Does a wick through the distal edge break the zone?
+
+Decide before it happens. A common rule is that only a close beyond the edge breaks it, and your stop still needs to sit past the wick you are prepared to tolerate.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Trading tactics" icon="right-arrow">
+    Entries, stop loss and target once the zone is drawn.
+
+    [Read the article →](/en/supply-demand/trading-tactics/)
+  </Card>
+  <Card title="Rally, Base, Drop" icon="open-book">
+    The four base patterns and what breaks each one.
+
+    [Read the article →](/en/supply-demand/rally-base-drop-patterns/)
+  </Card>
+  <Card title="P&F supply and demand zones" icon="magnifier">
+    How the app builds zones from columns and boxes.
+
+    [Read the article →](/en/supply-demand/pnf-supply-demand/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers.

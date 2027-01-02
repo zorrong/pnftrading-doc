@@ -1,0 +1,144 @@
+---
+title: 'Cách vẽ vùng cung cầu trên biểu đồ'
+description: 'Cách vẽ vùng cung và vùng cầu nhất quán: tìm nhịp rời nền, khoanh nền, đặt hai biên theo một quy ước, chấm điểm rồi chờ giá kiểm tra lại.'
+date: 2027-01-02
+sidebar:
+  order: 2
+  label: '6.2 Cách vẽ vùng cung cầu'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+
+Muốn vẽ vùng cho nhất quán, bạn đi từ **nhịp mạnh** ngược về trước: tìm nhịp rời nền, tìm nền nhỏ ngay trước nó, đặt mỗi bên nền một biên rồi chờ giá quay lại. Quy ước lấy biên chỉ chọn một lần và dùng cho mọi biểu đồ. Vùng nào cứ mở lại là xê dịch thì không kiểm chứng được.
+
+## Bốn bước, đúng thứ tự
+
+<Steps>
+
+1. **Tìm nhịp rời nền.** Một chuỗi nến lớn (hoặc một cột P&F dài) rời khỏi một khu vực nhanh và ít chồng lấn.
+2. **Tìm nền trước đó.** Lùi về các nến nhỏ nơi giá chững lại ngay trước nhịp ấy. Gặp nến lớn bên trái thì dừng: đó là nhịp đi vào nền.
+3. **Đặt hai biên.** **Biên gần** (proximal) là biên giá chạm trước khi quay về. **Biên xa** (distal) là biên mà giá vượt qua thì bạn coi vùng đã hỏng.
+4. **Chờ kiểm tra lại.** Kéo vùng sang phải và không làm gì cho tới khi giá trở lại.
+
+</Steps>
+
+**Vùng cầu** nằm quanh một nền mà giá rời đi theo hướng lên. **Vùng cung** nằm quanh một nền mà giá rời đi theo hướng xuống. Nhịp đi vào nền quyết định tên mẫu, xem [bốn mẫu Rally, Base, Drop](/supply-demand/rally-base-drop-patterns/).
+
+<CandleSketch
+  id="zone-drawn-right"
+  title="Vùng cầu vẽ từ nền"
+  caption="Ba nến nền rồi một nhịp rời nền mạnh. Vùng đi từ râu thấp nhất tới đỉnh thân cao nhất. Số minh họa."
+  candles={[[110,111,106,107],[107,107.5,102,103],[103,104.5,101,102],[102,104,100,103],[103,104.2,101.5,102.5],[102.5,110,102,109.5],[109.5,114,109,113.5],[113.5,114,109,110],[110,110.5,104.5,105],[105,108.5,102.5,108]]}
+  zones={[{ from: 2, top: 103, bottom: 100, label: 'Vùng cầu 100-103', tone: 'up' }]}
+  marks={[{ bar: 3, side: 'below', label: 'Nền' }, { bar: 5, side: 'above', label: 'Rời nền' }, { bar: 9, side: 'below', label: 'Kiểm tra lại' }]}
+/>
+
+Ở hình này nền là nến thứ ba tới thứ năm. Râu thấp nhất là `100`, đỉnh thân cao nhất là `103`, nên vùng là `100-103`. Nhịp rời nền đóng cửa cao hơn mọi đỉnh trong nền. Nến cuối nhúng xuống `102,5`, lọt vào vùng, rồi đóng cửa trở lại phía trên.
+
+## Biên trên nến: chọn một quy ước
+
+Cả hai cách dưới đây đều dùng được. Rắc rối đến khi trộn chúng: muốn khớp lệnh thì lấy vùng rộng, muốn dừng lỗ ngắn thì lấy vùng hẹp.
+
+| Quy ước | Vùng cầu | Vùng cung | Đánh đổi |
+| --- | --- | --- | --- |
+| Thân tới râu | Đỉnh thân cao nhất xuống râu thấp nhất | Đáy thân thấp nhất lên râu cao nhất | Hẹp hơn, dừng lỗ ngắn, có lúc giá quay lại mà chưa chạm |
+| Râu tới râu | Râu cao nhất xuống râu thấp nhất | Râu thấp nhất lên râu cao nhất | Rộng hơn, hay được chạm, dừng lỗ dài |
+
+Với hình trên, thân tới râu cho vùng `100-103`, còn râu tới râu cho `100-104,5`. Các ví dụ trong chuỗi bài này dùng **thân tới râu**.
+
+## Biên trên P&F: đếm theo ô
+
+P&F bỏ bớt phần lớn lựa chọn. Nền là một nhóm cột, vùng đi từ đáy ô thấp nhất tới đỉnh ô cao nhất. Không có thân hay râu để cân nhắc, nhưng kết quả phụ thuộc [box size và reversal](/basics/box-size-and-reversal/), nên hãy ghi hai thông số đó cùng với vùng.
+
+Với vùng cầu, biên trên là biên gần và biên dưới là biên xa. Vùng cung thì ngược lại.
+
+## Chấm vùng theo ba tiêu chí
+
+Thang điểm này là cách ghi sổ để bạn đánh giá vùng nào cũng như nhau. Nó không phải xác suất đã được kiểm định.
+
+| Tiêu chí | 2 điểm | 1 điểm | 0 điểm |
+| --- | --- | --- | --- |
+| **Độ mạnh nhịp rời nền** (quãng đi tính từ biên gần, đo bằng số lần chiều cao vùng) | Từ 2 trở lên | Từ 1 tới dưới 2 | Dưới 1 |
+| **Thời gian trong nền** | 1 tới 3 nến | 4 tới 6 nến | Từ 7 nến |
+| **Độ mới** | Chưa bị chạm | Đã chạm một lần | Đã chạm từ hai lần |
+
+Ở hình đầu, vùng cao `3` điểm. Nhịp rời nền lên tới `114`, cách `103` là `11` điểm, tức khoảng `3,7` lần chiều cao vùng. Nền có ba nến và vùng chưa bị chạm lúc giá quay về, nên trước lần kiểm tra đó vùng được `6` trên `6`. Sau lần chạm còn `5`.
+
+## Một vùng vẽ sai và cách sửa
+
+<CandleSketch
+  id="zone-drawn-wrong"
+  title="Cùng dãy nến, vùng bị vẽ sai"
+  caption="Biên trên bị kéo lên cả nến rời nền, nên một nhịp nghỉ bình thường cũng thành lần kiểm tra lại. Số minh họa."
+  candles={[[110,111,106,107],[107,107.5,102,103],[103,104.5,101,102],[102,104,100,103],[103,104.2,101.5,102.5],[102.5,110,102,109.5],[109.5,114,109,113.5],[113.5,114,109,110],[110,110.5,104.5,105],[105,108.5,102.5,108]]}
+  zones={[{ from: 2, top: 109.5, bottom: 100, label: 'Sai: 100-109,5', tone: 'down' }]}
+  marks={[{ bar: 7, side: 'below', label: '"Kiểm tra" giả', tone: 'down' }]}
+/>
+
+Ở đây biên trên bị kéo tới giá đóng của nến rời nền đầu tiên. Ba thứ sai cùng lúc:
+
+- Nhịp hồi về `109` trông như một lần kiểm tra lại, dù giá chưa hề tới gần nền.
+- Vào ở `109,5` với dừng lỗ `99,5` là chịu rủi ro `10` điểm để lấy đỉnh cũ `114` cách có `4,5` điểm, tức `0,45R`.
+- Cùng mục tiêu đó với vùng đã sửa (điểm vào `103`, dừng lỗ `99,5`) là `11` điểm cho `3,5` điểm rủi ro, khoảng `3,1R`.
+
+Cách sửa là quay lại bước hai: các nến rời nền là bằng chứng cho vùng, chúng nằm ngoài vùng.
+
+## Đối chiếu với vùng app tự vẽ
+
+pnfTrading có hai lớp tự động, đều nằm ở tab `Indicators` của `Chart Settings`.
+
+| Lớp | Loại biểu đồ | Dùng để kiểm tra |
+| --- | --- | --- |
+| `PnF Supply & Demand` | P&F | Nền theo cột của bạn có đạt điều kiện không, vùng đang `fresh`, `tested` hay `breached` |
+| `pnfTrading SDz` | Chỉ biểu đồ nến | App đặt vùng trên nến ở đâu so với vùng của bạn |
+
+Lớp P&F có ngưỡng cụ thể cho cột leg-in, nền và nhịp rời nền, ghi ở bài [vùng cung cầu P&F](/supply-demand/pnf-supply-demand/). Trên lớp này, đường liền là biên gần và đường nét đứt là biên xa. App còn có thể cắt bớt nền cao (`Zone Max Boxes`), nên hình chữ nhật của app có thể ngắn hơn vùng bạn đếm tay. Xem thêm [cách bật và chỉnh lớp này](/point-and-figure/trendlines-targets-supply-demand/).
+
+Hãy vẽ trước, bật lớp sau. Nhìn vùng của app trước thì bạn dễ chép theo. Khi hai bên lệch nhau, dành một phút xem lại quy ước biên, box size và việc nhịp rời nền có thật sự đủ dài.
+
+## Lỗi thường gặp
+
+- **Bắt đầu từ nền.** Đoạn đi ngang nào cũng giống vùng cho tới khi bạn đòi phải có nhịp rời nền.
+- **Ôm cả nhịp vào hoặc nhịp rời nền** vào vùng, như hình thứ hai.
+- **Vẽ lại sau khi giá đã tới.** Dời biên để ôm đáy mới nhất là biến vùng đã hỏng thành vùng "giữ được".
+- **Giữ vùng đã hỏng.** Theo quy ước của bài, giá đóng cửa vượt biên xa là hết vùng.
+- **Vẽ kín biểu đồ.** Giữ một vùng tốt gần nhất phía trên và một phía dưới giá, chỉ thêm khi bạn thật sự dùng.
+
+## Câu hỏi thường gặp
+
+### Nên vẽ trên khung nào?
+
+Vẽ khung lớn trước, sau đó tới khung bạn giao dịch. Một vùng nhỏ nằm trong vùng cùng loại của khung lớn có nhiều chỗ dựa hơn một vùng đứng riêng.
+
+### Nền được dài mấy nến?
+
+Không có giới hạn chung. Bài này cho điểm tối đa với một tới ba nến và không cho điểm từ bảy nến, vì ở lại lâu thì bắt đầu giống một vùng đi ngang bình thường.
+
+### Râu nến xuyên biên xa thì vùng hỏng chưa?
+
+Quyết định trước khi chuyện đó xảy ra. Quy ước hay dùng là chỉ giá đóng cửa vượt biên mới tính là hỏng, còn dừng lỗ vẫn phải đặt ngoài độ dài râu mà bạn chấp nhận được.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Chiến thuật cung cầu" icon="right-arrow">
+    Điểm vào, dừng lỗ và mục tiêu khi đã có vùng.
+
+    [Đọc bài →](/supply-demand/trading-tactics/)
+  </Card>
+  <Card title="Rally, Base, Drop" icon="open-book">
+    Bốn mẫu nền và điều làm từng mẫu hỏng.
+
+    [Đọc bài →](/supply-demand/rally-base-drop-patterns/)
+  </Card>
+  <Card title="Vùng cung cầu P&F" icon="magnifier">
+    App dựng vùng từ cột và ô như thế nào.
+
+    [Đọc bài →](/supply-demand/pnf-supply-demand/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mức giá trong bài là số minh họa.

@@ -1,0 +1,196 @@
+---
+title: 'The Four Rally, Base, Drop Patterns'
+description: 'RBR, DBR, DBD and RBD explained on candles and on Point and Figure: which make demand or supply, which reverse the move, and what breaks each one.'
+date: 2027-01-02
+sidebar:
+  order: 4
+  label: '6.4 Rally, Base, Drop'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+import PnfSketch from '../../../../../components/academy/PnfSketch.astro';
+
+
+The three letters describe how price **entered** a base and how it **left**. Rally-Base-Rally and Drop-Base-Rally leave upward and make **demand** zones. Drop-Base-Drop and Rally-Base-Drop leave downward and make **supply** zones. DBR and RBD reverse the prior move; RBR and DBD continue it.
+
+## The four at a glance
+
+| Pattern | Into the base | Out of the base | Zone | Role | Broken when |
+| --- | --- | --- | --- | --- | --- |
+| **RBR** | Up | Up | Demand | Continuation | Price closes below the zone |
+| **DBR** | Down | Up | Demand | Reversal | Price closes below the zone |
+| **DBD** | Down | Down | Supply | Continuation | Price closes above the zone |
+| **RBD** | Up | Down | Supply | Reversal | Price closes above the zone |
+
+The last letter decides demand or supply. Comparing the first and last letters tells you continuation or reversal. Until price has left the base, there is no pattern yet, only a pause.
+
+The candle zones below use the body-to-wick edge rule from [how to draw zones](/en/supply-demand/how-to-draw-zones/). The P&F figures meet the app's default conditions: a leg-in column, a base of two to four columns, and a departure well past the base edge. The exact thresholds are on [P&F supply and demand zones](/en/supply-demand/pnf-supply-demand/).
+
+## RBR: Rally, Base, Rally
+
+Price rises, pauses, then rises again. The base is a demand zone in the direction of the move.
+
+<CandleSketch
+  id="rbr-candles"
+  title="RBR on candles"
+  caption="Rally, base, Rally. Illustrative numbers."
+  candles={[[100,104,99.5,103.5],[103.5,108,103,107.5],[107.5,108.5,106,106.5],[106.5,108,105.5,107.5],[107.5,108.3,106.2,107],[107,113,106.8,112.5],[112.5,117,112,116.5]]}
+  zones={[{ from: 2, top: 107.5, bottom: 105.5, label: 'Demand 105.5-107.5', tone: 'up' }]}
+  marks={[{ bar: 3, side: 'above', label: 'Base' }]}
+/>
+
+<PnfSketch
+  id="rbr-pnf"
+  title="RBR on P&F"
+  caption="Box size 1, illustrative numbers."
+  base={50}
+  box={1}
+  columns={[{ type: 'X', from: 0, to: 9 }, { type: 'O', from: 5, to: 8 }, { type: 'X', from: 6, to: 9 }, { type: 'O', from: 5, to: 8 }, { type: 'X', from: 6, to: 14 }]}
+  levels={[{ row: 9, label: 'Base top' }, { row: 5, edge: 'bottom', label: 'Base bottom' }]}
+/>
+
+**What spoils it:** a departure that barely clears the top of the first rally, a base that drifts down far into that rally, or a later close below the zone. On P&F, the app keeps an RBR only when the departure also clears the leg-in column.
+
+## DBR: Drop, Base, Rally
+
+Price falls, stops, then leaves upward. The base is where the fall was turned around.
+
+<CandleSketch
+  id="dbr-candles"
+  title="DBR on candles"
+  caption="Drop, base, Rally. Illustrative numbers."
+  candles={[[116,116.5,111,111.5],[111.5,112,107,107.5],[107.5,108.5,106,107],[107,108.3,105.5,106.5],[106.5,108.2,106,107.5],[107.5,113,107,112.5],[112.5,117,112,116.5]]}
+  zones={[{ from: 2, top: 107.5, bottom: 105.5, label: 'Demand 105.5-107.5', tone: 'up' }]}
+  marks={[{ bar: 3, side: 'above', label: 'Base' }]}
+/>
+
+<PnfSketch
+  id="dbr-pnf"
+  title="DBR on P&F"
+  caption="Box size 1, illustrative numbers."
+  base={50}
+  box={1}
+  columns={[{ type: 'O', from: 3, to: 12 }, { type: 'X', from: 4, to: 7 }, { type: 'O', from: 3, to: 6 }, { type: 'X', from: 4, to: 12 }]}
+  levels={[{ row: 7, label: 'Base top' }, { row: 3, edge: 'bottom', label: 'Base bottom' }]}
+/>
+
+**What spoils it:** a weak bounce that returns into the base at once, or a close below the zone. A DBR inside a larger downtrend is still a counter-trend zone.
+
+## DBD: Drop, Base, Drop
+
+Price falls, pauses, then falls again. The base is a supply zone in the direction of the move.
+
+<CandleSketch
+  id="dbd-candles"
+  title="DBD on candles"
+  caption="Drop, base, Drop. Illustrative numbers."
+  candles={[[116,116.5,111,111.5],[111.5,112,107,107.5],[107.5,109,106.5,108.5],[108.5,109.5,107,107.5],[107.5,109,106.8,108],[108,108.2,102,102.5],[102.5,103,98,98.5]]}
+  zones={[{ from: 2, top: 109.5, bottom: 107.5, label: 'Supply 107.5-109.5', tone: 'down' }]}
+  marks={[{ bar: 3, side: 'below', label: 'Base' }]}
+/>
+
+<PnfSketch
+  id="dbd-pnf"
+  title="DBD on P&F"
+  caption="Box size 1, illustrative numbers."
+  base={50}
+  box={1}
+  columns={[{ type: 'O', from: 5, to: 14 }, { type: 'X', from: 6, to: 9 }, { type: 'O', from: 5, to: 8 }, { type: 'X', from: 6, to: 9 }, { type: 'O', from: 0, to: 8 }]}
+  levels={[{ row: 9, label: 'Base top' }, { row: 5, edge: 'bottom', label: 'Base bottom' }]}
+/>
+
+**What spoils it:** a departure that does not get clearly below the first drop, or a later close above the zone. On P&F, the app keeps a DBD only when the departure goes below the leg-in column.
+
+## RBD: Rally, Base, Drop
+
+Price rises, stalls, then leaves downward. The base is where the rise was turned around.
+
+<CandleSketch
+  id="rbd-candles"
+  title="RBD on candles"
+  caption="Rally, base, Drop. Illustrative numbers."
+  candles={[[100,104,99.5,103.5],[103.5,108,103,107.5],[107.5,109,106.5,108.5],[108.5,109.5,107,107.5],[107.5,109,106.8,108],[108,108.2,102,102.5],[102.5,103,98,98.5]]}
+  zones={[{ from: 2, top: 109.5, bottom: 107.5, label: 'Supply 107.5-109.5', tone: 'down' }]}
+  marks={[{ bar: 3, side: 'below', label: 'Base' }]}
+/>
+
+<PnfSketch
+  id="rbd-pnf"
+  title="RBD on P&F"
+  caption="Box size 1, illustrative numbers."
+  base={50}
+  box={1}
+  columns={[{ type: 'X', from: 0, to: 9 }, { type: 'O', from: 5, to: 8 }, { type: 'X', from: 6, to: 9 }, { type: 'O', from: 0, to: 8 }]}
+  levels={[{ row: 9, label: 'Base top' }, { row: 5, edge: 'bottom', label: 'Base bottom' }]}
+/>
+
+**What spoils it:** a drop that stalls right under the base and climbs back, or a close above the zone. An RBD against a strong higher timeframe uptrend is often only a pause in that trend.
+
+## Do reversal zones matter more?
+
+Many traders rank DBR and RBD above RBR and DBD. The argument: at a reversal base, one side was moving price and then the other side took over with enough force to turn it. That is a visible change of control. A continuation base only shows the same side carrying on, and late in a long trend there may be less fuel left.
+
+The argument has limits:
+
+- It is an interpretation. This article offers no statistics showing that one group holds more often.
+- A "reversal" is defined by two short legs around a base. On a higher timeframe the same DBR can be a small wiggle inside a downtrend.
+- A continuation zone with the higher timeframe trend may be a better plan than a reversal zone against it.
+
+Grade any of the four with the same three questions: how strong was the departure, how long did price stay in the base, and has the zone been touched. Use the [45-degree lines](/en/trendlines/45-degree-lines/) for the trend context.
+
+## Candles and P&F side by side
+
+| Point | Candles | P&F |
+| --- | --- | --- |
+| Rally or Drop | A run of large candles | An `X` column or an `O` column |
+| Base | A few small candles | A few short columns in a tight band |
+| Edges | Your body or wick rule | Box edges of the base columns |
+| Time | Visible: you can count candles | Hidden: columns ignore time |
+| Depends on | Timeframe | Box size, reversal, price source |
+
+The two charts can disagree. Small candles that make a clear base may fit inside a single P&F column, and then there is no P&F zone at that box size. That is information, not an error.
+
+## Common mistakes
+
+- **Naming the pattern before the departure exists.**
+- **Reading the letters as a signal.** `RBR` records that price left upward; your [entry plan](/en/supply-demand/trading-tactics/) still needs a trigger, a stop and a target.
+- **Ignoring position.** A demand zone just under a large supply zone has little room.
+- **Mixing timeframes.** Take the leg-in, base and departure from the same chart.
+
+## Frequently asked questions
+
+### What is the difference between DBR and a double bottom?
+
+A double bottom is two tests of one low. A DBR is a drop, a narrow base and a strong exit upward. One base can contain both, but the definitions are separate. See [reversal patterns and traps](/en/patterns/reversal-patterns-and-traps/).
+
+### Can a zone change role after it breaks?
+
+Some traders treat a broken supply zone as support, and a broken demand zone as resistance. That is a new idea to test with its own stop; the original pattern is over.
+
+### Which pattern should a beginner start with?
+
+Start with zones that agree with the higher timeframe trend: RBR in an uptrend, DBD in a downtrend. The context is easier to read.
+
+## Further reading
+
+<CardGrid>
+  <Card title="How to draw zones" icon="pencil">
+    Four steps, edge rules and grading.
+
+    [Read the article →](/en/supply-demand/how-to-draw-zones/)
+  </Card>
+  <Card title="P&F supply and demand zones" icon="magnifier">
+    Thresholds and zone states in the app.
+
+    [Read the article →](/en/supply-demand/pnf-supply-demand/)
+  </Card>
+  <Card title="Trading tactics" icon="right-arrow">
+    Three entries, stop loss, target and R.
+
+    [Read the article →](/en/supply-demand/trading-tactics/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers.

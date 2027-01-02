@@ -1,0 +1,138 @@
+---
+title: 'Supply and Demand Trading Tactics'
+description: 'Three ways to enter from a supply or demand zone, where the stop loss and target go, how to work out R first, and when to leave the zone alone.'
+date: 2027-01-02
+sidebar:
+  order: 3
+  label: '6.3 Trading tactics'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+
+Once you have a zone, decide three prices before price gets there: the **entry**, a **stop loss** just past the distal edge, and a **target** at the nearest opposing zone. Then divide reward by risk. If the result is too small for your plan, skip the trade, however clean the zone looks.
+
+The examples use a demand zone for a long. For a supply zone, mirror every rule, if your market lets you sell short.
+
+## Three ways to enter
+
+<CandleSketch
+  id="demand-zone-plan"
+  title="One demand zone, three ways in"
+  caption="Supply above is the target, demand below is the entry area, the stop sits past the distal edge. Illustrative numbers."
+  candles={[[111,113.5,110.5,113],[113,115,112.8,114],[114,114.5,113,113.2],[113.2,113.5,106,106.5],[106.5,107,101,101.5],[101.5,103,100,102],[102,103.5,101,103],[103,109,102.5,108.5],[108.5,110,107,107.5],[107.5,108,102.5,103.5],[103.5,106,103,105],[105,108.5,104.5,108],[108,108.5,106,107.5],[107.5,113.2,107,112.8]]}
+  zones={[{ from: 1, top: 115, bottom: 113, label: 'Supply 113-115', tone: 'down' }, { from: 5, top: 103, bottom: 100, label: 'Demand 100-103', tone: 'up' }]}
+  levels={[{ price: 99.5, from: 5, label: 'Stop loss 99.5', tone: 'down' }]}
+  marks={[{ bar: 9, side: 'below', label: 'A: limit' }, { bar: 10, side: 'above', label: 'B: confirm' }, { bar: 12, side: 'below', label: 'C: retest' }]}
+/>
+
+| Entry | If... then... | Strength | Weakness |
+| --- | --- | --- | --- |
+| **A. Limit order at the edge** | If price returns to `103`, the resting order fills | Best price, smallest risk, no screen watching | No sign that buyers showed up; fills even when price is falling straight through |
+| **B. Wait for confirmation** | If a candle enters the zone and the next one closes up, buy that close (`105`) | You see a reaction first | Worse price; some reactions leave without you |
+| **C. Break, then retest** | If price closes above the reaction high (`106`), buy the pullback to it | A small structure has turned in your favor | Latest and most expensive; the retest may never come |
+
+Define "confirmation" in advance. A close above the previous candle's high, or a [P&F breakout signal](/en/patterns/breakout-patterns/), are rules you can check. "It looked strong" is not.
+
+Some traders apply entry C to the opposing zone instead: if price closes through supply and later holds it from above, they buy there. That is a new setup with its own stop and target.
+
+## Stop loss and target
+
+- **Stop loss:** beyond the distal edge, with a small buffer for the spread and noise. Here the zone ends at `100` and the stop is `99.5`. Do not place it inside the zone, where a normal retest can reach it.
+- **Target:** the proximal edge of the nearest opposing zone, here `113`. Aiming past it assumes that zone will fail.
+- **If price closes beyond the distal edge,** the idea is finished. Exit according to the plan and do not widen the stop.
+
+A stop order is a trigger, and the fill can be worse than the trigger price. The US regulator's investor site explains that a [stop order becomes a market order](https://www.investor.gov/introduction-investing/investing-basics/glossary/stop-order) once the stop price is reached, so a fast market can fill it at a different price.
+
+## Work out R before entering
+
+**R** is the amount you risk on one trade. Reward in R equals the distance to the target divided by the distance to the stop.
+
+| Entry | Price | Risk to `99.5` | Reward to `113` | Reward in R |
+| --- | --- | --- | --- | --- |
+| A | `103` | `3.5` | `10` | about `2.9R` |
+| B | `105` | `5.5` | `8` | about `1.45R` |
+| C | `106` | `6.5` | `7` | about `1.08R` |
+
+Same zone, same stop, same target: waiting changes the trade a lot. That is the price of more evidence.
+
+Position size then follows from the stop distance. Suppose your plan risks `100` units of money per trade. At a risk of `3.5` per share you can buy `28` shares; at `5.5`, only `18`; at `6.5`, only `15` (rounded down, before fees and lot size). The sizing rules are in [risk management techniques](/en/risk-management/risk-management-techniques/).
+
+## Filter with the higher timeframe and the P&F trend
+
+Check two things above the zone you want to trade:
+
+| Check | If... | Then... |
+| --- | --- | --- |
+| Higher timeframe zone | Your demand zone sits inside a higher timeframe demand zone | Keep it on the list |
+| Higher timeframe zone | Price is just under a higher timeframe supply zone | Use that as the target, or pass |
+| P&F trend | Price is above a [45-degree bullish support line](/en/trendlines/45-degree-lines/) | Take demand zones first |
+| P&F trend | Price is under a bearish resistance line | Treat a long as counter-trend: demand more R or stand aside |
+
+A filter removes trades. It does not make the remaining ones safe.
+
+## When to stand aside
+
+- **The zone has been touched several times.** The [P&F zone page](/en/supply-demand/pnf-supply-demand/) notes that repeated touches show the market is watching a zone. For a new entry this article is stricter: after two touches, assume the resting orders may be thinning and require entry B or C, or skip.
+- **Zones are stacked close against each other.** If supply starts at `106` while you buy at `103` with a stop at `99.5`, you risk `3.5` to make `3`, under `1R`.
+- **Major news is due.** Price can jump across both the zone and the stop. Wait for the release to pass and judge the zone again.
+- **You have no stop price you can accept.** A zone so tall that the stop forces a position too small or a loss too large is not tradable for you.
+
+## A checklist before the order
+
+<Steps>
+
+1. Which zone, drawn with which edge rule? See [how to draw zones](/en/supply-demand/how-to-draw-zones/).
+2. Which entry, A, B or C, and what exactly triggers it?
+3. Where is the stop, and what closes the idea?
+4. Where is the target, and how many R is that?
+5. What size keeps the loss inside your limit?
+6. What cancels the order if it has not filled, for example price reaching the target first?
+
+</Steps>
+
+Write the answers down before the order. The [trading playbook](/en/workflow/trading-playbook/) shows where this fits in a full routine.
+
+## Limits to keep in mind
+
+- A zone is a guess about where orders may be. The chart does not show the orders.
+- Looking back, it is easy to keep the zones that worked and forget the rest. Log every zone you planned, including the ones that broke.
+- The figure above shows one path. Price could as easily have closed under `100` after filling entry A, losing `1R`, plus any slippage.
+
+## Frequently asked questions
+
+### Which of the three entries is best?
+
+None of them for every case. The limit order gives the most R and the least information. Confirmation and retest give more information and less R. Pick one and record results long enough to compare.
+
+### Can I take part of the position off early?
+
+Yes, if the rule is set in advance, for example half at `1.5R` and the rest at the opposing zone. Changing it mid-trade makes your records useless.
+
+### Should the order stay live forever?
+
+No. Cancel it when price reaches the target without filling you, when the zone closes broken, or when the higher timeframe picture changes.
+
+## Further reading
+
+<CardGrid>
+  <Card title="How to draw zones" icon="pencil">
+    Edges, grading and a worked mistake.
+
+    [Read the article →](/en/supply-demand/how-to-draw-zones/)
+  </Card>
+  <Card title="Risk management techniques" icon="information">
+    Position size, R and loss limits.
+
+    [Read the article →](/en/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Trading playbook" icon="open-book">
+    From data to order in a fixed sequence.
+
+    [Read the article →](/en/workflow/trading-playbook/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers.

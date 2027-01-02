@@ -1,0 +1,138 @@
+---
+title: 'Chiến thuật giao dịch theo cung cầu'
+description: 'Ba cách vào lệnh tại vùng cung cầu, cách đặt dừng lỗ và mục tiêu, tính R trước khi vào, và những lúc nên đứng ngoài dù vùng trông đẹp.'
+date: 2027-01-02
+sidebar:
+  order: 3
+  label: '6.3 Chiến thuật cung cầu'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+
+Có vùng rồi, bạn chốt ba mức giá trước khi giá tới: **điểm vào**, **dừng lỗ** ngay ngoài biên xa, và **mục tiêu** ở vùng đối diện gần nhất. Sau đó chia phần được cho phần mất. Tỷ lệ quá nhỏ so với kế hoạch thì bỏ, dù vùng có đẹp đến đâu.
+
+Ví dụ trong bài là mua tại vùng cầu. Với vùng cung thì lật ngược mọi quy tắc, nếu thị trường của bạn cho phép bán khống.
+
+## Ba cách vào lệnh
+
+<CandleSketch
+  id="demand-zone-plan"
+  title="Một vùng cầu, ba cách vào lệnh"
+  caption="Vùng cung phía trên làm mục tiêu, vùng cầu phía dưới để vào, dừng lỗ nằm ngoài biên xa. Số minh họa."
+  candles={[[111,113.5,110.5,113],[113,115,112.8,114],[114,114.5,113,113.2],[113.2,113.5,106,106.5],[106.5,107,101,101.5],[101.5,103,100,102],[102,103.5,101,103],[103,109,102.5,108.5],[108.5,110,107,107.5],[107.5,108,102.5,103.5],[103.5,106,103,105],[105,108.5,104.5,108],[108,108.5,106,107.5],[107.5,113.2,107,112.8]]}
+  zones={[{ from: 1, top: 115, bottom: 113, label: 'Cung 113-115', tone: 'down' }, { from: 5, top: 103, bottom: 100, label: 'Cầu 100-103', tone: 'up' }]}
+  levels={[{ price: 99.5, from: 5, label: 'Dừng lỗ 99,5', tone: 'down' }]}
+  marks={[{ bar: 9, side: 'below', label: 'A: lệnh chờ' }, { bar: 10, side: 'above', label: 'B: xác nhận' }, { bar: 12, side: 'below', label: 'C: kiểm tra lại' }]}
+/>
+
+| Cách vào | Nếu... thì... | Ưu | Nhược |
+| --- | --- | --- | --- |
+| **A. Lệnh chờ ở biên vùng** | Nếu giá về `103` thì lệnh đặt sẵn được khớp | Giá tốt nhất, rủi ro nhỏ nhất, không phải canh | Chưa thấy bên mua xuất hiện; vẫn khớp khi giá đang rơi xuyên vùng |
+| **B. Chờ xác nhận** | Nếu một nến chạm vùng và nến sau đóng tăng thì mua ở giá đóng đó (`105`) | Thấy phản ứng trước rồi mới vào | Giá kém hơn; có lúc giá chạy mất |
+| **C. Chờ phá rồi kiểm tra lại** | Nếu giá đóng trên đỉnh của nhịp phản ứng (`106`) thì mua khi giá hồi về đó | Cấu trúc nhỏ đã đổi theo hướng của bạn | Muộn và đắt nhất; có thể không có nhịp hồi |
+
+Định nghĩa "xác nhận" từ trước. Đóng cửa trên đỉnh nến liền trước, hoặc một [tín hiệu phá vỡ P&F](/patterns/breakout-patterns/), là quy tắc kiểm tra được. "Thấy có vẻ mạnh" thì không.
+
+Một số người áp dụng cách C cho vùng đối diện: giá đóng vượt vùng cung, sau đó giữ được vùng đó từ phía trên thì họ mua. Đó là một kịch bản mới, có dừng lỗ và mục tiêu riêng.
+
+## Dừng lỗ và mục tiêu
+
+- **Dừng lỗ:** ngoài biên xa, chừa một khoảng nhỏ cho chênh lệch giá và nhiễu. Ở đây vùng kết thúc tại `100`, dừng lỗ đặt `99,5`. Đừng đặt trong vùng, nơi một lần kiểm tra bình thường cũng chạm tới.
+- **Mục tiêu:** biên gần của vùng đối diện gần nhất, ở đây là `113`. Nhắm xa hơn là giả định vùng đó sẽ bị phá.
+- **Nếu giá đóng cửa vượt biên xa** thì ý tưởng đã hết. Thoát theo kế hoạch, không nới dừng lỗ.
+
+Lệnh dừng chỉ là mức kích hoạt, giá khớp có thể xấu hơn. Trang dành cho nhà đầu tư của cơ quan quản lý chứng khoán Mỹ giải thích rằng khi chạm giá dừng, [lệnh dừng trở thành lệnh thị trường](https://www.investor.gov/introduction-investing/investing-basics/glossary/stop-order), nên trong thị trường chạy nhanh nó có thể khớp ở giá khác. Quy định từng sàn và từng công ty chứng khoán khác nhau, hãy xem lệnh của bạn hoạt động thế nào.
+
+## Tính R trước khi vào
+
+**R** là số tiền bạn chịu rủi ro cho một lệnh. Phần được tính theo R bằng khoảng cách tới mục tiêu chia cho khoảng cách tới dừng lỗ.
+
+| Cách vào | Giá vào | Rủi ro tới `99,5` | Phần được tới `113` | Tính theo R |
+| --- | --- | --- | --- | --- |
+| A | `103` | `3,5` | `10` | khoảng `2,9R` |
+| B | `105` | `5,5` | `8` | khoảng `1,45R` |
+| C | `106` | `6,5` | `7` | khoảng `1,08R` |
+
+Cùng vùng, cùng dừng lỗ, cùng mục tiêu, mà chờ thêm đã đổi hẳn lệnh. Đó là giá phải trả để có thêm bằng chứng.
+
+Khối lượng suy ra từ khoảng dừng. Giả sử kế hoạch của bạn cho mỗi lệnh mất tối đa `100` đơn vị tiền. Rủi ro `3,5` mỗi cổ phiếu thì mua được `28` cổ phiếu; `5,5` thì còn `18`; `6,5` thì còn `15` (làm tròn xuống, chưa tính phí và lô giao dịch). Cách tính đầy đủ ở bài [kỹ thuật quản trị rủi ro](/risk-management/risk-management-techniques/).
+
+## Lọc theo khung lớn và xu hướng P&F
+
+Kiểm tra hai thứ nằm trên vùng bạn định giao dịch:
+
+| Kiểm tra | Nếu... | Thì... |
+| --- | --- | --- |
+| Vùng khung lớn | Vùng cầu của bạn nằm trong vùng cầu khung lớn | Giữ trong danh sách |
+| Vùng khung lớn | Giá đang sát dưới vùng cung khung lớn | Lấy vùng đó làm mục tiêu, hoặc bỏ qua |
+| Xu hướng P&F | Giá trên [đường hỗ trợ tăng 45 độ](/trendlines/45-degree-lines/) | Ưu tiên vùng cầu |
+| Xu hướng P&F | Giá dưới đường kháng cự giảm | Coi lệnh mua là ngược xu hướng: đòi R cao hơn hoặc đứng ngoài |
+
+Bộ lọc chỉ bớt số lệnh. Nó không làm các lệnh còn lại thành an toàn.
+
+## Khi nào đứng ngoài
+
+- **Vùng đã bị chạm nhiều lần.** Bài [vùng cung cầu P&F](/supply-demand/pnf-supply-demand/) nói số lần chạm cho thấy thị trường đang để ý vùng đó. Khi tính vào lệnh mới, bài này chặt hơn: sau hai lần chạm, hãy giả định lệnh chờ trong vùng có thể đã mỏng, chỉ dùng cách B hoặc C, hoặc bỏ.
+- **Các vùng sát nhau.** Nếu vùng cung bắt đầu ở `106` trong khi bạn mua ở `103` và dừng lỗ `99,5`, bạn mạo hiểm `3,5` để lấy `3`, chưa tới `1R`.
+- **Sắp có tin lớn.** Giá có thể nhảy qua cả vùng lẫn dừng lỗ. Chờ tin qua rồi đánh giá lại vùng.
+- **Không có mức dừng lỗ chấp nhận được.** Vùng cao tới mức khối lượng quá bé hoặc khoản lỗ quá lớn thì vùng đó không dành cho bạn.
+
+## Checklist trước khi đặt lệnh
+
+<Steps>
+
+1. Vùng nào, vẽ theo quy ước biên nào? Xem [cách vẽ vùng](/supply-demand/how-to-draw-zones/).
+2. Vào theo cách A, B hay C, và điều gì kích hoạt?
+3. Dừng lỗ ở đâu, điều gì khép lại ý tưởng?
+4. Mục tiêu ở đâu, được mấy R?
+5. Khối lượng bao nhiêu để khoản lỗ nằm trong giới hạn?
+6. Khi nào hủy lệnh chưa khớp, ví dụ giá chạm mục tiêu trước?
+
+</Steps>
+
+Ghi câu trả lời ra trước khi đặt lệnh. Bài [sổ tay quy trình giao dịch](/workflow/trading-playbook/) cho thấy bước này nằm ở đâu trong cả quy trình.
+
+## Giới hạn phải biết
+
+- Vùng là phỏng đoán về nơi có thể có lệnh. Biểu đồ không cho bạn thấy các lệnh đó.
+- Nhìn lại quá khứ, người ta dễ nhớ vùng giữ được và quên vùng hỏng. Hãy ghi mọi vùng bạn đã lên kế hoạch, kể cả vùng bị phá.
+- Hình trên chỉ là một đường đi. Giá hoàn toàn có thể đóng dưới `100` sau khi khớp cách A, và bạn mất `1R`, cộng phần trượt giá nếu có.
+
+## Câu hỏi thường gặp
+
+### Trong ba cách vào, cách nào tốt nhất?
+
+Không cách nào đúng cho mọi trường hợp. Lệnh chờ cho nhiều R nhất và ít thông tin nhất. Xác nhận và kiểm tra lại cho nhiều thông tin hơn, ít R hơn. Chọn một cách và ghi kết quả đủ lâu rồi mới so sánh.
+
+### Có được chốt một phần sớm không?
+
+Được, nếu quy tắc đặt từ trước, ví dụ chốt một nửa ở `1,5R` và phần còn lại ở vùng đối diện. Đổi ý giữa chừng làm nhật ký của bạn mất giá trị.
+
+### Lệnh chờ có nên để mãi không?
+
+Không. Hủy khi giá tới mục tiêu mà chưa khớp bạn, khi vùng đã bị đóng cửa phá qua, hoặc khi bối cảnh khung lớn thay đổi.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Cách vẽ vùng cung cầu" icon="pencil">
+    Đặt biên, chấm vùng và một lỗi vẽ thường gặp.
+
+    [Đọc bài →](/supply-demand/how-to-draw-zones/)
+  </Card>
+  <Card title="Kỹ thuật quản trị rủi ro" icon="information">
+    Khối lượng vị thế, R và giới hạn thua lỗ.
+
+    [Đọc bài →](/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Sổ tay quy trình giao dịch" icon="open-book">
+    Từ dữ liệu tới lệnh theo một thứ tự cố định.
+
+    [Đọc bài →](/workflow/trading-playbook/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các mức giá trong bài là số minh họa.
