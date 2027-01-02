@@ -1,0 +1,160 @@
+---
+title: 'Lý thuyết Dow: sáu định đề và còn đúng tới đâu'
+description: 'Sáu định đề của lý thuyết Dow nói bằng lời dễ hiểu, ai là người viết lại, vì sao khó xác nhận chỉ số ở Việt Nam và cách liên hệ với biểu đồ P&F.'
+date: 2027-01-02
+sidebar:
+  order: 2
+  label: 'Lý thuyết Dow'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Sáu định đề nói rằng: chỉ số phản ánh mọi tin tức, thị trường có ba cấp chuyển động, xu hướng chính
+đi qua ba pha, các chỉ số phải xác nhận lẫn nhau, khối lượng nên ủng hộ xu hướng, và xu hướng được
+coi là còn tiếp diễn cho tới khi đảo chiều rõ ràng. Đến nay đây vẫn là bộ từ vựng tốt để mô tả xu
+hướng. Để canh thời điểm thì nó yếu, vì chỉ xác nhận đảo chiều sau khi giá đã đi một đoạn dài.
+
+## Ai viết ra lý thuyết này
+
+Charles Dow không xuất bản cuốn sách quy tắc nào. Lý thuyết được
+[đúc kết từ các bài xã luận của ông trên Wall Street Journal](https://en.wikipedia.org/wiki/Dow_Theory).
+Theo [StockCharts](https://chartschool.stockcharts.com/table-of-contents/market-analysis/dow-theory),
+S.A. Nelson là người đặt tên cho lý thuyết, William Peter Hamilton phát triển nó qua các bài viết từ
+1902 đến 1929, và cuốn sách năm 1932 của Robert Rhea sắp xếp thành hệ thống giả định và định lý.
+
+Vì vậy danh sách sáu mục gọn gàng là bản tóm tắt của người đi sau. Mỗi sách diễn đạt và xếp thứ tự
+hơi khác nhau.
+
+## Sáu định đề
+
+| Định đề | Một câu | Ý nghĩa với bạn hôm nay |
+| --- | --- | --- |
+| 1. Chỉ số phản ánh tất cả | Thông tin và kỳ vọng đã biết đều nằm trong giá. | Tin tốt ra mà giá vẫn giảm được, vì tin đó đã được chờ sẵn. |
+| 2. Thị trường có ba cấp chuyển động | Xu hướng chính chứa các nhịp điều chỉnh, nhịp điều chỉnh chứa dao động ngày. | Chọn cấp bạn giao dịch trước khi mở biểu đồ. |
+| 3. Xu hướng chính có ba pha | Thị trường giá lên đi qua tích lũy, tham gia đông đảo và phân phối. | Tự hỏi ai đang mua lúc này và sóng đã đi muộn tới đâu. |
+| 4. Các chỉ số phải xác nhận nhau | Tín hiệu của một chỉ số chỉ có giá trị khi chỉ số liên quan cũng đồng ý. | Thận trọng khi chỉ số chính tăng mà phần còn lại không theo. |
+| 5. Khối lượng nên xác nhận xu hướng | Thanh khoản nên tăng khi giá đi cùng hướng xu hướng chính. | Đỉnh mới với khối lượng teo dần đáng để xem lại. |
+| 6. Xu hướng tồn tại tới khi đảo chiều rõ | Cứ coi là tiếp diễn cho tới khi cấu trúc đỉnh đáy cho thấy khác đi. | Một phiên giảm mạnh chưa phải thị trường giá xuống. |
+
+## Ba cấp chuyển động và ba pha
+
+Chuyển động **chính** (primary) là xu hướng kéo dài nhiều tháng tới nhiều năm. Nhịp **thứ cấp**
+(secondary) đi ngược lại nó trong thời gian ngắn hơn. Dao động **hằng ngày** phần lớn là nhiễu, nên
+phân tích Dow truyền thống dùng giá đóng cửa.
+
+<CandleSketch
+  id="dow-ba-pha"
+  title="Ba pha của một xu hướng chính đi lên"
+  caption="Sơ đồ với số minh họa. Ngoài thực tế các pha không có ranh giới rõ."
+  candles={[[20,22,19,21],[21,22,19.5,20],[20,22.5,19.5,22],[22,22.5,20,20.5],[20.5,23,20,22.5],[22.5,27,22,26.5],[26.5,31,26,30],[30,30.5,26.5,27.5],[27.5,34,27,33.5],[33.5,39,33,38],[38,38.5,34.5,35.5],[35.5,43,35,42],[42,47,41,44],[44,46,40.5,41.5],[41.5,46.5,41,45.5],[45.5,46,40,40.5]]}
+  spans={[{ from: 0, to: 4, label: 'Tích lũy' }, { from: 5, to: 11, label: 'Tham gia đông đảo' }, { from: 12, to: 15, label: 'Phân phối' }]}
+/>
+
+- **Tích lũy:** tin tức còn xấu, giá thôi tạo đáy mới và đi ngang.
+- **Tham gia đông đảo:** đỉnh đáy cao dần đã rõ, phần lớn quãng đường nằm ở đây, xen các nhịp điều
+  chỉnh thứ cấp.
+- **Phân phối:** giá giằng co mạnh vùng đỉnh, các đỉnh mới không đi tiếp được.
+
+Thị trường giá xuống diễn ra theo chiều ngược lại. Hamilton còn viết về **line**, vùng đi ngang hẹp
+được coi là trung tính cho tới khi giá phá ra khỏi nó.
+
+## Xác nhận giữa các chỉ số
+
+Dow theo dõi hai nhóm: công ty công nghiệp làm ra hàng hóa, và đường sắt chở hàng đi.
+[Chỉ số đường sắt có từ 1884, chỉ số công nghiệp từ 1896](https://www.spglobal.com/spdji/en/documents/education/talkingpoints-the-dow-measuring-us-equity-performance-for-130-years.pdf);
+chỉ số đường sắt sau này thành Dow Jones Transportation Average. Nhà máy làm ăn tốt thì vận tải cũng
+phải bận rộn.
+
+| Chỉ số công nghiệp | Chỉ số vận tải | Cách đọc |
+| --- | --- | --- |
+| Đỉnh mới | Đỉnh mới | Xác nhận xu hướng tăng |
+| Đỉnh mới | Không có đỉnh mới | Chưa xác nhận, cảnh giác |
+| Đáy mới | Đáy mới | Xác nhận xu hướng giảm |
+| Đáy mới | Không có đáy mới | Chưa xác nhận |
+
+Hai chỉ số không cần phá đỉnh trong cùng một ngày.
+
+## Vì sao khó áp dụng nguyên xi ở Việt Nam
+
+Sở Giao dịch Chứng khoán TP.HCM công bố
+[mười chỉ số ngành theo chuẩn phân ngành GICS](https://static2.vietstock.vn/vietstock/2026/4/10/form_factsheet_sector_vn_t04_2026.pdf),
+trong đó không có chỉ số riêng cho vận tải. Cổ phiếu vận tải nằm chung trong chỉ số ngành công
+nghiệp rất rộng, gồm 79 mã tính đến ngày 31/3/2026 thuộc nhiều loại hình kinh doanh. Cặp công nghiệp
+và vận tải mà Dow dùng vì thế không có bản tương đương làm sẵn.
+
+Bạn có thể so hai chỉ số khác, ví dụ chỉ số vốn hóa lớn với chỉ số vốn hóa vừa. Đó là phép kiểm tra
+độ rộng thị trường lấy ý từ Dow, không phải phép thử gốc. Cũng cần để ý độ tập trung: vài doanh
+nghiệp rất lớn có thể kéo chỉ số tính theo vốn hóa đi lên trong khi đa số cổ phiếu giảm.
+
+## Liên hệ với Point & Figure
+
+Các ý của Dow chuyển sang cột X và O khá tự nhiên:
+
+| Ý của Dow | Trên biểu đồ P&F |
+| --- | --- |
+| Đỉnh cao dần, đáy cao dần | Đỉnh cột X cao dần, đáy cột O cao dần |
+| Nhiễu hằng ngày | Biến động chưa đủ box size và reversal thì không được vẽ |
+| Giá đóng cửa | Đặt nguồn giá là `Close` |
+| Xu hướng còn tới khi đảo chiều | [Đường 45°](/trendlines/45-degree-lines/) còn hiệu lực tới khi có cột chạm hoặc cắt qua |
+| Line rồi phá vỡ | Vùng tích lũy nhiều cột, sau đó phá lên hoặc phá xuống |
+
+Đường 45° không thuộc lý thuyết Dow. Nó là công cụ riêng của P&F, trả lời cùng câu hỏi bằng một quy
+tắc hình học. P&F cũng có [lịch sử riêng](/basics/history-of-point-and-figure/) và cách riêng để
+[tính mục tiêu giá](/price-targets/price-targets-on-charts/), thứ lý thuyết Dow không có.
+
+## Giới hạn phải biết
+
+- **Tín hiệu đến muộn.** Đảo chiều chỉ được xác nhận khi giá đã phá một đỉnh hoặc đáy trước đó.
+- **Thứ cấp hay chính?** Khi giá đang rơi, bạn không thể biết đó là loại nào.
+- **Khối lượng là bằng chứng phụ.** Cấu trúc giá được xét trước.
+- **Bằng chứng thuộc về quá khứ.**
+  [Brown, Goetzmann và Kumar](https://econpapers.repec.org/RePEc:fth:nystfi:98-013) xem lại các nhận
+  định của Hamilton giai đoạn 1902 đến 1929 và thấy lợi suất dương sau khi điều chỉnh rủi ro, ngược
+  với kết luận năm 1934 của Alfred Cowles. Đó là một người dự báo, ở một thị trường, cách đây cả thế
+  kỷ. Nó không nói chắc điều gì về thị trường của bạn hôm nay.
+
+<Aside type="tip">
+Dùng lý thuyết Dow để trả lời "đây là loại thị trường nào", rồi dùng
+[phân tích hành động giá](/price-action/price-action-analysis/) để quyết định điểm vào và dừng lỗ.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### Charles Dow có phải người phát minh ra phân tích kỹ thuật?
+
+Không riêng một ai phát minh ra nó. Các bài xã luận của Dow là một điểm khởi đầu quan trọng cho việc
+nghiên cứu xu hướng ở phương Tây, và phần lớn khung mà người ta trích ngày nay do người sau bổ sung.
+
+### Dùng lý thuyết Dow cho crypto hay forex được không?
+
+Các định đề về xu hướng áp dụng được. Phần xác nhận và khối lượng khó hơn: bạn phải tự chọn hai thị
+trường nào đi cùng nhau, còn forex giao ngay không có số khối lượng tập trung.
+
+### Nhịp thứ cấp khác đảo chiều thế nào?
+
+Trong xu hướng tăng, nhịp điều chỉnh vẫn giữ trên đáy lớn trước đó. Đảo chiều được công nhận khi
+nhịp hồi không vượt được đỉnh cũ, rồi giá đóng cửa dưới đáy trước.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Phân tích hành động giá" icon="open-book">
+    Biến cấu trúc xu hướng thành quy trình đọc có điểm vào và dừng lỗ.
+
+    [Đọc bài →](/price-action/price-action-analysis/)
+  </Card>
+  <Card title="Lịch sử Point & Figure" icon="right-arrow">
+    Biểu đồ X và O đã hình thành ra sao.
+
+    [Đọc bài →](/basics/history-of-point-and-figure/)
+  </Card>
+  <Card title="Mục tiêu giá trên biểu đồ" icon="magnifier">
+    V-Count và H-Count vẽ trên biểu đồ pnfTrading.
+
+    [Đọc bài →](/price-targets/price-targets-on-charts/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong hình là số minh họa.

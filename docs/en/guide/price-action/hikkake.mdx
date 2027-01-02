@@ -1,0 +1,173 @@
+---
+title: 'Hikkake: trading a failed inside bar breakout'
+description: 'The Hikkake pattern: an inside bar, a false breakout, then a move through the other side within three bars. Entry, stop, cancel rules and P&F traps.'
+date: 2027-01-02
+sidebar:
+  order: 6
+  label: 'Hikkake'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+The Hikkake pattern waits for an inside bar breakout to fail. Price breaks one side of the inside bar,
+draws in breakout traders, then travels back through the opposite side within a few candles, and that
+second move is your signal. Daniel L. Chesler described it in
+[Trading False Moves with the Hikkake Pattern](https://www.chesler.us/resources/articles/chesler0404.pdf),
+published in Active Trader in April 2004.
+
+## The three steps
+
+<Steps>
+
+1. **Inside bar.** A lower high and a higher low than the candle before it.
+2. **False break.** The next candle leaves the inside bar on one side only: both its high and low sit
+   higher (upward break) or lower (downward break) than those of the inside bar.
+3. **Confirmation.** Within three candles, price passes the opposite end of the inside bar.
+
+</Steps>
+
+| | Bullish Hikkake | Bearish Hikkake |
+| --- | --- | --- |
+| False break | Lower low and lower high | Higher high and higher low |
+| Trigger | Price rises above the inside bar's high | Price falls below the inside bar's low |
+| Who is caught | Sellers of the downside break | Buyers of the upside break |
+
+The direction of the trade is opposite to the false break. A candle that breaks both sides at once is an
+outside bar and does not meet step 2.
+
+## Bullish version
+
+<CandleSketch
+  id="hikkake-tang"
+  title="Bullish Hikkake"
+  caption="The downside break of the inside bar fails, then price clears the inside bar high. Illustrative numbers."
+  candles={[[101, 101.8, 99.5, 100], [100, 104, 99, 103], [102.5, 103, 100.5, 101], [101, 101.8, 99.2, 99.8], [99.8, 101.5, 99.4, 101.2], [101.2, 104.2, 100.9, 103.8], [103.8, 106, 103.4, 105.6]]}
+  levels={[{ price: 103.1, from: 2, label: 'Entry 103.1', tone: 'up' }, { price: 99, from: 3, label: 'Stop 99.0', tone: 'down' }]}
+  marks={[{ bar: 2, side: 'above', label: 'Inside bar' }, { bar: 3, side: 'below', label: 'False break' }, { bar: 5, side: 'above', label: 'Trigger' }]}
+/>
+
+| Item | Rule | In this example |
+| --- | --- | --- |
+| Inside bar | Inside the previous candle | High 103, low 100.5 |
+| False break | Lower high and lower low | High 101.8, low 99.2 |
+| Entry | Buy stop just above the inside bar's high | 103.1 |
+| Stop loss | Below the lowest low from the false break onward | 99.0 |
+| Risk per unit | Entry minus stop | 4.1 |
+
+Price triggers on the second candle after the false break, inside the three-candle window. Chesler's rule
+sets the stop at the pattern's extreme but gives no fixed target. A common approach is to look at the
+nearest prior swing, or to plan in multiples of risk: `1R` here is 107.2 and `2R` is 111.3.
+
+## Bearish version
+
+<CandleSketch
+  id="hikkake-giam"
+  title="Bearish Hikkake"
+  caption="The upside break of the inside bar fails, then price drops under the inside bar low. Illustrative numbers."
+  candles={[[100, 101.5, 99.5, 101], [101, 105, 100.5, 104.5], [103.5, 104, 101.5, 102], [102.5, 105.3, 102.2, 104.8], [104.8, 105.6, 103, 103.2], [103.2, 103.5, 100.8, 101.1], [101.1, 101.4, 98.6, 99]]}
+  levels={[{ price: 105.8, from: 3, label: 'Stop 105.8', tone: 'down' }, { price: 101.4, from: 2, label: 'Entry 101.4', tone: 'up' }]}
+  marks={[{ bar: 2, side: 'below', label: 'Inside bar' }, { bar: 3, side: 'above', label: 'False break' }, { bar: 5, side: 'below', label: 'Trigger' }]}
+/>
+
+The inside bar spans 101.5 to 104. The next candle pushes to 105.3, then price fails to continue and
+drops under 101.5 two candles later. Sell at 101.4, stop above the highest high at 105.8, risk 4.4.
+Shorting is not available on every market or instrument. Where you cannot short, read the bearish version
+as a warning to exit or to skip a buy.
+
+## When to cancel
+
+| Situation | Action |
+| --- | --- |
+| No trigger within three candles after the false break | Cancel the order; the pattern is ignored |
+| Price keeps running in the break direction | Treat it as a working breakout, not a failed one |
+| A higher high appears before a bearish trigger (or lower low before a bullish one) | Move the planned stop to the new extreme and recheck the risk |
+| The new risk is too large for your plan | Skip the trade |
+
+The three-candle limit comes from the author's article. The last two rows are practical suggestions.
+Chesler also describes a stricter variant that adds conditions on the candle before the inside bar: a
+narrower range than the one preceding it, and a close near its high for a bearish setup or near its low
+for a bullish one.
+
+## Where it makes more sense
+
+- After a pullback inside a clear trend, with the trigger pointing back with the trend.
+- At a level you marked before the inside bar formed.
+- When the false break pokes through that level and comes back.
+
+It overlaps with a rejection candle: the false break or the reversal candle may also be a
+[pin bar](/en/price-action/pin-bar/). For how to spot inside and outside candles, see
+[three-bar patterns](/en/price-action/three-bar-patterns/).
+
+## Compared with Bull Trap and Bear Trap on P&F
+
+Both ideas trade on a break that did not hold. They measure it differently.
+
+| | Hikkake (candles) | Bull Trap / Bear Trap (P&F) |
+| --- | --- | --- |
+| What gets broken | The range of one inside bar | A resistance or support level made by columns |
+| Confirmation | Price passes the other side of the inside bar | The next column returns back across the broken level |
+| Time limit | Three candles | None; P&F has no time axis |
+| Size of structure | A few candles | Several columns |
+| Noise control | Your choice of timeframe | Box size and reversal |
+
+A Hikkake can happen entirely within one P&F column and leave no trace there. The reverse also holds: a
+P&F trap may take weeks of candles to complete. The conditions are set out in
+[reversal patterns and traps](/en/patterns/reversal-patterns-and-traps/).
+
+## Limits and common mistakes
+
+- **Inside bars are frequent.** Without trend or location, you will get many weak setups.
+- **Entering at the false break.** You do not have a Hikkake until the other side is taken.
+- **Forgetting the window.** A trigger ten candles later is a different situation.
+- **Tightening the stop to the inside bar.** It sits in the area price has just crossed twice.
+- **Ignoring room to target.** A level right above the entry can leave little to gain.
+
+<Aside type="caution" title="A trap of a trap is possible">
+The confirmation can fail too. Price may clear the inside bar's high, then turn down through your stop.
+Size the trade so that outcome is ordinary.
+</Aside>
+
+## Frequently asked questions
+
+### What does "Hikkake" mean?
+
+It comes from a Japanese verb related to hooking or tricking someone. The pattern itself was named and
+described by an American author, not taken from classic Japanese candlestick texts.
+
+### Do the candle colors matter?
+
+No. The rules use only highs and lows.
+
+### Does confirmation need a close beyond the inside bar?
+
+The article's rule is a price cross. Requiring a close is a stricter personal filter; decide which you use
+and test it that way.
+
+### Which timeframe should I use?
+
+Any timeframe forms the shape. Lower ones produce more patterns and more noise, and trading costs take a
+larger share of a small stop.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Pin Bar" icon="pencil">
+    A single-candle rejection and how it pairs with an inside bar.
+
+    [Read the article →](/en/price-action/pin-bar/)
+  </Card>
+  <Card title="Three-bar patterns" icon="open-book">
+    The nine relationships between candles, including inside bars.
+
+    [Read the article →](/en/price-action/three-bar-patterns/)
+  </Card>
+  <Card title="Reversal patterns and traps" icon="random">
+    Bull Trap and Bear Trap on Point & Figure charts.
+
+    [Read the article →](/en/patterns/reversal-patterns-and-traps/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. All prices in this article are illustrative numbers.

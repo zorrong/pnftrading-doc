@@ -1,0 +1,179 @@
+---
+title: 'Three-bar patterns: short-term highs and lows'
+description: 'Three neighboring candles mark a short-term high or low. Learn the definition, the link to larger swings, the nine bar relationships and trailing stops.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: 'Three-bar patterns'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+Three neighboring candles give you the smallest objective turning point on a chart. If the middle
+candle has the highest high of the three, it is a short-term high; if it has the lowest low, it is a
+short-term low. You can chain these points into larger swings and use them to move a stop. The idea is
+associated with Larry Williams, who set it out in
+[Long-Term Secrets to Short-Term Trading](https://catalogimages.wiley.com/images/db/pdf/0471297224.pdf).
+
+## The definition
+
+| Turning point | Condition on candles 1, 2, 3 | Known when |
+| --- | --- | --- |
+| Short-term high | `High2 > High1` and `High2 > High3` | Candle 3 closes |
+| Short-term low | `Low2 < Low1` and `Low2 < Low3` | Candle 3 closes |
+
+<CandleSketch
+  id="dinh-day-3-nen"
+  title="A three-bar short-term high and a three-bar short-term low"
+  caption="Only the middle candle of each group is the turning point. Illustrative numbers."
+  candles={[[100, 102, 99, 101.5], [101.5, 105, 101, 104], [104, 108, 103.5, 106], [106, 106.5, 102, 102.5], [102.5, 103.5, 98, 99], [99.8, 104, 99.5, 103.5], [103.5, 107, 102.5, 106.5]]}
+  marks={[{ bar: 2, side: 'above', label: 'Short-term high' }, { bar: 4, side: 'below', label: 'Short-term low' }]}
+/>
+
+The last column matters. On candle 2 you cannot know it is a turning point, because candle 3 has not
+happened yet. Any backtest that buys at the low of candle 2 is using information from the future.
+
+## Equal highs, equal lows and inside bars
+
+Real charts produce ties and quiet candles, so decide how to treat them and stay consistent.
+
+- **Equal highs or lows.** This article uses strict comparison. If two adjacent candles share the top
+  price, treat them as one group and compare it with the candle before and the candle after.
+- **Inside bars.** Williams skips a candle that stays within the previous candle's range when he marks
+  swing points, since the market has not chosen a direction on it. Compare the neighbors around it.
+- **Outside bars.** A candle that exceeds the previous one on both sides can end up as a short-term high,
+  a short-term low, or both. Open a lower timeframe if the order of events matters to you.
+
+| Highs of five candles | Reading |
+| --- | --- |
+| 10, 12, 11 | Short-term high at 12 |
+| 10, 12, 12, 11 | One high at 12 spanning two candles |
+| 10, 11, 12 | No high yet; the move is still running |
+
+## From short-term to intermediate swings
+
+The same three-point comparison works one level up. An **intermediate-term low** is a short-term low
+with a higher short-term low on each side. An **intermediate-term high** is a short-term high with a
+lower short-term high on each side. Repeat it on intermediate points to get long-term ones.
+
+| Step | Short-term lows in order | Conclusion |
+| --- | --- | --- |
+| 1 | 100 | One point, nothing to compare |
+| 2 | 100, 96 | Lower low |
+| 3 | 100, 96, 99 | 96 is an intermediate-term low, confirmed when 99 is confirmed |
+
+Each level up removes noise and adds delay. By the time an intermediate low is confirmed, price may be
+well above it. To turn a sequence of swings into a trend reading, see
+[price action analysis](/en/price-action/price-action-analysis/).
+
+## Nine ways two candles can relate
+
+Between one candle and the next, the high can be higher, equal or lower, and so can the low. That gives
+`3 × 3 = 9` cases. Two questions sort them all: did the candle make a new high, and did it make a new
+low?
+
+| | Higher low | Equal low | Lower low |
+| --- | --- | --- | --- |
+| **Higher high** | Up | Up | Outside |
+| **Equal high** | Inside | Inside (same range) | Down |
+| **Lower high** | Inside | Inside | Down |
+
+| Type | New high? | New low? | What it says |
+| --- | --- | --- | --- |
+| Up | Yes | No | Range shifted or extended upward |
+| Down | No | Yes | Range shifted or extended downward |
+| Inside | No | No | Compression |
+| Outside | Yes | Yes | Expansion in both directions |
+
+This table classifies range only. An "up" candle can still close near its low. Tools may also define
+inside and outside more strictly: the Crabel scan in pnfTrading requires both sides to be strictly
+inside or strictly outside, so a tie does not count there.
+
+## Use short-term lows to trail a stop
+
+In a long position, you can raise the stop to just below each newly confirmed short-term low, as long
+as it is higher than the previous one.
+
+<Steps>
+
+1. Start with the stop below the latest confirmed short-term low.
+2. Wait for candle 3 to close before calling a new low.
+3. Move the stop only upward, with a small buffer under the low.
+4. Let the market take you out. Do not widen the stop again.
+
+</Steps>
+
+<CandleSketch
+  id="doi-dung-lo-3-nen"
+  title="Moving a stop below each new short-term low"
+  caption="Each stop applies from the candle after the low is confirmed. Illustrative numbers."
+  candles={[[102, 103, 101, 101.5], [101.5, 102, 99, 100], [100, 104, 99.8, 103.5], [103.5, 106, 103.4, 105.5], [105.5, 105.8, 102.5, 103], [103, 108, 102.9, 107.5], [107.5, 110, 106.8, 109.5], [109.5, 109.8, 106, 106.5], [106.5, 111, 106.4, 110.5], [110.5, 111.2, 108, 108.5], [108.5, 108.8, 104.8, 105]]}
+  levels={[{ price: 98.8, from: 3, to: 5, label: 'Stop 98.8', tone: 'down' }, { price: 102.3, from: 6, to: 8, label: 'Stop 102.3', tone: 'warn' }, { price: 105.8, from: 9, to: 10, label: 'Stop 105.8', tone: 'up' }]}
+  marks={[{ bar: 1, side: 'below', label: 'L1' }, { bar: 4, side: 'below', label: 'L2' }, { bar: 7, side: 'below', label: 'L3' }, { bar: 10, side: 'below', label: 'Exit' }]}
+/>
+
+| Low | Price | Confirmed at close of | Stop from next candle |
+| --- | --- | --- | --- |
+| L1 | 99.0 | Candle 3 | 98.8 |
+| L2 | 102.5 | Candle 6 | 102.3 |
+| L3 | 106.0 | Candle 9 | 105.8 |
+
+Suppose you bought at 103.5 on the close of candle 3. Initial risk is `103.5 − 98.8 = 4.7`. Candle 11
+falls through 105.8, so you exit with 2.3, or about `+0.49R`, if the order fills at the stop price. Price
+reached 111.2 on the way. Trailing by structure gives back part of the move; that is the cost of letting
+it run. To size the position around that first stop, see
+[risk management techniques](/en/risk-management/risk-management-techniques/).
+
+## Limits you need to know
+
+- **It is a description, not a forecast.** A short-term low says price turned, not that it will keep rising.
+- **Sideways markets produce many points.** A stop that follows each one gets hit often.
+- **Timeframe changes everything.** A daily short-term low may contain several on the hourly chart.
+- **Gaps and price limits can skip your stop.** The fill can be worse than the level you chose.
+- **A mid-range point has little meaning.** A turn at a prior level deserves more attention. A break
+  that quickly reverses is covered in [Hikkake](/en/price-action/hikkake/).
+
+## Frequently asked questions
+
+### Is this the same as a morning star or evening star?
+
+No. Star patterns add conditions on the bodies of the three candles. A short-term high or low looks only
+at highs or lows.
+
+### Is it the same as a fractal indicator?
+
+The logic is related. Common fractal indicators use five candles, two on each side, so they mark fewer
+points and confirm them later.
+
+### Should I use closes instead of highs and lows?
+
+You can, and you will get a line-chart version with fewer points. Do not mix the two methods in one analysis.
+
+### How far below the low should the stop go?
+
+There is no universal number. Choose a buffer tied to the symbol's volatility or tick size, write it
+down, and apply it the same way each time.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Price action analysis" icon="open-book">
+    Turn swing points into a reading of trend and levels.
+
+    [Read the article →](/en/price-action/price-action-analysis/)
+  </Card>
+  <Card title="Hikkake" icon="random">
+    A short pattern built on a failed break of an inside bar.
+
+    [Read the article →](/en/price-action/hikkake/)
+  </Card>
+  <Card title="Dow Theory" icon="right-arrow">
+    How rising and falling swings define the larger trend.
+
+    [Read the article →](/en/price-action/dow-theory/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. All prices in this article are illustrative numbers.

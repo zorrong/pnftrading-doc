@@ -1,0 +1,243 @@
+---
+title: 'Các mẫu nến cần biết và bối cảnh để đọc chúng'
+description: 'Mười mẫu nến theo nhóm một, hai, ba nến và tiếp diễn, mỗi mẫu có điều kiện, ý nghĩa và điều làm mẫu hỏng. Kèm bảng tra nhanh cuối bài.'
+date: 2027-01-02
+sidebar:
+  order: 3
+  label: 'Các mẫu nến cần biết'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Mười mẫu là đủ cho phần lớn nhu cầu: bốn nến đơn, ba cặp nến, hai họ ba nến và một họ tiếp diễn. Chỉ
+đọc mẫu khi nó xuất hiện đúng chỗ, tức là sau một nhịp rõ ràng và gần một mức giá. Cùng hình dạng đó
+nằm giữa vùng đi ngang thường không có ý nghĩa gì.
+
+## Cấu tạo một cây nến
+
+Mỗi cây nến tóm tắt một khoảng thời gian bằng bốn mức giá.
+
+| Phần | Nội dung |
+| --- | --- |
+| Giá mở và đóng cửa | Giá khớp đầu tiên và cuối cùng của khoảng; giới hạn **thân nến** |
+| Giá cao và thấp nhất | Hai cực; là đầu mút của **râu nến** |
+| Nến tăng | Đóng cao hơn mở, trong hình của bài được vẽ rỗng |
+| Nến giảm | Đóng thấp hơn mở, được vẽ đặc |
+| Biên độ | Giá cao nhất trừ giá thấp nhất |
+
+Nến không ghi lại đường đi của giá. Nhìn một nến ngày, bạn không biết đỉnh hay đáy có trước; muốn
+biết phải mở khung nhỏ hơn.
+
+## Vị trí quan trọng hơn hình dạng
+
+Trước khi gọi tên mẫu, hãy trả lời ba câu:
+
+1. **Trước đó là gì?** Mẫu đảo chiều cần có thứ để đảo.
+2. **Nó nằm ở đâu?** Tại hỗ trợ, kháng cự, [vùng cung hay vùng cầu](/supply-demand/how-to-draw-zones/), hay lưng chừng?
+3. **Nến đã đóng chưa?** Một nến búa có thể thành nến giảm dài trong vài phút cuối.
+
+Mẫu nến là lý do để nhìn kỹ hơn. [Thứ tự đọc biểu đồ](/price-action/price-action-analysis/) vẫn bắt
+đầu từ xu hướng và mức giá. Trong bài, "dài" và "nhỏ" là so với các nến gần đó.
+
+## Mẫu một nến
+
+<CandleSketch
+  id="mot-nen"
+  title="Bốn mẫu một nến: búa, sao băng, doji và marubozu"
+  caption="Bốn hình riêng đặt cạnh nhau, không phải một chuỗi giá. Số minh họa."
+  candles={[[104,105.5,97,105],[104,112,103.5,105],[104,109,99,104.1],[100,110,100,110]]}
+  marks={[{ bar: 0, side: 'above', label: 'Búa' }, { bar: 1, side: 'above', label: 'Sao băng' }, { bar: 2, side: 'above', label: 'Doji' }, { bar: 3, side: 'above', label: 'Marubozu' }]}
+/>
+
+### Nến búa (Hammer)
+
+- **Điều kiện:** thân nhỏ sát đỉnh biên độ, râu dưới dài ít nhất gấp đôi thân, râu trên rất ngắn
+  hoặc không có, xuất hiện sau một nhịp giảm.
+- **Ý nghĩa:** bên bán đẩy giá xuống, bên mua lấy lại gần hết.
+- **Mẫu hỏng khi:** một nến sau đóng cửa dưới đáy cây búa.
+
+Cùng hình dạng này sau một nhịp tăng được gọi là **người treo cổ** (hanging man), một cảnh báo cần
+thêm nến đóng thấp hơn. Các nến râu dài được nói kỹ ở [Pin Bar](/price-action/pin-bar/).
+
+### Sao băng (Shooting Star)
+
+- **Điều kiện:** đối xứng với nến búa. Thân nhỏ sát đáy, râu trên dài, sau một nhịp tăng.
+- **Ý nghĩa:** giá đã lên cao và bị từ chối.
+- **Mẫu hỏng khi:** giá đóng cửa trên đầu râu.
+
+Sau nhịp giảm, hình này gọi là **búa ngược** (inverted hammer) và cần một nến đóng cao hơn mới đáng kể.
+
+### Doji
+
+- **Điều kiện:** giá mở và đóng gần bằng nhau.
+- **Ý nghĩa:** trong khoảng đó không bên nào giữ được quyền kiểm soát. Đây là nhịp nghỉ, chưa cho
+  biết hướng.
+- **Mẫu hỏng khi:** chẳng có gì để nghỉ. Trong vùng đi ngang yên ắng, doji xuất hiện đầy rẫy.
+
+Hãy chờ xem các nến tiếp theo đóng cửa về phía nào của cây doji.
+
+### Marubozu
+
+- **Điều kiện:** thân dài, gần như không có râu.
+- **Ý nghĩa:** một bên kiểm soát từ lúc mở tới lúc đóng.
+- **Mẫu hỏng khi:** giá sớm đóng cửa trở lại quá giá mở của cây đó, xóa toàn bộ nhịp đi.
+
+## Mẫu hai nến
+
+<CandleSketch
+  id="hai-nen"
+  title="Nhấn chìm tăng, đường xuyên và harami tăng"
+  caption="Bản tăng của mỗi cặp, xuất hiện sau nhịp giảm. Số minh họa."
+  candles={[[106,107,101,102],[101.5,109,100.5,108],[110,111,101,102],[100,108,99,107],[111,112,100,101],[104,107,103,106]]}
+  marks={[{ bar: 1, side: 'above', label: 'Nhấn chìm' }, { bar: 3, side: 'above', label: 'Đường xuyên' }, { bar: 5, side: 'above', label: 'Harami' }]}
+/>
+
+### Nhấn chìm (Engulfing)
+
+- **Điều kiện (bản tăng):** một nến giảm, sau đó là nến tăng có thân phủ hết thân nến trước. Bản giảm
+  thì ngược lại, sau một nhịp tăng.
+- **Ý nghĩa:** cây thứ hai xóa sạch cây thứ nhất và đi xa hơn.
+- **Mẫu hỏng khi:** giá đóng cửa dưới đáy của cặp nến (trên đỉnh, với bản giảm).
+
+### Đường xuyên và mây đen che phủ
+
+- **Điều kiện (đường xuyên, piercing line):** sau một nến giảm dài, giá mở thấp hơn, rồi đóng cửa
+  trên điểm giữa thân nến đó nhưng dưới giá mở của nó. **Mây đen che phủ** (dark cloud cover) là bản
+  giảm đối xứng.
+- **Ý nghĩa:** phản công mạnh nhưng chưa tới mức nhấn chìm.
+- **Mẫu hỏng khi:** giá đóng cửa vượt quá cực của cặp nến.
+
+Mô tả cổ điển đòi khoảng trống giá lúc mở cửa. Ở thị trường giao dịch suốt ngày đêm, gap hiếm khi
+có, nên nhiều người chấp nhận giá mở quanh hoặc dưới giá đóng trước đó. Hãy chọn một quy tắc và giữ.
+
+### Harami
+
+- **Điều kiện:** một nến dài, tiếp theo là thân nhỏ nằm gọn trong thân nến đó, tốt nhất khác màu.
+- **Ý nghĩa:** đà chững lại. Yếu hơn nhấn chìm.
+- **Mẫu hỏng khi:** giá đi tiếp qua nến dài theo hướng cũ.
+
+Nếu cả cây thứ hai, tính cả râu, nằm trong cây đầu thì đó còn là **inside bar**, điểm xuất phát của
+mẫu [Hikkake](/price-action/hikkake/).
+
+## Mẫu ba nến
+
+<CandleSketch
+  id="ba-nen"
+  title="Sao mai và ba chàng lính trắng"
+  caption="Trái: sao mai. Phải: ba chàng lính trắng. Số minh họa."
+  candles={[[112,113,103,104],[103,104,101,102.5],[103.5,111,103,110],[100,105.5,99.5,105],[104,109.5,103.5,109],[108,114,107.5,113.5]]}
+  marks={[{ bar: 1, side: 'below', label: 'Sao mai' }, { bar: 4, side: 'below', label: '3 lính trắng' }]}
+/>
+
+### Sao mai và sao hôm
+
+- **Điều kiện (sao mai, morning star):** một nến giảm dài, một nến thân nhỏ gần đáy cây đó, rồi một
+  nến tăng đóng trên điểm giữa thân cây đầu. **Sao hôm** (evening star) là bản đối xứng ở đỉnh.
+- **Ý nghĩa:** đẩy, do dự, đẩy ngược lại.
+- **Mẫu hỏng khi:** giá đóng cửa dưới đáy cây giữa (trên đỉnh cây giữa, với sao hôm).
+
+### Ba chàng lính trắng và ba con quạ đen
+
+- **Điều kiện:** ba nến tăng chắc, mỗi cây mở trong thân cây trước và đóng gần đỉnh của mình.
+  **Ba con quạ đen** (three black crows) là ba nến giảm cùng kiểu.
+- **Ý nghĩa:** lực đẩy bền sau một nhịp nghỉ hoặc nhịp ngược chiều.
+- **Mẫu hỏng khi:** giá rơi lại xuống dưới cây đầu tiên (vượt lên trên, với quạ đen).
+
+Điểm yếu là khoảng cách: tới lúc cây thứ ba đóng, dừng lỗ dưới mẫu đã rất xa. Chờ một nhịp hồi
+thường thực tế hơn. [Mẫu hình 3 nến](/price-action/three-bar-patterns/) nhìn ba cây nến theo góc khác,
+đó là đỉnh và đáy ngắn hạn.
+
+## Mẫu tiếp diễn
+
+<CandleSketch
+  id="tang-giam-ba-buoc"
+  title="Rising Three Methods và Falling Three Methods"
+  caption="Trái: Rising Three. Phải: Falling Three. Số minh họa."
+  candles={[[100,111,99,110],[109,110,106,107],[107,108,104,105],[105,106,102,103],[104,115,103,114],[115,116,104,105],[106,109,105,108],[108,111,107,110],[110,113,109,112],[111,112,100,101]]}
+  marks={[{ bar: 2, side: 'below', label: 'Rising Three' }, { bar: 7, side: 'above', label: 'Falling Three' }]}
+/>
+
+### Rising Three Methods
+
+- **Điều kiện:** trong xu hướng tăng, một nến tăng dài, sau đó thường là ba nến nhỏ trôi xuống nhưng
+  vẫn nằm trong biên độ cây đầu, rồi một nến tăng dài đóng trên giá đóng của cây đầu.
+- **Ý nghĩa:** nhịp hồi không làm hỏng đà tăng.
+- **Mẫu hỏng khi:** một nến nhỏ đóng cửa dưới đáy cây đầu, hoặc cây thứ năm không đóng cao hơn được.
+
+### Falling Three Methods
+
+- **Điều kiện:** hình soi gương trong xu hướng giảm: nến giảm dài, ba nến nhỏ trôi lên trong biên độ
+  cây đó, rồi nến giảm dài đóng thấp hơn.
+- **Ý nghĩa:** nhịp bật đã bị hấp thụ.
+- **Mẫu hỏng khi:** một nến nhỏ đóng cửa trên đỉnh cây đầu.
+
+Đúng chuẩn năm nến không hay gặp. Hai hoặc bốn nến nhỏ vẫn nói cùng một ý, nhưng khi đó hãy gọi là
+nhịp nghỉ trong xu hướng, đừng gọi là mẫu sách vở.
+
+## Lỗi thường gặp
+
+- **Đọc hình mà bỏ vị trí.** Phần lớn nến trông giống mẫu chỉ là nến bình thường.
+- **Vào lệnh trước khi nến đóng.** Hình dạng chưa cố định khi khoảng thời gian chưa hết.
+- **Không có mức vô hiệu.** Mẫu nào ở trên cũng có. Đặt dừng lỗ bên ngoài mức đó.
+- **Chồng nhiều tên.** Ba cái tên cho cùng hai cây nến vẫn chỉ là một bằng chứng.
+- **Coi mọi khung như nhau.** Nhấn chìm khung 1 phút nhẹ hơn nhiều so với khung tuần.
+
+## Bảng tra nhanh
+
+| Mẫu | Số nến | Gợi ý | Hỏng khi |
+| --- | --- | --- | --- |
+| Búa | 1 | Từ chối giá thấp | Đóng dưới đáy nến |
+| Sao băng | 1 | Từ chối giá cao | Đóng trên đỉnh nến |
+| Doji | 1 | Lưỡng lự | Không có nhịp nào trước để nghỉ |
+| Marubozu | 1 | Một bên kiểm soát | Đóng ngược quá giá mở |
+| Nhấn chìm | 2 | Quyền kiểm soát đã đổi | Đóng vượt ra ngoài cặp nến |
+| Đường xuyên / mây đen | 2 | Phản công mạnh | Đóng vượt ra ngoài cặp nến |
+| Harami | 2 | Đà chững lại | Phá tiếp theo hướng cũ |
+| Sao mai / sao hôm | 3 | Quay đầu sau do dự | Đóng vượt quá cây giữa |
+| Ba lính trắng / ba quạ đen | 3 | Lực đẩy bền | Quay lại quá cây đầu |
+| Rising / Falling Three | 5 | Xu hướng chạy tiếp | Đóng vượt đầu bên kia của cây đầu |
+
+<Aside type="note">
+Tên mẫu nến mô tả chuyện đã xảy ra. Nó không hứa gì về cây nến kế tiếp, nên mẫu nào cũng cần đi kèm
+mức giá, điểm vào và dừng lỗ.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### Có cần học thuộc nhiều hơn mười mẫu này?
+
+Thường là không. Với bất kỳ cây nến nào, hãy hỏi nó mở ở đâu, đi xa mỗi phía bao nhiêu và đóng ở đâu
+so với mức giá trước mặt.
+
+### Màu của nến búa hay sao băng có quan trọng không?
+
+Ít quan trọng hơn râu và vị trí. Đóng cửa thuận hướng thì bằng chứng mạnh hơn một chút.
+
+### Các mẫu này có trên biểu đồ Point & Figure không?
+
+Không. P&F không có nến theo từng khoảng thời gian, nó dùng mẫu hình cột. Xem
+[P&F và nến Nhật](/basics/pnf-vs-candlesticks/).
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Pin Bar" icon="right-arrow">
+    Nến râu dài nào đáng chú ý và vào lệnh ra sao.
+
+    [Đọc bài →](/price-action/pin-bar/)
+  </Card>
+  <Card title="Mẫu hình 3 nến" icon="open-book">
+    Đỉnh và đáy ngắn hạn từ ba cây nến.
+
+    [Đọc bài →](/price-action/three-bar-patterns/)
+  </Card>
+  <Card title="Phân tích hành động giá" icon="magnifier">
+    Thứ tự đọc một biểu đồ không chỉ báo.
+
+    [Đọc bài →](/price-action/price-action-analysis/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong các hình là số minh họa.

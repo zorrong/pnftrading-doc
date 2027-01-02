@@ -1,0 +1,182 @@
+---
+title: 'Pin Bar: which ones matter and how to trade them'
+description: 'A pin bar worth trading has a wick of at least two thirds of its range, forms at a level and fits the trend. Entries, stops and a failed example.'
+date: 2027-01-02
+sidebar:
+  order: 4
+  label: 'Pin Bar'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A pin bar worth your attention has three things at once: one wick that takes up at least two thirds
+of the candle's range, a location at a level you had marked before the candle formed, and a direction
+that agrees with the larger trend. You can enter on a break of the candle's far end or on a pullback
+to its midpoint, with the stop beyond the long wick. The term is short for "Pinocchio bar" and is
+usually credited to Martin Pring.
+
+## Define it with numbers
+
+"Long wick" is too vague to test. A widely used convention, not a law, is:
+
+- **Bullish pin bar:** lower wick `≥ 2/3` of the range `(High − Low)`, with the body in the upper part.
+- **Bearish pin bar:** upper wick `≥ 2/3` of the range, with the body in the lower part.
+
+| Measurement | Formula (bullish) | Example: O 104, H 104.6, L 101, C 104.4 |
+| --- | --- | --- |
+| Range | `High − Low` | 3.6 |
+| Lower wick | `min(Open, Close) − Low` | 3.0 |
+| Wick share | `Lower wick / Range` | 83%, so it qualifies |
+
+The body color matters less than the shape. What the candle records is that price traveled far in one
+direction and was pushed back before the close. It does not record who did the pushing, or whether
+they will still be there on the next candle. For other single-candle shapes such as the hammer and
+shooting star, see [candlestick patterns](/en/price-action/candlestick-patterns/).
+
+## Location comes first
+
+The same shape in the middle of a range tells you very little. Check these before you count wicks:
+
+| Question | Stronger setup | Weaker setup |
+| --- | --- | --- |
+| Where is it? | At support, resistance or a zone drawn in advance | In open space |
+| Which way is the trend? | A pullback ending in the trend's direction | Against a strong trend |
+| What did the wick do? | Dipped through the level and closed back | Never reached the level |
+| How big is the candle? | Clearly larger than recent candles | Smaller than its neighbors |
+
+Draw the level first. If you draw it after seeing the candle, almost any wick will seem to sit on
+something. [How to draw supply and demand zones](/en/supply-demand/how-to-draw-zones/) gives you a
+repeatable way to do it.
+
+## Two ways to enter
+
+<CandleSketch
+  id="pin-bar-tai-muc"
+  title="A bullish pin bar at a retested level in an uptrend"
+  caption="Old resistance at 102 is retested as support. Illustrative numbers."
+  candles={[[98, 100, 97.5, 99.6], [99.6, 102, 99.2, 101.7], [101.7, 102.1, 100.2, 100.6], [100.6, 104.5, 100.4, 104.2], [104.2, 108, 104, 107.5], [107.5, 108, 105.2, 105.6], [105.6, 105.9, 103.2, 103.7], [104, 104.6, 101, 104.4], [104.4, 106.4, 102.6, 106], [106, 108.6, 105.6, 108.3]]}
+  levels={[{ price: 104.7, from: 7, label: 'Break entry 104.7', tone: 'up' }, { price: 102.8, from: 7, label: '50% entry 102.8', tone: 'warn' }, { price: 102, from: 1, label: 'Old resistance 102' }, { price: 100.8, from: 7, label: 'Stop 100.8', tone: 'down' }]}
+  marks={[{ bar: 7, side: 'below', label: 'Pin bar' }]}
+/>
+
+The trend is up, old resistance at 102 is retested, and the candle dips to 101 before closing at 104.4.
+
+| | Break of the pin bar's high | 50% pullback |
+| --- | --- | --- |
+| Order | Buy stop just above the high: 104.7 | Buy limit at the midpoint: `(104.6 + 101) / 2 = 102.8` |
+| Stop loss | Below the wick: 100.8 | Below the wick: 100.8 |
+| Risk per unit | 3.9 | 2.0 |
+| Reward to the prior high at 108 | 3.3, about `0.85R` | 5.2, about `2.6R` |
+| What you give up | A worse price | The trade, if price never pulls back |
+
+Here the next candle dips to 102.6 and then rallies to 106.4, so both orders fill. Had it gapped or
+run straight up, only the break entry would have filled. For a bearish pin bar, mirror everything:
+sell below the low or at the midpoint, stop above the wick.
+
+<Steps>
+
+1. Wait for the candle to close. A wick can disappear while the candle is still forming.
+2. Write down entry, stop and target before placing the order.
+3. Size the position from the distance to the stop.
+4. Cancel the order if price breaks the wick's end before you are filled.
+
+</Steps>
+
+## Combine it with an inside bar
+
+An inside bar has a high and low within the previous candle. When one follows a pin bar, price is
+pausing inside the rejection candle, and you get a clearer trigger.
+
+<CandleSketch
+  id="pin-bar-inside-bar"
+  title="A pin bar followed by an inside bar"
+  caption="The inside bar stays within the range of the pin bar. Illustrative numbers."
+  candles={[[96, 98, 95.5, 97.6], [97.6, 100, 97.2, 99.7], [99.7, 102.4, 99.4, 102], [102, 102.3, 100.4, 100.8], [101, 101.8, 98, 101.6], [101.4, 101.5, 100.2, 100.9], [100.9, 103.6, 100.7, 103.2], [103.2, 105.2, 102.8, 104.8]]}
+  levels={[{ price: 101.9, from: 4, label: 'Entry 101.9', tone: 'up' }, { price: 100.1, from: 5, label: 'Tight stop 100.1', tone: 'warn' }, { price: 97.8, from: 4, label: 'Wide stop 97.8', tone: 'down' }]}
+  marks={[{ bar: 4, side: 'below', label: 'Pin bar' }, { bar: 5, side: 'below', label: 'Inside bar' }]}
+/>
+
+| Choice | Level | Risk from an entry at 101.9 |
+| --- | --- | --- |
+| Entry above the pin bar's high | 101.9 | |
+| Stop below the inside bar | 100.1 | 1.8 |
+| Stop below the pin bar's wick | 97.8 | 4.1 |
+
+The tight stop improves the ratio on paper and gets hit more easily. Choose one before you enter and
+keep it. If price breaks the inside bar the wrong way and then turns, you are looking at a
+[Hikkake](/en/price-action/hikkake/), which has its own rules.
+
+## A pin bar that fails
+
+<CandleSketch
+  id="pin-bar-that-bai"
+  title="A bullish pin bar that fails in a downtrend"
+  caption="Price triggers the entry, then falls through the stop. Illustrative numbers."
+  candles={[[110, 110.5, 107.5, 108], [108, 108.4, 105, 105.4], [105.4, 106.8, 104.8, 106.4], [106.4, 106.6, 102.5, 103], [103, 103.8, 100, 103.5], [103.5, 104.4, 102, 102.3], [102.3, 102.6, 99, 99.4], [99.4, 100, 96.5, 97]]}
+  levels={[{ price: 103.9, from: 4, label: 'Entry 103.9', tone: 'up' }, { price: 99.8, from: 4, label: 'Stop 99.8', tone: 'down' }]}
+  marks={[{ bar: 4, side: 'below', label: 'Pin bar' }, { bar: 6, side: 'below', label: 'Stopped out' }]}
+/>
+
+The shape here passes the test: the wick is 79% of the range. Everything around it does not. The
+trend is down and no prior level sits under the candle. The next candle reaches 104.4 and fills the
+buy stop at 103.9, then price turns and hits the stop at 99.8. The result is a loss of `1R`.
+
+<Aside type="caution" title="One candle is a weak signal">
+A single candle summarizes one period of trading. On its own it is not enough reason to open a
+position. Treat it as a trigger for an idea you already had from trend and location.
+</Aside>
+
+## Common mistakes
+
+- **Trading every long wick.** On low timeframes they appear constantly.
+- **Entering before the close.** The finished candle may look nothing like the one you acted on.
+- **Putting the stop exactly on the wick's end.** Leave a small buffer for spread and noise.
+- **Counting the target after entry.** Check that the nearest obstacle leaves room before you place
+  the order.
+- **Judging by a few winners.** Log every qualifying pin bar, including the ones you skipped.
+
+## Frequently asked questions
+
+### Does the color of the body matter?
+
+It is a minor detail. A bullish pin bar that closes above its open shows a slightly firmer finish, but
+wick length, location and trend carry more weight.
+
+### Which timeframe works best?
+
+Higher timeframes such as daily and 4-hour produce fewer pin bars, each built from more trading. Lower
+timeframes give more signals and more noise. Test the one you actually trade.
+
+### Is a hammer the same as a bullish pin bar?
+
+They overlap. "Hammer" comes from candlestick vocabulary and is usually defined after a decline. "Pin
+bar" is used more loosely, for a rejection wick in either direction.
+
+### Should I wait for a confirmation candle?
+
+Waiting removes some failures and gives you a later, often worse, entry. The break entry is already a
+mild form of confirmation.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Hikkake" icon="random">
+    What happens when an inside bar breaks one way and then reverses.
+
+    [Read the article →](/en/price-action/hikkake/)
+  </Card>
+  <Card title="Candlestick patterns" icon="open-book">
+    One, two and three candle patterns and what breaks each of them.
+
+    [Read the article →](/en/price-action/candlestick-patterns/)
+  </Card>
+  <Card title="Drawing supply and demand zones" icon="pencil">
+    Mark the location before the signal shows up.
+
+    [Read the article →](/en/supply-demand/how-to-draw-zones/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. All prices in this article are illustrative numbers.

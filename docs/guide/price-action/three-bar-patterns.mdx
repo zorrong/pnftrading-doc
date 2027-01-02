@@ -1,0 +1,177 @@
+---
+title: 'Mẫu hình 3 nến: đỉnh và đáy ngắn hạn'
+description: 'Ba cây nến liền nhau đánh dấu một đỉnh hoặc đáy ngắn hạn. Định nghĩa, cách ghép thành sóng lớn hơn, chín quan hệ giữa hai nến và cách dời dừng lỗ.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: 'Mẫu hình 3 nến'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Ba cây nến liền nhau cho bạn điểm quay đầu nhỏ nhất có thể xác định khách quan trên biểu đồ. Nếu nến
+giữa có đỉnh cao nhất trong ba, đó là đỉnh ngắn hạn; nếu nó có đáy thấp nhất, đó là đáy ngắn hạn. Bạn
+có thể nối các điểm này thành sóng lớn hơn và dùng chúng để dời dừng lỗ. Ý tưởng này gắn với Larry
+Williams, người trình bày nó trong cuốn
+[Long-Term Secrets to Short-Term Trading](https://catalogimages.wiley.com/images/db/pdf/0471297224.pdf).
+
+## Định nghĩa
+
+| Điểm quay đầu | Điều kiện trên nến 1, 2, 3 | Biết được khi |
+| --- | --- | --- |
+| Đỉnh ngắn hạn | `High2 > High1` và `High2 > High3` | Nến 3 đóng |
+| Đáy ngắn hạn | `Low2 < Low1` và `Low2 < Low3` | Nến 3 đóng |
+
+<CandleSketch
+  id="dinh-day-3-nen"
+  title="Đỉnh ngắn hạn và đáy ngắn hạn theo ba nến"
+  caption="Chỉ nến giữa của mỗi cụm là điểm quay đầu. Số minh họa."
+  candles={[[100, 102, 99, 101.5], [101.5, 105, 101, 104], [104, 108, 103.5, 106], [106, 106.5, 102, 102.5], [102.5, 103.5, 98, 99], [99.8, 104, 99.5, 103.5], [103.5, 107, 102.5, 106.5]]}
+  marks={[{ bar: 2, side: 'above', label: 'Đỉnh ngắn hạn' }, { bar: 4, side: 'below', label: 'Đáy ngắn hạn' }]}
+/>
+
+Cột cuối rất quan trọng. Khi đang ở nến 2, bạn chưa thể biết nó là điểm quay đầu vì nến 3 chưa xảy ra.
+Bài kiểm thử nào cho mua đúng đáy nến 2 là đang dùng thông tin từ tương lai.
+
+## Đỉnh bằng nhau, đáy bằng nhau và inside bar
+
+Biểu đồ thật hay có giá trùng nhau và những nến lặng, nên bạn cần chọn cách xử lý rồi giữ nhất quán.
+
+- **Đỉnh hoặc đáy bằng nhau.** Bài này so sánh chặt. Nếu hai nến kề nhau cùng chạm một giá cao nhất,
+  coi chúng là một cụm rồi so với nến đứng trước và nến đứng sau cụm.
+- **Inside bar.** Khi đánh dấu đỉnh đáy, Williams bỏ qua cây nến nằm trong biên độ nến trước, vì thị
+  trường chưa chọn hướng ở cây đó. Bạn so các nến hai bên nó.
+- **Outside bar.** Cây nến vượt nến trước ở cả hai đầu có thể thành đỉnh ngắn hạn, đáy ngắn hạn hoặc cả
+  hai. Nếu thứ tự trong phiên quan trọng, hãy mở khung nhỏ hơn.
+
+| Đỉnh của các nến | Cách đọc |
+| --- | --- |
+| 10, 12, 11 | Đỉnh ngắn hạn tại 12 |
+| 10, 12, 12, 11 | Một đỉnh tại 12 trải trên hai nến |
+| 10, 11, 12 | Chưa có đỉnh, giá còn đang chạy |
+
+## Ghép đỉnh đáy ngắn hạn thành trung hạn
+
+Phép so ba điểm đó dùng lại được ở bậc cao hơn. **Đáy trung hạn** là đáy ngắn hạn có đáy ngắn hạn cao
+hơn ở cả hai bên. **Đỉnh trung hạn** là đỉnh ngắn hạn có đỉnh ngắn hạn thấp hơn ở cả hai bên. Lặp lại
+với các điểm trung hạn thì được điểm dài hạn.
+
+| Bước | Các đáy ngắn hạn theo thứ tự | Kết luận |
+| --- | --- | --- |
+| 1 | 100 | Một điểm, chưa có gì để so |
+| 2 | 100, 96 | Đáy thấp hơn |
+| 3 | 100, 96, 99 | 96 là đáy trung hạn, xác nhận khi đáy 99 được xác nhận |
+
+Lên mỗi bậc, bạn bớt nhiễu và thêm độ trễ. Lúc đáy trung hạn được xác nhận, giá có thể đã cách đó khá
+xa. Muốn đọc chuỗi đỉnh đáy thành xu hướng, xem
+[phân tích hành động giá](/price-action/price-action-analysis/).
+
+## Chín quan hệ giữa hai nến kế tiếp
+
+Từ nến này sang nến sau, đỉnh có thể cao hơn, bằng hoặc thấp hơn, đáy cũng vậy. Tổng cộng `3 × 3 = 9`
+trường hợp. Hai câu hỏi phân loại được hết: nến có tạo đỉnh mới không, và có tạo đáy mới không?
+
+| | Đáy cao hơn | Đáy bằng | Đáy thấp hơn |
+| --- | --- | --- | --- |
+| **Đỉnh cao hơn** | Tăng | Tăng | Outside |
+| **Đỉnh bằng** | Inside | Inside (trùng biên độ) | Giảm |
+| **Đỉnh thấp hơn** | Inside | Inside | Giảm |
+
+| Loại | Đỉnh mới? | Đáy mới? | Ý nghĩa |
+| --- | --- | --- | --- |
+| Tăng | Có | Không | Biên độ dịch hoặc mở lên trên |
+| Giảm | Không | Có | Biên độ dịch hoặc mở xuống dưới |
+| Inside | Không | Không | Co hẹp |
+| Outside | Có | Có | Mở rộng cả hai phía |
+
+Bảng này chỉ phân loại biên độ. Một nến "tăng" vẫn có thể đóng cửa sát đáy. Công cụ cũng có thể định
+nghĩa inside và outside chặt hơn: bộ lọc Crabel trong pnfTrading yêu cầu cả hai đầu phải nằm trong hẳn
+hoặc vượt ra hẳn, nên giá trùng không được tính ở đó.
+
+## Dùng đáy ngắn hạn để dời dừng lỗ
+
+Khi đang giữ vị thế mua, bạn có thể nâng dừng lỗ lên ngay dưới mỗi đáy ngắn hạn mới được xác nhận, miễn
+đáy đó cao hơn đáy trước.
+
+<Steps>
+
+1. Đặt dừng lỗ đầu tiên dưới đáy ngắn hạn gần nhất đã xác nhận.
+2. Chờ nến 3 đóng rồi mới gọi là đáy mới.
+3. Chỉ dời dừng lỗ lên, chừa khoảng đệm nhỏ dưới đáy.
+4. Để thị trường đưa bạn ra. Không nới dừng lỗ trở lại.
+
+</Steps>
+
+<CandleSketch
+  id="doi-dung-lo-3-nen"
+  title="Dời dừng lỗ xuống dưới mỗi đáy ngắn hạn mới"
+  caption="Mỗi mức dừng lỗ có hiệu lực từ nến sau khi đáy được xác nhận. Số minh họa."
+  candles={[[102, 103, 101, 101.5], [101.5, 102, 99, 100], [100, 104, 99.8, 103.5], [103.5, 106, 103.4, 105.5], [105.5, 105.8, 102.5, 103], [103, 108, 102.9, 107.5], [107.5, 110, 106.8, 109.5], [109.5, 109.8, 106, 106.5], [106.5, 111, 106.4, 110.5], [110.5, 111.2, 108, 108.5], [108.5, 108.8, 104.8, 105]]}
+  levels={[{ price: 98.8, from: 3, to: 5, label: 'Dừng lỗ 98,8', tone: 'down' }, { price: 102.3, from: 6, to: 8, label: 'Dừng lỗ 102,3', tone: 'warn' }, { price: 105.8, from: 9, to: 10, label: 'Dừng lỗ 105,8', tone: 'up' }]}
+  marks={[{ bar: 1, side: 'below', label: 'L1' }, { bar: 4, side: 'below', label: 'L2' }, { bar: 7, side: 'below', label: 'L3' }, { bar: 10, side: 'below', label: 'Thoát' }]}
+/>
+
+| Đáy | Giá | Xác nhận khi đóng | Dừng lỗ từ nến sau |
+| --- | --- | --- | --- |
+| L1 | 99,0 | Nến thứ 3 | 98,8 |
+| L2 | 102,5 | Nến thứ 6 | 102,3 |
+| L3 | 106,0 | Nến thứ 9 | 105,8 |
+
+Giả sử bạn mua ở 103,5 khi nến thứ ba đóng. Rủi ro ban đầu là `103,5 − 98,8 = 4,7`. Nến thứ 11 rơi qua
+105,8, bạn thoát với lãi 2,3, khoảng `+0,49R`, nếu lệnh khớp đúng giá dừng. Trên đường đi giá đã lên tới
+111,2. Dời dừng lỗ theo cấu trúc luôn trả lại một phần nhịp tăng, đó là cái giá để được đi cùng xu
+hướng. Cách tính khối lượng theo mức dừng lỗ ban đầu nằm ở bài
+[kỹ thuật quản trị rủi ro](/risk-management/risk-management-techniques/).
+
+## Giới hạn phải biết
+
+- **Đây là mô tả, không phải dự báo.** Đáy ngắn hạn cho biết giá đã quay đầu, không cam kết giá sẽ đi tiếp.
+- **Thị trường đi ngang tạo rất nhiều điểm.** Dừng lỗ bám theo từng điểm sẽ bị chạm liên tục.
+- **Đổi khung là đổi kết quả.** Một đáy ngắn hạn khung ngày có thể chứa vài đáy khung giờ.
+- **Khoảng trống giá và biên độ trần sàn có thể nhảy qua dừng lỗ.** Giá khớp có thể xấu hơn mức đã đặt.
+- **Điểm nằm giữa biên độ ít ý nghĩa.** Cú quay đầu tại một mức cũ đáng chú ý hơn. Trường hợp phá vỡ rồi
+  đảo ngay được nói ở bài [Hikkake](/price-action/hikkake/).
+
+## Câu hỏi thường gặp
+
+### Nó có giống sao mai, sao hôm không?
+
+Không. Các mẫu sao đặt thêm điều kiện lên thân của ba cây nến. Đỉnh đáy ngắn hạn chỉ xét đỉnh hoặc đáy.
+
+### Nó có giống chỉ báo fractal không?
+
+Cùng một logic. Chỉ báo fractal thông dụng dùng năm nến, mỗi bên hai cây, nên đánh dấu ít điểm hơn và
+xác nhận muộn hơn.
+
+### Dùng giá đóng cửa thay đỉnh đáy được không?
+
+Được, bạn sẽ có phiên bản giống biểu đồ đường với ít điểm hơn. Đừng trộn hai cách trong cùng một phân tích.
+
+### Dừng lỗ nên cách đáy bao xa?
+
+Không có con số chung. Chọn khoảng đệm gắn với độ biến động hoặc bước giá của mã, ghi ra và áp dụng như
+nhau mọi lần.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Phân tích hành động giá" icon="open-book">
+    Biến các điểm đỉnh đáy thành cách đọc xu hướng và mức giá.
+
+    [Đọc bài →](/price-action/price-action-analysis/)
+  </Card>
+  <Card title="Hikkake" icon="random">
+    Mẫu ngắn dựa trên cú phá vỡ hỏng của inside bar.
+
+    [Đọc bài →](/price-action/hikkake/)
+  </Card>
+  <Card title="Lý thuyết Dow" icon="right-arrow">
+    Đỉnh đáy cao dần, thấp dần định nghĩa xu hướng lớn ra sao.
+
+    [Đọc bài →](/price-action/dow-theory/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Mọi mức giá trong bài là số minh họa.

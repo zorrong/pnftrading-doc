@@ -1,0 +1,247 @@
+---
+title: 'Candlestick patterns to know, and the context to read them in'
+description: 'Ten candlestick patterns grouped by one, two and three candles plus continuation, each with its conditions, meaning and what voids it. Quick table included.'
+date: 2027-01-02
+sidebar:
+  order: 3
+  label: 'Candlestick patterns'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+Ten patterns cover most of what you need: four single candles, three pairs, two three-candle
+families and one continuation family. Read each one only where it appears, after a clear move and
+near a price level. The same shape in the middle of a sideways range usually means nothing.
+
+## Anatomy of a candle
+
+Each candle summarizes one period with four prices.
+
+| Part | What it is |
+| --- | --- |
+| Open and close | The first and last traded price of the period; they bound the **body** |
+| High and low | The extremes; they are the tips of the **wicks** |
+| Rising candle | Close above open, drawn hollow in the figures here |
+| Falling candle | Close below open, drawn filled |
+| Range | High minus low |
+
+A candle does not record the path. You cannot tell from one daily candle whether the high or the
+low came first; open a lower timeframe for that.
+
+## Position matters more than shape
+
+Before naming a pattern, answer three questions:
+
+1. **What came before it?** A reversal pattern needs something to reverse.
+2. **Where is it?** At support, resistance or a [supply or demand zone](/en/supply-demand/how-to-draw-zones/), or nowhere in particular?
+3. **Has the period closed?** A hammer can turn into a long falling candle in the last minutes.
+
+A pattern is a reason to look closer. The [reading order](/en/price-action/price-action-analysis/)
+still starts with trend and levels. "Long" and "small" below mean relative to the recent candles.
+
+## One-candle patterns
+
+<CandleSketch
+  id="one-candle"
+  title="Four single candle patterns: hammer, shooting star, doji and marubozu"
+  caption="Four separate shapes side by side, not one price series. Illustrative numbers."
+  candles={[[104,105.5,97,105],[104,112,103.5,105],[104,109,99,104.1],[100,110,100,110]]}
+  marks={[{ bar: 0, side: 'above', label: 'Hammer' }, { bar: 1, side: 'above', label: 'Shooting star' }, { bar: 2, side: 'above', label: 'Doji' }, { bar: 3, side: 'above', label: 'Marubozu' }]}
+/>
+
+### Hammer
+
+- **Conditions:** small body near the top of the range, lower wick at least twice the body, little
+  or no upper wick, after a decline.
+- **Meaning:** sellers pushed price down and buyers took most of it back.
+- **Voided when:** a later candle closes below the hammer's low.
+
+The same shape after a rally is called a **hanging man**, a warning that needs a lower close to
+follow. Long-wick candles are covered in depth in [Pin Bar](/en/price-action/pin-bar/).
+
+### Shooting star
+
+- **Conditions:** the mirror of the hammer. Small body near the bottom, long upper wick, after a
+  rally.
+- **Meaning:** higher prices were reached and rejected.
+- **Voided when:** price closes above the top of the wick.
+
+After a decline, this shape is called an **inverted hammer** and needs a higher close to matter.
+
+### Doji
+
+- **Conditions:** open and close nearly equal.
+- **Meaning:** neither side kept control in this period. It is a pause, not a direction.
+- **Voided when:** there is nothing to pause. In a quiet range, dojis are routine.
+
+Wait for which side of the doji the next candles close on.
+
+### Marubozu
+
+- **Conditions:** long body with hardly any wicks.
+- **Meaning:** one side controlled the period from open to close.
+- **Voided when:** price soon closes back past the candle's open, erasing the whole move.
+
+## Two-candle patterns
+
+<CandleSketch
+  id="two-candle"
+  title="Bullish engulfing, piercing line and bullish harami"
+  caption="The bullish version of each pair, after a fall. Illustrative numbers."
+  candles={[[106,107,101,102],[101.5,109,100.5,108],[110,111,101,102],[100,108,99,107],[111,112,100,101],[104,107,103,106]]}
+  marks={[{ bar: 1, side: 'above', label: 'Engulfing' }, { bar: 3, side: 'above', label: 'Piercing' }, { bar: 5, side: 'above', label: 'Harami' }]}
+/>
+
+### Engulfing
+
+- **Conditions (bullish):** a falling candle, then a rising candle whose body covers the whole
+  previous body. The bearish version is the reverse, after a rally.
+- **Meaning:** the second period undid the first and went further.
+- **Voided when:** price closes below the low of the pair (above the high for bearish).
+
+### Piercing line and dark cloud cover
+
+- **Conditions (piercing line):** after a long falling candle, price opens lower, then closes above
+  the middle of that body but below its open. **Dark cloud cover** is the bearish mirror.
+- **Meaning:** a strong counter-move that stops short of full engulfing.
+- **Voided when:** price closes beyond the extreme of the pair.
+
+Classic descriptions ask for a gap at the open. In markets that trade around the clock, gaps are
+rare, so many traders accept an open near or below the prior close. Decide which rule you use.
+
+### Harami
+
+- **Conditions:** a long candle, then a small body sitting inside it, ideally of the opposite
+  color.
+- **Meaning:** momentum has stalled. It is weaker than engulfing.
+- **Voided when:** price continues past the long candle in the original direction.
+
+If the whole second candle, wicks included, sits inside the first, it is also an **inside bar**,
+the starting point of the [Hikkake](/en/price-action/hikkake/) setup.
+
+## Three-candle patterns
+
+<CandleSketch
+  id="three-candle"
+  title="Morning star and three white soldiers"
+  caption="Left: morning star. Right: three white soldiers. Illustrative numbers."
+  candles={[[112,113,103,104],[103,104,101,102.5],[103.5,111,103,110],[100,105.5,99.5,105],[104,109.5,103.5,109],[108,114,107.5,113.5]]}
+  marks={[{ bar: 1, side: 'below', label: 'Morning star' }, { bar: 4, side: 'below', label: '3 soldiers' }]}
+/>
+
+### Morning star and evening star
+
+- **Conditions (morning star):** a long falling candle, a small-bodied candle near its low, then a
+  rising candle closing above the middle of the first body. The **evening star** is the mirror at a
+  top.
+- **Meaning:** push, hesitation, counter-push.
+- **Voided when:** price closes below the low of the middle candle (above its high for an evening
+  star).
+
+### Three white soldiers and three black crows
+
+- **Conditions:** three solid rising candles, each opening within the previous body and closing near
+  its own high. **Three black crows** are three falling candles of the same kind.
+- **Meaning:** sustained pressure after a pause or an opposite move.
+- **Voided when:** price falls back below the first candle (rises above it for crows).
+
+The drawback is distance: by the third close, a stop loss under the pattern is far away. Waiting for
+a pullback is often more practical. [Three-bar patterns](/en/price-action/three-bar-patterns/)
+looks at three candles from another angle, as swing highs and lows.
+
+## Continuation patterns
+
+<CandleSketch
+  id="rising-falling-three"
+  title="Rising Three Methods and Falling Three Methods"
+  caption="Left: Rising Three. Right: Falling Three. Illustrative numbers."
+  candles={[[100,111,99,110],[109,110,106,107],[107,108,104,105],[105,106,102,103],[104,115,103,114],[115,116,104,105],[106,109,105,108],[108,111,107,110],[110,113,109,112],[111,112,100,101]]}
+  marks={[{ bar: 2, side: 'below', label: 'Rising Three' }, { bar: 7, side: 'above', label: 'Falling Three' }]}
+/>
+
+### Rising Three Methods
+
+- **Conditions:** in an uptrend, one long rising candle, then usually three small candles drifting
+  down but staying within its range, then a long rising candle closing above the first close.
+- **Meaning:** the pullback did not damage the move.
+- **Voided when:** a small candle closes below the low of the first candle, or the fifth candle
+  fails to close higher.
+
+### Falling Three Methods
+
+- **Conditions:** the mirror image in a downtrend: long falling, three small candles drifting up
+  inside its range, long falling to a lower close.
+- **Meaning:** the bounce was absorbed.
+- **Voided when:** a small candle closes above the high of the first candle.
+
+Strict five-candle versions are uncommon. Two or four small candles express the same idea, but
+then call it a pause in a trend rather than the textbook pattern.
+
+## Common mistakes
+
+- **Reading shapes without location.** Most candles that look like a pattern are just candles.
+- **Entering before the close.** The shape is not final until the period ends.
+- **No invalidation price.** Every pattern above has one. Put your stop loss beyond it.
+- **Stacking names.** Three labels on the same two candles are still one piece of evidence.
+- **Copying across timeframes.** A 1-minute engulfing carries far less than a weekly one.
+
+## Quick reference
+
+| Pattern | Candles | Suggests | Voided by |
+| --- | --- | --- | --- |
+| Hammer | 1 | Rejection of lows | Close below its low |
+| Shooting star | 1 | Rejection of highs | Close above its high |
+| Doji | 1 | Indecision | No prior move to pause |
+| Marubozu | 1 | One side in control | Close back past its open |
+| Engulfing | 2 | Control has switched | Close beyond the pair |
+| Piercing / dark cloud | 2 | Strong counter-move | Close beyond the pair |
+| Harami | 2 | Momentum stalling | Break in the original direction |
+| Morning / evening star | 3 | Turn after hesitation | Close beyond the middle candle |
+| Three soldiers / crows | 3 | Sustained pressure | Return past the first candle |
+| Rising / Falling Three | 5 | Trend resumes | Close beyond the first candle's far end |
+
+<Aside type="note">
+Candle names describe what already happened. They carry no promise about the next candle, which is
+why each one needs a level, an entry and a stop loss.
+</Aside>
+
+## Frequently asked questions
+
+### Do I need to memorize more than these ten?
+
+Usually not. Read any candle by asking where it opened, how far it went each way and where it
+closed, relative to the level in front of you.
+
+### Do candle colors matter for a hammer or shooting star?
+
+Less than the wick and the location. A close in the favorable direction is slightly stronger
+evidence.
+
+### Do these patterns appear on Point & Figure charts?
+
+No. P&F has no single-period candle, and uses column patterns instead. See
+[P&F vs candlesticks](/en/basics/pnf-vs-candlesticks/).
+
+## Further reading
+
+<CardGrid>
+  <Card title="Pin Bar" icon="right-arrow">
+    Which long-wick candles deserve attention, and how to enter.
+
+    [Read →](/en/price-action/pin-bar/)
+  </Card>
+  <Card title="Three-bar patterns" icon="open-book">
+    Short-term highs and lows from three candles.
+
+    [Read →](/en/price-action/three-bar-patterns/)
+  </Card>
+  <Card title="Price action analysis" icon="magnifier">
+    The order for reading a bare chart.
+
+    [Read →](/en/price-action/price-action-analysis/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in the figures are illustrative numbers.

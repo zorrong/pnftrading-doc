@@ -1,0 +1,175 @@
+---
+title: 'Price action analysis: how to read a chart without indicators'
+description: 'Read a bare chart in a fixed order: trend, key levels, the reaction at those levels, then the signal. With a daily-to-hourly example and a P&F view.'
+date: 2027-01-02
+sidebar:
+  order: 1
+  label: 'Price action analysis'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+import PnfSketch from '../../../../../components/academy/PnfSketch.astro';
+
+Start with the trend, not with the last candle. Then mark the few price levels that matter, watch
+what price does when it reaches one of them, and only then look for an entry signal. This article
+opens the price action section; each individual pattern has its own page.
+
+## The reading order
+
+<Steps>
+
+1. **Trend.** Are the swing highs and swing lows rising, falling or neither?
+2. **Key levels.** Which earlier highs, lows and congestion areas sit close to the current price?
+3. **Reaction at the level.** Does price reject it, stall on it or close straight through it?
+4. **Signal.** Is there a specific trigger, with a stop loss you can name before entry?
+
+</Steps>
+
+The order matters because each step narrows the next one. A bullish candle in the middle of a
+range tells you little. The same candle on a support level inside an uptrend gives you a testable
+idea: an entry, a price that proves you wrong, and a target.
+
+## Step 1: higher highs and higher lows
+
+A **swing high** is a high with lower prices on both sides, and a **swing low** is the reverse.
+Connect them and you get the structure:
+
+| Structure | Swing highs | Swing lows | How to treat it |
+| --- | --- | --- | --- |
+| Uptrend | Rising | Rising | Look for entries on pullbacks |
+| Downtrend | Falling | Falling | Stay out, or look for the short side if your market allows it |
+| Range | Roughly flat | Roughly flat | Trade the edges or wait for a breakout |
+| Unclear | Mixed | Mixed | Wait |
+
+Pick one rule for what counts as a swing and keep it. [Three-bar patterns](/en/price-action/three-bar-patterns/)
+give a mechanical one: the middle bar of three has the highest high or the lowest low.
+
+## When the structure breaks
+
+An uptrend stays intact while price holds above the low that launched the latest higher high. This
+article judges a break by the **close**. A wick that pokes below the level and closes back above it
+is a test, or a possible [false breakout](/en/price-action/hikkake/).
+
+<CandleSketch
+  id="structure-break"
+  title="An uptrend with higher highs and higher lows that then breaks"
+  caption="Illustrative numbers. A lower high at 55.5 is the warning; the close below 49.2 breaks the structure."
+  candles={[[40,43,39.5,42.5],[42.5,46,42,45.5],[45.5,48.5,45,48],[48,48.2,45.5,46],[46,46.5,44,44.5],[44.5,49.5,44.3,49],[49,53.5,48.5,53],[53,53.2,50.5,51],[51,51.5,49.2,50],[50,54.5,49.8,54],[54,57.5,53.5,56.5],[56.5,57,52.5,53],[53,53.5,51.5,52.3],[52.3,55.5,52,55],[55,55.2,50,50.5],[50.5,51,47,47.5]]}
+  levels={[{ price: 49.2, from: 8, label: 'Last higher low 49.2', tone: 'down' }]}
+  marks={[{ bar: 2, side: 'above', label: 'High' }, { bar: 6, side: 'above', label: 'Higher high' }, { bar: 10, side: 'above', label: 'Higher high' }, { bar: 13, side: 'above', label: 'Lower high' }, { bar: 15, side: 'below', label: 'Break' }]}
+/>
+
+Three things happen in sequence. The rally from 51.5 stops at 55.5, short of 57.5. The next candle
+closes at 50.5, under the small low at 51.5. The one after closes at 47.5, under 49.2, the low that
+started the last push to a new high. The first close against the trend is often called a change of
+character (CHoCH). A break means the uptrend can no longer be assumed; it does not guarantee a
+downtrend, because price can also settle into a range.
+
+## Steps 2 and 3: levels and reactions
+
+Mark only levels you can explain:
+
+- A swing high or low that price turned from sharply.
+- The top or bottom of a range that lasted a while.
+- A broken resistance that may now act as support, or the reverse.
+- The base of a strong move, drawn as a [supply or demand zone](/en/supply-demand/how-to-draw-zones/).
+
+Then wait for price to arrive and read the response. Long wicks and closes back on the original
+side suggest rejection. Small overlapping candles pressing on the level suggest it is being worn
+down. A wide candle closing well beyond it is a breakout until price closes back inside.
+
+## Step 4: from the daily chart to the hourly
+
+The higher timeframe chooses the direction and the area. The lower timeframe chooses the moment.
+All numbers here are illustrative.
+
+| Timeframe | What you see | Decision |
+| --- | --- | --- |
+| Daily | Uptrend, latest high at 52, an old resistance at 47 to 48 below price | Only look for longs, in the 47 to 48 area |
+| Daily | Price pulls back to 47.4 | Drop to the hourly chart |
+| Hourly | Lower highs into the zone, the last one at 48.3; low at 47.2 | Wait, the short-term trend is still down |
+| Hourly | A candle closes at 48.4, above 48.3 | Signal: enter near 48.4 |
+
+The stop loss goes under the hourly low, at 46.9, so the risk is `48.4 − 46.9 = 1.5`. The target is
+the daily high at 52, a reward of `52 − 48.4 = 3.6`, or 2.4R. If the daily chart closes below 46,
+its latest higher low, the whole idea is cancelled.
+
+## The same move on a Point & Figure chart
+
+Point & Figure is price action with the noise already filtered: it has no time axis and draws only
+when price travels far enough. The chart below uses the closes of the candles above, with box size
+1 and reversal 3.
+
+<PnfSketch
+  id="structure-break-pnf"
+  title="Point and Figure chart of the same closing prices as the candle chart"
+  caption="Closing prices of the previous figure, box size 1, 3-box reversal. Illustrative numbers."
+  base={40}
+  box={1}
+  columns={[{ type: 'X', from: 0, to: 8 }, { type: 'O', from: 4, to: 7 }, { type: 'X', from: 5, to: 13 }, { type: 'O', from: 10, to: 12 }, { type: 'X', from: 11, to: 16 }, { type: 'O', from: 12, to: 15 }, { type: 'X', from: 13, to: 15 }, { type: 'O', from: 7, to: 14 }]}
+  levels={[{ row: 12, edge: 'bottom', label: 'Prior O low 52', tone: 'down' }]}
+  marks={[{ col: 4, side: 'above', label: 'Top 56' }, { col: 7, side: 'below', label: 'Sell signal' }]}
+/>
+
+Sixteen candles become eight columns. Rising X tops (48, 53, 56) and rising O bottoms (44, 50, 52)
+show the uptrend at a glance. The last X column tops out lower at 55, and the next O column falls
+below 52, a Double Bottom breakdown. On these numbers it appears one candle before the close below
+49.2. Another box size would change the timing, so read this as an example rather than a rule. See
+[P&F vs candlesticks](/en/basics/pnf-vs-candlesticks/) for what each chart keeps and drops.
+
+## Common mistakes
+
+- **Starting from the pattern.** Find the trend and the level first, then ask whether there is a
+  pattern.
+- **Marking every high and low.** With twenty lines on screen, price is always "at a level".
+- **Acting before the candle closes.** A breakout at mid-session can be a long wick by the close.
+- **Switching timeframes to find agreement.** Decide on your pair of timeframes before you look.
+- **Treating structure as a forecast.** It describes what has happened. Your stop loss covers the
+  case where it stops holding.
+
+## Frequently asked questions
+
+### Does price action mean no indicators at all?
+
+It means price is the primary evidence. Many traders still keep one volume or volatility tool as a
+second check. Add one only if you can say which question it answers.
+
+### Which timeframe pair should I use?
+
+Daily plus hourly suits trades held for days to weeks. Hourly plus 5-minute or 15-minute suits
+intraday work. Keep the higher timeframe several times larger than the lower one.
+
+### What if the two timeframes disagree?
+
+That is normal during a pullback. Let the higher timeframe set the direction, and wait until the
+lower one turns back that way.
+
+### Where do candlestick patterns fit?
+
+At steps 3 and 4. [Candlestick patterns](/en/price-action/candlestick-patterns/) describe the
+reaction at a level; they do not replace the level.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Dow Theory" icon="open-book">
+    Where the higher-high, higher-low idea of trend comes from.
+
+    [Read →](/en/price-action/dow-theory/)
+  </Card>
+  <Card title="Candlestick patterns" icon="right-arrow">
+    Ten patterns, with the conditions that void each one.
+
+    [Read →](/en/price-action/candlestick-patterns/)
+  </Card>
+  <Card title="P&F vs candlesticks" icon="magnifier">
+    Two constructions from the same data, and when to use each.
+
+    [Read →](/en/basics/pnf-vs-candlesticks/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers
+> used to show how to read a chart.

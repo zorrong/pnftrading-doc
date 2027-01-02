@@ -1,0 +1,171 @@
+---
+title: 'Hikkake: giao dịch cú phá vỡ giả của inside bar'
+description: 'Mẫu Hikkake gồm inside bar, phá vỡ giả, rồi giá vượt phía kia trong ba nến. Điểm vào, dừng lỗ, điều kiện hủy và so sánh với bẫy giá P&F.'
+date: 2027-01-02
+sidebar:
+  order: 6
+  label: 'Hikkake'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Mẫu Hikkake chờ cú phá vỡ khỏi inside bar thất bại. Giá phá một phía của inside bar, kéo người giao dịch
+phá vỡ vào, rồi trong vài nến quay lại vượt qua phía đối diện, và chính nhịp thứ hai đó là tín hiệu.
+Daniel L. Chesler mô tả mẫu này trong bài
+[Trading False Moves with the Hikkake Pattern](https://www.chesler.us/resources/articles/chesler0404.pdf)
+trên tạp chí Active Trader tháng 4/2004.
+
+## Ba bước của mẫu
+
+<Steps>
+
+1. **Inside bar.** Đỉnh thấp hơn và đáy cao hơn nến đứng trước.
+2. **Phá vỡ giả.** Nến kế tiếp chỉ ra khỏi inside bar về một phía: cả đỉnh lẫn đáy của nó cùng cao hơn
+   (phá lên) hoặc cùng thấp hơn (phá xuống) so với inside bar.
+3. **Xác nhận.** Trong vòng ba nến, giá vượt qua đầu đối diện của inside bar.
+
+</Steps>
+
+| | Hikkake tăng | Hikkake giảm |
+| --- | --- | --- |
+| Cú phá giả | Đáy thấp hơn và đỉnh thấp hơn | Đỉnh cao hơn và đáy cao hơn |
+| Kích hoạt | Giá vượt lên trên đỉnh inside bar | Giá xuống dưới đáy inside bar |
+| Ai bị kẹt | Người bán theo cú phá xuống | Người mua theo cú phá lên |
+
+Hướng giao dịch ngược với hướng phá giả. Cây nến phá cả hai phía cùng lúc là outside bar, không đạt bước 2.
+
+## Bản tăng
+
+<CandleSketch
+  id="hikkake-tang"
+  title="Hikkake tăng"
+  caption="Cú phá xuống khỏi inside bar thất bại, sau đó giá vượt đỉnh inside bar. Số minh họa."
+  candles={[[101, 101.8, 99.5, 100], [100, 104, 99, 103], [102.5, 103, 100.5, 101], [101, 101.8, 99.2, 99.8], [99.8, 101.5, 99.4, 101.2], [101.2, 104.2, 100.9, 103.8], [103.8, 106, 103.4, 105.6]]}
+  levels={[{ price: 103.1, from: 2, label: 'Điểm vào 103,1', tone: 'up' }, { price: 99, from: 3, label: 'Dừng lỗ 99,0', tone: 'down' }]}
+  marks={[{ bar: 2, side: 'above', label: 'Inside bar' }, { bar: 3, side: 'below', label: 'Phá giả' }, { bar: 5, side: 'above', label: 'Kích hoạt' }]}
+/>
+
+| Thành phần | Quy tắc | Trong ví dụ |
+| --- | --- | --- |
+| Inside bar | Nằm trong nến trước | Đỉnh 103, đáy 100,5 |
+| Phá giả | Đỉnh thấp hơn, đáy thấp hơn | Đỉnh 101,8, đáy 99,2 |
+| Điểm vào | Buy stop ngay trên đỉnh inside bar | 103,1 |
+| Dừng lỗ | Dưới đáy thấp nhất tính từ cú phá giả | 99,0 |
+| Rủi ro mỗi đơn vị | Điểm vào trừ dừng lỗ | 4,1 |
+
+Giá kích hoạt ở nến thứ hai sau cú phá giả, nằm trong hạn ba nến. Chesler đặt dừng lỗ tại điểm cực trị
+của mẫu nhưng không đưa mục tiêu cố định. Bạn có thể nhìn đỉnh đáy cũ gần nhất, hoặc tính theo bội số
+rủi ro: ở đây `1R` là 107,2 và `2R` là 111,3.
+
+## Bản giảm
+
+<CandleSketch
+  id="hikkake-giam"
+  title="Hikkake giảm"
+  caption="Cú phá lên khỏi inside bar thất bại, sau đó giá thủng đáy inside bar. Số minh họa."
+  candles={[[100, 101.5, 99.5, 101], [101, 105, 100.5, 104.5], [103.5, 104, 101.5, 102], [102.5, 105.3, 102.2, 104.8], [104.8, 105.6, 103, 103.2], [103.2, 103.5, 100.8, 101.1], [101.1, 101.4, 98.6, 99]]}
+  levels={[{ price: 105.8, from: 3, label: 'Dừng lỗ 105,8', tone: 'down' }, { price: 101.4, from: 2, label: 'Điểm vào 101,4', tone: 'up' }]}
+  marks={[{ bar: 2, side: 'below', label: 'Inside bar' }, { bar: 3, side: 'above', label: 'Phá giả' }, { bar: 5, side: 'below', label: 'Kích hoạt' }]}
+/>
+
+Inside bar trải từ 101,5 tới 104. Nến kế tiếp đẩy lên 105,3, sau đó giá không đi tiếp được và hai nến sau
+thủng 101,5. Bán ở 101,4, dừng lỗ trên đỉnh cao nhất tại 105,8, rủi ro 4,4. Không phải thị trường hay sản
+phẩm nào cũng cho bán khống. Nơi không bán khống được, hãy đọc bản giảm như lời cảnh báo để thoát lệnh
+hoặc bỏ qua ý định mua.
+
+## Khi nào hủy mẫu
+
+| Tình huống | Xử lý |
+| --- | --- |
+| Quá ba nến sau cú phá giả mà chưa kích hoạt | Hủy lệnh chờ, bỏ mẫu |
+| Giá tiếp tục chạy theo hướng đã phá | Coi là phá vỡ đang thành công |
+| Trước khi kích hoạt, giá tạo đỉnh cao hơn (bản giảm) hoặc đáy thấp hơn (bản tăng) | Dời mức dừng lỗ dự kiến tới cực trị mới và tính lại rủi ro |
+| Rủi ro mới lớn hơn kế hoạch cho phép | Bỏ lệnh |
+
+Giới hạn ba nến lấy từ bài viết của tác giả. Hai dòng cuối là gợi ý thực hành. Chesler còn mô tả một biến
+thể chặt hơn, đặt thêm điều kiện cho nến đứng trước inside bar: biên độ hẹp hơn cây trước nó, và đóng cửa
+sát đỉnh (bản giảm) hoặc sát đáy (bản tăng).
+
+## Bối cảnh nào đáng chú ý hơn
+
+- Sau một nhịp hồi trong xu hướng rõ, điểm kích hoạt quay về thuận xu hướng.
+- Tại mức giá bạn đã đánh dấu trước khi inside bar hình thành.
+- Khi cú phá giả đâm qua mức đó rồi quay lại.
+
+Mẫu này có phần giao với nến từ chối giá: cây phá giả hoặc cây đảo lại đôi khi cũng là một
+[pin bar](/price-action/pin-bar/). Cách nhận ra inside và outside bar nằm ở bài
+[mẫu hình 3 nến](/price-action/three-bar-patterns/).
+
+## So với Bull Trap và Bear Trap trên P&F
+
+Cả hai đều khai thác một cú phá vỡ không giữ được, nhưng đo theo cách khác nhau.
+
+| | Hikkake (nến) | Bull Trap / Bear Trap (P&F) |
+| --- | --- | --- |
+| Thứ bị phá | Biên độ của một inside bar | Mức kháng cự hoặc hỗ trợ tạo bởi các cột |
+| Xác nhận | Giá vượt phía kia của inside bar | Cột kế tiếp quay lại qua mức đã phá |
+| Giới hạn thời gian | Ba nến | Không có, P&F không có trục thời gian |
+| Cỡ cấu trúc | Vài nến | Nhiều cột |
+| Lọc nhiễu bằng | Chọn khung thời gian | Box size và reversal |
+
+Một Hikkake có thể nằm gọn trong một cột P&F và không để lại dấu vết nào. Ngược lại, một bẫy giá trên P&F
+có thể cần nhiều tuần nến mới hoàn thành. Điều kiện chi tiết ở bài
+[mẫu hình đảo chiều và bẫy giá](/patterns/reversal-patterns-and-traps/).
+
+## Giới hạn và lỗi thường gặp
+
+- **Inside bar xuất hiện rất nhiều.** Bỏ qua xu hướng và vị trí thì bạn sẽ có nhiều thiết lập yếu.
+- **Vào ngay khi giá phá giả.** Chưa lấy được phía kia thì chưa có Hikkake.
+- **Quên hạn ba nến.** Kích hoạt sau mười nến là một tình huống khác.
+- **Kéo dừng lỗ sát vào inside bar.** Đó là vùng giá vừa đi qua hai lần.
+- **Không xem còn bao xa tới vật cản.** Một mức ngay trên điểm vào có thể khiến phần lãi rất mỏng.
+
+<Aside type="caution" title="Xác nhận cũng có thể hỏng">
+Giá có thể vượt đỉnh inside bar rồi quay xuống chạm dừng lỗ của bạn. Hãy chọn khối lượng sao cho kết cục
+đó là chuyện bình thường.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### "Hikkake" nghĩa là gì?
+
+Từ này đến từ một động từ tiếng Nhật mang nghĩa móc vào hoặc lừa. Bản thân mẫu hình do một tác giả người
+Mỹ đặt tên và mô tả, không lấy từ sách nến Nhật cổ điển.
+
+### Màu nến có quan trọng không?
+
+Không. Quy tắc chỉ dùng đỉnh và đáy.
+
+### Xác nhận có cần giá đóng cửa ngoài inside bar không?
+
+Quy tắc trong bài viết gốc là giá vượt qua mức. Đòi thêm giá đóng cửa là bộ lọc riêng chặt hơn; hãy chọn
+một cách và kiểm thử đúng cách đó.
+
+### Nên dùng khung thời gian nào?
+
+Khung nào cũng tạo được hình này. Khung nhỏ cho nhiều mẫu và nhiều nhiễu hơn, và phí giao dịch chiếm phần
+lớn hơn trong một dừng lỗ hẹp.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Pin Bar" icon="pencil">
+    Nến từ chối giá và cách ghép với inside bar.
+
+    [Đọc bài →](/price-action/pin-bar/)
+  </Card>
+  <Card title="Mẫu hình 3 nến" icon="open-book">
+    Chín quan hệ giữa hai nến, gồm cả inside bar.
+
+    [Đọc bài →](/price-action/three-bar-patterns/)
+  </Card>
+  <Card title="Đảo chiều và bẫy giá" icon="random">
+    Bull Trap và Bear Trap trên biểu đồ Point & Figure.
+
+    [Đọc bài →](/patterns/reversal-patterns-and-traps/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Mọi mức giá trong bài là số minh họa.

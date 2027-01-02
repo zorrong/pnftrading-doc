@@ -1,0 +1,161 @@
+---
+title: 'Dow Theory: the six tenets and how far they still hold'
+description: 'The six tenets of Dow Theory in plain language, who wrote them down, why index confirmation is hard to apply in Vietnam, and how they map to P&F charts.'
+date: 2027-01-02
+sidebar:
+  order: 2
+  label: 'Dow Theory'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+Dow Theory says the averages absorb the news, the market moves on three scales, major trends pass
+through three phases, indexes should confirm each other, volume should support the trend, and a
+trend is assumed to continue until there is a clear reversal. It remains a good vocabulary for
+describing trends. It is a poor tool for timing, because it confirms a turn only after much of the
+move has happened.
+
+## Who wrote it
+
+Charles Dow never published a book of rules. The theory was
+[assembled from his Wall Street Journal editorials](https://en.wikipedia.org/wiki/Dow_Theory).
+According to [StockCharts](https://chartschool.stockcharts.com/table-of-contents/market-analysis/dow-theory),
+S.A. Nelson gave it its name, William Peter Hamilton refined it in his own writing from 1902 to
+1929, and Robert Rhea's 1932 book organized it into assumptions and theorems.
+
+So the neat list of six is a later summary. Books differ slightly in wording and order.
+
+## The six tenets
+
+| Tenet | In one sentence | What it means for you today |
+| --- | --- | --- |
+| 1. The averages discount everything | Known information and expectations are already reflected in price. | Good news can arrive and price can still fall, because it was expected. |
+| 2. The market has three movements | A primary trend contains secondary reactions, which contain daily fluctuations. | Decide which of the three you trade before you open a chart. |
+| 3. Primary trends have three phases | A bull market runs through accumulation, public participation and distribution. | Ask who is likely buying now and how late the move is. |
+| 4. The averages must confirm each other | A trend signal from one index counts only when a second, related index agrees. | Be cautious when a headline index rises without the rest of the market. |
+| 5. Volume should confirm the trend | Turnover should expand when price moves with the primary trend. | A new high on shrinking volume deserves a second look. |
+| 6. A trend persists until it clearly reverses | Assume continuation until the structure of highs and lows says otherwise. | One sharp down day is not a new bear market. |
+
+## Three movements and three phases
+
+The **primary** movement is the trend that lasts months to years. The **secondary** reaction moves
+against it for a shorter stretch. **Daily** fluctuations are mostly noise, which is why traditional
+Dow analysis works from closing prices.
+
+<CandleSketch
+  id="dow-three-phases"
+  title="The three phases of a primary uptrend"
+  caption="A schematic with illustrative numbers. Real phases have no sharp borders."
+  candles={[[20,22,19,21],[21,22,19.5,20],[20,22.5,19.5,22],[22,22.5,20,20.5],[20.5,23,20,22.5],[22.5,27,22,26.5],[26.5,31,26,30],[30,30.5,26.5,27.5],[27.5,34,27,33.5],[33.5,39,33,38],[38,38.5,34.5,35.5],[35.5,43,35,42],[42,47,41,44],[44,46,40.5,41.5],[41.5,46.5,41,45.5],[45.5,46,40,40.5]]}
+  spans={[{ from: 0, to: 4, label: 'Accumulation' }, { from: 5, to: 11, label: 'Participation' }, { from: 12, to: 15, label: 'Distribution' }]}
+/>
+
+- **Accumulation:** the news is still bad, price stops making lows and moves sideways.
+- **Public participation:** higher highs and higher lows become obvious and most of the distance is
+  covered, interrupted by secondary reactions.
+- **Distribution:** price swings widely near the top and new highs stop carrying through.
+
+A bear market mirrors this. Hamilton also wrote about **lines**, narrow sideways ranges that stay
+neutral until price breaks out of them.
+
+## Confirmation between averages
+
+Dow watched two groups: industrial companies, which made goods, and railroads, which carried them.
+The [railroad average dates to 1884 and the industrial average to 1896](https://www.spglobal.com/spdji/en/documents/education/talkingpoints-the-dow-measuring-us-equity-performance-for-130-years.pdf);
+the former later became the Transportation Average. If factories were busy, freight should be busy
+too.
+
+| Industrial average | Transportation average | Reading |
+| --- | --- | --- |
+| New high | New high | Uptrend confirmed |
+| New high | No new high | Not confirmed, stay alert |
+| New low | New low | Downtrend confirmed |
+| New low | No new low | Not confirmed |
+
+The two do not have to break out on the same day.
+
+## Why it does not transfer directly to Vietnam
+
+The Ho Chi Minh City exchange publishes
+[ten sector indices based on the GICS classification](https://static2.vietstock.vn/vietstock/2026/4/10/form_factsheet_sector_vn_t04_2026.pdf),
+and none of them is a transportation average. Transport shares sit inside a broad industrials
+index, which held 79 stocks as of March 31, 2026, alongside many other kinds of business. The
+industrial and transport pair that Dow used therefore has no ready-made equivalent.
+
+You can compare two other indexes, such as a large-cap index with a mid-cap index. That is a check
+on market breadth inspired by Dow, not the original test. Also watch concentration: a few very
+large companies can lift a capitalization-weighted index while most shares fall.
+
+## Dow Theory and Point & Figure
+
+The ideas carry over to X and O columns with little effort:
+
+| Dow idea | On a P&F chart |
+| --- | --- |
+| Higher high, higher low | X columns topping higher, O columns bottoming higher |
+| Daily noise | Moves smaller than the box size and reversal are not drawn |
+| Closing prices | Set the price source to `Close` |
+| Trend persists until reversed | The [45° line](/en/trendlines/45-degree-lines/) holds until a column touches or crosses it |
+| A line, then a breakout | A congestion area of several columns, then a break above or below it |
+
+The 45° line is not part of Dow Theory. It is a separate P&F tool that answers the same question
+with a geometric rule. P&F also has [its own history](/en/basics/history-of-point-and-figure/) and
+its own ways to [project price targets](/en/price-targets/price-targets-on-charts/), which Dow
+Theory does not offer.
+
+## Limits you need to know
+
+- **Signals are late.** A reversal is confirmed only after price has already broken a previous high
+  or low.
+- **Secondary or primary?** While a fall is happening, you cannot know which of the two it is.
+- **Volume is supporting evidence.** Price structure decides first.
+- **Evidence is historical.** [Brown, Goetzmann and Kumar](https://econpapers.repec.org/RePEc:fth:nystfi:98-013)
+  re-examined Hamilton's calls from 1902 to 1929 and found positive risk-adjusted returns,
+  challenging Alfred Cowles' 1934 verdict. That is one forecaster, in one market, a century ago. It
+  says nothing certain about your market now.
+
+<Aside type="tip">
+Use Dow Theory to answer "what kind of market is this?", then use
+[price action](/en/price-action/price-action-analysis/) to decide where an entry and a stop loss go.
+</Aside>
+
+## Frequently asked questions
+
+### Did Charles Dow invent technical analysis?
+
+No single person did. Dow's editorials are one important starting point for the Western study of
+trends, and later writers added most of the structure people quote today.
+
+### Can I use Dow Theory on crypto or forex?
+
+The trend tenets translate well. Confirmation and volume are harder: you have to choose which two
+markets belong together, and spot forex has no central volume figure.
+
+### How is a secondary reaction different from a reversal?
+
+A reaction holds above the previous major low in an uptrend. A reversal is recognized when a rally
+fails below the prior high and price then closes under the prior low.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Price action analysis" icon="open-book">
+    Turn trend structure into a reading order with entries and stops.
+
+    [Read →](/en/price-action/price-action-analysis/)
+  </Card>
+  <Card title="History of Point & Figure" icon="right-arrow">
+    How the X and O chart developed.
+
+    [Read →](/en/basics/history-of-point-and-figure/)
+  </Card>
+  <Card title="Price targets on the chart" icon="magnifier">
+    V-Count and H-Count drawn on the pnfTrading chart.
+
+    [Read →](/en/price-targets/price-targets-on-charts/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in the figure are illustrative numbers.

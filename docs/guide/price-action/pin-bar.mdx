@@ -1,0 +1,180 @@
+---
+title: 'Pin Bar: cái nào đáng chú ý và vào lệnh ra sao'
+description: 'Pin bar đáng giao dịch có râu dài ít nhất 2/3 biên độ, nằm tại mức quan trọng và thuận xu hướng. Hai cách vào lệnh, dừng lỗ và ví dụ thất bại.'
+date: 2027-01-02
+sidebar:
+  order: 4
+  label: 'Pin Bar'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Một pin bar đáng để bạn chú ý hội đủ ba điều: một bên râu chiếm ít nhất 2/3 biên độ nến, nến nằm tại
+mức giá bạn đã đánh dấu từ trước, và hướng của nó thuận với xu hướng lớn. Bạn có thể vào khi giá phá
+đầu nến hoặc chờ giá hồi về giữa nến, dừng lỗ đặt ngoài râu dài. Tên gọi là viết tắt của "Pinocchio
+bar" và thường được ghi công cho Martin Pring.
+
+## Định nghĩa bằng con số
+
+"Râu dài" thì mơ hồ, không kiểm tra được. Quy ước phổ biến (không phải luật) là:
+
+- **Pin bar tăng:** râu dưới `≥ 2/3` biên độ `(High − Low)`, thân nằm ở phần trên.
+- **Pin bar giảm:** râu trên `≥ 2/3` biên độ, thân nằm ở phần dưới.
+
+| Đại lượng | Công thức (bản tăng) | Ví dụ: O 104; H 104,6; L 101; C 104,4 |
+| --- | --- | --- |
+| Biên độ | `High − Low` | 3,6 |
+| Râu dưới | `min(Open, Close) − Low` | 3,0 |
+| Tỷ lệ râu | `Râu dưới / Biên độ` | 83%, đạt |
+
+Màu thân ít quan trọng hơn hình dạng. Cây nến ghi lại việc giá đã đi khá xa theo một hướng rồi bị đẩy
+về trước khi đóng cửa. Nó không cho biết ai đẩy, cũng không cho biết lực đó còn ở lại tới nến sau hay
+không. Các hình một nến khác như búa hay sao băng nằm trong bài
+[các mẫu nến cần biết](/price-action/candlestick-patterns/).
+
+## Vị trí đi trước hình dạng
+
+Cùng một cây nến mà nằm giữa biên độ thì chẳng nói được bao nhiêu. Hãy trả lời các câu này trước khi
+đo râu:
+
+| Câu hỏi | Thiết lập tốt hơn | Thiết lập yếu hơn |
+| --- | --- | --- |
+| Nến nằm ở đâu? | Tại hỗ trợ, kháng cự hoặc vùng đã vẽ trước | Giữa khoảng trống |
+| Xu hướng ra sao? | Nhịp hồi kết thúc theo hướng xu hướng | Đi ngược một xu hướng mạnh |
+| Râu đã làm gì? | Đâm qua mức rồi đóng cửa quay lại | Chưa chạm tới mức |
+| Nến lớn hay nhỏ? | Lớn rõ so với các nến gần đó | Nhỏ hơn hàng xóm |
+
+Vẽ mức trước. Nếu thấy nến rồi mới vẽ, râu nào trông cũng như đang tựa vào một thứ gì đó. Bài
+[cách vẽ vùng cung cầu](/supply-demand/how-to-draw-zones/) cho bạn một cách vẽ lặp lại được.
+
+## Hai cách vào lệnh
+
+<CandleSketch
+  id="pin-bar-tai-muc"
+  title="Pin bar tăng tại mức được kiểm tra lại trong xu hướng tăng"
+  caption="Kháng cự cũ 102 được kiểm tra lại trong vai trò hỗ trợ. Số minh họa."
+  candles={[[98, 100, 97.5, 99.6], [99.6, 102, 99.2, 101.7], [101.7, 102.1, 100.2, 100.6], [100.6, 104.5, 100.4, 104.2], [104.2, 108, 104, 107.5], [107.5, 108, 105.2, 105.6], [105.6, 105.9, 103.2, 103.7], [104, 104.6, 101, 104.4], [104.4, 106.4, 102.6, 106], [106, 108.6, 105.6, 108.3]]}
+  levels={[{ price: 104.7, from: 7, label: 'Mua khi phá 104,7', tone: 'up' }, { price: 102.8, from: 7, label: 'Mua hồi 50%: 102,8', tone: 'warn' }, { price: 102, from: 1, label: 'Kháng cự cũ 102' }, { price: 100.8, from: 7, label: 'Dừng lỗ 100,8', tone: 'down' }]}
+  marks={[{ bar: 7, side: 'below', label: 'Pin bar' }]}
+/>
+
+Xu hướng đang tăng, kháng cự cũ 102 được kiểm tra lại, cây nến nhúng xuống 101 rồi đóng ở 104,4.
+
+| | Phá đỉnh pin bar | Chờ hồi 50% |
+| --- | --- | --- |
+| Loại lệnh | Buy stop ngay trên đỉnh: 104,7 | Buy limit giữa nến: `(104,6 + 101) / 2 = 102,8` |
+| Dừng lỗ | Dưới râu: 100,8 | Dưới râu: 100,8 |
+| Rủi ro mỗi đơn vị | 3,9 | 2,0 |
+| Lãi tới đỉnh cũ 108 | 3,3, khoảng `0,85R` | 5,2, khoảng `2,6R` |
+| Cái phải đánh đổi | Giá vào xấu hơn | Lỡ lệnh nếu giá không hồi |
+
+Trong hình, nến kế tiếp nhúng xuống 102,6 rồi tăng tới 106,4 nên cả hai lệnh đều khớp. Nếu giá chạy
+thẳng lên, chỉ lệnh phá đỉnh khớp. Với pin bar giảm thì làm ngược lại: bán khi phá đáy hoặc bán ở
+giữa nến, dừng lỗ trên râu.
+
+<Steps>
+
+1. Chờ nến đóng. Râu có thể biến mất khi nến còn đang chạy.
+2. Ghi sẵn điểm vào, dừng lỗ, mục tiêu trước khi đặt lệnh.
+3. Tính khối lượng từ khoảng cách tới dừng lỗ.
+4. Hủy lệnh chờ nếu giá phá đầu râu trước khi bạn được khớp.
+
+</Steps>
+
+## Kết hợp với inside bar
+
+Inside bar là nến có đỉnh và đáy nằm trong nến trước. Khi nó xuất hiện ngay sau pin bar, giá đang tạm
+nghỉ bên trong cây nến từ chối giá, và bạn có điểm kích hoạt rõ hơn.
+
+<CandleSketch
+  id="pin-bar-inside-bar"
+  title="Pin bar rồi tới inside bar"
+  caption="Inside bar nằm gọn trong biên độ của pin bar. Số minh họa."
+  candles={[[96, 98, 95.5, 97.6], [97.6, 100, 97.2, 99.7], [99.7, 102.4, 99.4, 102], [102, 102.3, 100.4, 100.8], [101, 101.8, 98, 101.6], [101.4, 101.5, 100.2, 100.9], [100.9, 103.6, 100.7, 103.2], [103.2, 105.2, 102.8, 104.8]]}
+  levels={[{ price: 101.9, from: 4, label: 'Điểm vào 101,9', tone: 'up' }, { price: 100.1, from: 5, label: 'Dừng lỗ sát 100,1', tone: 'warn' }, { price: 97.8, from: 4, label: 'Dừng lỗ rộng 97,8', tone: 'down' }]}
+  marks={[{ bar: 4, side: 'below', label: 'Pin bar' }, { bar: 5, side: 'below', label: 'Inside bar' }]}
+/>
+
+| Lựa chọn | Mức | Rủi ro nếu vào ở 101,9 |
+| --- | --- | --- |
+| Vào trên đỉnh pin bar | 101,9 | |
+| Dừng lỗ dưới inside bar | 100,1 | 1,8 |
+| Dừng lỗ dưới râu pin bar | 97,8 | 4,1 |
+
+Dừng lỗ sát cho tỷ lệ đẹp trên giấy nhưng cũng dễ bị quét hơn. Chọn một phương án trước khi vào và giữ
+nguyên. Nếu giá phá inside bar theo hướng bất lợi rồi quay đầu, đó là tình huống của mẫu
+[Hikkake](/price-action/hikkake/), có quy tắc riêng.
+
+## Một pin bar thất bại
+
+<CandleSketch
+  id="pin-bar-that-bai"
+  title="Pin bar tăng thất bại trong xu hướng giảm"
+  caption="Giá khớp điểm vào rồi rơi thủng dừng lỗ. Số minh họa."
+  candles={[[110, 110.5, 107.5, 108], [108, 108.4, 105, 105.4], [105.4, 106.8, 104.8, 106.4], [106.4, 106.6, 102.5, 103], [103, 103.8, 100, 103.5], [103.5, 104.4, 102, 102.3], [102.3, 102.6, 99, 99.4], [99.4, 100, 96.5, 97]]}
+  levels={[{ price: 103.9, from: 4, label: 'Điểm vào 103,9', tone: 'up' }, { price: 99.8, from: 4, label: 'Dừng lỗ 99,8', tone: 'down' }]}
+  marks={[{ bar: 4, side: 'below', label: 'Pin bar' }, { bar: 6, side: 'below', label: 'Chạm dừng lỗ' }]}
+/>
+
+Về hình dạng, cây nến này đạt: râu bằng 79% biên độ. Mọi thứ xung quanh thì không. Xu hướng đang giảm
+và bên dưới chẳng có mức nào từ trước. Nến kế tiếp lên tới 104,4 nên khớp lệnh buy stop 103,9, sau đó
+giá quay xuống chạm dừng lỗ 99,8. Kết quả là lỗ `1R`.
+
+<Aside type="caution" title="Tín hiệu một nến là tín hiệu yếu">
+Một cây nến chỉ tóm tắt một kỳ giao dịch. Đứng một mình, nó chưa đủ lý do để mở vị thế. Hãy coi nó là
+cái cò cho một ý tưởng bạn đã có từ xu hướng và vị trí.
+</Aside>
+
+## Lỗi thường gặp
+
+- **Giao dịch mọi cây râu dài.** Ở khung nhỏ chúng xuất hiện liên tục.
+- **Vào trước khi nến đóng.** Cây nến hoàn chỉnh có thể khác hẳn cây bạn đã hành động theo.
+- **Đặt dừng lỗ đúng đầu râu.** Chừa một khoảng đệm nhỏ cho chênh lệch giá và nhiễu.
+- **Vào rồi mới tính mục tiêu.** Kiểm tra vật cản gần nhất còn đủ xa hay không trước khi đặt lệnh.
+- **Đánh giá qua vài lệnh thắng.** Ghi lại mọi pin bar đạt điều kiện, kể cả cây bạn bỏ qua.
+
+## Câu hỏi thường gặp
+
+### Màu thân nến có quan trọng không?
+
+Chỉ là chi tiết phụ. Pin bar tăng đóng cửa cao hơn mở cửa thì kết phiên chắc hơn một chút, nhưng độ
+dài râu, vị trí và xu hướng nặng ký hơn.
+
+### Khung thời gian nào phù hợp?
+
+Khung lớn như ngày hay 4 giờ cho ít pin bar hơn, mỗi cây được tạo từ nhiều giao dịch hơn. Khung nhỏ
+cho nhiều tín hiệu và nhiều nhiễu. Hãy kiểm tra đúng khung bạn giao dịch.
+
+### Nến búa có phải pin bar tăng không?
+
+Hai khái niệm chồng lên nhau. "Búa" thuộc từ vựng nến Nhật và thường được định nghĩa sau một nhịp
+giảm. "Pin bar" được dùng thoáng hơn, cho râu từ chối giá theo cả hai hướng.
+
+### Có nên chờ nến xác nhận không?
+
+Chờ thì loại được một số lần thất bại, đổi lại vào muộn và thường giá xấu hơn. Cách vào khi phá đỉnh
+nến đã là một dạng xác nhận nhẹ.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Hikkake" icon="random">
+    Khi inside bar phá một hướng rồi quay đầu.
+
+    [Đọc bài →](/price-action/hikkake/)
+  </Card>
+  <Card title="Các mẫu nến cần biết" icon="open-book">
+    Mẫu một, hai, ba nến và điều làm từng mẫu hỏng.
+
+    [Đọc bài →](/price-action/candlestick-patterns/)
+  </Card>
+  <Card title="Vẽ vùng cung cầu" icon="pencil">
+    Đánh dấu vị trí trước khi tín hiệu xuất hiện.
+
+    [Đọc bài →](/supply-demand/how-to-draw-zones/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Mọi mức giá trong bài là số minh họa.

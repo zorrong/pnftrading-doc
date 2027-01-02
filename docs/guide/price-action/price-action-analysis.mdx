@@ -1,0 +1,172 @@
+---
+title: 'Phân tích hành động giá: đọc biểu đồ không cần chỉ báo'
+description: 'Đọc biểu đồ trơn theo thứ tự: xu hướng, mức quan trọng, phản ứng tại mức, rồi mới tới tín hiệu. Có ví dụ từ khung ngày xuống khung giờ và góc nhìn P&F.'
+date: 2027-01-02
+sidebar:
+  order: 1
+  label: 'Phân tích hành động giá'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+import PnfSketch from '../../../../components/academy/PnfSketch.astro';
+
+Hãy bắt đầu từ xu hướng, đừng bắt đầu từ cây nến cuối cùng. Sau đó đánh dấu vài mức giá thật sự
+đáng chú ý, xem giá làm gì khi chạm một trong các mức đó, rồi mới tìm tín hiệu vào lệnh. Bài này mở
+đầu mục hành động giá (price action); từng mẫu cụ thể có trang riêng.
+
+## Thứ tự đọc
+
+<Steps>
+
+1. **Xu hướng.** Các đỉnh và đáy đang cao dần, thấp dần hay không theo hướng nào?
+2. **Mức quan trọng.** Đỉnh, đáy và vùng tích lũy cũ nào đang nằm gần giá hiện tại?
+3. **Phản ứng tại mức.** Giá bị đẩy ngược, chững lại hay đóng cửa xuyên qua?
+4. **Tín hiệu.** Có điều kiện kích hoạt cụ thể không, và bạn nói được dừng lỗ trước khi vào chứ?
+
+</Steps>
+
+Thứ tự này có lý do: mỗi bước thu hẹp bước sau. Một cây nến tăng nằm giữa biên độ đi ngang không
+cho bạn biết nhiều. Cũng cây nến đó tại hỗ trợ trong xu hướng tăng thì thành một ý tưởng kiểm chứng
+được: có điểm vào, có mức giá cho thấy bạn sai, có mục tiêu.
+
+## Bước 1: đỉnh cao dần, đáy cao dần
+
+**Đỉnh swing** là đỉnh có giá thấp hơn ở cả hai bên, **đáy swing** thì ngược lại. Nối chúng lại, bạn
+có cấu trúc:
+
+| Cấu trúc | Đỉnh | Đáy | Cách ứng xử |
+| --- | --- | --- | --- |
+| Xu hướng tăng | Cao dần | Cao dần | Tìm điểm vào ở các nhịp hồi |
+| Xu hướng giảm | Thấp dần | Thấp dần | Đứng ngoài, hoặc tìm chiều bán nếu thị trường cho phép |
+| Đi ngang | Gần bằng nhau | Gần bằng nhau | Giao dịch ở hai biên hoặc chờ phá vỡ |
+| Chưa rõ | Lẫn lộn | Lẫn lộn | Chờ |
+
+Chọn một quy tắc xác định đỉnh đáy rồi giữ nguyên. [Mẫu hình 3 nến](/price-action/three-bar-patterns/)
+cho một cách làm máy móc: nến giữa trong ba nến có đỉnh cao nhất hoặc đáy thấp nhất.
+
+## Khi nào cấu trúc bị phá
+
+Xu hướng tăng còn nguyên khi giá vẫn giữ trên cái đáy đã mở đầu cho đỉnh cao mới nhất. Bài này xét
+phá vỡ theo **giá đóng cửa**. Râu nến chọc xuống dưới mức rồi đóng cửa trở lại phía trên chỉ là một
+lần kiểm tra mức, hoặc một cú [phá vỡ giả](/price-action/hikkake/).
+
+<CandleSketch
+  id="cau-truc-gay"
+  title="Xu hướng tăng với đỉnh đáy cao dần rồi bị phá"
+  caption="Số minh họa. Đỉnh thấp hơn ở 55,5 là cảnh báo; nến đóng cửa dưới 49,2 thì cấu trúc gãy."
+  candles={[[40,43,39.5,42.5],[42.5,46,42,45.5],[45.5,48.5,45,48],[48,48.2,45.5,46],[46,46.5,44,44.5],[44.5,49.5,44.3,49],[49,53.5,48.5,53],[53,53.2,50.5,51],[51,51.5,49.2,50],[50,54.5,49.8,54],[54,57.5,53.5,56.5],[56.5,57,52.5,53],[53,53.5,51.5,52.3],[52.3,55.5,52,55],[55,55.2,50,50.5],[50.5,51,47,47.5]]}
+  levels={[{ price: 49.2, from: 8, label: 'Đáy cao dần cuối 49,2', tone: 'down' }]}
+  marks={[{ bar: 2, side: 'above', label: 'Đỉnh' }, { bar: 6, side: 'above', label: 'Đỉnh cao hơn' }, { bar: 10, side: 'above', label: 'Đỉnh cao hơn' }, { bar: 13, side: 'above', label: 'Đỉnh thấp hơn' }, { bar: 15, side: 'below', label: 'Phá cấu trúc' }]}
+/>
+
+Có ba việc xảy ra nối nhau. Nhịp bật từ 51,5 dừng ở 55,5, không tới được 57,5. Cây nến kế tiếp đóng
+cửa ở 50,5, dưới đáy nhỏ 51,5. Cây sau nữa đóng ở 47,5, dưới 49,2, là đáy đã mở đầu cho lần tạo
+đỉnh mới cuối cùng. Lần phá ngược xu hướng đầu tiên thường được gọi là CHoCH (change of character).
+Cấu trúc gãy nghĩa là bạn không còn được mặc định xu hướng tăng. Nó chưa bảo đảm có xu hướng giảm,
+vì giá vẫn có thể chuyển sang đi ngang.
+
+## Bước 2 và 3: mức giá và phản ứng
+
+Chỉ đánh dấu những mức bạn giải thích được:
+
+- Đỉnh hoặc đáy swing mà tại đó giá đã quay đầu dứt khoát.
+- Cạnh trên hoặc cạnh dưới của một biên độ đi ngang đủ lâu.
+- Kháng cự đã bị phá, giờ có thể thành hỗ trợ, và ngược lại.
+- Nền của một nhịp mạnh, vẽ thành [vùng cung hoặc vùng cầu](/supply-demand/how-to-draw-zones/).
+
+Rồi chờ giá tới và đọc phản ứng. Râu dài và giá đóng cửa quay về phía cũ gợi ý giá bị từ chối. Các
+nến nhỏ chồng lên nhau ép vào mức gợi ý mức đang yếu dần. Một nến rộng đóng cửa vượt hẳn qua là phá
+vỡ, cho tới khi giá đóng cửa quay lại bên trong.
+
+## Bước 4: từ khung ngày xuống khung giờ
+
+Khung thời gian lớn chọn hướng và vùng. Khung nhỏ chọn thời điểm. Toàn bộ là số minh họa.
+
+| Khung | Bạn thấy | Quyết định |
+| --- | --- | --- |
+| Ngày | Xu hướng tăng, đỉnh gần nhất 52, kháng cự cũ 47 đến 48 nằm dưới giá | Chỉ tìm chiều mua, ở vùng 47 đến 48 |
+| Ngày | Giá hồi về 47,4 | Mở khung giờ |
+| Giờ | Đỉnh thấp dần đi vào vùng, đỉnh cuối 48,3; đáy ở 47,2 | Chờ, xu hướng ngắn hạn còn giảm |
+| Giờ | Một nến đóng cửa ở 48,4, trên 48,3 | Tín hiệu: vào quanh 48,4 |
+
+Dừng lỗ đặt dưới đáy khung giờ, ở 46,9, nên rủi ro là `48,4 − 46,9 = 1,5`. Mục tiêu là đỉnh khung
+ngày 52, phần lãi `52 − 48,4 = 3,6`, tức 2,4R. Nếu khung ngày đóng cửa dưới 46, là đáy cao dần gần
+nhất của nó, cả ý tưởng bị hủy.
+
+## Cùng đoạn giá trên Point & Figure
+
+Point & Figure (P&F) là hành động giá đã lọc nhiễu: không có trục thời gian, chỉ vẽ khi giá đi đủ
+xa. Biểu đồ dưới dùng giá đóng cửa của chính các nến ở trên, box size 1, reversal 3.
+
+<PnfSketch
+  id="cau-truc-gay-pnf"
+  title="Biểu đồ Point and Figure của cùng chuỗi giá đóng cửa với biểu đồ nến"
+  caption="Giá đóng cửa của hình trước, box size 1, đảo chiều 3 ô. Số minh họa."
+  base={40}
+  box={1}
+  columns={[{ type: 'X', from: 0, to: 8 }, { type: 'O', from: 4, to: 7 }, { type: 'X', from: 5, to: 13 }, { type: 'O', from: 10, to: 12 }, { type: 'X', from: 11, to: 16 }, { type: 'O', from: 12, to: 15 }, { type: 'X', from: 13, to: 15 }, { type: 'O', from: 7, to: 14 }]}
+  levels={[{ row: 12, edge: 'bottom', label: 'Đáy cột O trước 52', tone: 'down' }]}
+  marks={[{ col: 4, side: 'above', label: 'Đỉnh 56' }, { col: 7, side: 'below', label: 'Tín hiệu bán' }]}
+/>
+
+Mười sáu cây nến còn lại tám cột. Đỉnh các cột X cao dần (48, 53, 56) và đáy các cột O cao dần
+(44, 50, 52) cho thấy xu hướng tăng ngay từ cái nhìn đầu. Cột X cuối chỉ lên tới 55, và cột O tiếp
+theo rơi xuống dưới 52, tạo tín hiệu Double Bottom breakdown. Với bộ số này, tín hiệu xuất hiện sớm
+hơn một nến so với cú đóng cửa dưới 49,2. Đổi box size thì thời điểm cũng đổi, nên hãy coi đây là
+một ví dụ, đừng coi là quy luật. Xem [P&F và nến Nhật](/basics/pnf-vs-candlesticks/) để biết mỗi
+biểu đồ giữ lại và bỏ đi những gì.
+
+## Lỗi thường gặp
+
+- **Đi từ mẫu hình trước.** Hãy tìm xu hướng và mức giá, rồi mới hỏi ở đó có mẫu gì.
+- **Đánh dấu mọi đỉnh đáy.** Màn hình có hai mươi đường thì lúc nào giá cũng đang "tại một mức".
+- **Hành động khi nến chưa đóng.** Cú phá vỡ giữa phiên có thể chỉ còn là râu dài lúc đóng cửa.
+- **Đổi khung liên tục để tìm sự đồng ý.** Chọn cặp khung thời gian trước khi nhìn.
+- **Coi cấu trúc là dự báo.** Nó mô tả điều đã xảy ra. Dừng lỗ dành cho lúc nó không còn đúng.
+
+## Câu hỏi thường gặp
+
+### Price action có nghĩa là bỏ hết chỉ báo?
+
+Nghĩa là giá là bằng chứng chính. Nhiều người vẫn giữ một công cụ về khối lượng hoặc biến động để
+kiểm tra thêm. Chỉ thêm khi bạn nói được nó trả lời câu hỏi nào.
+
+### Nên dùng cặp khung thời gian nào?
+
+Ngày và giờ hợp với lệnh giữ vài ngày tới vài tuần. Giờ và 5 phút hoặc 15 phút hợp với giao dịch
+trong ngày. Khung lớn nên lớn hơn khung nhỏ vài lần.
+
+### Hai khung mâu thuẫn nhau thì sao?
+
+Chuyện bình thường trong một nhịp hồi. Để khung lớn quyết định hướng, chờ khung nhỏ quay lại theo
+hướng đó.
+
+### Mẫu nến nằm ở đâu trong quy trình này?
+
+Ở bước 3 và 4. [Các mẫu nến](/price-action/candlestick-patterns/) mô tả phản ứng tại một mức, chúng
+không thay thế được mức đó.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Lý thuyết Dow" icon="open-book">
+    Nguồn gốc của cách nhìn xu hướng qua đỉnh đáy.
+
+    [Đọc bài →](/price-action/dow-theory/)
+  </Card>
+  <Card title="Các mẫu nến cần biết" icon="right-arrow">
+    Mười mẫu, kèm điều kiện làm từng mẫu hỏng.
+
+    [Đọc bài →](/price-action/candlestick-patterns/)
+  </Card>
+  <Card title="P&F và nến Nhật" icon="magnifier">
+    Hai cách dựng từ cùng dữ liệu, khi nào dùng cái nào.
+
+    [Đọc bài →](/basics/pnf-vs-candlesticks/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa để hướng
+> dẫn cách đọc biểu đồ.

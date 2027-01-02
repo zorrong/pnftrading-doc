@@ -1,0 +1,176 @@
+---
+title: 'Opening Range Breakout (ORB): rules and filters'
+description: 'ORB trades a break of the first minutes of a session. Choose the window, place entry and stop, filter days with range, volume and Crabel patterns.'
+date: 2027-01-02
+sidebar:
+  order: 7
+  label: 'Opening Range Breakout'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+An Opening Range Breakout (ORB) marks the high and low of the first part of a session, then trades in the
+direction price leaves that range, usually closing the trade the same day. The work is in choosing which
+days to take: a compressed prior day, a reasonable opening range and real volume make a better candidate.
+Much of the research vocabulary here comes from Toby Crabel, author of *Day Trading With Short Term Price
+Patterns and Opening Range Breakout* (1990) and of a
+[magazine series on the subject](https://store.traders.com/-v07-c04-orb-pdf.html).
+
+## Choose the opening window
+
+| Window | You gain | You give up |
+| --- | --- | --- |
+| 5 minutes | Early entry, narrow range, small stop | Many false breaks |
+| 15 minutes | A common middle ground | Still sensitive to the opening burst |
+| 30 minutes | The first reaction has more time to settle | Later entry, wider stop |
+| 60 minutes | Fewer, steadier ranges | Much of the day's move may be gone |
+
+No window is best for every market. Pick one, test it on your symbol, and do not switch after seeing
+today's chart.
+
+## Entry, stop and exit
+
+<Steps>
+
+1. Wait until the window ends and write down its high and low.
+2. Place the entry just beyond one side. Decide in advance whether a touch is enough or a candle must close
+   outside.
+3. Place the stop at the other side of the range, or at its middle.
+4. Exit at your target, at the stop, or before the session ends.
+
+</Steps>
+
+<CandleSketch
+  id="orb-pha-vo"
+  title="A 30-minute opening range and an upside breakout"
+  caption="15-minute candles. The first two form the opening range. Illustrative numbers."
+  candles={[[100, 101.2, 99.4, 100.8], [100.8, 101.6, 100.2, 101], [101, 101.5, 100.4, 100.9], [100.9, 101.4, 100.3, 101.3], [101.3, 103, 101.1, 102.8], [102.8, 103.6, 102.2, 103.4], [103.4, 104.5, 103, 104.2], [104.2, 104.6, 103.6, 104]]}
+  zones={[{ from: 0, top: 101.6, bottom: 99.4, label: 'Opening range' }]}
+  levels={[{ price: 101.7, from: 2, label: 'Entry 101.7', tone: 'up' }, { price: 100.5, from: 2, label: 'Mid stop 100.5', tone: 'warn' }, { price: 99.3, from: 2, label: 'Far stop 99.3', tone: 'down' }]}
+  marks={[{ bar: 4, side: 'above', label: 'Breakout' }, { bar: 7, side: 'above', label: 'Day exit' }]}
+  volume={[900, 700, 350, 300, 850, 600, 550, 500]}
+  volumeLabel={'Volume'}
+/>
+
+The range runs from 99.4 to 101.6. A candle closes above it, and you buy at 101.7. The day ends at 104.
+
+| Stop choice | Level | Risk | Result at the 104 exit |
+| --- | --- | --- | --- |
+| Other side of the range | 99.3 | 2.4 | `+0.96R` |
+| Middle of the range | 100.5 | 1.2 | `+1.92R` |
+
+The middle stop doubles the multiple here only because price never came back. On other days it is hit
+first. Costs and slippage are left out. Position size should follow the stop distance, as explained in
+[risk management techniques](/en/risk-management/risk-management-techniques/).
+
+## Filter by range and volume
+
+| Filter | How to measure | Reason |
+| --- | --- | --- |
+| Range too wide | Opening range divided by the 14-day ATR | A large part of a normal day is already used up |
+| Range too narrow | Compare with the past 20 opening ranges | Noise alone can cross it |
+| Volume | Breakout candle against the average for the same time of day | Shows whether others joined the move |
+| Nearby level | Distance to the prior day's high or low | A wall just ahead limits the reward |
+
+In the figure, the breakout candle trades 850 against an assumed same-time average of 500, or `1.7×`. With
+a daily ATR of 6, the 2.2 opening range is about 37% of it. Treat any cutoff as a setting to test, not a
+rule. Profile tools such as the [TPO market profile](/en/indicators/tpo-market-profile/) show a related
+idea, the initial balance.
+
+## Crabel's compression days and the Stretch
+
+| Term | Meaning |
+| --- | --- |
+| NR4 | The narrowest range of the last four days |
+| NR7 | The narrowest range of the last seven days |
+| Inside day | A high and low within the previous day |
+| Stretch | Average distance from the open to the nearer daily extreme over 10 days |
+
+The idea is that a quiet day is often a better launch point than a wild one. The Stretch gives a breakout
+distance without waiting for an opening window. For each of the 10 previous days, take the smaller of
+`High − Open` and `Open − Low`, then average. If those values are
+`0.4, 0.8, 0.3, 1.1, 0.5, 0.7, 0.2, 0.9, 0.6, 0.5`, the sum is 6.0 and the Stretch is 0.6. With today's open
+at 50.0, the buy level is 50.6 and the sell level is 49.4.
+
+## Using the Crabel and ORB filter in pnfTrading
+
+The stock screener in pnfTrading has these conditions under its price action group. They work on **daily
+candles only**, so they do not measure a 5 or 30 minute opening range.
+
+<Steps>
+
+1. Open the screener and load the `Crabel ORB` preset, or `Crabel NR7 / IDnr4` for compression.
+2. Choose a symbol list and run the scan.
+3. For ORB, read the direction, the buy level `Open + Stretch`, the sell level `Open − Stretch` and the
+   Stretch itself.
+4. Open each chart to check trend, levels and liquidity.
+
+</Steps>
+
+If a daily candle reaches both levels, the result says both, because daily data cannot tell which came
+first. There is no automatic alert for these conditions. Access is set on the
+plans and features page.
+
+## Vietnamese stocks work differently
+
+| Point | What it means for ORB |
+| --- | --- |
+| [HOSE opens with an ATO auction from 9:00 to 9:15](https://www.ssi.com.vn/khach-hang-ca-nhan/quy-dinh-giao-dich/quy-dinh-giao-dich-co-phieu); HNX goes straight to continuous matching | Decide whether your range includes the auction price |
+| [Bought shares are delivered before 13:00 on T+2](https://www.ssi.com.vn/khach-hang-ca-nhan/quy-dinh-giao-dich/quy-dinh-giao-dich-co-phieu) | Shares bought on the morning breakout cannot be sold that day, so the stop cannot work intraday |
+| [The circular allows intraday trading under conditions](https://thuvienphapluat.vn/van-ban/Chung-khoan/Van-ban-hop-nhat-08-VBHN-BTC-2026-Thong-tu-giao-dich-co-phieu-niem-yet-tren-he-thong-giao-dich-chung-khoan-707399.aspx), but a [report of December 31, 2026](https://cafebiz.vn/nha-dau-tu-chung-khoan-viet-nam-co-the-duoc-giao-dich-xuyen-trua-va-t0-ngay-trong-nam-2027-176261231145954364.chn) still described T+0 as a plan for 2027 | Check the current status with your broker |
+
+If you already hold a stock, you can sell that holding during the day, but that is a different trade from
+opening and closing a new position. For shares, ORB is closer to an entry technique for a multi-day trade,
+with overnight risk. Index futures, forex and crypto let you open and close on the same day. Crypto has no
+true opening, so you must choose a reference time and keep it.
+
+## Limits and common mistakes
+
+- **Moving the window after the fact** until the chart looks good.
+- **Chasing a long candle** far beyond the range, which widens the real risk.
+- **Re-entering again and again** on a choppy day. Set a maximum number of attempts.
+- **Ignoring price limits** in markets that have them; the target may be unreachable.
+- **Testing without costs.** Small intraday targets are sensitive to fees and slippage.
+
+## Frequently asked questions
+
+### Which window should a beginner use?
+
+Start with 30 minutes on one symbol and record every signal. Change it only after you have enough records to
+compare.
+
+### Should I trade both directions?
+
+Taking only the side that agrees with the daily trend is a simple filter. Test it against taking both.
+
+### Is a wick beyond the range a breakout?
+
+Only if your rule says a touch counts. A close outside filters more wicks and enters later.
+
+### Is the pnfTrading ORB scan an intraday scanner?
+
+No. It uses the daily candle and the Stretch from the 10 days before it.
+
+## Further reading
+
+<CardGrid>
+  <Card title="TPO market profile" icon="open-book">
+    How the first hour of a session frames the rest of the day.
+
+    [Read the article →](/en/indicators/tpo-market-profile/)
+  </Card>
+  <Card title="Risk management techniques" icon="approve-check">
+    Size a position from the stop distance.
+
+    [Read the article →](/en/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Three-bar patterns" icon="right-arrow">
+    Inside, outside and swing points on any timeframe.
+
+    [Read the article →](/en/price-action/three-bar-patterns/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. Prices are illustrative numbers. Trading rules can change.
