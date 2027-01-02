@@ -1,0 +1,156 @@
+---
+title: 'Đối mặt với thua lỗ khi giao dịch'
+description: 'Làm gì ngay sau một lệnh thua và sau một chuỗi thua, kèm bảng xác suất gặp 5 lệnh thua liên tiếp trong 100 lệnh ở nhiều tỷ lệ thắng.'
+date: 2027-01-02
+sidebar:
+  order: 4
+  label: 'Đối mặt với thua lỗ'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Sau một lệnh thua, **ghi lại và kiểm tra xem bạn có làm đúng kế hoạch không**; đừng mở thêm lệnh để lấy
+lại tiền. Sau một chuỗi thua, **dừng ở giới hạn đã đặt từ trước**, rà soát các lệnh rồi quay lại với cỡ
+nhỏ hơn. Phương pháp ổn vẫn gặp chuỗi thua, như các con số bên dưới cho thấy.
+
+## Trước hết, đó là khoản lỗ loại nào?
+
+| | Đúng kế hoạch | Phá kế hoạch |
+| --- | --- | --- |
+| **Thua** | Chi phí bình thường. Một lệnh chưa nói lên điều gì | Sửa hành vi đã làm vỡ quy tắc |
+| **Thắng** | Như dự định | Nguy hiểm nhất: thói quen xấu vừa được thưởng |
+
+Lỗ đúng tại dừng lỗ là cái giá để biết một ý tưởng đã sai. Lỗ vì nới dừng lỗ, vào quá lớn hay vào lệnh
+không có tín hiệu là chuyện khác, và đổi phương pháp không chữa được.
+
+## Việc làm ngay trong ngày
+
+<Steps>
+
+1. Xác nhận vị thế đã đóng và không còn lệnh chờ sót lại.
+2. Ghi một dòng nhật ký: điểm vào, điểm ra, kết quả theo R (bội số của số tiền rủi ro), có đúng kế
+   hoạch không.
+3. Lưu biểu đồ cùng cài đặt của nó.
+4. Rời màn hình một lúc. Rà soát sau, khi đã bình tĩnh.
+5. Nếu đã chạm giới hạn lỗ ngày thì đóng nền tảng, hẹn mai.
+
+</Steps>
+
+Đừng đổi phương pháp ngay trong ngày thua. Đừng mua bình quân giá xuống, trừ khi việc đó đã được viết
+trong kế hoạch trước khi vào lệnh.
+
+## Chuỗi thua là chuyện thường
+
+Bảng dưới là xác suất gặp **ít nhất một chuỗi** thua liên tiếp đâu đó trong 100 lệnh.
+
+| Tỷ lệ thắng | Ít nhất 5 lệnh thua liền | Ít nhất 8 lệnh thua liền |
+| --- | --- | --- |
+| 30% | 99,9% | 85,8% |
+| 40% | 97,6% | 49,0% |
+| 50% | 81,0% | 17,0% |
+| 60% | 45,9% | 3,6% |
+| 70% | 15,3% | 0,4% |
+
+Với tỷ lệ thắng 50%, khả năng gặp 5 lệnh thua liền trong 100 lệnh cao hơn hẳn khả năng không gặp. Chỉ
+một chuỗi thua chưa đủ để kết luận phương pháp đã hỏng.
+
+### Cách tính bảng trên
+
+Đây là xác suất chính xác, tính bằng quy hoạch động, không phải mô phỏng. Giả định: các lệnh độc lập và
+lệnh nào cũng có cùng xác suất thua `q`, với `q = 1 − tỷ lệ thắng`.
+
+Sau mỗi lệnh, ta giữ xác suất đang ở chuỗi 0, 1, ..., `k − 1` lệnh thua liền mà chưa từng đủ `k`. Thắng
+thì mọi trạng thái quay về 0. Thua thì trạng thái tăng một bậc; từ bậc `k − 1`, phần xác suất đó được
+cộng vào tổng “đã gặp chuỗi” và ở lại đó.
+
+```python
+def xac_suat_chuoi_thua(ty_le_thang, so_lenh=100, k=5):
+    q = 1 - ty_le_thang
+    trang_thai = [1.0] + [0.0] * (k - 1)   # trang_thai[i]: đang thua i lệnh liền
+    da_gap = 0.0                           # đã từng có chuỗi k lệnh
+    for _ in range(so_lenh):
+        da_gap += trang_thai[-1] * q
+        trang_thai = [sum(trang_thai) * ty_le_thang] + [p * q for p in trang_thai[:-1]]
+    return da_gap
+
+print(round(100 * xac_suat_chuoi_thua(0.5), 1))   # 81.0
+```
+
+Lệnh thật thường liên quan với nhau: nhiều vị thế cùng ngành, hay cả tuần thị trường xấu. Khi đó chuỗi
+dài có thể xuất hiện nhiều hơn bảng cho thấy. Một mẫu ngắn cũng nói rất ít về tỷ lệ thắng thật của bạn.
+
+## Đặt quy tắc dừng trước khi chuỗi thua tới
+
+Chọn các con số lúc đầu óc bình tĩnh và ghi vào [kế hoạch giao dịch](/risk-management/trading-plan/).
+Ví dụ về cách viết:
+
+| Dấu hiệu | Hành động |
+| --- | --- |
+| Lỗ 3R trong một ngày | Không mở lệnh mới tới ngày mai |
+| Thua 5 lệnh liền | Tạm dừng, rà soát cả năm lệnh |
+| Tài khoản giảm 10% từ đỉnh | Giảm nửa mức rủi ro mỗi lệnh |
+| Một quy tắc bị phá hai lần trong tuần | Đánh giả lập tới khi có một tuần sạch |
+
+Các ngưỡng này chỉ là ví dụ. Hãy tự chọn với bảng trên trong đầu: luật dừng sau 5 lệnh thua ở tỷ lệ
+thắng 40% sẽ kích hoạt thường xuyên, và điều đó chấp nhận được nếu mục đích của bạn là rà soát.
+
+## Rà soát, rồi quay lại với cỡ nhỏ
+
+Chia các lệnh thua làm hai nhóm. Với nhóm **phá kế hoạch**, gọi tên tác nhân và thêm một quy tắc chặn nó;
+bài [tâm lý giao dịch](/risk-management/trading-psychology/) có ví dụ. Với nhóm **đúng kế hoạch**, xem
+thị trường có đổi tính không, chẳng hạn từ có xu hướng sang đi ngang, trước khi đụng tới quy tắc.
+
+Sau đó quay lại theo từng nấc (số minh họa):
+
+| Giai đoạn | Rủi ro mỗi lệnh | Lên nấc khi |
+| --- | --- | --- |
+| Quay lại | 0,5% | Đủ 10 lệnh, không lệnh nào phá kế hoạch |
+| Trung gian | 0,75% | Thêm 10 lệnh sạch |
+| Bình thường | 1% | |
+
+Điều kiện lên nấc là cách bạn hành xử, không phải số tiền lấy lại được. Cỡ nhỏ còn làm thiệt hại chậm
+lại nếu chuỗi thua kéo dài; xem [ba kỹ thuật quản trị rủi ro](/risk-management/risk-management-techniques/).
+
+<Aside type="caution" title="Khi nào nên dừng giao dịch">
+Nếu việc giao dịch đang ảnh hưởng tới giấc ngủ, gia đình hoặc làm bạn vướng nợ, hãy dừng lại và nói
+chuyện với người bạn tin cậy. Vay tiền để bù lỗ là đặt cược lớn hơn đúng lúc phán đoán của bạn yếu nhất.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### Có nên đánh to hơn để gỡ nhanh?
+
+Không. Gấp đôi khối lượng sau khi thua làm mỗi lần thua tiếp theo nặng hơn, mà bảng trên cho thấy thua
+tiếp là điều hoàn toàn có thể.
+
+### Nên nghỉ bao lâu?
+
+Đủ để rà soát xong và nghĩ về lệnh thua mà không còn muốn hành động ngay. Hãy gắn việc quay lại với một
+việc cụ thể, như điền xong bản rà soát, thay vì một số giờ cố định.
+
+### Thua nhiều lệnh rồi thì lệnh sau có dễ thắng hơn không?
+
+Không, nếu các lệnh độc lập. Xác suất sau năm lệnh thua vẫn như trước đó.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Tâm lý giao dịch" icon="random">
+    Nhận ra sớm ý muốn gỡ lỗ và chặn nó bằng quy tắc.
+
+    [Đọc bài →](/risk-management/trading-psychology/)
+  </Card>
+  <Card title="Ba kỹ thuật quản trị rủi ro" icon="warning">
+    Cỡ vị thế hạn chế thiệt hại của chuỗi thua ra sao.
+
+    [Đọc bài →](/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Lập kế hoạch giao dịch" icon="pencil">
+    Nơi ghi quy tắc dừng và lịch rà soát.
+
+    [Đọc bài →](/risk-management/trading-plan/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các xác suất dựa trên giả định đã nêu, không mô tả một phương pháp cụ thể nào.

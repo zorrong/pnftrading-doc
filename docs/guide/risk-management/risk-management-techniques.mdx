@@ -1,0 +1,164 @@
+---
+title: 'Ba kỹ thuật quản trị rủi ro khi giao dịch'
+description: 'Cỡ vị thế, dừng lỗ theo cấu trúc và giới hạn tổng mức lỗ: ba việc giúp tài khoản còn sống sau một chuỗi thua, kèm ví dụ cổ phiếu Việt Nam và crypto.'
+date: 2027-01-02
+sidebar:
+  order: 1
+  label: 'Ba kỹ thuật quản trị rủi ro'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Ba việc giữ tài khoản sống sót qua một chuỗi thua: **tính cỡ vị thế từ số tiền bạn chấp nhận mất**,
+**đặt dừng lỗ ở mức mà cấu trúc biểu đồ cho thấy ý tưởng đã sai**, và **giới hạn tổng mức lỗ** theo
+ngày, theo chuỗi và theo nhóm mã liên quan. Cả ba đều là những con số bạn ghi ra trước khi đặt lệnh.
+
+## Kỹ thuật 1: tính cỡ vị thế từ mức lỗ
+
+```text
+Cỡ vị thế = số tiền chấp nhận mất ÷ khoảng cách từ điểm vào tới dừng lỗ
+```
+
+Thứ tự làm rất quan trọng. Bạn chọn số tiền rủi ro trước, đọc dừng lỗ trên biểu đồ sau, khối lượng ra
+cuối cùng. Rủi ro bao nhiêu phần trăm tài khoản cho một lệnh là lựa chọn của bạn; bảng ở phía dưới cho
+thấy mỗi mức dẫn tới điều gì khi gặp giai đoạn xấu.
+
+### Ví dụ cổ phiếu Việt Nam (số minh họa)
+
+Tài khoản 200.000.000 đồng, bạn chọn rủi ro 1%, tức 2.000.000 đồng. Điểm vào 26.800 đồng, biểu đồ cho
+dừng lỗ ở 24.500 đồng.
+
+| Bước | Phép tính | Kết quả |
+| --- | --- | --- |
+| Khoảng cách tới dừng lỗ | 26.800 − 24.500 | 2.300 đồng mỗi cổ phiếu |
+| Khối lượng thô | 2.000.000 ÷ 2.300 | 869,6 cổ phiếu |
+| Làm tròn xuống lô 100 | | 800 cổ phiếu |
+| Rủi ro thực tế | 800 × 2.300 | 1.840.000 đồng (0,92%) |
+| Giá trị vị thế | 800 × 26.800 | 21.440.000 đồng |
+
+Luôn làm tròn xuống. Mua 900 cổ phiếu thì rủi ro là 2.070.000 đồng, vượt giới hạn của chính bạn.
+[Quy định giao dịch HOSE do HSC tổng hợp](https://hsc.com.vn/en/quy-dinh-giao-dich/quy-dinh-giao-dich-cua-hsx.html)
+ghi lô chẵn là 100 cổ phiếu.
+
+### Ví dụ crypto (số minh họa)
+
+Tài khoản 5.000 USDT, rủi ro 1% là 50 USDT. Điểm vào 80.000, dừng lỗ 77.500.
+
+- Khoảng cách tới dừng lỗ: 2.500 USDT mỗi BTC.
+- Khối lượng: 50 ÷ 2.500 = 0,02 BTC.
+- Giá trị vị thế: 0,02 × 80.000 = 1.600 USDT.
+
+Đòn bẩy làm thay đổi số ký quỹ sàn giữ lại, còn phép tính trên giữ nguyên: 0,02 BTC mất 50 USDT khi
+giá giảm 2.500, dù bạn dùng đòn bẩy nào. Nếu đòn bẩy cao, hãy kiểm tra giá thanh lý nằm xa hơn hẳn
+dừng lỗ. Phí và trượt giá làm khoản lỗ lớn thêm, nên chừa một phần cho chúng.
+
+## Kỹ thuật 2: đặt dừng lỗ theo cấu trúc
+
+Một dừng lỗ tốt trả lời câu hỏi: tới giá nào thì lý do vào lệnh không còn đúng? Trên
+[biểu đồ Point & Figure](/basics/what-is-pnf/), cách hay dùng là đặt **một ô bên ngoài mức** bạn đang
+dựa vào.
+
+| Lệnh | Mức dựa vào | Dừng lỗ |
+| --- | --- | --- |
+| Mua | Hỗ trợ: đáy một cột O hoặc một hàng đáy bằng nhau | Thấp hơn mức đó một ô |
+| Bán hoặc bán khống | Kháng cự: đỉnh một cột X hoặc một hàng đỉnh bằng nhau | Cao hơn mức đó một ô |
+
+Ở ví dụ cổ phiếu, box size là 500 đồng, hỗ trợ là đáy cột O tại 25.000 nên dừng lỗ là 24.500.
+[Box size](/basics/box-size-and-reversal/) lớn hơn đẩy dừng lỗ ra xa hơn, và cùng số tiền rủi ro sẽ
+mua được ít cổ phiếu hơn.
+
+<Aside type="caution" title="Dừng lỗ là kế hoạch, không phải giá được bảo đảm">
+Giá có thể nhảy qua mức của bạn. Trên HOSE biên độ ngày là ±7%
+([HSC](https://hsc.com.vn/en/quy-dinh-giao-dich/quy-dinh-giao-dich-cua-hsx.html)), và mã nằm sàn có thể
+không có người mua. Cổ phiếu vừa mua về tài khoản trước 13:00 ngày T+2
+([thông báo của HSC](https://hsc.com.vn/en/tin-tuc/thong-bao-rut-ngan-thoi-gian-thanh-toan-chung-khoan.html)),
+nên trước lúc đó bạn không bán được, kể cả khi giá đã thủng mức dừng lỗ.
+</Aside>
+
+## Kỹ thuật 3: giới hạn tổng mức lỗ
+
+Tính cỡ từng lệnh không ngăn được việc thua mười lần liền, hay thua trên năm vị thế cùng lúc. Cần thêm
+giới hạn ở tầng trên.
+
+- **Giới hạn theo ngày.** Ví dụ: lỗ cộng lại tới 3R thì hôm nay không mở lệnh mới. R là số tiền rủi ro
+  của một lệnh.
+- **Giới hạn theo chuỗi.** Ví dụ: thua liên tiếp đủ một số lệnh đã định thì dừng lại rà soát.
+  Bài [đối mặt với thua lỗ](/risk-management/dealing-with-losses/) cho thấy chuỗi thua xuất hiện thường
+  xuyên tới mức nào.
+- **Giới hạn theo nhóm.** Ba cổ phiếu ngân hàng, mỗi mã rủi ro 1%, thường giảm cùng nhau. Hãy coi như
+  gần bằng một vị thế rủi ro 3%, và định trước trần cho mỗi ngành. Nhiều altcoin chạy theo BTC cũng vậy.
+
+## Mỗi mức rủi ro trả giá thế nào trong một chuỗi thua
+
+Giả sử mỗi lệnh rủi ro cùng một tỷ lệ trên số dư **còn lại** và mỗi lần thua mất đúng bằng mức đó.
+
+| Rủi ro mỗi lệnh | Giảm sau 5 lệnh thua | Cần lãi lại | Giảm sau 10 lệnh thua | Cần lãi lại |
+| --- | --- | --- | --- | --- |
+| 0,5% | 2,5% | 2,5% | 4,9% | 5,1% |
+| 1% | 4,9% | 5,2% | 9,6% | 10,6% |
+| 2% | 9,6% | 10,6% | 18,3% | 22,4% |
+| 5% | 22,6% | 29,2% | 40,1% | 67,0% |
+
+## Đường hồi dốc hơn đường rơi
+
+Sau khi mất một phần `L` của tài khoản, mức lãi cần để về vốn là `L ÷ (1 − L)`, vì lúc này bạn làm lãi
+trên một số dư nhỏ hơn.
+
+| Mức lỗ | Lãi cần để hồi |
+| --- | --- |
+| 10% | 11,1% |
+| 20% | 25% |
+| 30% | 42,9% |
+| 50% | 100% |
+| 75% | 300% |
+
+## Lỗi thường gặp
+
+- Mua một số cổ phiếu tròn trước rồi mới tìm chỗ đặt dừng lỗ.
+- Dời dừng lỗ ra xa khi giá tới gần. Khối lượng đã được tính cho khoảng cách cũ.
+- Kéo dừng lỗ sát lại chỉ để mua được nhiều hơn, khiến nó nằm trong dao động bình thường.
+- Tính riêng từng vị thế trong khi tất cả phụ thuộc vào cùng một nhịp thị trường.
+
+Các quy tắc này nên được ghi vào [kế hoạch giao dịch](/risk-management/trading-plan/). Bài
+[quy trình giao dịch với P&F](/workflow/trading-playbook/) cho thấy việc tính khối lượng nằm ở bước nào.
+
+## Câu hỏi thường gặp
+
+### Rủi ro 1% mỗi lệnh có phải mức đúng?
+
+Không có con số đúng cho mọi người. Ví dụ dùng 1% vì dễ tính. Hãy chọn mức của mình bằng cách đọc bảng
+chuỗi thua và tự hỏi bạn chịu được mức sụt giảm nào mà vẫn làm theo quy tắc.
+
+### Khối lượng tính ra nhỏ hơn một lô thì sao?
+
+Khi đó lệnh không vừa giới hạn của bạn ở khoảng dừng này. Hãy bỏ qua, hoặc chờ một setup có mức dừng
+theo cấu trúc gần hơn. Sàn Việt Nam có giao dịch lô lẻ theo quy định riêng, nhưng đừng dùng nó để né
+câu hỏi lệnh đó có đáng tiền phí không.
+
+### Nắm giữ dài hạn có cần dừng lỗ không?
+
+Bạn cần một điều kiện viết sẵn cho biết lý do nắm giữ đã hết. Đó có thể là một mức trên biểu đồ tuần.
+Thiếu nó thì không tính được cỡ vị thế từ mức lỗ.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Lập kế hoạch giao dịch" icon="pencil">
+    Đưa các giới hạn này vào một trang, cạnh quy tắc vào và thoát lệnh.
+
+    [Đọc bài →](/risk-management/trading-plan/)
+  </Card>
+  <Card title="Đối mặt với thua lỗ" icon="warning">
+    Làm gì sau một lệnh thua và sau cả chuỗi thua.
+
+    [Đọc bài →](/risk-management/dealing-with-losses/)
+  </Card>
+  <Card title="Quy trình giao dịch với P&F" icon="list-format">
+    Sáu bước từ chọn dữ liệu tới rà soát lệnh.
+
+    [Đọc bài →](/workflow/trading-playbook/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá và quy mô tài khoản trong bài là số minh họa.

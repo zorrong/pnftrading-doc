@@ -1,0 +1,143 @@
+---
+title: 'Lập kế hoạch giao dịch: cần ghi những gì'
+description: 'Mẫu kế hoạch giao dịch một trang để chép, một bản điền sẵn cho cách giao dịch theo P&F và lịch rà soát sau mỗi lệnh, mỗi tuần, sau 20–30 lệnh.'
+date: 2027-01-02
+sidebar:
+  order: 3
+  label: 'Lập kế hoạch giao dịch'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Một kế hoạch giao dịch tối thiểu trả lời bảy việc bằng chữ: **giao dịch thị trường nào, khung thời gian
+nào, điều gì phải xảy ra thì mới vào, dừng lỗ đặt đâu, thoát thế nào, vị thế lớn bao nhiêu, và khi nào
+không giao dịch**. Nếu gói gọn trong một trang, bạn sẽ đọc lại được trước mỗi lệnh.
+
+Bài này nói về văn bản kế hoạch. Thứ tự đọc biểu đồ và ra quyết định nằm ở bài
+[quy trình giao dịch với P&F](/workflow/trading-playbook/).
+
+## Mẫu một trang
+
+Chép mẫu và điền đủ từng dòng. Dòng nào bỏ trống sẽ thành quyết định bạn phải đưa ra khi đang giữ lệnh.
+
+```text
+KẾ HOẠCH GIAO DỊCH - phiên bản ___ - ngày ___
+
+1. Thị trường và mã:
+2. Khung thời gian và cài đặt biểu đồ:
+3. Điều kiện vào (phải đúng tất cả):
+4. Dừng lỗ:
+5. Thoát (chốt lời và cắt lỗ):
+6. Cỡ vị thế:
+     tiền rủi ro mỗi lệnh = ___ % tài khoản
+     khối lượng = tiền rủi ro / (điểm vào - dừng lỗ), làm tròn xuống
+     lỗ tối đa mỗi ngày: ___   rủi ro tối đa mỗi ngành: ___
+7. Không giao dịch khi:
+8. Rà soát: sau mỗi lệnh / mỗi tuần / sau mỗi ___ lệnh
+```
+
+## Viết quy tắc mà người lạ cũng kiểm được
+
+Thử mỗi dòng bằng câu hỏi: một người khác nhìn biểu đồ của bạn có nói được quy tắc đã thỏa hay chưa?
+
+| Mơ hồ | Kiểm được |
+| --- | --- |
+| Mua khi xu hướng mạnh | Mua khi cột X vượt cột X trước một ô |
+| Dừng lỗ hợp lý | Dừng lỗ thấp hơn đáy cột O gần nhất một ô |
+| Thấy cao thì chốt | Thoát khi cột O xuống thấp hơn cột O trước một ô |
+| Đừng giao dịch quá nhiều | Thua 2 lệnh trong ngày thì không mở lệnh mới |
+
+## Một bản điền sẵn cho cách giao dịch theo P&F
+
+Số liệu là số minh họa, các lựa chọn chỉ là một phương án để thấy cách viết, không phải khuyến nghị.
+
+| Dòng | Nội dung trong kế hoạch |
+| --- | --- |
+| Thị trường | 8 cổ phiếu Việt Nam thanh khoản tốt mà tôi theo dõi. Chỉ mua |
+| Biểu đồ | Khung `D`, box size theo `ATR(14)`, reversal `3`, nguồn giá `H/L` |
+| Điều kiện vào | Phá vỡ Double Top: cột X hiện tại vượt cột X trước một ô, giá nằm trên đường hỗ trợ 45 độ đi lên |
+| Dừng lỗ | Thấp hơn đáy cột O ngay trước phá vỡ một ô |
+| Thoát | Tại dừng lỗ, hoặc khi có tín hiệu bán Double Bottom. Mỗi khi có đáy cột O cao hơn thì nâng dừng lỗ lên dưới đáy đó một ô; không bao giờ hạ |
+| Cỡ vị thế | Rủi ro 1% mỗi lệnh, làm tròn xuống lô 100, tối đa 2% cho một ngành |
+| Không giao dịch | Mục tiêu gần hơn khoảng dừng; khoảng dừng trên 10% giá; đang thiếu ngủ hoặc đang muốn gỡ |
+
+Áp vào số: tài khoản 300.000.000 đồng, rủi ro 1% là 3.000.000. Box size 500 đồng, điểm vào 31.000, đáy
+cột O gần nhất 29.000 nên dừng lỗ là 28.500. Khoảng cách 2.500, khối lượng 1.200 cổ phiếu.
+
+Điều kiện vào được giải thích ở bài [mẫu hình bứt phá](/patterns/breakout-patterns/), đường hỗ trợ ở bài
+[đường xu hướng 45 độ](/trendlines/45-degree-lines/). Với `ATR`, box size đổi theo dữ liệu, nên hãy ghi
+lại giá trị của nó vào ngày vào lệnh.
+
+## Khi nào không giao dịch
+
+Phần này hay bị bỏ trống, trong khi viết nó chẳng tốn gì. Nên nghĩ tới ba loại điều kiện:
+
+- **Thị trường:** danh sách không có tín hiệu; giá ở quá xa mọi mức đặt được dừng lỗ hợp lý.
+- **Tài khoản:** đã chạm giới hạn lỗ ngày hoặc chuỗi thua. Xem
+  [ba kỹ thuật quản trị rủi ro](/risk-management/risk-management-techniques/).
+- **Bản thân:** mệt, ốm, đang bực, hoặc không theo dõi được một lệnh cần theo dõi.
+
+## Lịch rà soát
+
+| Lúc nào | Câu hỏi | Được sửa kế hoạch không? |
+| --- | --- | --- |
+| Sau mỗi lệnh | Tôi có làm đúng từng dòng? Kết quả mấy R? | Không |
+| Mỗi tuần | Quy tắc nào bị phá nhiều nhất? Có lệnh bỏ lỡ hay lệnh ép không? | Chỉ sửa câu chữ cho rõ hơn |
+| Sau 20–30 lệnh | Kết quả trung bình mỗi lệnh theo R, chuỗi thua dài nhất, mức sụt giảm sâu nhất | Có, mỗi lần một thay đổi |
+
+R là số tiền rủi ro của một lệnh. Lãi gấp đôi số đó là +2R.
+
+<Aside type="note" title="Vì sao không sửa luật sau một lệnh xấu?">
+Một kết quả nói rất ít về một quy tắc. Nếu lần nào thua cũng sửa, bạn không bao giờ gom đủ lệnh theo
+cùng một bộ quy tắc để đánh giá phiên bản nào cả. Hãy đánh số phiên bản và ghi ngày của mỗi thay đổi.
+</Aside>
+
+Ngay cả 20–30 lệnh vẫn là mẫu nhỏ. Hãy coi những gì nó cho thấy là lý do để xem kỹ hơn, chưa phải bằng
+chứng.
+
+## Lỗi thường gặp
+
+- Viết ba trang rồi không ai đọc lại. Giữ một trang, phần giải thích để chỗ khác.
+- Tả điểm vào rất kỹ, để phần thoát lệnh “tính sau”.
+- Trộn hai kiểu giao dịch, ví dụ vào theo khung ngày mà dừng theo khung 5 phút, không ghi lý do.
+- Giữ kế hoạch trong đầu, nơi nó lặng lẽ đổi theo tâm trạng.
+
+## Câu hỏi thường gặp
+
+### Có cần kế hoạch riêng cho từng thị trường?
+
+Nên tách khi các dòng khác nhau. Crypto giao dịch suốt ngày đêm và không có lô chẵn, nên dòng cỡ vị thế
+và dòng không giao dịch thường khác cổ phiếu Việt Nam.
+
+### Có nên đặt mục tiêu lãi mỗi tháng?
+
+Mục tiêu tiền theo tháng dễ đẩy bạn vào lệnh khi không có setup. Mục tiêu bạn kiểm soát được hiệu quả
+hơn, ví dụ tỷ lệ lệnh làm đúng kế hoạch.
+
+### Thử kế hoạch trước khi dùng tiền được không?
+
+Được. Chạy nó trong [Trading Lab](/tools/lab/) hoặc [paper trading](/tools/paper-trading/) và ghi nhật
+ký như thật. Backtest dùng cách khớp lệnh đơn giản hóa, nên chỉ coi là kiểm tra sơ bộ.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Quy trình giao dịch với P&F" icon="list-format">
+    Sáu bước đứng sau mỗi lệnh, từ dữ liệu tới rà soát.
+
+    [Đọc bài →](/workflow/trading-playbook/)
+  </Card>
+  <Card title="Ba kỹ thuật quản trị rủi ro" icon="warning">
+    Cách điền dòng 4 và dòng 6 của mẫu.
+
+    [Đọc bài →](/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Tâm lý giao dịch" icon="random">
+    Danh sách kiểm và quy tắc giúp bạn giữ đúng điều đã viết.
+
+    [Đọc bài →](/risk-management/trading-psychology/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Bản kế hoạch mẫu minh họa cách viết, chưa phải chiến lược đã kiểm chứng.

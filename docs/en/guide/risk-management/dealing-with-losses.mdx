@@ -1,0 +1,158 @@
+---
+title: 'Dealing with trading losses'
+description: 'What to do right after a losing trade and after a losing streak, with a computed table of how likely five straight losses are at different win rates.'
+date: 2027-01-02
+sidebar:
+  order: 4
+  label: 'Dealing with losses'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+After one loss, **record it and check whether you followed your plan**; do not place another order to
+get the money back. After a streak, **stop at the limit you set earlier**, review the trades, and come
+back with smaller size. Losing streaks happen to sound methods too, as the numbers below show.
+
+## First, which kind of loss was it?
+
+| | Plan followed | Plan broken |
+| --- | --- | --- |
+| **Lost** | A normal cost. Nothing to fix from one trade | Fix the behavior that broke the rule |
+| **Won** | As intended | The riskiest case: a bad habit just got rewarded |
+
+A loss at the planned stop is the price of finding out that an idea was wrong. A loss from a widened
+stop, an oversized position or an entry without a signal is a different problem, and changing the
+method will not solve it.
+
+## What to do the same day
+
+<Steps>
+
+1. Confirm the position is closed and no leftover orders remain.
+2. Write the journal row: entry, exit, result in R (multiples of the money you risked), plan followed
+   or not.
+3. Save the chart with its settings.
+4. Leave the screen for a while. Review later, when you are calm.
+5. If you reached your daily limit, close the platform for the day.
+
+</Steps>
+
+Do not change the method on the day of a loss. Do not average down unless that was written in the plan
+before entry.
+
+## Losing streaks are ordinary
+
+The table gives the chance of meeting **at least one run** of losses somewhere in 100 trades.
+
+| Win rate | At least 5 losses in a row | At least 8 losses in a row |
+| --- | --- | --- |
+| 30% | 99.9% | 85.8% |
+| 40% | 97.6% | 49.0% |
+| 50% | 81.0% | 17.0% |
+| 60% | 45.9% | 3.6% |
+| 70% | 15.3% | 0.4% |
+
+At a 50% win rate, five losses in a row within 100 trades is more likely than not, by a wide margin. A
+streak alone does not show that a method has stopped working.
+
+### How the table was calculated
+
+These are exact probabilities from dynamic programming, not a simulation. It assumes each trade is
+independent and has the same chance `q` of losing, where `q = 1 − win rate`.
+
+After each trade, track the probability of currently being on 0, 1, ..., `k − 1` losses in a row
+without having completed a run of `k`. A win sends every state back to 0. A loss moves a state up one
+step; from `k − 1`, that probability goes into the "streak happened" total and stays there.
+
+```python
+def streak_probability(win_rate, trades=100, k=5):
+    q = 1 - win_rate
+    state = [1.0] + [0.0] * (k - 1)   # state[i]: i losses in a row so far
+    hit = 0.0                         # a run of k has already happened
+    for _ in range(trades):
+        hit += state[-1] * q
+        state = [sum(state) * win_rate] + [p * q for p in state[:-1]]
+    return hit
+
+print(round(100 * streak_probability(0.5), 1))   # 81.0
+```
+
+Real trades are often linked: several positions in one sector, or one bad market week. In that case
+long streaks can be more common than the table says. A short sample also tells you little about your
+true win rate.
+
+## Set the stopping rule before the streak
+
+Choose the numbers while you are calm and write them into your
+[trading plan](/en/risk-management/trading-plan/). An example of the format:
+
+| Trigger | Action |
+| --- | --- |
+| 3R lost in one day | No new orders until tomorrow |
+| 5 losses in a row | Pause, review all five trades |
+| Account down 10% from its peak | Halve the risk per trade |
+| Any rule broken twice in a week | Paper trade until a full week is clean |
+
+These thresholds are examples. Pick your own with the table above in mind: a 5-loss rule at a 40% win
+rate will be triggered often, which is acceptable if a review is what you want.
+
+## Review, then return at smaller size
+
+Sort the losing trades into two piles. For **plan broken**, name the trigger and add a rule that blocks
+it; [trading psychology](/en/risk-management/trading-psychology/) has examples. For **plan followed**,
+check whether the market changed, for instance from trending to sideways, before touching the rules.
+
+Then return in steps (illustrative numbers):
+
+| Stage | Risk per trade | Move to the next stage when |
+| --- | --- | --- |
+| Return | 0.5% | 10 trades, none breaking the plan |
+| Middle | 0.75% | 10 more clean trades |
+| Normal | 1% | |
+
+Moving up depends on conduct, not on winning the money back. Smaller size also slows the damage if the
+streak continues; see [three risk techniques](/en/risk-management/risk-management-techniques/).
+
+<Aside type="caution" title="When to stop trading">
+If trading is affecting your sleep, your family or your debts, stop and talk to someone you trust.
+Borrowing to recover a loss raises the stakes at the moment your judgment is weakest.
+</Aside>
+
+## Frequently asked questions
+
+### Should I trade bigger to recover faster?
+
+No. Doubling size after losses makes each further loss larger, and the table shows further losses are
+quite possible.
+
+### How long should the pause last?
+
+Long enough to finish the review and to think about the trade without wanting to act on it. Tie it to
+a task, such as filling in the review, rather than to a fixed number of hours.
+
+### Does a streak mean the next trade is more likely to win?
+
+Not under independent trades. The chance stays the same after five losses as it was before them.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Trading psychology" icon="random">
+    Spot revenge trading early and block it with rules.
+
+    [Read the article →](/en/risk-management/trading-psychology/)
+  </Card>
+  <Card title="Three risk techniques" icon="warning">
+    How position size limits the damage of a streak.
+
+    [Read the article →](/en/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Writing a trading plan" icon="pencil">
+    Where stopping rules and the review schedule live.
+
+    [Read the article →](/en/risk-management/trading-plan/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. Probabilities rest on the stated assumptions and do not describe any particular method.

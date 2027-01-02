@@ -1,0 +1,148 @@
+---
+title: 'Four trading lessons for beginners'
+description: 'Where new traders usually stumble: unknown risk, too many symbols, no journal and using real money too early. An example and a fix for each one.'
+date: 2027-01-02
+sidebar:
+  order: 2
+  label: 'Four lessons for beginners'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Beginners usually get hurt in four places: they enter without knowing how much they can lose, they
+follow more symbols than they can understand, they keep no record, and they learn with real money.
+Each has a plain fix you can start this week. All examples below use illustrative numbers.
+
+## Lesson 1: know the loss before you enter
+
+**The mistake.** You buy because the chart looks strong and decide "where to get out" after price
+turns against you.
+
+**An example.** You put VND 50,000,000 into a stock at 40,000, which is 1,200 shares after rounding
+down to a lot. There is no stop. It falls to 32,000. You are down VND 9,600,000 and still have no rule
+that says whether to sell.
+
+**Do this instead.** Write the stop before the order, then size the position from it. If you accept a
+loss of VND 2,000,000 and the stop is at 37,500, the distance is 2,500 and you buy 800 shares. The
+method is set out in [three risk techniques](/en/risk-management/risk-management-techniques/).
+
+| | No stop | Stop written first |
+| --- | --- | --- |
+| Shares bought | 1,200 | 800 |
+| Planned loss | Unknown | VND 2,000,000 |
+| Decision when price falls | Made under stress | Made in advance |
+
+## Lesson 2: fewer symbols, understood better
+
+**The mistake.** You jump from a stock someone mentioned to a coin that is rising to a currency pair,
+all in the same week.
+
+**An example.** With 30 symbols and one evening hour, each gets two minutes. That is enough to see
+that something moved and too little to know where its support and resistance sit.
+
+**Do this instead.** Start with a short list, say 5 to 10 symbols, that you can read fully. For each,
+note in one line the current column (X or O), the last breakout and the level that matters. Add a
+symbol only when you can still do that for all of them.
+
+## Lesson 3: keep a journal
+
+**The mistake.** You remember the big winner clearly and forget the four small trades that broke your
+own rules.
+
+**An example.** After 20 trades you feel the method "does not work". Without records you cannot tell
+whether the method lost or whether you lost by entering early and moving stops.
+
+**Do this instead.** One row per trade, filled in at the time:
+
+| Field | Example |
+| --- | --- |
+| Symbol, timeframe, box settings | Stock A, D, ATR(14), reversal 3 |
+| Reason for entry | X column broke above the previous X top |
+| Entry, stop, size | 40,000; 37,500; 800 |
+| Result in R | −1R |
+| Followed the plan? | Yes |
+
+R is the money risked on the trade, so a loss of VND 2,000,000 at the planned stop is −1R. The last
+field is the one that teaches you the most.
+
+## Lesson 4: practice before using real money
+
+**The mistake.** You treat the first months of real trading as the practice period and pay for every
+beginner error in cash.
+
+**An example.** An order typed with one extra zero, or a stop set on the wrong side, costs nothing in a
+simulation and can be expensive in a live account.
+
+**Do this instead.** pnfTrading has two places to practice:
+
+| Tool | What it does | Good for |
+| --- | --- | --- |
+| Trading Lab, `Practice` | Replays past candles so you place orders without seeing what came next | Testing your entry and stop rules quickly |
+| Paper trading | Virtual-money orders on current data | Learning order types and holding through real waiting time |
+
+Both open from the `Paper trade` button on the chart and require an account. `Practice` needs the PRO
+or VIP plan. These two pages are currently in Vietnamese only.
+
+Simulation has a limit: losing virtual money does not feel like losing your own. When you move to real
+orders, start small enough that a full stop-out does not bother you.
+
+## A first month to try
+
+<Steps>
+
+1. Choose your short list and one timeframe.
+2. Write a one-page [trading plan](/en/risk-management/trading-plan/).
+3. Run at least 20 trades in practice or paper mode, each with a stop and a journal row.
+4. Count how many followed the plan. Fix the most frequent break before adding money.
+
+</Steps>
+
+Twenty trades are too few to prove a method is profitable. They are enough to show whether you can
+follow it. For the order of decisions on each trade, use the
+[P&F trading playbook](/en/workflow/trading-playbook/).
+
+## Frequently asked questions
+
+### How much money do I need to start?
+
+Enough that one board lot with a sensible stop stays inside your risk limit. In the example above, 100
+shares with a 2,500 stop distance risk VND 250,000. Money needed for living costs or debt payments
+should stay out of the account.
+
+### How long should I practice?
+
+Judge by behavior, not by the calendar: you can run a series of trades with every stop set and no rule
+broken. Profit over a short practice run can easily be luck.
+
+### Which of the four should I start with?
+
+Start with the first. A known loss per trade limits the damage while you work on the other three. The
+journal comes next, because it shows which habit is costing you the most.
+
+### Should I follow other people's calls?
+
+A call rarely comes with the stop distance and size that fit your account. If you cannot say at which
+price the idea is wrong, you cannot size it.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Writing a trading plan" icon="pencil">
+    The one page that turns these four lessons into rules.
+
+    [Read the article →](/en/risk-management/trading-plan/)
+  </Card>
+  <Card title="Three risk techniques" icon="warning">
+    Position size, structural stops and loss limits with worked examples.
+
+    [Read the article →](/en/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="What is Point & Figure?" icon="open-book">
+    Learn to read X and O columns before placing practice orders.
+
+    [Read the article →](/en/basics/what-is-pnf/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. Stock A and all prices are illustrative numbers.

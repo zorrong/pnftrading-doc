@@ -1,0 +1,144 @@
+---
+title: 'Bốn bài học cho người mới giao dịch'
+description: 'Người mới hay vấp ở bốn chỗ: không biết mức lỗ, theo quá nhiều mã, không ghi nhật ký và dùng tiền thật quá sớm. Mỗi lỗi có ví dụ và cách sửa.'
+date: 2027-01-02
+sidebar:
+  order: 2
+  label: 'Bốn bài học cho người mới'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Người mới thường trả giá ở bốn chỗ: vào lệnh mà không biết có thể mất bao nhiêu, theo nhiều mã hơn khả
+năng hiểu, không ghi lại gì, và học bằng tiền thật. Mỗi lỗi đều có cách sửa đơn giản, làm được ngay
+trong tuần này. Mọi ví dụ dưới đây dùng số minh họa.
+
+## Bài 1: biết mức lỗ trước khi vào lệnh
+
+**Lỗi.** Bạn mua vì biểu đồ trông khỏe, tới khi giá quay đầu mới nghĩ chuyện thoát ở đâu.
+
+**Ví dụ.** Bạn bỏ 50.000.000 đồng vào một mã giá 40.000, làm tròn xuống theo lô là 1.200 cổ phiếu.
+Không có dừng lỗ. Giá rơi về 32.000. Bạn đang lỗ 9.600.000 đồng và vẫn chưa có quy tắc nào cho biết
+có nên bán.
+
+**Cách làm khác.** Ghi dừng lỗ trước khi đặt lệnh, rồi tính khối lượng từ đó. Nếu bạn chấp nhận mất
+2.000.000 đồng và dừng lỗ ở 37.500, khoảng cách là 2.500 và bạn mua 800 cổ phiếu. Cách tính có trong
+bài [ba kỹ thuật quản trị rủi ro](/risk-management/risk-management-techniques/).
+
+| | Không có dừng lỗ | Ghi dừng lỗ trước |
+| --- | --- | --- |
+| Số cổ phiếu mua | 1.200 | 800 |
+| Mức lỗ dự tính | Không biết | 2.000.000 đồng |
+| Quyết định khi giá giảm | Đưa ra lúc căng thẳng | Đã đưa ra từ trước |
+
+## Bài 2: ít mã, hiểu kỹ
+
+**Lỗi.** Trong cùng một tuần, bạn nhảy từ mã ai đó vừa nhắc sang một đồng coin đang tăng rồi sang một
+cặp tiền.
+
+**Ví dụ.** Có 30 mã và một giờ buổi tối thì mỗi mã được hai phút. Chừng đó đủ để thấy có gì vừa chạy,
+nhưng chưa đủ để biết hỗ trợ và kháng cự nằm đâu.
+
+**Cách làm khác.** Bắt đầu với danh sách ngắn, chẳng hạn 5 đến 10 mã, mà bạn đọc được trọn vẹn. Mỗi mã
+ghi một dòng: cột đang chạy là X hay O, lần phá vỡ gần nhất và mức giá đáng chú ý. Chỉ thêm mã khi bạn
+vẫn làm được việc đó cho cả danh sách.
+
+## Bài 3: ghi nhật ký
+
+**Lỗi.** Bạn nhớ rõ lệnh thắng lớn và quên bốn lệnh nhỏ đã phá quy tắc của chính mình.
+
+**Ví dụ.** Sau 20 lệnh, bạn thấy phương pháp “không ăn thua”. Không có ghi chép thì không thể biết
+phương pháp thua, hay bạn thua vì vào sớm và dời dừng lỗ.
+
+**Cách làm khác.** Mỗi lệnh một dòng, ghi ngay lúc làm:
+
+| Mục | Ví dụ |
+| --- | --- |
+| Mã, khung, cài đặt box | Mã A, D, ATR(14), reversal 3 |
+| Lý do vào | Cột X phá lên trên đỉnh cột X trước |
+| Điểm vào, dừng lỗ, khối lượng | 40.000; 37.500; 800 |
+| Kết quả tính bằng R | −1R |
+| Có theo kế hoạch không? | Có |
+
+R là số tiền rủi ro của lệnh, nên lỗ 2.000.000 đồng đúng tại dừng lỗ là −1R. Ô cuối cùng là ô dạy bạn
+nhiều nhất.
+
+## Bài 4: luyện trước khi dùng tiền thật
+
+**Lỗi.** Bạn coi mấy tháng giao dịch thật đầu tiên là thời gian tập, và trả tiền mặt cho từng lỗi của
+người mới.
+
+**Ví dụ.** Gõ dư một số 0, hay đặt dừng lỗ nhầm phía, trong mô phỏng thì chẳng mất gì, còn ở tài khoản
+thật có thể rất đắt.
+
+**Cách làm khác.** pnfTrading có hai chỗ để luyện:
+
+| Công cụ | Làm gì | Hợp để |
+| --- | --- | --- |
+| [Trading Lab](/tools/lab/), chế độ `Practice` | Phát lại nến cũ để bạn đặt lệnh mà chưa thấy phần sau | Thử nhanh quy tắc vào lệnh và dừng lỗ |
+| [Paper trading](/tools/paper-trading/) | Đặt lệnh bằng tiền ảo trên dữ liệu hiện tại | Học các loại lệnh và tập chờ theo thời gian thật |
+
+Cả hai mở bằng nút `Paper trade` trên chart và cần đăng nhập. `Practice` cần gói PRO hoặc VIP, xem
+[Gói và tính năng](/getting-started/plans-and-features/).
+
+Mô phỏng có giới hạn: mất tiền ảo không cho cảm giác như mất tiền của mình. Khi chuyển sang lệnh thật,
+hãy bắt đầu đủ nhỏ để một lần dính dừng lỗ không làm bạn bận tâm.
+
+## Tháng đầu tiên nên thử
+
+<Steps>
+
+1. Chọn danh sách mã ngắn và một khung thời gian.
+2. Viết [kế hoạch giao dịch](/risk-management/trading-plan/) một trang.
+3. Làm ít nhất 20 lệnh ở chế độ luyện tập hoặc giả lập, lệnh nào cũng có dừng lỗ và một dòng nhật ký.
+4. Đếm xem bao nhiêu lệnh theo đúng kế hoạch. Sửa lỗi lặp lại nhiều nhất trước khi nạp tiền.
+
+</Steps>
+
+Hai mươi lệnh quá ít để chứng minh phương pháp có lãi, nhưng đủ để biết bạn có làm theo được không. Về
+thứ tự quyết định cho từng lệnh, xem [quy trình giao dịch với P&F](/workflow/trading-playbook/).
+
+## Câu hỏi thường gặp
+
+### Cần bao nhiêu tiền để bắt đầu?
+
+Đủ để một lô chẵn với mức dừng hợp lý vẫn nằm trong giới hạn rủi ro của bạn. Với ví dụ trên, 100 cổ
+phiếu và khoảng dừng 2.500 là rủi ro 250.000 đồng. Tiền sinh hoạt hay tiền trả nợ nên để ngoài tài khoản.
+
+### Nên luyện bao lâu?
+
+Đánh giá bằng hành vi, đừng bằng số ngày: bạn làm được một loạt lệnh, lệnh nào cũng đặt dừng lỗ và
+không phá quy tắc. Lãi trong một đợt tập ngắn rất dễ là do may.
+
+### Nên bắt đầu từ bài học nào?
+
+Từ bài đầu tiên. Biết trước mức lỗ mỗi lệnh giúp thiệt hại có giới hạn trong lúc bạn sửa ba lỗi còn
+lại. Tiếp theo là nhật ký, vì nó cho thấy thói quen nào đang làm bạn tốn nhiều nhất.
+
+### Có nên đánh theo khuyến nghị của người khác?
+
+Khuyến nghị hiếm khi kèm khoảng dừng và khối lượng hợp với tài khoản của bạn. Nếu bạn không nói được
+tới giá nào thì ý tưởng sai, bạn không tính được khối lượng.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Lập kế hoạch giao dịch" icon="pencil">
+    Một trang biến bốn bài học này thành quy tắc.
+
+    [Đọc bài →](/risk-management/trading-plan/)
+  </Card>
+  <Card title="Ba kỹ thuật quản trị rủi ro" icon="warning">
+    Cỡ vị thế, dừng lỗ theo cấu trúc và giới hạn lỗ, có ví dụ.
+
+    [Đọc bài →](/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Point & Figure là gì" icon="open-book">
+    Học đọc cột X và O trước khi đặt lệnh tập.
+
+    [Đọc bài →](/basics/what-is-pnf/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Mã A và mọi mức giá trong bài là số minh họa.

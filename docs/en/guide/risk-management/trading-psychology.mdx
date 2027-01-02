@@ -1,0 +1,134 @@
+---
+title: 'Trading psychology: discipline you can check'
+description: 'How to spot fear of missing out, revenge trading and overconfidence, then turn discipline and patience into rules, checklists and a journal you can verify.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: 'Trading psychology'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Discipline improves when you replace "stay calm" with things that can be checked: **a sign that warns
+you, a rule that blocks the action, and a record of whether you obeyed it**. Patience works the same
+way, by naming exactly what you are waiting for on the chart.
+
+In a study of 80 day traders over five weeks,
+[Lo, Repin and Steenbarger](https://web.mit.edu/~alo/www/Papers/online.html) found that those with more
+intense emotional reactions to gains and losses performed significantly worse. It does not prove which
+remedy works, but it is a good reason to plan around your reactions.
+
+## Three traps: fear of missing out, revenge, overconfidence
+
+| Trap | Signs | Blocking rule (example) |
+| --- | --- | --- |
+| Fear of missing out | You buy a long X column far above any stop level; the reason is "it keeps going" | No entry if the stop distance exceeds your written maximum |
+| Revenge trading | A new order within minutes of a loss, often larger | After a loss, no new order until the journal row is filled in |
+| Overconfidence | After wins you raise size, skip the checklist, add symbols | Risk per trade changes only at a scheduled review |
+
+Overconfidence has a measurable side. Using records of more than 60,000 US households from 1991 to
+1996, [Barber and Odean](https://faculty.haas.berkeley.edu/odean/papers/returns/returns.html) found
+that the most active fifth earned clearly lower returns after costs, a pattern they link to
+overconfidence.
+
+A related habit is holding losers and selling winners early.
+[Odean's study of 10,000 brokerage accounts](https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html)
+documented this preference for realizing gains. A stop written before entry is the direct counter.
+
+## Make discipline something you can check
+
+General goals such as "be disciplined" give you nothing to do at the decisive moment. Write rules in
+the form **"if this happens, I do that"**. Psychologists call these implementation intentions; a
+[meta-analysis of 94 studies summarized by the US National Cancer Institute](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions)
+reports a medium-to-large effect on reaching goals. Those studies cover goals in general, not trading
+profit.
+
+| If | Then |
+| --- | --- |
+| Price has run past my entry | I wait for the next setup |
+| I want to move the stop farther | I leave it and write down why I wanted to |
+| I lose twice today | I close the platform |
+
+### Checklist before each order
+
+- Is the entry condition in my [trading plan](/en/risk-management/trading-plan/) met?
+- Are the stop price and position size written down?
+- Is total risk, including related positions, within my limit?
+- Am I placing this order to recover a loss or to avoid missing a move?
+
+One wrong answer means no order.
+
+### Let price alerts watch for you
+
+Staring at a moving price invites action. Set an alert at the level that matters and walk away. In
+pnfTrading, the `Alerts` button on the chart creates a `Price breaks` rule at a level, or a
+`Pattern contains` rule for a pattern name; the alerts page is currently in Vietnamese only. Delivery
+channels and the number of rules depend on your plan, and alerts outside the app are checked
+periodically, so they are not instant and do not close a position.
+
+## Patience: wait for the chart to finish
+
+On a Point & Figure chart you can state what you are waiting for in boxes.
+
+- **Wait for the candle to close.** On a daily chart built from `H/L`, boxes can appear while the
+  session is still running. If your plan acts on closed sessions, check after the close.
+- **Wait for the column to finish.** If you buy after a pullback, an O column is over only when a new X
+  column appears, which with reversal 3 needs a rise of 3 boxes from the low.
+
+Illustrative numbers, box size 1: an X column breaks out to 30, then O boxes fall to 27. While price
+sits at 28 or 29 the O column can still extend. A new X column prints at 30. Waiting costs a higher
+entry and a wider stop: with the stop at 26, the risk is 4 per share rather than the 2 or 3 you would
+have had by buying inside the pullback. Sometimes price never pulls back and you miss the move. Decide
+in advance which trade-off your plan accepts. See
+[box size and reversal](/en/basics/box-size-and-reversal/).
+
+## A four-column emotion journal
+
+| When | Feeling (1–5) | What I wanted to do | What I did |
+| --- | --- | --- | --- |
+| Before entry | Rushed, 4 | Buy at market right away | Waited; stop distance too wide, skipped |
+| Holding | Worried, 3 | Sell before the stop | Held to the plan |
+| After a loss | Angry, 5 | Buy again, double size | Closed the app, filled the journal |
+
+Fill it in at the moment, in a few words. At the weekly review, find the feeling that most often came
+before a broken rule and write one "if, then" line for it. The money side of a bad run is covered in
+[dealing with losses](/en/risk-management/dealing-with-losses/).
+
+## Frequently asked questions
+
+### Can I remove emotions from trading?
+
+Do not count on it. Aim to keep them from deciding size, entry and exit, by fixing those in advance.
+
+### How long does it take to build discipline?
+
+There is no reliable number. Track the share of trades that followed the plan each week and watch
+whether it rises.
+
+### What if I keep breaking the same rule?
+
+Make the rule easier to obey and the break harder: smaller size, fewer symbols, fewer looks at the
+screen. If trading harms your sleep, family or finances, stop and talk to someone you trust.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Dealing with losses" icon="warning">
+    Streak probabilities, stopping rules and how to return.
+
+    [Read the article →](/en/risk-management/dealing-with-losses/)
+  </Card>
+  <Card title="Writing a trading plan" icon="pencil">
+    The document your checklist refers to.
+
+    [Read the article →](/en/risk-management/trading-plan/)
+  </Card>
+  <Card title="Box size & Reversal" icon="setting">
+    What decides when a column turns, and so how long you wait.
+
+    [Read the article →](/en/basics/box-size-and-reversal/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. Price examples are illustrative numbers.

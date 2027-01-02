@@ -1,0 +1,133 @@
+---
+title: 'Tâm lý giao dịch: kỷ luật kiểm được'
+description: 'Cách nhận ra nỗi sợ lỡ, ý muốn gỡ lỗ và sự quá tự tin, rồi biến kỷ luật và kiên nhẫn thành quy tắc, danh sách kiểm và nhật ký đo được.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: 'Tâm lý giao dịch'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Kỷ luật tiến bộ khi bạn thay câu “hãy bình tĩnh” bằng những thứ kiểm được: **một dấu hiệu để nhận ra,
+một quy tắc chặn hành động, và một bản ghi xem bạn có làm theo không**. Kiên nhẫn cũng vậy: gọi tên đúng
+thứ bạn đang chờ trên biểu đồ.
+
+Theo dõi 80 người giao dịch trong ngày suốt năm tuần,
+[Lo, Repin và Steenbarger](https://web.mit.edu/~alo/www/Papers/online.html) thấy những người phản ứng cảm
+xúc mạnh hơn trước lãi lỗ có kết quả kém hơn đáng kể. Nghiên cứu không chỉ ra cách chữa nào hiệu quả,
+nhưng là lý do tốt để lập kế hoạch cho chính phản ứng của mình.
+
+## Ba cái bẫy: sợ lỡ, gỡ lỗ, quá tự tin
+
+| Bẫy | Dấu hiệu | Quy tắc chặn (ví dụ) |
+| --- | --- | --- |
+| Sợ lỡ (FOMO) | Mua khi cột X đã kéo dài, cách xa mọi chỗ đặt dừng lỗ; lý do là “nó còn chạy” | Khoảng dừng lớn hơn mức tối đa đã ghi thì không vào |
+| Gỡ lỗ | Mở lệnh mới vài phút sau khi thua, thường lớn hơn | Chưa điền xong nhật ký lệnh thua thì không mở lệnh mới |
+| Quá tự tin | Sau vài lệnh thắng thì tăng khối lượng, bỏ danh sách kiểm, thêm mã | Mức rủi ro mỗi lệnh chỉ đổi ở kỳ rà soát đã định |
+
+Sự quá tự tin có mặt đo được. Dùng dữ liệu hơn 60.000 hộ gia đình Mỹ giai đoạn 1991–1996,
+[Barber và Odean](https://faculty.haas.berkeley.edu/odean/papers/returns/returns.html) thấy nhóm một phần
+năm giao dịch nhiều nhất thu lợi nhuận sau chi phí thấp hơn rõ rệt, và họ gắn hiện tượng này với sự quá
+tự tin.
+
+Một thói quen họ hàng là giữ mã lỗ và bán sớm mã lãi.
+[Nghiên cứu của Odean trên 10.000 tài khoản môi giới](https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html)
+ghi nhận xu hướng thích chốt lãi hơn cắt lỗ này. Dừng lỗ viết trước khi vào lệnh là cách đối phó trực tiếp.
+
+## Biến kỷ luật thành thứ kiểm được
+
+Câu kiểu “phải có kỷ luật” không cho bạn việc gì để làm đúng lúc cần. Hãy viết quy tắc theo dạng
+**“nếu chuyện này xảy ra thì tôi làm việc kia”**. Tâm lý học gọi đó là ý định thực thi (implementation
+intentions);
+[phân tích tổng hợp 94 nghiên cứu, được Viện Ung thư Quốc gia Mỹ tóm lược](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions),
+ghi nhận tác dụng từ vừa đến lớn đối với việc đạt mục tiêu. Các nghiên cứu đó xét mục tiêu nói chung,
+không đo lợi nhuận giao dịch.
+
+| Nếu | Thì |
+| --- | --- |
+| Giá đã chạy qua điểm vào | Tôi chờ setup sau |
+| Tôi muốn dời dừng lỗ ra xa | Tôi để nguyên và ghi lại vì sao mình muốn dời |
+| Hôm nay thua hai lệnh | Tôi đóng nền tảng |
+
+### Danh sách kiểm trước mỗi lệnh
+
+- Điều kiện vào trong [kế hoạch giao dịch](/risk-management/trading-plan/) đã thỏa chưa?
+- Giá dừng lỗ và khối lượng đã ghi ra chưa?
+- Tổng rủi ro, tính cả các vị thế liên quan, có trong giới hạn không?
+- Tôi đặt lệnh này để gỡ một khoản lỗ hay vì sợ lỡ một nhịp?
+
+Một câu trả lời sai là không đặt lệnh.
+
+### Để cảnh báo giá canh thay bạn
+
+Ngồi nhìn giá nhảy rất dễ khiến bạn làm gì đó. Đặt cảnh báo ở mức đáng chú ý rồi đi làm việc khác. Trong
+pnfTrading, nút [`Alerts`](/tools/alerts/) trên chart tạo được quy tắc `Price breaks` theo mức giá, hoặc
+`Pattern contains` theo tên mẫu hình. Kênh nhận và số quy tắc tùy gói; cảnh báo ngoài app được kiểm tra
+định kỳ nên không tức thời, và cảnh báo không tự đóng vị thế.
+
+## Kiên nhẫn: chờ biểu đồ hoàn tất
+
+Trên biểu đồ Point & Figure, bạn nói được mình đang chờ gì bằng số ô.
+
+- **Chờ nến đóng.** Với biểu đồ khung ngày dựng theo `H/L`, ô có thể xuất hiện khi phiên còn đang chạy.
+  Nếu kế hoạch của bạn hành động theo phiên đã đóng, hãy xem sau khi đóng cửa.
+- **Chờ cột đóng.** Nếu bạn mua sau nhịp hồi, cột O chỉ kết thúc khi xuất hiện cột X mới, tức là với
+  reversal 3, giá phải tăng đủ 3 ô từ đáy.
+
+Số minh họa, box size 1: cột X phá lên 30, sau đó các ô O xuống tới 27. Khi giá còn ở 28 hay 29, cột O
+vẫn có thể kéo dài tiếp. Cột X mới được vẽ khi giá tới 30. Cái giá của việc chờ là điểm vào cao hơn và
+khoảng dừng rộng hơn: dừng lỗ ở 26 thì rủi ro là 4 mỗi cổ phiếu, thay vì 2 hoặc 3 nếu mua ngay trong
+nhịp hồi. Cũng có lúc giá không hồi và bạn lỡ cả nhịp. Hãy quyết định trước kế hoạch của bạn chấp nhận
+đánh đổi nào. Xem thêm [box size và reversal](/basics/box-size-and-reversal/).
+
+## Nhật ký cảm xúc bốn cột
+
+| Lúc nào | Cảm xúc (1–5) | Tôi muốn làm gì | Tôi đã làm gì |
+| --- | --- | --- | --- |
+| Trước khi vào | Vội, 4 | Mua ngay giá thị trường | Chờ; khoảng dừng quá rộng nên bỏ |
+| Đang giữ | Lo, 3 | Bán trước khi chạm dừng lỗ | Giữ theo kế hoạch |
+| Sau lệnh thua | Bực, 5 | Mua lại, gấp đôi | Tắt app, điền nhật ký |
+
+Điền ngay lúc đó, vài chữ là đủ. Khi rà soát cuối tuần, tìm cảm xúc hay đi trước một quy tắc bị phá nhất
+và viết cho nó một dòng “nếu, thì”. Phần tiền bạc của một giai đoạn xấu có trong bài
+[đối mặt với thua lỗ](/risk-management/dealing-with-losses/).
+
+## Câu hỏi thường gặp
+
+### Có loại bỏ được cảm xúc khi giao dịch không?
+
+Đừng trông vào điều đó. Mục tiêu là không để cảm xúc quyết định khối lượng, điểm vào và điểm ra, bằng cách
+chốt chúng từ trước.
+
+### Bao lâu thì có kỷ luật?
+
+Không có con số đáng tin. Hãy theo dõi mỗi tuần tỷ lệ lệnh làm đúng kế hoạch và xem nó có tăng không.
+
+### Cứ phá đi phá lại một quy tắc thì làm sao?
+
+Làm cho quy tắc dễ theo hơn và việc phá nó khó hơn: khối lượng nhỏ lại, ít mã hơn, ít mở màn hình hơn.
+Nếu giao dịch đang làm hại giấc ngủ, gia đình hay tài chính, hãy dừng và nói với người bạn tin cậy.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Đối mặt với thua lỗ" icon="warning">
+    Xác suất chuỗi thua, quy tắc dừng và cách quay lại.
+
+    [Đọc bài →](/risk-management/dealing-with-losses/)
+  </Card>
+  <Card title="Lập kế hoạch giao dịch" icon="pencil">
+    Văn bản mà danh sách kiểm dựa vào.
+
+    [Đọc bài →](/risk-management/trading-plan/)
+  </Card>
+  <Card title="Box size & Reversal" icon="setting">
+    Thứ quyết định khi nào cột đổi chiều, tức là bạn chờ bao lâu.
+
+    [Đọc bài →](/basics/box-size-and-reversal/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các ví dụ giá trong bài là số minh họa.

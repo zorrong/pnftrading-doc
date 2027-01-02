@@ -1,0 +1,144 @@
+---
+title: 'How to write a trading plan'
+description: 'A one-page trading plan template to copy, a filled example for Point & Figure trading, and a review schedule after each trade, each week and 20 to 30 trades.'
+date: 2027-01-02
+sidebar:
+  order: 3
+  label: 'Writing a trading plan'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+A minimal trading plan answers seven things in writing: **which market, which timeframe, what has to
+happen before you enter, where the stop goes, how you exit, how large the position is, and when you do
+not trade**. If it fits on one page, you can read it before every order.
+
+This article is about the document. The order in which you read a chart and decide is covered in the
+[P&F trading playbook](/en/workflow/trading-playbook/).
+
+## The one-page template
+
+Copy this and fill every line. An empty line is a decision you will end up making in the middle of a
+trade.
+
+```text
+TRADING PLAN - version ___ - date ___
+
+1. Market and symbols:
+2. Timeframe and chart settings:
+3. Entry condition (all must be true):
+4. Stop loss:
+5. Exit (profit and loss):
+6. Position size:
+     money at risk per trade = ___ % of account
+     size = money at risk / (entry - stop), rounded down
+     max loss per day: ___   max risk per sector: ___
+7. Do not trade when:
+8. Review: after each trade / each week / every ___ trades
+```
+
+## Write rules a stranger could check
+
+Test each line this way: could someone else, looking at your chart, say whether the rule was met?
+
+| Vague | Checkable |
+| --- | --- |
+| Buy when the trend is strong | Buy when an X column rises one box above the previous X column |
+| Use a reasonable stop | Stop one box below the low of the last O column |
+| Take profit when it feels high | Exit when an O column falls one box below the previous O column |
+| Do not overtrade | No new order after 2 losses on the same day |
+
+## A filled example for P&F trading
+
+The figures are illustrative and the choices are one possible set, not a recommendation.
+
+| Line | Entry in the plan |
+| --- | --- |
+| Market | 8 liquid Vietnamese stocks that I follow. Buy side only |
+| Chart | `D`, box size by `ATR(14)`, reversal `3`, price type `H/L` |
+| Entry | Double Top breakout: the current X column exceeds the previous X column by one box, above a rising 45-degree support line |
+| Stop | One box below the low of the O column just before the breakout |
+| Exit | At the stop, or on a Double Bottom sell signal. Raise the stop to one box below each new, higher O column low; never lower it |
+| Size | Risk 1% per trade, round down to lots of 100, at most 2% in one sector |
+| No trade | Target closer than the stop distance; stop distance above 10% of price; I have not slept or am trying to win back a loss |
+
+Applied to numbers: account VND 300,000,000, risk 1% = 3,000,000. The box is 500, entry 31,000, last
+O column low 29,000, so the stop is 28,500. Distance is 2,500 and the size is 1,200 shares.
+
+The entry pattern is explained in [breakout patterns](/en/patterns/breakout-patterns/), the line in
+[45-degree trendlines](/en/trendlines/45-degree-lines/). With `ATR`, the box changes as data changes,
+so record its value on the day you enter.
+
+## When you do not trade
+
+This section is often missing, and it is cheap to write. Consider three kinds of conditions:
+
+- **Market:** no signal on your list; price too far from any level where a stop makes sense.
+- **Account:** daily or streak loss limit reached. See
+  [three risk techniques](/en/risk-management/risk-management-techniques/).
+- **You:** tired, ill, angry, or unable to watch an order that needs watching.
+
+## Review schedule
+
+| When | Questions | May you change the plan? |
+| --- | --- | --- |
+| After each trade | Did I follow every line? What was the result in R? | No |
+| Each week | Which rule was broken most? Any missed or forced trades? | Only to make wording clearer |
+| After 20–30 trades | Average result per trade in R, longest losing streak, deepest drawdown | Yes, one change at a time |
+
+R is the money risked on a trade. A gain of twice that amount is +2R.
+
+<Aside type="note" title="Why not change rules after one bad trade?">
+One result says very little about a rule. If you edit the plan after each loss, you never collect
+enough trades under the same rules to judge any version of it. Number your versions and note the date
+of each change.
+</Aside>
+
+Even 20–30 trades is a small sample. Treat what it shows as a reason to look closer, not as proof.
+
+## Common mistakes
+
+- Writing three pages nobody rereads. Keep one page and put the explanations elsewhere.
+- Describing entries in detail and leaving exits for later.
+- Mixing two styles, such as a daily entry with a 5-minute stop, without saying why.
+- Keeping the plan in your head, where it quietly changes with your mood.
+
+## Frequently asked questions
+
+### Do I need a separate plan for each market?
+
+Separate them when the lines differ. Crypto trades around the clock and has no board lot, so the size
+and "no trade" lines usually differ from those for Vietnamese stocks.
+
+### Should the plan include a profit goal per month?
+
+A monthly money goal pushes you to trade when there is no setup. Goals you control work better, such
+as the share of trades that followed the plan.
+
+### Can I test the plan before using money?
+
+Yes. Run it in Trading Lab or paper trading (pages in Vietnamese only) and keep the same journal. A
+backtest uses simplified order fills, so read its results as a rough check.
+
+## Further reading
+
+<CardGrid>
+  <Card title="P&F trading playbook" icon="list-format">
+    The six steps behind each order, from data to review.
+
+    [Read the article →](/en/workflow/trading-playbook/)
+  </Card>
+  <Card title="Three risk techniques" icon="warning">
+    How to fill lines 4 and 6 of the template.
+
+    [Read the article →](/en/risk-management/risk-management-techniques/)
+  </Card>
+  <Card title="Trading psychology" icon="random">
+    Checklists and rules that help you keep to what you wrote.
+
+    [Read the article →](/en/risk-management/trading-psychology/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The sample plan shows the format; it is not a tested strategy.

@@ -1,0 +1,167 @@
+---
+title: 'Three risk management techniques for traders'
+description: 'Position size, a stop placed on chart structure, and limits on total loss: the three habits that keep a trading account alive through a losing streak.'
+date: 2027-01-02
+sidebar:
+  order: 1
+  label: 'Three risk techniques'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Three things keep an account alive through a run of losses: **size each position from the money you are
+prepared to lose**, **put the stop where the chart structure says the idea has failed**, and **cap the
+total loss** across a day, a streak and a group of related symbols. Each one is a number you write down
+before the order goes in.
+
+## Technique 1: size the position from the loss
+
+```text
+Position size = money you accept to lose ÷ distance from entry to stop
+```
+
+The order of work matters. You choose the money at risk first, read the stop from the chart second,
+and the quantity comes out last. How much of your account to risk per trade is your decision; the
+table further down shows what each level does in a bad run.
+
+### Example: a Vietnamese stock (illustrative numbers)
+
+Your account is VND 200,000,000 and you have chosen to risk 1% of it, which is VND 2,000,000. You buy
+at VND 26,800 and the chart puts the stop at VND 24,500.
+
+| Step | Calculation | Result |
+| --- | --- | --- |
+| Distance to stop | 26,800 − 24,500 | VND 2,300 per share |
+| Raw size | 2,000,000 ÷ 2,300 | 869.6 shares |
+| Round down to a lot of 100 | | 800 shares |
+| Actual risk | 800 × 2,300 | VND 1,840,000 (0.92%) |
+| Position value | 800 × 26,800 | VND 21,440,000 |
+
+Always round down. Buying 900 shares would put VND 2,070,000 at risk, above your own limit. The
+[HOSE trading rules as summarized by HSC](https://hsc.com.vn/en/quy-dinh-giao-dich/quy-dinh-giao-dich-cua-hsx.html)
+set the board lot at 100 shares.
+
+### Example: crypto (illustrative numbers)
+
+Your account is 5,000 USDT and you risk 1%, or 50 USDT. Entry is 80,000 and the stop is 77,500.
+
+- Distance to stop: 2,500 USDT per BTC.
+- Size: 50 ÷ 2,500 = 0.02 BTC.
+- Position value: 0.02 × 80,000 = 1,600 USDT.
+
+Leverage changes how much margin the exchange locks up. It does not change this calculation: 0.02 BTC
+loses 50 USDT over a 2,500 drop at any leverage. With high leverage, also check that the liquidation
+price sits well beyond your stop. Fees and slippage add to the loss, so leave some room for them.
+
+## Technique 2: place the stop on structure
+
+A good stop answers one question: at which price is the reason for this trade no longer true? On a
+[Point & Figure chart](/en/basics/what-is-pnf/) a common answer is **one box beyond the level** you
+are relying on.
+
+| Trade | Level | Stop |
+| --- | --- | --- |
+| Buy | Support: the low of an O column or a row of equal lows | One box below it |
+| Sell or short | Resistance: the high of an X column or a row of equal highs | One box above it |
+
+In the stock example, with a box of VND 500, support is the O column low at 25,000 and the stop is
+24,500. A wider [box size](/en/basics/box-size-and-reversal/) puts the stop farther away, so the same
+money at risk buys fewer shares.
+
+<Aside type="caution" title="A stop is a plan, not a promised price">
+Prices can gap past your level. On HOSE the daily price limit is ±7%
+([HSC](https://hsc.com.vn/en/quy-dinh-giao-dich/quy-dinh-giao-dich-cua-hsx.html)), and a stock locked
+at the floor may have no buyers. Shares you have just bought arrive before 13:00 on T+2
+([HSC notice](https://hsc.com.vn/en/tin-tuc/thong-bao-rut-ngan-thoi-gian-thanh-toan-chung-khoan.html)),
+so you cannot sell them earlier even if the stop level breaks.
+</Aside>
+
+## Technique 3: cap the total loss
+
+Per-trade sizing does not stop you from losing ten times in a row, or from losing on five positions at
+once. Add limits one level up.
+
+- **Daily limit.** For example: after losses adding up to 3R, no new orders today. R is the money you
+  risk on one trade.
+- **Streak limit.** For example: after a set number of losses in a row, stop and review before the next
+  order. [Dealing with losses](/en/risk-management/dealing-with-losses/) shows how often streaks occur.
+- **Group limit.** Three bank stocks, each risking 1%, tend to fall together. Count them as close to
+  one position risking 3%, and decide the ceiling for a sector in advance. The same applies to several
+  altcoins that follow BTC.
+
+## What each risk level costs in a losing streak
+
+Assume you risk the same percentage of the **remaining** balance on every trade and each loss is
+exactly that size.
+
+| Risk per trade | Down after 5 losses | Gain needed | Down after 10 losses | Gain needed |
+| --- | --- | --- | --- | --- |
+| 0.5% | 2.5% | 2.5% | 4.9% | 5.1% |
+| 1% | 4.9% | 5.2% | 9.6% | 10.6% |
+| 2% | 9.6% | 10.6% | 18.3% | 22.4% |
+| 5% | 22.6% | 29.2% | 40.1% | 67.0% |
+
+## The climb back is steeper than the fall
+
+After losing a fraction `L` of your account, the gain needed to get back is `L ÷ (1 − L)`, because you
+are now growing a smaller balance.
+
+| Loss | Gain needed to recover |
+| --- | --- |
+| 10% | 11.1% |
+| 20% | 25% |
+| 30% | 42.9% |
+| 50% | 100% |
+| 75% | 300% |
+
+## Common mistakes
+
+- Buying a round number of shares first and looking for a stop afterwards.
+- Moving the stop farther away once price approaches it. The size was calculated for the old distance.
+- Tightening the stop only to buy more, with the new level sitting inside normal price noise.
+- Counting each position alone when they all depend on the same market move.
+
+These rules belong in your [trading plan](/en/risk-management/trading-plan/). The
+[P&F trading playbook](/en/workflow/trading-playbook/) shows where sizing fits in the sequence of a trade.
+
+## Frequently asked questions
+
+### Is 1% the right risk per trade?
+
+There is no single correct figure. The examples use 1% because it is easy to calculate. Pick your
+level by reading the streak table and asking which drawdown you could sit through while still
+following your rules.
+
+### What if the size comes out below one lot?
+
+Then the trade does not fit your limit at this stop distance. Skip it or wait for a setup with a
+closer structural stop. Vietnamese exchanges accept odd lots under their own order rules, but do not
+use that to avoid checking whether the idea is worth the fees.
+
+### Do I still need a stop if I hold for the long term?
+
+You need a written condition that tells you the reason for holding is gone. It may be a level on a
+weekly chart. Without one, position size cannot be calculated from a loss.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Writing a trading plan" icon="pencil">
+    Put these limits on one page next to your entry and exit rules.
+
+    [Read the article →](/en/risk-management/trading-plan/)
+  </Card>
+  <Card title="Dealing with losses" icon="warning">
+    What to do after a loss and after a run of them.
+
+    [Read the article →](/en/risk-management/dealing-with-losses/)
+  </Card>
+  <Card title="P&F trading playbook" icon="list-format">
+    Six steps from choosing data to reviewing the trade.
+
+    [Read the article →](/en/workflow/trading-playbook/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. Prices and account sizes are illustrative numbers.
