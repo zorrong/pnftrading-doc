@@ -60,6 +60,12 @@ const taken: Box[] = cols.map((cells, i) => {
     y2: y0(Math.min(...rs)) + CELL,
   };
 });
+taken.push(
+  ...levels.map((l) => {
+    const at = y0(l.row) + (l.edge === 'bottom' ? CELL : 0);
+    return { x1: axisW, x2: gridRight, y1: at - 2, y2: at + 2 };
+  })
+);
 const placed = marks.map((m) => {
   const up = m.side === 'above';
   const half = textWidth(m.label) / 2;

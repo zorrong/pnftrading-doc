@@ -91,6 +91,14 @@ const taken: Box[] = candles.map(([, h, l], i) => ({
   y1: y0(h) - 2,
   y2: y0(l) + 2,
 }));
+taken.push(
+  ...levels.map((l) => ({
+    x1: cx(l.from ?? 0) - slot / 2,
+    x2: l.to === undefined ? plotRight : cx(l.to) + slot / 2,
+    y1: y0(l.price) - 2,
+    y2: y0(l.price) + 2,
+  }))
+);
 const placed = marks.map((m) => {
   const [, h, l] = candles[m.bar];
   const up = m.side === 'above';
