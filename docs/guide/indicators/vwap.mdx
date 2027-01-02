@@ -1,0 +1,177 @@
+---
+title: 'VWAP là gì và trader trong ngày dùng ra sao'
+description: 'VWAP là giá trung bình của phiên có trọng số khối lượng. Công thức, bảng tính tay, hai cách dùng trong ngày, anchored VWAP, dải lệch chuẩn, giới hạn.'
+date: 2027-01-02
+sidebar:
+  order: 7
+  label: '7.7 VWAP'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+VWAP (Volume Weighted Average Price) là giá trung bình của phiên, trong đó mức giá khớp nhiều được
+tính nặng hơn. Trader trong ngày dùng nó theo hai cách: làm mốc chấm giá khớp của mình, và làm bối
+cảnh để biết phiên đang giao dịch trên hay dưới mức trung bình. Hiện pnfTrading chưa có chỉ báo
+VWAP.
+
+## Công thức
+
+```
+giá điển hình = (cao nhất + thấp nhất + đóng cửa) ÷ 3
+VWAP = tổng (giá điển hình × khối lượng) ÷ tổng khối lượng
+```
+
+Hai tổng này bắt đầu lại ở mỗi phiên và cộng dồn qua từng nến.
+[ChartSchool của StockCharts](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/volume-weighted-average-price-vwap)
+(tiếng Anh) mô tả đúng cách tính theo nến này. Nếu tính từ từng lệnh khớp thay cho giá điển hình thì
+kết quả chính xác hơn và hơi khác, nên các nền tảng có thể lệch nhau ở số lẻ.
+
+## Tính tay
+
+Năm nến trong một phiên (số minh họa):
+
+| Nến | Cao | Thấp | Đóng | Giá điển hình | Khối lượng | Giá × KL | Cộng dồn giá × KL | Cộng dồn KL | VWAP |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 102 | 99 | 102 | 101 | 5.000 | 505.000 | 505.000 | 5.000 | 101,00 |
+| 2 | 105 | 101 | 103 | 103 | 1.000 | 103.000 | 608.000 | 6.000 | 101,33 |
+| 3 | 105 | 100 | 101 | 102 | 1.000 | 102.000 | 710.000 | 7.000 | 101,43 |
+| 4 | 108 | 101 | 106 | 105 | 2.000 | 210.000 | 920.000 | 9.000 | 102,22 |
+| 5 | 109 | 105 | 107 | 107 | 1.000 | 107.000 | 1.027.000 | 10.000 | 102,70 |
+
+<CandleSketch
+  id="vwap-nam-nen"
+  title="Năm nến và đường VWAP của phiên"
+  caption="Đường VWAP lấy đúng giá trị trong bảng. Số minh họa."
+  candles={[[100,102,99,102],[102,105,101,103],[103,105,100,101],[101,108,101,106],[106,109,105,107]]}
+  line={[101,101.33,101.43,102.22,102.7]}
+  lineLabel="VWAP"
+  volume={[5000,1000,1000,2000,1000]}
+  volumeLabel="Khối lượng"
+/>
+
+Trung bình cộng thường của năm giá điển hình là 103,6. VWAP chỉ 102,7 vì một nửa khối lượng đã khớp
+ngay nến đầu, quanh 101.
+
+## Cách dùng 1: mốc so giá khớp
+
+Một lệnh lớn có thể được chấm điểm bằng VWAP. Mua thấp hơn hoặc bán cao hơn mức này nghĩa là giá
+trung bình của bạn tốt hơn trung bình thị trường trong đoạn đó.
+
+Giả sử bạn mua 2.000 cổ phiếu với giá trung bình 102,40, còn VWAP cùng đoạn là 102,70. Mỗi cổ phiếu
+bạn trả rẻ hơn 0,30, khoảng 0,29%. Đây là điểm chấm sau khi việc đã xong. Nó không cho biết quyết
+định mua có đúng không, và giá vẫn có thể giảm tiếp.
+
+Hãy so đúng đoạn: lệnh chỉ khớp buổi chiều thì VWAP cả ngày không phải thước đo phù hợp.
+
+## Cách dùng 2: bối cảnh trong phiên
+
+| Quan sát | Cách hiểu thường gặp |
+| --- | --- |
+| Giá giữ trên đường VWAP đang dốc lên | Từ đầu phiên tới giờ bên mua làm chủ |
+| Giá giữ dưới đường VWAP đang dốc xuống | Bên bán làm chủ |
+| Giá cắt qua cắt lại một đường VWAP đi ngang | Phiên cân bằng, giằng co |
+| Giá ở rất xa VWAP | Đã căng so với trung bình ngày; có thể nghỉ, cũng có thể chạy tiếp |
+
+Một quy trình thận trọng để đánh nhịp hồi:
+
+<Steps>
+
+1. Xác định hướng ưu tiên từ khung thời gian lớn.
+2. Trong xu hướng tăng, chờ giá hồi về gần đường VWAP đang dốc lên.
+3. Đòi một phản ứng, như nến đóng lại trên đường hoặc giá phá đỉnh của nhịp hồi.
+4. Đặt dừng lỗ dưới đáy nhịp hồi, rồi tính khối lượng lệnh theo khoảng cách đó.
+5. Đứng ngoài nếu giá đã cắt qua lại VWAP nhiều lần.
+
+</Steps>
+
+VWAP cũng ghép được với
+[phá vỡ biên mở cửa](/price-action/opening-range-breakout/): cú phá lên khi giá đang nằm trên VWAP
+có mức trung bình ngày ủng hộ. Đó là bộ lọc, không phải bảo đảm.
+
+## Anchored VWAP và dải lệch chuẩn
+
+**[Anchored VWAP](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/anchored-vwap)**
+(VWAP neo) dùng cùng công thức nhưng bắt đầu từ một nến bạn chọn, như đỉnh hoặc đáy lớn, một khoảng
+trống giá hay ngày công bố lợi nhuận. Đường này có thể kéo qua nhiều ngày và cho biết giá trung bình
+của những người giao dịch kể từ sự kiện đó. Điểm yếu nằm ở chỗ neo: hãy chọn nó vì một lý do bạn
+nói được trước khi nhìn thấy đường.
+
+**Dải lệch chuẩn** là các đường cách VWAP một hoặc hai lần độ lệch chuẩn có trọng số khối lượng, ở
+cả trên và dưới. Dải nở ra khi giá phân tán xa trung bình. Giá chạm dải chưa phải tín hiệu đảo
+chiều; trong phiên có xu hướng, giá có thể bám dải hàng giờ. Mỗi nền tảng tính dải một kiểu.
+
+## Khi nào VWAP kém tác dụng
+
+- **Cuối phiên.** Mỗi nến mới chiếm phần ngày càng nhỏ trong tổng, nên đường phản ứng ngày càng
+  chậm. Thêm vào bảng trên một nến thứ sáu khối lượng 1.000, giá điển hình 110: VWAP đi từ 102,70
+  lên 103,36. Nếu trước đó đã khớp 100.000 với VWAP 102,70, cùng nến ấy chỉ đẩy lên khoảng 102,77.
+- **Mã thanh khoản thấp.** Vài lệnh, hoặc một lệnh lớn, đủ kéo lệch đường. Khối lượng ít thì mức
+  trung bình không đại diện được bao nhiêu.
+- **Vài phút đầu.** Mới có một hai nến thì VWAP gần như chính là giá.
+- **Khối lượng không đáng tin.** Forex giao ngay thường chỉ có số tick của một nhà cung cấp.
+- **Chart ngày, chart tuần.** VWAP phiên đặt lại mỗi ngày, ở các khung này hãy dùng bản neo.
+
+<Aside type="note" title="Với cổ phiếu Việt Nam">
+Các đợt khớp lệnh định kỳ mở cửa, đóng cửa và giao dịch thỏa thuận có thể mang khối lượng lớn. Hãy
+xem nguồn dữ liệu có tính các phần đó không trước khi so các giá trị VWAP.
+</Aside>
+
+## Trên pnfTrading dùng gì
+
+Danh sách chỉ báo của app không có VWAP. Với một câu hỏi gần giống, "khối lượng khớp nhiều nhất ở
+vùng giá nào?", hãy bật [`Volume-by-Price`](/indicators/volume-by-price/) ở `Chart Settings`, tab
+`Indicators`, mục `Volume`. Lớp này cho thấy phân bố theo giá trên biểu đồ P&F chứ không phải một
+đường trung bình, nên thanh dài nhất có thể nằm xa VWAP. Công cụ vẽ `Volume Profile` (PRO) đánh dấu
+mức khớp nhiều nhất trong đoạn bạn chọn, xem bài [Volume Profile](/indicators/volume-profile/).
+
+## Câu hỏi thường gặp
+
+### VWAP có phải hỗ trợ, kháng cự không?
+
+Nó là một mức trung bình. Giá hay phản ứng gần đó, có thể vì nhiều người cùng nhìn, nhưng cũng có
+lúc xuyên thẳng qua.
+
+### VWAP khác đường trung bình động thế nào?
+
+Đường trung bình đơn giản chia đều trọng số cho giá đóng cửa của một số nến cố định. VWAP lấy trọng
+số theo khối lượng và cộng dồn từ đầu phiên.
+
+### VWAP khác POC ở đâu?
+
+VWAP là giá trung bình. POC là đúng một mức giá khớp nhiều nhất. Hai mức chỉ trùng nhau khi phân bố
+khá đối xứng.
+
+### Nên tính trên khung nào?
+
+Nến ngắn như 1 hoặc 5 phút cho kết quả sát nhất. Nến càng dài thì giá điển hình càng đại diện thô
+cho các lệnh bên trong.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Volume Profile" icon="chart">
+    Toàn bộ phân bố khối lượng theo giá.
+
+    [Đọc bài →](/indicators/volume-profile/)
+  </Card>
+  <Card title="Volume-by-Price" icon="magnifier">
+    Khối lượng theo giá trên biểu đồ P&F.
+
+    [Đọc bài →](/indicators/volume-by-price/)
+  </Card>
+  <Card title="Phá vỡ biên mở cửa" icon="right-arrow">
+    Một thiết lập trong phiên hay đi cùng VWAP.
+
+    [Đọc bài →](/price-action/opening-range-breakout/)
+  </Card>
+  <Card title="Volume Spread Analysis" icon="open-book">
+    Nỗ lực và kết quả, từng nến một.
+
+    [Đọc bài →](/indicators/volume-spread-analysis/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các số liệu trong bài chỉ để minh hoạ
+> cách tính.

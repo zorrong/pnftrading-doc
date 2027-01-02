@@ -1,0 +1,179 @@
+---
+title: 'VWAP: what it is and how intraday traders use it'
+description: 'VWAP is the session average price weighted by volume. Get the formula, a hand-worked table, two intraday uses, anchored VWAP, bands and limits.'
+date: 2027-01-02
+sidebar:
+  order: 7
+  label: '7.7 VWAP'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+VWAP (Volume Weighted Average Price) is the average price of a session in which heavily traded
+prices count for more. Intraday traders use it two ways: as a yardstick for the price they got, and
+as context for whether the day is trading above or below its average. pnfTrading does not currently
+have a VWAP indicator.
+
+## The formula
+
+```
+typical price = (high + low + close) ÷ 3
+VWAP = sum of (typical price × volume) ÷ sum of volume
+```
+
+Both sums start again at each session's open and grow bar by bar.
+[StockCharts' ChartSchool](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/volume-weighted-average-price-vwap)
+describes this same bar-based version. Using every individual trade instead of typical price gives
+a slightly different, more exact figure, so platforms may not match to the last decimal.
+
+## Working it out by hand
+
+Five bars from one session (illustrative numbers):
+
+| Bar | High | Low | Close | Typical price | Volume | Price × volume | Cumulative price × volume | Cumulative volume | VWAP |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 102 | 99 | 102 | 101 | 5,000 | 505,000 | 505,000 | 5,000 | 101.00 |
+| 2 | 105 | 101 | 103 | 103 | 1,000 | 103,000 | 608,000 | 6,000 | 101.33 |
+| 3 | 105 | 100 | 101 | 102 | 1,000 | 102,000 | 710,000 | 7,000 | 101.43 |
+| 4 | 108 | 101 | 106 | 105 | 2,000 | 210,000 | 920,000 | 9,000 | 102.22 |
+| 5 | 109 | 105 | 107 | 107 | 1,000 | 107,000 | 1,027,000 | 10,000 | 102.70 |
+
+<CandleSketch
+  id="vwap-nam-nen"
+  title="Five candles with the session VWAP line"
+  caption="The line uses the values in the table. Illustrative numbers."
+  candles={[[100,102,99,102],[102,105,101,103],[103,105,100,101],[101,108,101,106],[106,109,105,107]]}
+  line={[101,101.33,101.43,102.22,102.7]}
+  lineLabel="VWAP"
+  volume={[5000,1000,1000,2000,1000]}
+  volumeLabel="Volume"
+/>
+
+A plain average of the five typical prices would be 103.6. VWAP is 102.7 because half of the
+volume traded in the first bar, near 101.
+
+## Use 1: a benchmark for your fills
+
+A large order can be judged against VWAP. Buying below it, or selling above it, means your average
+was better than the market's average for that period.
+
+Say you bought 2,000 shares at an average of 102.40 and VWAP for the same period was 102.70. You
+paid 0.30 per share less, about 0.29%. This is an after-the-fact score. It does not tell you the
+trade was a good idea, and price can still fall afterward.
+
+Compare like with like: if your order filled only in the afternoon, a full-day VWAP is the wrong
+yardstick.
+
+## Use 2: context for the session
+
+| Observation | Common reading |
+| --- | --- |
+| Price holds above a rising VWAP | Buyers have controlled the session so far |
+| Price holds below a falling VWAP | Sellers have controlled it |
+| Price keeps crossing a flat VWAP | Balanced, choppy day |
+| Price is far from VWAP | Stretched against the day's average; it may pause, or keep trending |
+
+A careful routine for trading pullbacks:
+
+<Steps>
+
+1. Decide the bias from the higher timeframe.
+2. In an uptrend, wait for a pullback toward a rising VWAP.
+3. Require a response, such as a close back above the line or a break of the pullback's high.
+4. Place the stop loss beyond the pullback low, then size the position from that distance.
+5. Stand aside if price has crossed VWAP back and forth several times.
+
+</Steps>
+
+VWAP also combines with the
+[opening range breakout](/en/price-action/opening-range-breakout/): a break upward while price is
+above VWAP has the day's average on its side. That is a filter, not a guarantee.
+
+## Anchored VWAP and bands
+
+**[Anchored VWAP](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/anchored-vwap)**
+uses the same formula but starts from a bar you choose, such as a major high or low, a gap or an
+earnings release. It can run across many days. It shows the average price of everyone who traded
+since that event. The weak point is the anchor itself: pick it for a reason you could state before
+seeing the line.
+
+**Standard deviation bands** are lines drawn one or two volume-weighted standard deviations above
+and below VWAP. They widen when prices spread out around the average. Price touching a band is not a
+reversal signal on its own; on a trend day it can ride the band for hours. Platforms differ in how
+they compute them.
+
+## When VWAP works poorly
+
+- **Late in the session.** Each new bar is a smaller share of the total, so the line reacts more and
+  more slowly. In the table, add a sixth bar of 1,000 at a typical price of 110: VWAP moves from
+  102.70 to 103.36. Had 100,000 already traded at a VWAP of 102.70, the same bar would move it only
+  to about 102.77.
+- **Thin symbols.** A few trades, or one large one, can drag the line. With little volume, the
+  average does not represent much of anything.
+- **The first minutes.** With only a bar or two, VWAP is almost the price itself.
+- **Unreliable volume.** Spot forex volume is usually a tick count from one provider.
+- **Daily and weekly charts.** Session VWAP resets every day, so use an anchored version there.
+
+<Aside type="note" title="Vietnamese stocks">
+The opening and closing call auctions and negotiated block trades can carry large volume. Check
+whether your data source includes them before comparing VWAP values.
+</Aside>
+
+## What to use in pnfTrading
+
+There is no VWAP in the app's indicator list. For a related question, "at which prices did most
+volume trade?", turn on [`Volume-by-Price`](/en/indicators/volume-by-price/) under `Chart Settings`,
+`Indicators` tab, `Volume`. It shows a distribution by price on the P&F chart, not an average line,
+so its thickest bar can sit far from VWAP. The `Volume Profile` drawing tool (PRO) marks the busiest
+price in a range you select; see [Volume Profile](/en/indicators/volume-profile/).
+
+## Frequently asked questions
+
+### Is VWAP a support or resistance level?
+
+It is an average. Price often reacts near it, possibly because many people watch it, but it can also
+slice straight through.
+
+### How is VWAP different from a moving average?
+
+A simple moving average weights each close equally over a fixed number of bars. VWAP weights by
+volume and accumulates from the session open.
+
+### How is VWAP different from POC?
+
+VWAP is an average price. The POC is the single price with the most volume. They coincide only when
+the distribution is fairly symmetrical.
+
+### Which timeframe should I compute it on?
+
+Short bars, such as 1 or 5 minutes, give the closest approximation. Longer bars make the typical
+price a rougher stand-in for the trades inside.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Volume Profile" icon="chart">
+    The full spread of volume by price.
+
+    [Read →](/en/indicators/volume-profile/)
+  </Card>
+  <Card title="Volume-by-Price" icon="magnifier">
+    Volume by price on the P&F chart.
+
+    [Read →](/en/indicators/volume-by-price/)
+  </Card>
+  <Card title="Opening range breakout" icon="right-arrow">
+    A session setup that pairs with VWAP.
+
+    [Read →](/en/price-action/opening-range-breakout/)
+  </Card>
+  <Card title="Volume Spread Analysis" icon="open-book">
+    Effort and result, bar by bar.
+
+    [Read →](/en/indicators/volume-spread-analysis/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The numbers here only illustrate the calculation.

@@ -1,0 +1,223 @@
+---
+title: 'Volume Profile: how to read it and which type to use'
+description: 'Read a Volume Profile through POC, Value Area, high and low volume nodes, pick the right range and profile shape, and open it in pnfTrading.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: '7.5 Volume Profile'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+A Volume Profile is a sideways histogram that shows how much volume traded at each price level over
+a range you choose. Read it in three passes: find the busiest price (POC), mark the zone holding
+most of the volume (Value Area), then note the thick and thin spots. The type to use depends on the
+question: one session for today's trading, many sessions or a hand-picked range for a larger
+structure.
+
+## Six terms to know first
+
+Definitions follow common charting usage, for example
+[TradingView's help page on volume profile](https://www.tradingview.com/support/solutions/43000502040-volume-profile-indicators-basic-concepts/).
+
+| Term | Meaning |
+| --- | --- |
+| POC (Point of Control) | The price level with the most volume |
+| Value Area | The zone around the POC holding a set share of the volume, usually 70% |
+| VAH | Value Area High, the top of that zone |
+| VAL | Value Area Low, the bottom of that zone |
+| HVN (High Volume Node) | A local peak in the histogram, where trade piled up |
+| LVN (Low Volume Node) | A local dip, where price passed with little trade |
+
+The 70% figure is a convention. It also appears in
+[Market Profile](https://en.wikipedia.org/wiki/Market_profile), the time-based method that J. Peter
+Steidlmayer developed at the Chicago Board of Trade.
+
+## Working out POC, VAH and VAL by hand
+
+Take 10,000 units of volume spread over ten price levels (illustrative numbers):
+
+| Price | Volume | Note |
+| --- | --- | --- |
+| 109 | 200 | |
+| 108 | 300 | |
+| 107 | 800 | |
+| 106 | 1,600 | VAH |
+| 105 | 2,400 | POC, also an HVN |
+| 104 | 1,800 | |
+| 103 | 1,300 | VAL |
+| 102 | 500 | LVN |
+| 101 | 700 | small HVN |
+| 100 | 400 | |
+
+The Value Area has to reach 70% of 10,000, which is 7,000:
+
+<Steps>
+
+1. Start at the POC, 105: 2,400.
+2. Compare the row above (106: 1,600) with the row below (104: 1,800). Add 104: 4,200.
+3. Next compare 106 (1,600) with 103 (1,300). Add 106: 5,800.
+4. Then compare 107 (800) with 103 (1,300). Add 103: 7,100, which passes 7,000. Stop.
+
+</Steps>
+
+So VAH is 106, VAL is 103, and the zone holds 71% of the volume. Some platforms add two rows at a
+time, so their edges can differ by a row or so.
+
+<CandleSketch
+  id="vp-poc-vah-val"
+  title="Price candles with a volume profile, POC, VAH and VAL"
+  caption="The histogram on the right matches the table above. Illustrative numbers."
+  candles={[[100.5,101.5,100,101.2],[101.2,103.5,101,103.2],[103.2,105.5,103,105],[105,106.3,104,104.3],[104.3,105.8,103.4,105.4],[105.4,107,104.8,106.2],[106.2,109,105.8,107.8],[107.8,108,104.6,105],[105,106,103.5,104],[104,105.6,103,105.2],[105.2,106.2,104.2,104.8],[104.8,105.4,103.8,105]]}
+  profile={[{price:109,size:200},{price:108,size:300},{price:107,size:800},{price:106,size:1600,tone:'up'},{price:105,size:2400,tone:'warn'},{price:104,size:1800,tone:'up'},{price:103,size:1300,tone:'up'},{price:102,size:500},{price:101,size:700},{price:100,size:400}]}
+  levels={[{price:106,label:'VAH',tone:'up'},{price:105,label:'POC',tone:'warn'},{price:103,label:'VAL',tone:'down'}]}
+/>
+
+In practice, traders treat the POC and the two edges as places to watch for a reaction. A close
+inside the Value Area says the market is still trading at accepted prices. A close outside it that
+holds says value may be moving. HVNs often slow price down, while LVNs are often crossed quickly or
+rejected. None of these is guaranteed.
+
+## Choosing the range: which type when
+
+The same method gives very different levels depending on which bars you feed it.
+
+| Type | Data included | Use it when |
+| --- | --- | --- |
+| Session | One trading day | You want yesterday's POC and value edges as references for today |
+| Intraday | A block inside the day, such as 4 hours or the morning | Conditions changed during the day, for example after a news release |
+| Long-term | Months or years | You want the heavy price zones behind a daily or weekly chart |
+| Composite | Several sessions merged | Price has moved sideways for days and you want one picture of that balance |
+| Fixed range | Bars you select yourself | You are studying one base, one rally or one pullback |
+
+A simple routine: use a long or composite profile to locate the big zones, then a session profile
+to see how price behaves when it reaches them. Decide the range before you look for levels. If you
+keep dragging the edges until the POC lands where you hoped, the profile tells you nothing.
+
+## Distribution shapes
+
+The outline of the histogram summarizes how the period traded.
+
+| Shape | Looks like | Common reading |
+| --- | --- | --- |
+| D (balanced) | One bulge in the middle | Two-sided trade around an agreed price |
+| P | Wide top, thin tail below | A fast rise, then trade settling higher; often short covering or strong buying |
+| b | Wide bottom, thin tail above | A fast drop, then trade settling lower; often long liquidation or strong selling |
+| Double distribution | Two bulges split by an LVN | Value jumped from one area to another |
+| Thin | Long and narrow, no clear peak | A one-way move with little time to trade at any level |
+
+<CandleSketch
+  id="vp-dang-d"
+  title="D-shaped balanced profile"
+  caption="D shape: volume gathers mid-range. Illustrative numbers."
+  candles={[[102,104,101.5,103.5],[103.5,105,102.5,103],[103,103.5,101,101.8],[101.8,103,100,102.5],[102.5,104.5,102,104],[104,106,103,103.5],[103.5,104,102,102.5],[102.5,103.8,101.8,103]]}
+  profile={[{price:100,size:2},{price:101,size:4},{price:102,size:7},{price:103,size:10,tone:'warn'},{price:104,size:7},{price:105,size:4},{price:106,size:2}]}
+/>
+
+<CandleSketch
+  id="vp-dang-p"
+  title="P-shaped profile"
+  caption="P shape: a quick rise, then trade near the top. Illustrative numbers."
+  candles={[[100,101.5,99.8,101.3],[101.3,103.5,101,103.3],[103.3,105.5,103,105.2],[105.2,106.5,104.5,105.5],[105.5,106,104,104.6],[104.6,106.2,104.2,105.8],[105.8,107,105,105.3],[105.3,106,104.4,105.4]]}
+  profile={[{price:100,size:1},{price:101,size:2},{price:102,size:2},{price:103,size:3},{price:104,size:7},{price:105,size:10,tone:'warn'},{price:106,size:8},{price:107,size:3}]}
+/>
+
+<CandleSketch
+  id="vp-dang-b"
+  title="b-shaped profile"
+  caption="b shape: a quick drop, then trade near the bottom. Illustrative numbers."
+  candles={[[107,107.2,105.5,105.7],[105.7,106,103.5,103.7],[103.7,104,101.5,101.8],[101.8,102.5,100.5,101.5],[101.5,103,101,102.4],[102.4,102.8,100.8,101.2],[101.2,102,100,101.7],[101.7,102.6,101,101.6]]}
+  profile={[{price:107,size:1},{price:106,size:2},{price:105,size:2},{price:104,size:3},{price:103,size:7},{price:102,size:10,tone:'warn'},{price:101,size:8},{price:100,size:3}]}
+/>
+
+<Aside type="caution" title="A letter shape is a hint">
+A P or a b describes what has already traded. The next session can continue or reverse it. Check the
+trend on a higher timeframe and wait for price to do something before you act.
+</Aside>
+
+## Opening it in pnfTrading
+
+pnfTrading offers two volume-at-price displays on the P&F chart.
+
+- **`Volume Profile` drawing tool (PRO).** Pick it on the left toolbar and drag a rectangle over the
+  columns and price range you want. You get the POC, the `VAH` and `VAL` lines for about 70% of the
+  volume, and the total. This is your fixed-range profile. See the Plans and features page for
+  access.
+- **[`Volume-by-Price` layer](/en/indicators/volume-by-price/).** Turn it on under `Chart Settings`,
+  `Indicators` tab, `Volume`. It covers all the P&F columns built for the selected data and draws
+  bars only, with no POC or Value Area lines.
+
+Both work from P&F column volume, split evenly across the boxes of each column, so treat the result
+as an estimate. For profiles by session, the [TPO chart](/en/indicators/tpo-market-profile/) has a
+`Volume profile` option (also estimated), and merging profiles there gives you a composite.
+
+## How it differs from TPO and footprint
+
+| Tool | Measures | Answers |
+| --- | --- | --- |
+| Volume Profile | Volume at each price over a range | Where did the trading happen? |
+| [TPO / Market Profile](/en/indicators/tpo-market-profile/) | Time blocks at each price | Where did price spend time? |
+| [Footprint](/en/indicators/footprint/) | Buy and sell volume at each price inside each candle | Who was more aggressive, and where? |
+
+A price can hold many TPO letters and little volume, for instance during a quiet lunch hour. A
+profile alone also does not split buyers from sellers; that is the footprint's job.
+
+## Limits you need to know
+
+- **Data quality varies.** Spot forex has no central exchange, so its volume is usually a tick
+  count from one provider.
+- **Built from bars, it is approximate.** Without trade-by-trade data, a tool has to guess how
+  volume spread across each bar's range.
+- **Levels move while the period is open.** Today's POC can shift until the session closes.
+- **Settings change the answer.** Row size, range and Value Area percentage all move the levels.
+
+## Frequently asked questions
+
+### Is the POC support or resistance?
+
+Neither by itself. It marks heavy past trade. Whether price holds there or goes through depends on
+what buyers and sellers do on the return visit.
+
+### Why is my Value Area different from another platform's?
+
+Check the data feed, the range, the row size, the percentage and the expansion rule. Any one of
+them can move VAH or VAL.
+
+### Which is better, session or composite?
+
+They answer different questions. Session profiles suit today's decisions; composites show the wider
+balance those sessions sit in.
+
+### Do I need Volume Profile if I already use VWAP?
+
+[VWAP](/en/indicators/vwap/) gives one average price. A profile shows the whole spread of volume.
+Two very different profiles can share the same average.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Volume-by-Price" icon="chart">
+    The volume layer on pnfTrading's P&F chart.
+
+    [Read →](/en/indicators/volume-by-price/)
+  </Card>
+  <Card title="TPO and Market Profile" icon="open-book">
+    Value measured by time.
+
+    [Read →](/en/indicators/tpo-market-profile/)
+  </Card>
+  <Card title="Footprint chart" icon="magnifier">
+    Bid, ask and delta inside each candle.
+
+    [Read →](/en/indicators/footprint/)
+  </Card>
+  <Card title="VWAP" icon="right-arrow">
+    The volume-weighted average price of the session.
+
+    [Read →](/en/indicators/vwap/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The numbers here only illustrate how to read the chart.

@@ -1,0 +1,224 @@
+---
+title: 'Volume Profile: cách đọc và nên chọn loại nào'
+description: 'Đọc Volume Profile qua POC, Value Area, vùng khối lượng dày và mỏng, chọn đúng phạm vi, nhận hình dạng phân bố và mở công cụ trên pnfTrading.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: '7.5 Volume Profile'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Volume Profile là biểu đồ thanh nằm ngang cho biết mỗi mức giá đã khớp bao nhiêu khối lượng trong
+đoạn bạn chọn. Đọc theo ba lượt: tìm mức giá khớp nhiều nhất (POC), khoanh vùng chứa phần lớn khối
+lượng (Value Area), rồi để ý chỗ dày và chỗ mỏng. Chọn loại nào tùy câu hỏi: một phiên cho giao
+dịch trong ngày, nhiều phiên hoặc đoạn tự chọn cho cấu trúc lớn hơn.
+
+## Sáu khái niệm cần biết
+
+Định nghĩa dưới đây theo cách dùng phổ biến, xem thêm
+[trang trợ giúp về volume profile của TradingView](https://www.tradingview.com/support/solutions/43000502040-volume-profile-indicators-basic-concepts/)
+(tiếng Anh).
+
+| Khái niệm | Nghĩa |
+| --- | --- |
+| POC (Point of Control) | Mức giá có khối lượng lớn nhất |
+| Value Area | Vùng quanh POC chứa một tỷ lệ khối lượng định trước, thường là 70% |
+| VAH | Cận trên của Value Area |
+| VAL | Cận dưới của Value Area |
+| HVN (High Volume Node) | Đỉnh cục bộ của phân bố, nơi giao dịch dồn lại |
+| LVN (Low Volume Node) | Chỗ trũng cục bộ, nơi giá đi qua mà khớp rất ít |
+
+Con số 70% là quy ước. Nó cũng có trong
+[Market Profile](https://en.wikipedia.org/wiki/Market_profile), phương pháp đo theo thời gian do
+J. Peter Steidlmayer phát triển tại sàn Chicago Board of Trade.
+
+## Tính tay POC, VAH và VAL
+
+Giả sử 10.000 đơn vị khối lượng trải trên mười mức giá (số minh họa):
+
+| Giá | Khối lượng | Ghi chú |
+| --- | --- | --- |
+| 109 | 200 | |
+| 108 | 300 | |
+| 107 | 800 | |
+| 106 | 1.600 | VAH |
+| 105 | 2.400 | POC, đồng thời là HVN |
+| 104 | 1.800 | |
+| 103 | 1.300 | VAL |
+| 102 | 500 | LVN |
+| 101 | 700 | HVN nhỏ |
+| 100 | 400 | |
+
+Value Area cần đạt 70% của 10.000, tức 7.000:
+
+<Steps>
+
+1. Bắt đầu từ POC 105: 2.400.
+2. So hàng ngay trên (106: 1.600) với hàng ngay dưới (104: 1.800). Lấy 104: tổng 4.200.
+3. So tiếp 106 (1.600) với 103 (1.300). Lấy 106: tổng 5.800.
+4. So 107 (800) với 103 (1.300). Lấy 103: tổng 7.100, đã vượt 7.000 nên dừng.
+
+</Steps>
+
+Vậy VAH là 106, VAL là 103, vùng này chứa 71% khối lượng. Một số nền tảng mỗi bước thêm hai hàng,
+nên hai cận có thể lệch chừng một hàng.
+
+<CandleSketch
+  id="vp-poc-vah-val"
+  title="Nến giá kèm volume profile, POC, VAH và VAL"
+  caption="Phân bố bên phải khớp với bảng ở trên. Số minh họa."
+  candles={[[100.5,101.5,100,101.2],[101.2,103.5,101,103.2],[103.2,105.5,103,105],[105,106.3,104,104.3],[104.3,105.8,103.4,105.4],[105.4,107,104.8,106.2],[106.2,109,105.8,107.8],[107.8,108,104.6,105],[105,106,103.5,104],[104,105.6,103,105.2],[105.2,106.2,104.2,104.8],[104.8,105.4,103.8,105]]}
+  profile={[{price:109,size:200},{price:108,size:300},{price:107,size:800},{price:106,size:1600,tone:'up'},{price:105,size:2400,tone:'warn'},{price:104,size:1800,tone:'up'},{price:103,size:1300,tone:'up'},{price:102,size:500},{price:101,size:700},{price:100,size:400}]}
+  levels={[{price:106,label:'VAH',tone:'up'},{price:105,label:'POC',tone:'warn'},{price:103,label:'VAL',tone:'down'}]}
+/>
+
+Khi giao dịch, POC và hai cận là những chỗ đáng chờ phản ứng. Giá đóng cửa trong Value Area cho
+thấy thị trường vẫn đang mua bán ở vùng được chấp nhận. Giá đóng cửa ra ngoài và trụ được ở đó cho
+thấy giá trị có thể đang dời đi. Ở HVN giá hay chậm lại, còn LVN thường bị vượt nhanh hoặc bị từ
+chối. Không điều nào trong số này là chắc chắn.
+
+## Chọn phạm vi: dùng loại nào khi nào
+
+Cùng một cách tính nhưng đưa vào dữ liệu khác nhau sẽ ra các mức rất khác nhau.
+
+| Loại | Dữ liệu được tính | Dùng khi |
+| --- | --- | --- |
+| Theo phiên | Một ngày giao dịch | Bạn lấy POC và cận giá trị hôm trước làm mốc cho hôm nay |
+| Trong phiên | Một khối trong ngày, như 4 giờ hoặc buổi sáng | Bối cảnh đổi giữa ngày, ví dụ sau một tin lớn |
+| Dài hạn | Nhiều tháng hoặc nhiều năm | Bạn cần các vùng giá dày nằm sau chart ngày, chart tuần |
+| Gộp nhiều phiên (composite) | Vài phiên nhập làm một | Giá đi ngang nhiều ngày và bạn muốn xem cả vùng cân bằng |
+| Đoạn tự chọn (fixed range) | Những nến bạn khoanh | Bạn đang xét một nền, một nhịp tăng hay một nhịp hồi |
+
+Một cách làm đơn giản: dùng profile dài hạn hoặc gộp để tìm vùng lớn, rồi dùng profile theo phiên
+để xem giá phản ứng thế nào khi tới đó. Hãy chốt phạm vi trước rồi mới đọc mức. Nếu cứ kéo mép cho
+tới khi POC rơi đúng chỗ mình mong thì phân bố không còn cho biết gì.
+
+## Các hình dạng phân bố
+
+Đường viền của phân bố tóm tắt cách đoạn đó được giao dịch.
+
+| Hình | Trông thế nào | Cách hiểu thường gặp |
+| --- | --- | --- |
+| D (cân bằng) | Phình một chỗ ở giữa | Hai bên mua bán quanh một mức được đồng thuận |
+| P | Đầu rộng ở trên, đuôi mảnh phía dưới | Tăng nhanh rồi giao dịch ở vùng cao; hay gặp khi phe bán khống mua lại hoặc cầu mạnh |
+| b | Đáy rộng, đuôi mảnh phía trên | Giảm nhanh rồi giao dịch ở vùng thấp; hay gặp khi phe mua thoát hàng hoặc cung mạnh |
+| Hai đỉnh (double distribution) | Hai chỗ phình ngăn bởi một LVN | Giá trị nhảy từ vùng này sang vùng khác |
+| Mỏng (thin) | Dài và hẹp, không có đỉnh rõ | Giá chạy một chiều, mức nào cũng khớp ít |
+
+<CandleSketch
+  id="vp-dang-d"
+  title="Phân bố cân bằng hình chữ D"
+  caption="Hình D: khối lượng dồn ở giữa biên độ. Số minh họa."
+  candles={[[102,104,101.5,103.5],[103.5,105,102.5,103],[103,103.5,101,101.8],[101.8,103,100,102.5],[102.5,104.5,102,104],[104,106,103,103.5],[103.5,104,102,102.5],[102.5,103.8,101.8,103]]}
+  profile={[{price:100,size:2},{price:101,size:4},{price:102,size:7},{price:103,size:10,tone:'warn'},{price:104,size:7},{price:105,size:4},{price:106,size:2}]}
+/>
+
+<CandleSketch
+  id="vp-dang-p"
+  title="Phân bố hình chữ P"
+  caption="Hình P: tăng nhanh rồi giao dịch gần đỉnh. Số minh họa."
+  candles={[[100,101.5,99.8,101.3],[101.3,103.5,101,103.3],[103.3,105.5,103,105.2],[105.2,106.5,104.5,105.5],[105.5,106,104,104.6],[104.6,106.2,104.2,105.8],[105.8,107,105,105.3],[105.3,106,104.4,105.4]]}
+  profile={[{price:100,size:1},{price:101,size:2},{price:102,size:2},{price:103,size:3},{price:104,size:7},{price:105,size:10,tone:'warn'},{price:106,size:8},{price:107,size:3}]}
+/>
+
+<CandleSketch
+  id="vp-dang-b"
+  title="Phân bố hình chữ b"
+  caption="Hình b: giảm nhanh rồi giao dịch gần đáy. Số minh họa."
+  candles={[[107,107.2,105.5,105.7],[105.7,106,103.5,103.7],[103.7,104,101.5,101.8],[101.8,102.5,100.5,101.5],[101.5,103,101,102.4],[102.4,102.8,100.8,101.2],[101.2,102,100,101.7],[101.7,102.6,101,101.6]]}
+  profile={[{price:107,size:1},{price:106,size:2},{price:105,size:2},{price:104,size:3},{price:103,size:7},{price:102,size:10,tone:'warn'},{price:101,size:8},{price:100,size:3}]}
+/>
+
+<Aside type="caution" title="Hình chữ chỉ là gợi ý">
+Chữ P hay chữ b mô tả những gì đã khớp. Phiên sau có thể đi tiếp hoặc đảo lại. Hãy xem xu hướng
+khung lớn và chờ giá hành động rồi mới quyết định.
+</Aside>
+
+## Mở trên pnfTrading
+
+Trên biểu đồ P&F, pnfTrading có hai cách xem khối lượng theo giá.
+
+- **Công cụ vẽ `Volume Profile` (PRO).** Chọn công cụ trên thanh bên trái rồi kéo hình chữ nhật
+  trùm các cột và khoảng giá cần đo. Bạn có POC, hai đường `VAH`, `VAL` bao khoảng 70% khối lượng
+  và tổng khối lượng. Đây là profile cho đoạn tự chọn. Quyền dùng xem ở trang
+  [Gói và tính năng](/getting-started/plans-and-features/).
+- **[Lớp `Volume-by-Price`](/indicators/volume-by-price/).** Bật ở `Chart Settings`, tab
+  `Indicators`, mục `Volume`. Lớp này tính trên toàn bộ cột P&F của dữ liệu đang chọn và chỉ vẽ
+  thanh, không có đường POC hay Value Area.
+
+Cả hai lấy khối lượng của từng cột P&F chia đều cho các ô trong cột, nên kết quả là ước tính. Muốn
+xem theo từng phiên, [biểu đồ TPO](/indicators/tpo-market-profile/) có tùy chọn `Volume profile`
+(cũng là ước tính), và gộp các profile ở đó cho ra một composite.
+
+## Khác TPO và footprint ở đâu
+
+| Công cụ | Đo cái gì | Trả lời câu hỏi |
+| --- | --- | --- |
+| Volume Profile | Khối lượng ở mỗi mức giá trong một đoạn | Giao dịch diễn ra ở đâu? |
+| [TPO / Market Profile](/indicators/tpo-market-profile/) | Số khối thời gian ở mỗi mức giá | Giá đã ở lại đâu lâu? |
+| [Footprint](/indicators/footprint/) | Khối lượng mua, bán ở từng mức giá trong mỗi nến | Bên nào chủ động hơn, tại mức nào? |
+
+Một mức giá có thể nhiều chữ TPO mà ít khối lượng, chẳng hạn trong giờ trưa vắng lệnh. Volume
+Profile cũng không tự tách bên mua và bên bán; việc đó là của footprint.
+
+## Giới hạn phải biết
+
+- **Chất lượng dữ liệu không đều.** Forex giao ngay không có sàn tập trung, nên khối lượng thường
+  là số tick của một nhà cung cấp.
+- **Dựng từ nến thì chỉ gần đúng.** Không có dữ liệu từng lệnh khớp, công cụ phải giả định khối
+  lượng trải thế nào trong biên độ mỗi nến.
+- **Mức còn thay đổi khi phiên chưa đóng.** POC hôm nay có thể dời tới tận cuối phiên.
+- **Cài đặt làm đổi kết quả.** Độ cao hàng, phạm vi và tỷ lệ Value Area đều làm các mức dịch đi.
+
+## Câu hỏi thường gặp
+
+### POC là hỗ trợ hay kháng cự?
+
+Bản thân nó chưa là gì cả. Nó đánh dấu nơi từng khớp nhiều. Giá trụ lại hay xuyên qua tùy vào hành
+động của bên mua và bên bán khi giá quay về.
+
+### Vì sao Value Area của tôi khác nền tảng khác?
+
+Hãy so nguồn dữ liệu, phạm vi, độ cao hàng, tỷ lệ phần trăm và quy tắc mở rộng. Chỉ một yếu tố
+khác cũng đủ làm VAH hoặc VAL lệch.
+
+### Nên dùng profile theo phiên hay composite?
+
+Hai loại trả lời hai câu hỏi. Profile theo phiên hợp với quyết định trong ngày; composite cho thấy
+vùng cân bằng rộng hơn chứa các phiên đó.
+
+### Đã dùng VWAP thì còn cần Volume Profile không?
+
+[VWAP](/indicators/vwap/) cho một mức giá trung bình. Profile cho thấy khối lượng trải ra sao. Hai
+phân bố rất khác nhau vẫn có thể cùng một mức trung bình.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Volume-by-Price" icon="chart">
+    Lớp khối lượng theo giá trên biểu đồ P&F của pnfTrading.
+
+    [Đọc bài →](/indicators/volume-by-price/)
+  </Card>
+  <Card title="TPO và Market Profile" icon="open-book">
+    Đo vùng giá trị bằng thời gian.
+
+    [Đọc bài →](/indicators/tpo-market-profile/)
+  </Card>
+  <Card title="Footprint chart" icon="magnifier">
+    Bid, ask và delta bên trong từng nến.
+
+    [Đọc bài →](/indicators/footprint/)
+  </Card>
+  <Card title="VWAP" icon="right-arrow">
+    Giá trung bình theo khối lượng của phiên.
+
+    [Đọc bài →](/indicators/vwap/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các số liệu trong bài chỉ để minh hoạ
+> cách đọc biểu đồ.

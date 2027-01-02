@@ -1,0 +1,190 @@
+---
+title: 'Volume Spread Analysis (VSA): reading volume and range'
+description: 'VSA compares volume, bar spread and closing position to judge supply and demand. Six setups, two worked examples, context rules and app links.'
+date: 2027-01-02
+sidebar:
+  order: 6
+  label: '7.6 VSA'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../../components/academy/CandleSketch.astro';
+
+Volume Spread Analysis (VSA) reads how much effort (volume) went into a bar and how much result it
+produced (range and close), to judge whether supply or demand has the upper hand. It is used to
+spot a rally running out of buyers, or selling that is being absorbed. The method is associated
+with Tom Williams, who built on Richard Wyckoff's work.
+
+## Where it comes from
+
+[Richard D. Wyckoff (1873–1934)](https://chartschool.stockcharts.com/table-of-contents/market-analysis/wyckoff-analysis-articles/the-wyckoff-method-a-tutorial)
+taught that effort and result should normally agree, and that a gap between them can warn of a
+change. Tom Williams, described in this
+[history of VSA](https://www.volumespreadanalysis.com/history.asp) as a former syndicate trader,
+turned that idea into bar-by-bar rules and began computerizing them in the early 1980s. That page
+comes from the VSA community itself, and the rules are a reading framework, not a tested law.
+
+## The three inputs
+
+| Input | How to measure it | What you compare it with |
+| --- | --- | --- |
+| Volume | Total traded in the bar | The recent bars, or a 20-bar average |
+| Spread | High minus low | The recent bars |
+| Close position | `(close − low) ÷ (high − low)` | 0 is the low, 1 is the high |
+
+In VSA, "spread" means the bar's range. It has nothing to do with the gap between bid and ask.
+
+Illustrative numbers: a bar with low 99.0, high 105.3 and close 103.2 has a spread of 6.3 and a
+close position of `(103.2 − 99.0) ÷ 6.3 = 0.67`. It closed in the upper part of its range.
+
+Call a bar "up" or "down" by comparing its close with the previous close.
+
+## Six situations to recognize
+
+| Name | What you see | Where it matters | Possible meaning |
+| --- | --- | --- | --- |
+| Effort without result | Very high volume, small progress or a narrow spread | After a long run, or at an old level | The other side is absorbing the orders |
+| No demand | Up bar, narrow spread, volume lower than the previous two bars | A bounce in a downtrend or under a supply zone | Buyers are not interested at these prices |
+| No supply | Down bar, narrow spread, volume lower than the previous two bars | A pullback in an uptrend or above a demand zone | Sellers have thinned out |
+| Stopping volume | Down bar, very high volume, close well off the low | After a sharp decline | Heavy buying met the selling |
+| Upthrust | Price pushes above a prior high, then closes near the low of the bar | At the top of a range | Breakout buyers were trapped |
+| Test | A dip into an area of earlier heavy selling, low volume, close near the high | After stopping volume or accumulation | Little supply is left there |
+
+"Very high" and "narrow" are relative. Pick a rule you can repeat, such as volume above twice the
+20-bar average, and keep it.
+
+## Example: no demand
+
+<CandleSketch
+  id="vsa-no-demand"
+  title="A no demand bar during a bounce in a downtrend"
+  caption="The narrow up bar trades less than either of the two bars before it. Illustrative numbers."
+  candles={[[110,110.5,107,107.5],[107.5,108,104,104.5],[104.5,106,104,105.6],[105.6,107,105.3,106.6],[106.6,107.2,106.2,106.7],[106.7,106.8,103,103.4]]}
+  volume={[900,1100,700,600,350,1000]}
+  volumeLabel="Volume"
+  marks={[{ bar: 4, side: 'above', label: 'No demand' }]}
+/>
+
+The fifth bar closes slightly higher, but its spread is only 1.0 and its volume is 350, against 700
+and 600 on the two bars before. The bounce has lost participation. The next bar falls on 1,000,
+which is the confirmation. Without that follow-through, the quiet bar means very little.
+
+## Example: stopping volume, then a test
+
+<CandleSketch
+  id="vsa-stopping-volume"
+  title="Stopping volume after a decline, followed by a low-volume test"
+  caption="A wide bar on heavy volume that closes far off its low, then a quiet dip. Illustrative numbers."
+  candles={[[112,112.5,109.5,110],[110,110.3,107,107.4],[107.4,107.8,104.5,105],[105,105.3,99,103.2],[103.2,104.5,102,104],[104,104.3,101.5,103.9],[103.9,107,103.7,106.6]]}
+  volume={[600,700,800,2600,900,400,1100]}
+  volumeLabel="Volume"
+  marks={[{ bar: 3, side: 'below', label: 'Stopping volume' }, { bar: 5, side: 'below', label: 'Test' }]}
+/>
+
+The fourth bar trades 2,600, more than three times the bar before it, yet closes at 0.67 of its
+range. Selling was large and price still recovered, so someone was buying. The test two bars later
+dips to 101.5 on just 400 and closes near its high. The strong bar that follows supports the
+reading. A trader using it might place the stop loss below 99, where the idea is clearly wrong.
+
+## Read the background first
+
+One bar alone says little. Work in this order:
+
+<Steps>
+
+1. **Trend.** What is the higher timeframe doing?
+2. **Location.** Is price at a [supply or demand zone](/en/supply-demand/how-to-draw-zones/), a
+   range edge, or a heavy area on a [Volume Profile](/en/indicators/volume-profile/)?
+3. **Signal bar.** Check volume, spread and close position together.
+4. **Confirmation.** Wait for the following bars to move the way the signal suggests.
+5. **Invalidation.** Decide which close would prove you wrong.
+
+</Steps>
+
+The same shape can mean opposite things. Heavy volume on a wide up bar may be a healthy breakout
+from a base, or a buying climax after a long rally.
+
+## VSA and the tools in pnfTrading
+
+pnfTrading has two related candle or volume features. Neither is a VSA scanner.
+
+- **`Volume Spike`** highlights unusual volume and has a `Higher Timeframe Spikes` option. It helps
+  you find bars worth a look; you still judge spread and close yourself.
+- **`Wyckoff Wave Signals`** works on whole swings (waves), not single bars. It uses some of the
+  same names with its own definitions.
+
+| Label in the app | pnfTrading's definition (wave-based) | VSA meaning here (bar-based) |
+| --- | --- | --- |
+| `NS` | A down wave whose sell volume is at most half the average of the last 5 down waves | A quiet, narrow down bar |
+| `ND` | The same rule for buy volume on up waves | A quiet, narrow up bar |
+| `UT` | An up wave that pokes slightly above the prior three waves and falls back, without higher buy volume | One bar that spikes above a high and closes low |
+| `SP` | Spring: the mirror of `UT` at a low | Not the same as a "test" |
+
+`NS` and `ND` are off by default. The lessons that explain these labels are available in Vietnamese
+only: Wyckoff Wave lesson 2 (delta, imbalance and exhaustion) and lesson 4 (springs, upthrusts,
+floors and ceilings). To see where volume sits by price, use
+[Volume-by-Price](/en/indicators/volume-by-price/).
+
+## Common mistakes
+
+- **Naming every bar.** Most bars carry no message.
+- **Skipping confirmation.** A "no supply" bar in a strong downtrend is often followed by more
+  supply.
+- **Comparing unlike volumes.** Opening and closing bars are naturally heavier than midday bars.
+- **Trusting weak data.** Spot forex volume is usually a tick count from one provider.
+- **Mixing definitions.** A `ND` label in the app and a VSA no demand bar are measured differently.
+
+<Aside type="note" title="Events distort volume">
+Index rebalancing, derivatives expiry and negotiated block trades can create huge volume with no
+message about supply and demand. Check the calendar before you read a spike.
+</Aside>
+
+## Frequently asked questions
+
+### Which timeframe works best?
+
+The rules can be applied to any timeframe with reliable volume. Daily bars are the easiest place to
+learn, because intraday volume has a strong time-of-day pattern.
+
+### Do I need delta or order flow data?
+
+No. Classic VSA uses only high, low, close and volume. A
+[footprint chart](/en/indicators/footprint/) can add detail about who was aggressive.
+
+### Is heavy volume on a down bar always bearish?
+
+No. If the close is far from the low after a long fall, it can be stopping volume. The following
+bars decide.
+
+### Can VSA be automated?
+
+The measurements can. The judgment about background and location is the hard part, and different
+scripts label the same chart differently.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Volume Profile" icon="chart">
+    See which prices attracted the most trade.
+
+    [Read →](/en/indicators/volume-profile/)
+  </Card>
+  <Card title="Volume-by-Price" icon="magnifier">
+    Volume by price on the P&F chart.
+
+    [Read →](/en/indicators/volume-by-price/)
+  </Card>
+  <Card title="Drawing supply and demand zones" icon="pencil">
+    The location that gives a VSA bar its meaning.
+
+    [Read →](/en/supply-demand/how-to-draw-zones/)
+  </Card>
+  <Card title="VWAP" icon="right-arrow">
+    A volume-weighted reference for the day.
+
+    [Read →](/en/indicators/vwap/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The numbers here only illustrate how to read the chart.

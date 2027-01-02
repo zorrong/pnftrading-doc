@@ -1,0 +1,191 @@
+---
+title: 'VSA (Volume Spread Analysis): đọc khối lượng và biên độ'
+description: 'VSA so khối lượng, biên độ nến và vị trí đóng cửa để xét cung cầu. Sáu tình huống, hai ví dụ, cách đọc theo bối cảnh và liên hệ với pnfTrading.'
+date: 2027-01-02
+sidebar:
+  order: 6
+  label: '7.6 VSA'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import CandleSketch from '../../../../components/academy/CandleSketch.astro';
+
+Volume Spread Analysis (VSA) xét một nến bỏ ra bao nhiêu nỗ lực (khối lượng) và thu được kết quả gì
+(biên độ, giá đóng cửa), để đánh giá bên cung hay bên cầu đang thắng thế. Người ta dùng nó để nhận
+ra một nhịp tăng đang cạn người mua, hoặc lực bán đang bị hấp thụ. Phương pháp gắn với tên Tom
+Williams, người phát triển từ công trình của Richard Wyckoff.
+
+## Nguồn gốc
+
+[Richard D. Wyckoff (1873–1934)](https://chartschool.stockcharts.com/table-of-contents/market-analysis/wyckoff-analysis-articles/the-wyckoff-method-a-tutorial)
+dạy rằng nỗ lực và kết quả thường phải tương xứng, khi hai thứ lệch nhau thì có thể sắp có thay
+đổi. Tom Williams, được một
+[trang tóm lược lịch sử VSA](https://www.volumespreadanalysis.com/history.asp) mô tả là từng giao
+dịch cho một nhóm đầu tư lớn (syndicate), đã biến ý đó thành quy tắc đọc từng nến và bắt đầu đưa
+vào máy tính đầu thập niên 1980. Trang này do chính cộng đồng VSA lập, và các quy tắc là một khung
+đọc chart chứ chưa phải quy luật đã được kiểm chứng.
+
+## Ba dữ liệu đầu vào
+
+| Dữ liệu | Cách đo | So với |
+| --- | --- | --- |
+| Khối lượng | Tổng khớp trong nến | Các nến gần đó, hoặc trung bình 20 nến |
+| Biên độ (spread) | Giá cao nhất trừ giá thấp nhất | Các nến gần đó |
+| Vị trí đóng cửa | `(đóng cửa − thấp nhất) ÷ (cao nhất − thấp nhất)` | 0 là đáy nến, 1 là đỉnh nến |
+
+Trong VSA, "spread" là biên độ nến, không liên quan tới chênh lệch giá mua và giá bán.
+
+Số minh họa: nến có đáy 99,0, đỉnh 105,3 và đóng cửa 103,2 thì biên độ là 6,3, vị trí đóng cửa là
+`(103,2 − 99,0) ÷ 6,3 = 0,67`. Nến đóng ở phần trên của biên độ.
+
+Gọi nến "tăng" hay "giảm" bằng cách so giá đóng cửa với giá đóng cửa nến trước.
+
+## Sáu tình huống cần nhận ra
+
+| Tên | Bạn thấy gì | Đáng chú ý ở đâu | Có thể mang nghĩa |
+| --- | --- | --- | --- |
+| Nỗ lực không có kết quả | Khối lượng rất lớn, giá nhích ít hoặc biên độ hẹp | Sau một nhịp dài, hoặc tại mức cũ | Bên đối diện đang hấp thụ lệnh |
+| No demand | Nến tăng, biên độ hẹp, khối lượng thấp hơn hai nến trước | Nhịp hồi trong xu hướng giảm, hoặc dưới vùng cung | Người mua không mặn mà ở giá này |
+| No supply | Nến giảm, biên độ hẹp, khối lượng thấp hơn hai nến trước | Nhịp chỉnh trong xu hướng tăng, hoặc trên vùng cầu | Lượng bán đã mỏng đi |
+| Stopping volume | Nến giảm, khối lượng rất lớn, đóng cửa cách xa đáy | Sau một đợt rơi mạnh | Lực mua lớn đã đỡ lực bán |
+| Upthrust | Giá vượt đỉnh cũ rồi đóng gần đáy nến | Ở biên trên của vùng đi ngang | Người mua đuổi phá vỡ bị kẹt |
+| Test | Nhúng xuống vùng từng bán mạnh, khối lượng thấp, đóng gần đỉnh | Sau stopping volume hoặc giai đoạn tích lũy | Ở đó còn rất ít hàng bán |
+
+"Rất lớn" và "hẹp" là so tương đối. Hãy chọn một quy tắc lặp lại được, ví dụ khối lượng trên hai lần
+trung bình 20 nến, rồi giữ nguyên.
+
+## Ví dụ: no demand
+
+<CandleSketch
+  id="vsa-no-demand"
+  title="Nến no demand trong nhịp hồi của xu hướng giảm"
+  caption="Nến tăng hẹp có khối lượng thấp hơn cả hai nến trước. Số minh họa."
+  candles={[[110,110.5,107,107.5],[107.5,108,104,104.5],[104.5,106,104,105.6],[105.6,107,105.3,106.6],[106.6,107.2,106.2,106.7],[106.7,106.8,103,103.4]]}
+  volume={[900,1100,700,600,350,1000]}
+  volumeLabel="Khối lượng"
+  marks={[{ bar: 4, side: 'above', label: 'No demand' }]}
+/>
+
+Nến thứ năm đóng cao hơn một chút, nhưng biên độ chỉ 1,0 và khối lượng 350, trong khi hai nến trước
+là 700 và 600. Nhịp hồi đã thiếu người tham gia. Nến kế tiếp giảm với khối lượng 1.000, đó là xác
+nhận. Nếu không có nhịp đi tiếp ấy, một nến vắng lệnh chẳng nói được nhiều.
+
+## Ví dụ: stopping volume rồi test
+
+<CandleSketch
+  id="vsa-stopping-volume"
+  title="Stopping volume sau đợt giảm, tiếp theo là nến test khối lượng thấp"
+  caption="Nến rộng, khối lượng lớn, đóng xa đáy, sau đó là một lần nhúng vắng lệnh. Số minh họa."
+  candles={[[112,112.5,109.5,110],[110,110.3,107,107.4],[107.4,107.8,104.5,105],[105,105.3,99,103.2],[103.2,104.5,102,104],[104,104.3,101.5,103.9],[103.9,107,103.7,106.6]]}
+  volume={[600,700,800,2600,900,400,1100]}
+  volumeLabel="Khối lượng"
+  marks={[{ bar: 3, side: 'below', label: 'Stopping volume' }, { bar: 5, side: 'below', label: 'Test' }]}
+/>
+
+Nến thứ tư khớp 2.600, hơn ba lần nến liền trước, nhưng đóng ở mức 0,67 của biên độ. Bán rất nhiều
+mà giá vẫn hồi lại, nghĩa là có người mua. Hai nến sau, nến test nhúng xuống 101,5 với khối lượng
+chỉ 400 rồi đóng gần đỉnh. Nến mạnh tiếp theo ủng hộ cách đọc này. Người giao dịch theo đó có thể
+đặt dừng lỗ dưới 99, mức mà nếu giá tới thì nhận định đã sai rõ ràng.
+
+## Đọc bối cảnh trước
+
+Một nến đứng riêng nói rất ít. Hãy đi theo thứ tự:
+
+<Steps>
+
+1. **Xu hướng.** Khung thời gian lớn đang làm gì?
+2. **Vị trí.** Giá có đang ở [vùng cung cầu](/supply-demand/how-to-draw-zones/), biên vùng đi ngang
+   hay vùng dày trên [Volume Profile](/indicators/volume-profile/) không?
+3. **Nến tín hiệu.** Xét khối lượng, biên độ và vị trí đóng cửa cùng lúc.
+4. **Xác nhận.** Chờ các nến sau đi đúng hướng mà tín hiệu gợi ý.
+5. **Điểm vô hiệu.** Định trước giá đóng cửa nào chứng tỏ bạn sai.
+
+</Steps>
+
+Cùng một dáng nến có thể mang hai nghĩa ngược nhau. Nến tăng rộng với khối lượng lớn có thể là phá
+vỡ khỏe khỏi nền, cũng có thể là cao trào mua sau một đợt tăng dài.
+
+## VSA và công cụ trong pnfTrading
+
+pnfTrading có hai tính năng gần với chủ đề này. Không cái nào là bộ quét VSA.
+
+- **`Volume Spike`** đánh dấu khối lượng đột biến và có mục `Higher Timeframe Spikes`. Nó giúp bạn
+  tìm nến đáng xem; biên độ và vị trí đóng cửa vẫn do bạn đánh giá.
+- **`Wyckoff Wave Signals`** làm việc với cả nhịp giá (sóng), không phải từng nến. Nó dùng một số
+  tên trùng với VSA nhưng định nghĩa riêng.
+
+| Nhãn trong app | Định nghĩa của pnfTrading (theo sóng) | Nghĩa VSA trong bài (theo nến) |
+| --- | --- | --- |
+| `NS` | Sóng giảm có khối lượng bán không quá một nửa trung bình 5 sóng giảm gần nhất | Một nến giảm hẹp, vắng lệnh |
+| `ND` | Quy tắc tương tự cho khối lượng mua của sóng tăng | Một nến tăng hẹp, vắng lệnh |
+| `UT` | Sóng tăng chọc nhẹ qua đỉnh ba sóng trước rồi rơi lại, khối lượng mua không tăng | Một nến vọt qua đỉnh rồi đóng thấp |
+| `SP` | Spring: bản đối xứng của `UT` ở đáy | Không đồng nghĩa với "test" |
+
+`NS` và `ND` mặc định tắt. Cách app tính các nhãn này xem ở
+[bài 2: delta, mất cân bằng và cạn lực](/indicators/wyckoff-wave-02-delta-imbalance-exhaustion/) và
+[bài 4: Spring, UpThrust, sàn và trần](/indicators/wyckoff-wave-04-spring-upthrust-floors-ceilings/).
+Muốn biết khối lượng nằm ở mức giá nào, dùng [Volume-by-Price](/indicators/volume-by-price/).
+
+## Lỗi thường gặp
+
+- **Gắn tên cho mọi nến.** Phần lớn nến không mang thông điệp gì.
+- **Bỏ bước xác nhận.** Sau một nến "no supply" giữa xu hướng giảm mạnh thường vẫn còn hàng bán.
+- **So những khối lượng không cùng loại.** Nến mở cửa và đóng cửa vốn nặng hơn nến giữa phiên.
+- **Tin dữ liệu yếu.** Khối lượng forex giao ngay thường chỉ là số tick của một nhà cung cấp.
+- **Trộn định nghĩa.** Nhãn `ND` trong app và nến no demand của VSA được đo khác nhau.
+
+<Aside type="note" title="Sự kiện làm méo khối lượng">
+Cơ cấu chỉ số, đáo hạn phái sinh và giao dịch thỏa thuận có thể tạo khối lượng rất lớn mà không nói
+gì về cung cầu. Hãy xem lịch trước khi đọc một cột khối lượng đột biến.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### Khung thời gian nào phù hợp nhất?
+
+Quy tắc áp dụng được cho mọi khung có khối lượng đáng tin. Nến ngày dễ học nhất, vì khối lượng
+trong phiên biến động mạnh theo giờ.
+
+### Có cần dữ liệu delta hay order flow không?
+
+Không. VSA cổ điển chỉ dùng giá cao, thấp, đóng cửa và khối lượng.
+[Footprint chart](/indicators/footprint/) có thể cho thêm chi tiết bên nào chủ động.
+
+### Nến giảm khối lượng lớn có phải luôn xấu?
+
+Không. Nếu sau một đợt rơi dài mà giá đóng cách xa đáy, đó có thể là stopping volume. Các nến sau
+sẽ quyết định.
+
+### Có tự động hóa VSA được không?
+
+Phần đo đạc thì được. Khó nhất là đánh giá bối cảnh và vị trí, và mỗi bộ chỉ báo lại gắn nhãn cùng
+một chart theo cách khác.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Volume Profile" icon="chart">
+    Xem mức giá nào hút nhiều giao dịch nhất.
+
+    [Đọc bài →](/indicators/volume-profile/)
+  </Card>
+  <Card title="Delta, mất cân bằng và cạn lực" icon="magnifier">
+    Nhãn `NS`, `ND` của Wyckoff Wave Signals.
+
+    [Đọc bài →](/indicators/wyckoff-wave-02-delta-imbalance-exhaustion/)
+  </Card>
+  <Card title="Cách vẽ vùng cung cầu" icon="pencil">
+    Vị trí làm cho một nến VSA có ý nghĩa.
+
+    [Đọc bài →](/supply-demand/how-to-draw-zones/)
+  </Card>
+  <Card title="VWAP" icon="right-arrow">
+    Mốc giá trung bình theo khối lượng trong ngày.
+
+    [Đọc bài →](/indicators/vwap/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Các số liệu trong bài chỉ để minh hoạ
+> cách đọc biểu đồ.
