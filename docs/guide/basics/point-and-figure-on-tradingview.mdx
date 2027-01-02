@@ -1,0 +1,171 @@
+---
+title: Point & Figure trên TradingView và pnfTrading
+description: 'Cách bật biểu đồ Point & Figure trên TradingView, các cài đặt khác pnfTrading ra sao, cách so hai bên cho công bằng và khi nào nên mở bên nào.'
+date: 2027-01-02
+sidebar:
+  order: 8
+  label: '2.8 P&F trên TradingView'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Trên TradingView, Point & Figure là một trong các loại biểu đồ: bạn chọn nó ở ô chọn loại biểu đồ, rồi
+đặt cách tính box size và reversal trong phần cài đặt. pnfTrading được làm xoay quanh P&F nên có thêm
+nhãn mẫu hình, mục tiêu đếm và vùng giá. Cùng một mã, hai bên có thể vẽ ra các cột khác nhau. Thông tin
+về TradingView trong bài được kiểm tra ngày 02/01/2027.
+
+## Bật P&F trên TradingView
+
+<Steps>
+
+1. Mở biểu đồ (TradingView gọi là Supercharts), chọn mã và khung thời gian.
+2. Trên thanh công cụ phía trên, mở `Chart type` và chọn Point & Figure.
+3. Mở cài đặt biểu đồ bằng nút `Settings` ở góc trên bên phải.
+4. Chọn cách gán box size (box size assignment method) và reversal amount.
+5. Kiểm tra nguồn giá (source). Mặc định là `Close`.
+
+</Steps>
+
+Bước 2 và 3 theo
+[hướng dẫn Supercharts](https://www.tradingview.com/support/solutions/43000746464-getting-started-with-supercharts/)
+của TradingView. Các tùy chọn lấy từ
+[trang trợ giúp Point & Figure](https://www.tradingview.com/support/solutions/43000502276-learn-using-point-and-figure-charts/).
+Menu có thể thay đổi, nếu giao diện bạn thấy khác thì theo trang trợ giúp mới nhất.
+
+## Các cài đặt của TradingView
+
+| Cài đặt | Trang trợ giúp mô tả |
+| --- | --- |
+| `ATR` | Box suy ra từ ATR của biểu đồ nến; độ dài mặc định 14 |
+| `Traditional` | Box size do bạn tự nhập |
+| `Percentage (LTP)` | Phần trăm của giá gần nhất, mặc định 1%, làm tròn theo bước giá; ô trong quá khứ có thể vẽ lại |
+| Reversal amount | Số ô cần thiết để mở cột mới |
+| Source | Mặc định `Close`, có thể chọn dữ liệu khác |
+| One step back building | Một cách dựng khác cho biểu đồ 1 ô |
+
+Chỗ dễ nhầm nhất là chữ `Traditional`. Ở TradingView, nó là một con số cố định bạn nhập vào. Ở
+pnfTrading, `Traditional` là bảng chia box theo bậc giá, còn con số tự nhập gọi là `Fixed`.
+
+## Đặt cạnh nhau
+
+| | TradingView | pnfTrading |
+| --- | --- | --- |
+| Cách tính box size | ATR, tự nhập, phần trăm | ATR, Fixed, Percentage, bảng Traditional, bảng Chartcraft |
+| Nguồn giá mặc định | `Close` | `H/L` |
+| Nhãn mẫu hình | Trang trợ giúp P&F không mô tả | Có sẵn mẫu cơ bản; nhóm nâng cao cần PRO hoặc VIP |
+| V-Count, H-Count | Trang trợ giúp P&F không mô tả | Lớp Price Targets, cần PRO hoặc VIP |
+| Vùng cung cầu | Trang trợ giúp P&F không mô tả | Lớp PnF Supply & Demand |
+| Cảnh báo | Có cảnh báo chung; trang P&F không mô tả cảnh báo theo mẫu hình | Cảnh báo theo giá hoặc mẫu hình cho từng mã; kênh nhận tùy gói |
+
+"Không mô tả" chỉ có nghĩa đúng như vậy. TradingView còn có kho script rất lớn do cộng đồng viết, một
+số có thể làm được các việc trên. Bạn nên tự kiểm tra tình trạng hiện tại. Quyền theo gói của
+pnfTrading xem ở trang [Gói và tính năng](/getting-started/plans-and-features/).
+
+## So sánh với cùng thông số
+
+<Steps>
+
+1. Cùng mã và cùng khung thời gian, ví dụ khung ngày.
+2. TradingView chọn `Traditional` với box `1`. pnfTrading chọn `Fixed` với `Value` bằng `1`.
+3. Reversal đặt `3` ở cả hai.
+4. Nguồn giá đặt `Close` ở cả hai. pnfTrading gọi cài đặt này là `Type`.
+5. Tắt One step back building.
+6. So vài cột cuối trước.
+
+</Steps>
+
+Con số ở trên chỉ để minh họa. Hãy chọn box hợp với mã bạn thử, cách chọn xem ở bài
+[Box size & Reversal](/basics/box-size-and-reversal/).
+
+<img
+  src="/assets/academy/pnf-chart-settings-panel.png"
+  alt="Bảng Chart Config của pnfTrading cho FPT với các ô Method, Value, Reversal, Type và các công tắc hiển thị"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+## Vì sao vẫn có thể lệch
+
+- **Dữ liệu.** Nhà cung cấp, cách chia phiên và cách điều chỉnh giá khác nhau làm từng cây nến khác đi.
+- **Độ dài lịch sử.** Biểu đồ P&F phụ thuộc điểm bắt đầu. Nến đầu tiên khác có thể làm lệch các cột đầu.
+- **Box theo ATR.** Hai bên có thể tính và làm tròn ATR khác nhau, nên `ATR(14)` chưa chắc ra cùng box.
+  Khi so sánh hãy dùng số cố định.
+- **Cột đang chạy.** Cột cuối còn đổi cho tới khi nến đóng. TradingView đánh dấu các cột dự phóng
+  (projected) ở khung trong ngày; pnfTrading tô màu khác cho cột đang hình thành.
+- **Biên ô.** Mỗi nền tảng có thể xếp một mức giá vào ô theo cách riêng.
+
+<Aside type="tip">
+Khi hai biểu đồ không khớp, hãy xem nguồn giá và box size trước tiên.
+</Aside>
+
+## Nên mở bên nào
+
+**TradingView là đủ** khi bạn cần xem nhanh P&F cạnh các loại biểu đồ khác, đã lưu hình vẽ và danh sách
+theo dõi ở đó, và tự đọc cột bằng mắt.
+
+**Mở pnfTrading** khi P&F là cơ sở ra quyết định và bạn muốn các
+[mẫu hình phá vỡ](/patterns/breakout-patterns/) được gắn nhãn sẵn,
+[mục tiêu V-Count](/price-targets/v-count/) được tính sẵn, hoặc vùng cung cầu dựng từ các cột.
+
+<img
+  src="/assets/academy/patterns-breakout-app.png"
+  alt="Biểu đồ P&amp;F FPT khung ngày trên pnfTrading với dấu mẫu hình trên cột và các đường xu hướng"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Dùng cả hai cũng hợp lý. Chỉ nên lấy một bên làm chuẩn cho tín hiệu, để khỏi chọn biểu đồ nào đang
+đồng ý với mình.
+
+## Giới hạn của bài so sánh này
+
+- Bài dựa trên trang trợ giúp công khai của TradingView, chưa thử từng tính năng ở mọi gói.
+- Quyền theo gói của cả hai bên có thể thay đổi.
+- Nhãn mẫu hình hay mục tiêu chỉ là công cụ phân tích. Không nền tảng nào biết trước một giao dịch sẽ
+  kết thúc ra sao.
+
+## Câu hỏi thường gặp
+
+### P&F của TradingView khác pnfTrading thì có phải vẽ sai?
+
+Không. Dữ liệu và quy ước khác thì cột khác. Hãy đặt cùng thông số trước đã.
+
+### TradingView có nguồn giá High/Low không?
+
+Trang trợ giúp nói mặc định là `Close` và bạn có thể chọn dữ liệu khác. Hãy xem danh sách lựa chọn
+ngay trong bảng cài đặt của bạn.
+
+### Có chép được box size từ bên này sang bên kia không?
+
+Được, dưới dạng số cố định. Đọc box đang dùng ở một bên rồi nhập vào `Traditional` của TradingView
+hoặc `Fixed` của pnfTrading.
+
+### Vì sao cột cũ trên TradingView của tôi bị đổi?
+
+Trang trợ giúp cảnh báo cách tính theo phần trăm có vẽ lại, vì box đi theo giá mới nhất.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Box size & Reversal" icon="setting">
+    Mỗi cách tính box size trong pnfTrading làm gì.
+
+    [Đọc bài →](/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="Mẫu hình phá vỡ" icon="open-book">
+    Cấu trúc cột đứng sau các nhãn.
+
+    [Đọc bài →](/patterns/breakout-patterns/)
+  </Card>
+  <Card title="V-Count" icon="right-arrow">
+    Mục tiêu giá đo từ một cột.
+
+    [Đọc bài →](/price-targets/v-count/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. TradingView là nhãn hiệu của chủ sở hữu;
+> đây là bài so sánh độc lập.

@@ -1,0 +1,189 @@
+---
+title: One-box reversal P&F charts
+description: 'How one-box reversal charts differ from three-box charts, why a classic column can hold both X and O, how pnfTrading draws it, and when to use it.'
+date: 2027-01-02
+sidebar:
+  order: 6
+  label: '2.6 One-box reversal'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import PnfSketch from '../../../../../components/academy/PnfSketch.astro';
+
+A one-box reversal chart turns as soon as price moves one box against the current column. It keeps
+much more detail than a three-box chart, which makes it useful for studying sideways ranges and for
+horizontal counts. The price is more noise and many very short columns.
+
+## Only the turning threshold changes
+
+Box size stays the same. What changes is the reversal distance, which is `box size × 1`. With a box
+of `1` (illustrative numbers), an X column topping at `43` turns as soon as price reaches `42`. On a
+[three-box chart](/en/basics/three-box-reversal/) the same column would need `40`.
+
+How large one box should be is a separate question, covered in
+[Box Size & Reversal](/en/basics/box-size-and-reversal/).
+
+## The classic convention: X and O can share a column
+
+Charting one box at a time by hand creates a problem: many columns would hold a single mark. The
+classic rule is to require at least two marks per column. When the current column has only one mark
+and price reverses, the new mark goes into that same column. TradingView describes this as its
+[One Step Back Building option](https://www.tradingview.com/support/solutions/43000564837-what-does-the-one-step-back-building-option-mean/)
+for 1-box charts.
+
+Take these prices with a box of `1`: 40, 43, 42, 44, 43, 42, 43, 42, 41.
+
+1. From 40 to 43 draws an X column.
+2. The drop to 42 starts a second column with one O.
+3. That column has only one mark, so the rise to 44 stays in it: X's go at 43 and 44, above the O.
+4. The fall to 42 happens from a column that already has several marks, so a new O column opens.
+5. The moves to 43 and then 42 and 41 produce one more column that again mixes X and O.
+
+<PnfSketch
+  id="one-box-classic"
+  title="Classic one-box chart with mixed X and O columns"
+  caption="Classic convention, box 1, reversal 1, illustrative numbers. Four columns."
+  base={40}
+  box={1}
+  columns={[
+    { type: 'X', from: 0, to: 3 },
+    { type: 'X', from: 3, to: 4, extra: [[2, 'O']] },
+    { type: 'O', from: 2, to: 3 },
+    { type: 'X', from: 3, to: 3, extra: [[2, 'O'], [1, 'O']] },
+  ]}
+/>
+
+## How pnfTrading draws the same prices
+
+pnfTrading opens a new column at every reversal when `Rev: 1`, even if that column ends up with one
+mark. A column therefore holds only X or only O, as stated in
+[what Point & Figure is](/en/basics/what-is-pnf/). That is pnfTrading's convention; the classic
+one-box chart is the exception to it.
+
+<PnfSketch
+  id="one-box-pnftrading"
+  title="The same prices with one mark type per column"
+  caption="pnfTrading convention, same prices. Six columns, two of them with a single mark."
+  base={40}
+  box={1}
+  columns={[
+    { type: 'X', from: 0, to: 3 },
+    { type: 'O', from: 2, to: 2 },
+    { type: 'X', from: 3, to: 4 },
+    { type: 'O', from: 2, to: 3 },
+    { type: 'X', from: 3, to: 3 },
+    { type: 'O', from: 1, to: 2 },
+  ]}
+/>
+
+You can see single-mark columns on a real chart too:
+
+<img
+  src="/assets/academy/reversal-1.png"
+  alt="Daily P&amp;F chart of FPT with box 1 and reversal 1 in pnfTrading: alternating narrow columns, several with a single X or O"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Keep this in mind when comparing platforms. Column counts will differ even when box size, reversal
+and price source all match.
+
+## One-box against three-box
+
+| | One-box | Three-box |
+| --- | --- | --- |
+| Columns in the example above | 6 in pnfTrading, 4 classic | 2 |
+| Noise | High | Lower |
+| Smallest turn shown | 1 box | 3 boxes |
+| Sideways range | Shows many internal swings | Compresses into a few columns |
+| Typical use | Range study, horizontal counts, short swings | Trend, breakouts, pattern reading |
+
+With reversal `3`, the prices above give one X column from 40 to 44 and one O column from 43 to 41.
+
+## Where one-box charts help
+
+**Reading a congestion zone.** Inside a range you can see how often each price was revisited and
+where the swings began to tighten.
+
+**Horizontal counts.** The [H-Count](/en/price-targets/h-count/) projects the width of a range. In
+pnfTrading the upside formula is `bottom + (width × reversal − 1)` boxes. For a range 8 columns
+wide, bottom `40`, box `1` and reversal `1`, the target is `40 + 7 = 47` (illustrative numbers).
+
+<Aside type="caution" title="Do not mix counts from two charts">
+Width depends on the chart you count on. A range that spans 8 columns at reversal `1` may span only
+2 or 3 at reversal `3`. Count, multiply and set invalidation on the same chart. pnfTrading also
+requires at least 5 columns by default, and Price Targets need a PRO or VIP plan.
+</Aside>
+
+**Where they do not help.** Descriptions of patterns such as Triple Top or Catapult are built around
+three-box columns, where each turn already cleared a meaningful distance. At one box, the same shape
+can appear from very small wiggles, so do not carry those readings over.
+
+## Turning it on in pnfTrading
+
+<Steps>
+
+1. Open a Point & Figure chart and click `Chart Settings`.
+2. In the `Settings` tab, find the `Box Size` group.
+3. Set `Reversal` to `1`.
+4. Check the info bar shows `Rev: 1`.
+5. If columns are too dense, increase the box size, or go back to `3`.
+
+</Steps>
+
+<Aside type="tip">
+When comparing `1` and `3`, set `Method` to `Fixed` and keep the same `Type`. Then the reversal is
+the only thing that changes.
+</Aside>
+
+## Limits to keep in mind
+
+- One-box charts turn often, and many turns lead nowhere.
+- A single-mark column is not a swing worth trading by itself.
+- Old books may assume the mixed-column rule. Check the convention before copying a count.
+- Lower reversal does not add data. The chart is still built from the candles of your timeframe.
+
+## Frequently asked questions
+
+### Why do some charts show X and O in the same column?
+
+They follow the classic one-box rule: a column needs at least two marks, so the first reversal from a
+single mark stays in place.
+
+### Does pnfTrading have that option?
+
+No. At `Rev: 1` every reversal opens a new column.
+
+### Should beginners start with one-box?
+
+Usually not. Learn the columns and signals on a three-box chart first, then add one-box to examine
+ranges more closely.
+
+### Can I use `Close` prices with reversal 1?
+
+Yes. `Close` removes intrabar wicks, which often cuts the number of very short columns.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Three-box reversal" icon="open-book">
+    The checking order and a session by session example.
+
+    [Read the article →](/en/basics/three-box-reversal/)
+  </Card>
+  <Card title="H-Count" icon="right-arrow">
+    How the width of a range becomes a price target.
+
+    [Read the article →](/en/price-targets/h-count/)
+  </Card>
+  <Card title="Box Size & Reversal" icon="setting">
+    The two settings that control chart sensitivity.
+
+    [Read the article →](/en/basics/box-size-and-reversal/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices and targets here are illustrative numbers
+> used to explain the method.

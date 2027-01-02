@@ -5,7 +5,7 @@ date: 2026-10-18
 sidebar:
   order: 4
   label: '2.4 Point & Figure vs Japanese Candlesticks'
-lastUpdated: 2026-12-25
+lastUpdated: 2027-01-02
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -90,6 +90,18 @@ columns — each column is a real trend, not one candle per day.
   every price level.
 - **Price gaps.** An opening gap is information about supply and demand outside the session, and
   candlesticks show it directly.
+
+## Trendlines: drawn by hand or set by rule
+
+On candlesticks you usually draw a trendline by connecting two or more lows or highs. Pick different
+points and you get a different slope, so two people looking at one symbol can easily end up with two
+lines.
+
+A [45° line on P&F](/en/trendlines/45-degree-lines/) needs only one starting point and then moves
+exactly one box per column. An illustrative example with a box size of 1: an `O` column bottoms at
+box `50` and qualifies to start a support line, so the line begins at box `49` and sits at box `54`
+five columns later. With the same data, box size and reversal, everyone gets the same line. The
+trade-off is that after a fast move the line can sit far from price and warn you late.
 
 ## When to use which
 

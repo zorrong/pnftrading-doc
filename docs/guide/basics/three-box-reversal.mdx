@@ -1,0 +1,202 @@
+---
+title: Biểu đồ P&F đảo chiều 3 ô hoạt động thế nào
+description: 'Vì sao Point & Figure thường đảo chiều 3 ô, và cột được vẽ ra sao qua từng phiên theo giá High/Low, kèm bảng dựng mười phiên từng bước.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: '2.5 Đảo chiều 3 ô'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import PnfSketch from '../../../../components/academy/PnfSketch.astro';
+
+Biểu đồ đảo chiều 3 ô chỉ mở cột mới khi giá đã quay đầu ít nhất ba ô tính từ đỉnh hoặc đáy của cột
+hiện tại. Nhịp ngược nào nhỏ hơn đều bị bỏ qua, nên bạn thấy ít cột hơn và ít cú đổi chiều giả hơn.
+Mỗi phiên chỉ có ba khả năng: kéo dài cột, đảo chiều, hoặc không vẽ gì.
+
+## Khoảng cách đảo chiều bằng box size nhân ba
+
+**Khoảng cách đảo chiều = box size × 3.** Với box size `2` (số minh họa), một cột X có đỉnh `140`
+chỉ kết thúc khi giá rơi về `134`. Giá lùi về `135` đã là năm điểm nhưng vẫn chưa đủ, biểu đồ giữ
+nguyên.
+
+| Box size | Khoảng cách đảo chiều | Đỉnh cột X | Giá cần chạm để đảo chiều |
+| --- | --- | --- | --- |
+| 0,5 | 1,5 | 42,0 | 40,5 trở xuống |
+| 1 | 3 | 76 | 73 trở xuống |
+| 2 | 6 | 140 | 134 trở xuống |
+
+Cột O thì ngược lại: giá phải tăng đủ ba ô tính từ đáy cột. Nếu bạn chưa quen cột X và cột O, hãy
+đọc [Point & Figure là gì](/basics/what-is-pnf/) trước. Cách chọn độ lớn của ô nằm ở bài
+[Box size & Reversal](/basics/box-size-and-reversal/).
+
+## Vì sao con số ba trở thành lựa chọn quen thuộc
+
+Có hai lý do thực tế:
+
+- **Lọc được các nhịp hồi nhỏ.** Giá đi ngược một hay hai ô không xuất hiện trên biểu đồ.
+- **Cột mới nào cũng cao ít nhất ba ô.** Biểu đồ gọn, hình dạng các cột dễ so với nhau.
+
+Quy ước này đã có từ lâu. StockCharts ChartSchool
+[ghi nhận A.W. Cohen với kiểu biểu đồ X/O đảo chiều 3 ô cổ điển](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/point-and-figure-charts/point-and-figure-basics/introduction-to-point-and-figure-charts),
+và pnfTrading vẫn dùng nó làm mặc định. Bài [Lịch sử P&F](/basics/history-of-point-and-figure/) kể
+quá trình đó. Số ba là một quy ước, bạn vẫn có thể đổi:
+[biểu đồ đảo chiều 1 ô](/basics/one-box-reversal/) giữ lại nhiều chi tiết hơn hẳn.
+
+## Thứ tự kiểm tra khi dùng giá High/Low
+
+Khi `Type` là `H/L`, mỗi phiên đưa vào hai mức giá, và kiểm tra mức nào trước sẽ quyết định kết quả:
+
+<Steps>
+
+1. **Thử kéo dài cột hiện tại.** Đang ở cột X thì nhìn giá cao nhất: đã với tới thêm ít nhất một ô
+   trên đỉnh cột chưa? Đang ở cột O thì nhìn giá thấp nhất.
+2. **Kéo dài được thì dừng.** Mức giá còn lại của phiên đó không dùng nữa.
+3. **Không kéo dài được mới xét đảo chiều.** Cột X: giá thấp nhất có nằm dưới đỉnh từ ba ô trở lên
+   không? Cột O: giá cao nhất có nằm trên đáy từ ba ô trở lên không?
+4. **Cả hai đều không thì không vẽ gì.**
+
+</Steps>
+
+Như vậy một phiên chỉ kéo dài hoặc đảo chiều, không bao giờ cả hai. Một cây nến biên độ rất rộng,
+vừa lập đỉnh mới vừa bị bán mạnh, hôm đó chỉ được thêm dấu X. Cú giảm chỉ lên biểu đồ nếu các phiên
+sau vẫn xác nhận.
+
+## Dựng biểu đồ qua mười phiên
+
+Box size `1`, reversal `3`, giá `H/L`, số minh họa. Biểu đồ đang bắt đầu bằng một cột X.
+
+| Phiên | High | Low | Kiểm tra gì | Hành động |
+| --- | --- | --- | --- | --- |
+| 1 | 73 | 70 | Cột khởi đầu | Vẽ X từ 70 tới 73 |
+| 2 | 75 | 72 | High thêm được hai ô | Kéo X lên 75 |
+| 3 | 75 | 73 | Không có ô mới; Low mới thấp hơn 75 hai ô | Không vẽ |
+| 4 | 76 | 72 | High chạm 76 | Kéo X lên 76; bỏ qua Low 72 |
+| 5 | 75 | 73 | Không có đỉnh mới; Low thấp hơn 76 đủ ba ô | Mở cột O từ 75 xuống 73 |
+| 6 | 75 | 71 | Low thêm được hai ô | Kéo O xuống 71 |
+| 7 | 73 | 71 | Không có đáy mới; High mới cao hơn 71 hai ô | Không vẽ |
+| 8 | 74 | 70 | Low chạm 70 | Kéo O xuống 70; bỏ qua High 74 |
+| 9 | 73 | 72 | Không có đáy mới; High cao hơn 70 đủ ba ô | Mở cột X từ 71 lên 73 |
+| 10 | 77 | 72 | High thêm được bốn ô | Kéo X lên 77 |
+
+Phiên 4 và phiên 8 là chỗ người vẽ tay hay nhầm. Cả hai cây nến đều đủ rộng để đảo chiều, nhưng cột
+vẫn kéo dài được nên bước xét đảo chiều không diễn ra.
+
+<PnfSketch
+  id="vi-du-ba-o"
+  title="Ba cột dựng từ bảng mười phiên"
+  caption="Box size 1, reversal 3, số minh họa. Cột O bắt đầu thấp hơn đỉnh đầu tiên một ô."
+  base={70}
+  box={1}
+  columns={[
+    { type: 'X', from: 0, to: 6 },
+    { type: 'O', from: 0, to: 5 },
+    { type: 'X', from: 1, to: 7 },
+  ]}
+  levels={[{ row: 6, label: 'Đỉnh đầu: 76' }]}
+  marks={[{ col: 2, side: 'above', label: 'Tín hiệu mua' }]}
+/>
+
+Ở phiên 10, cột thứ ba có dấu X tại `77`, cao hơn đỉnh cột X đầu tiên một ô. Đó là tín hiệu mua cơ
+bản, thuộc nhóm [mẫu hình phá vỡ](/patterns/breakout-patterns/).
+
+## Vì sao cột mới lệch đi một ô
+
+Cột mới không bắt đầu ngang hàng với đỉnh hoặc đáy cũ. Cột đầu có đỉnh `76` nên cột O bắt đầu ở
+`75`. Cột O có đáy `70` nên cột X kế tiếp bắt đầu ở `71`.
+
+Ô ở đỉnh hoặc đáy đã có dấu của cột cũ. Cột mới ghi lại đoạn giá rời khỏi đó, tính từ một hàng dưới
+đỉnh hoặc một hàng trên đáy. Vì vậy cú đảo chiều nào trên biểu đồ 3 ô cũng hiện ít nhất ba dấu.
+
+## Cùng một mã, đảo chiều 1 ô và 3 ô
+
+Hai ảnh là FPT khung 1 ngày, box cố định `1`, chỉ khác reversal.
+
+<CardGrid>
+  <Card title="Reversal = 1">
+    <img
+      src="/assets/academy/reversal-1.png"
+      alt="Biểu đồ P&amp;F FPT khung ngày, box 1, reversal 1: nhiều cột hẹp, có cột chỉ một dấu"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+  <Card title="Reversal = 3">
+    <img
+      src="/assets/academy/reversal-3.png"
+      alt="Biểu đồ P&amp;F FPT khung ngày, box 1, reversal 3: ít cột hơn nhiều, cột nào cũng từ ba ô"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+</CardGrid>
+
+## Được gì, mất gì
+
+| | Được | Mất |
+| --- | --- | --- |
+| Nhiễu | Dao động nhỏ biến mất | Vài nhịp bạn muốn thấy cũng biến mất |
+| Số cột | Ít, dễ lướt qua | Ít chi tiết bên trong vùng đi ngang |
+| Thời điểm | Ít đổi chiều vội | Xác nhận đảo chiều trễ ba ô |
+| Dừng lỗ | Mức cấu trúc rõ | Mức đó thường nằm xa giá hơn |
+
+Cái giá của việc vào muộn đo được. Trong ví dụ, biểu đồ chỉ nhận cú quay đầu ở `73`, thấp hơn đỉnh
+`76` ba điểm. Với box `1,46` của FPT theo `ATR(14)`, ba ô là `4,38` điểm.
+
+## Lỗi thường gặp
+
+- **Xét đảo chiều trước.** Gặp nến biên rộng sẽ sinh ra một cột không nên có.
+- **Đếm ba ô từ giá mới nhất.** Phải đếm từ đỉnh hoặc đáy của cột đang chạy.
+- **Cho cột mới bắt đầu ngang đỉnh cũ.** Nó bắt đầu lùi lại một ô.
+- **Lẫn hai nguồn giá.** Cùng dữ liệu, biểu đồ `Close` và `H/L` có thể khác nhau.
+
+<Aside type="note" title="Cột cuối vẫn còn thay đổi được">
+Khi phiên chưa đóng, cột cuối cùng chưa chốt. Hãy đánh giá tín hiệu sau khi cây nến liên quan đã
+đóng cửa.
+</Aside>
+
+## Câu hỏi thường gặp
+
+### Reversal 3 có phải lúc nào cũng tốt nhất?
+
+Không. Đó là mặc định hợp lý, cân bằng giữa chi tiết và nhiễu. Chọn `1` hoặc `2` thì biểu đồ phản ứng
+sớm hơn và nhiều cột hơn, trong đó nhiều cột không dẫn tới đâu.
+
+### Một phiên có thể tạo hai cột không?
+
+Với thứ tự kiểm tra ở trên thì không. Một phiên hoặc kéo dài, hoặc đảo chiều, và có thể thêm nhiều ô
+trong lần đó.
+
+### Giá đi ngược hai ô rồi quay lại thì sao?
+
+Biểu đồ không đổi. Cột vẫn mở và có thể kéo dài tiếp như chưa hề có nhịp hồi.
+
+### Đổi reversal có làm đổi box size không?
+
+Không. Đó là hai cài đặt riêng. Reversal chỉ quy định cần bao nhiêu ô để đổi chiều.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Đảo chiều 1 ô" icon="setting">
+    Biến thể nhạy hơn và cột trộn cả X lẫn O.
+
+    [Đọc bài →](/basics/one-box-reversal/)
+  </Card>
+  <Card title="Box size & Reversal" icon="open-book">
+    Năm phương pháp tính box size và cách chọn.
+
+    [Đọc bài →](/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="Mẫu hình phá vỡ" icon="right-arrow">
+    Đọc gì từ các cột sau khi đã vẽ xong.
+
+    [Đọc bài →](/patterns/breakout-patterns/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá trong bài là số minh họa để giải
+> thích cách dựng biểu đồ.

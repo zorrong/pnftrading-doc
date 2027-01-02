@@ -1,0 +1,207 @@
+---
+title: How three-box reversal P&F charts work
+description: 'Why Point & Figure usually reverses on three boxes, and how columns are built session by session with High/Low prices, with a worked ten-session table.'
+date: 2027-01-02
+sidebar:
+  order: 5
+  label: '2.5 Three-box reversal'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import PnfSketch from '../../../../../components/academy/PnfSketch.astro';
+
+A three-box reversal chart starts a new column only after price has turned back by at least three
+boxes from the extreme of the current column. Anything smaller is ignored, so you see fewer columns
+and fewer false turns. Each session either extends the current column, reverses it, or changes
+nothing.
+
+## The reversal distance is box size times three
+
+**Reversal distance = box size × 3.** With a box size of `2` (illustrative numbers), an X column
+topping at `140` ends only when price falls to `134`. A dip to `135` is five points, which is still
+not enough, and the chart stays as it is.
+
+| Box size | Reversal distance | X column top | Price needed to reverse |
+| --- | --- | --- | --- |
+| 0.5 | 1.5 | 42.0 | 40.5 or lower |
+| 1 | 3 | 76 | 73 or lower |
+| 2 | 6 | 140 | 134 or lower |
+
+An O column is the mirror image: price has to rise three boxes from its bottom. If you are new to X
+and O columns, start with [what Point & Figure is](/en/basics/what-is-pnf/). How to pick the box
+itself is covered in [Box Size & Reversal](/en/basics/box-size-and-reversal/).
+
+## Why three boxes became the usual choice
+
+Two things make the three-box setting practical:
+
+- **It filters small pullbacks.** A one or two box move against the column never shows up.
+- **Every new column is at least three boxes tall.** The chart stays compact and column shapes are
+  easy to compare.
+
+The convention is old. StockCharts ChartSchool
+[credits A.W. Cohen with the classic three-box X and O chart](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/point-and-figure-charts/point-and-figure-basics/introduction-to-point-and-figure-charts),
+and it is still the default in pnfTrading. The [history of P&F](/en/basics/history-of-point-and-figure/)
+shows how it got there. Three is a convention, not a law: the
+[one-box reversal chart](/en/basics/one-box-reversal/) keeps far more detail.
+
+## The order of checks on High/Low data
+
+With `Type` set to `H/L`, each session gives two prices, and the order in which they are checked
+matters:
+
+<Steps>
+
+1. **Try to extend the current column.** In an X column, look at the high. Has it reached at least
+   one new box above the top? In an O column, look at the low.
+2. **If it extends, stop there.** The other price of that session is not used.
+3. **If it does not extend, check for a reversal.** In an X column, is the low three boxes or more
+   below the top? In an O column, is the high three boxes or more above the bottom?
+4. **If neither is true, draw nothing.**
+
+</Steps>
+
+So a session can extend or reverse, never both. A very wide bar that makes a new high and then sells
+off hard only adds X's that day. The fall is picked up later, if later sessions still confirm it.
+
+## A ten-session worked example
+
+Box size `1`, reversal `3`, `H/L` prices, illustrative numbers. The chart begins in an X column.
+
+| Session | High | Low | What gets checked | Action |
+| --- | --- | --- | --- | --- |
+| 1 | 73 | 70 | Starting column | X from 70 to 73 |
+| 2 | 75 | 72 | High reaches two new boxes | Extend X to 75 |
+| 3 | 75 | 73 | No new box; low is only 2 below 75 | Nothing |
+| 4 | 76 | 72 | High reaches 76 | Extend X to 76; the low of 72 is ignored |
+| 5 | 75 | 73 | No new high; low is 3 below 76 | New O column from 75 down to 73 |
+| 6 | 75 | 71 | Low reaches two new boxes | Extend O to 71 |
+| 7 | 73 | 71 | No new low; high is only 2 above 71 | Nothing |
+| 8 | 74 | 70 | Low reaches 70 | Extend O to 70; the high of 74 is ignored |
+| 9 | 73 | 72 | No new low; high is 3 above 70 | New X column from 71 up to 73 |
+| 10 | 77 | 72 | High reaches four new boxes | Extend X to 77 |
+
+Sessions 4 and 8 are the ones people get wrong by hand. Both bars were wide enough to reverse, but
+the column could still extend, so the reversal was never checked.
+
+<PnfSketch
+  id="three-box-example"
+  title="Three columns built from the ten-session table"
+  caption="Box size 1, reversal 3, illustrative numbers. The O column starts one box under the first top."
+  base={70}
+  box={1}
+  columns={[
+    { type: 'X', from: 0, to: 6 },
+    { type: 'O', from: 0, to: 5 },
+    { type: 'X', from: 1, to: 7 },
+  ]}
+  levels={[{ row: 6, label: 'First top: 76' }]}
+  marks={[{ col: 2, side: 'above', label: 'Buy signal' }]}
+/>
+
+In session 10 the third column prints an X at `77`, one box above the first X column's top. That is
+a basic buy signal, one of the [breakout patterns](/en/patterns/breakout-patterns/).
+
+## Why a new column is offset by one box
+
+A new column never starts on the same row as the old extreme. The first column topped at `76`, so
+the O column starts at `75`. The O column bottomed at `70`, so the next X column starts at `71`.
+
+The box at the extreme already holds a mark from the old column. The new column records the movement
+away from it, beginning one row below a top or one row above a bottom. That is why a fresh reversal
+on a three-box chart shows at least three marks.
+
+## One box or three: the same symbol
+
+Both images show FPT on the daily timeframe with a fixed box size of `1`. Only the reversal differs.
+
+<CardGrid>
+  <Card title="Reversal = 1">
+    <img
+      src="/assets/academy/reversal-1.png"
+      alt="Daily P&amp;F chart of FPT, box 1, reversal 1: many narrow columns, some holding a single mark"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+  <Card title="Reversal = 3">
+    <img
+      src="/assets/academy/reversal-3.png"
+      alt="Daily P&amp;F chart of FPT, box 1, reversal 3: far fewer columns, each at least three boxes tall"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+  </Card>
+</CardGrid>
+
+## What you gain and what you give up
+
+| | Gain | Cost |
+| --- | --- | --- |
+| Noise | Small swings disappear | Some swings you care about disappear too |
+| Columns | Fewer, easier to scan | Less detail inside a sideways range |
+| Timing | Fewer premature turns | The turn is confirmed three boxes late |
+| Stops | Structure levels are clear | Levels are often farther from price |
+
+The late entry is easy to measure. In the example, the chart only admits the turn at `73`, three
+points under the high of `76`. With the FPT box of `1.46` from `ATR(14)`, three boxes are
+`4.38` points.
+
+## Common mistakes
+
+- **Checking the reversal first.** On an outside bar this produces a column that should not exist.
+- **Counting three boxes from the latest price.** Count from the extreme of the current column.
+- **Starting the new column level with the old extreme.** It starts one box back.
+- **Mixing price types.** A `Close` chart and an `H/L` chart of the same data can differ.
+
+<Aside type="note" title="The last column can still change">
+Within a running session the last column is not final. Judge a signal after the candle it depends on
+has closed.
+</Aside>
+
+## Frequently asked questions
+
+### Is three always the best reversal?
+
+No. It is a sensible default that balances detail and noise. A value of `1` or `2` reacts sooner and
+produces more columns, including more that lead nowhere.
+
+### Can a single session create two columns?
+
+Not with the checking order described here. One session extends or reverses, and it can add several
+boxes while doing either.
+
+### What if price moves two boxes against the column and comes back?
+
+Nothing happens. The column stays open, and it can keep extending as if the pullback never occurred.
+
+### Does reversal change the box size?
+
+No. Box size and reversal are separate settings. Reversal only sets how many boxes are needed to
+turn.
+
+## Further reading
+
+<CardGrid>
+  <Card title="One-box reversal" icon="setting">
+    The more sensitive variant and the mixed X and O column.
+
+    [Read the article →](/en/basics/one-box-reversal/)
+  </Card>
+  <Card title="Box Size & Reversal" icon="open-book">
+    Five box size methods and how to choose between them.
+
+    [Read the article →](/en/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="Breakout patterns" icon="right-arrow">
+    What to do with the columns once they are drawn.
+
+    [Read the article →](/en/patterns/breakout-patterns/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. The prices in this article are illustrative numbers
+> used to explain chart construction.

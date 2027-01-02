@@ -1,0 +1,133 @@
+---
+title: A history of Point & Figure charting
+description: 'How Point & Figure began, who shaped the way it is drawn today, and what changed from handwritten figures to X and O columns built by software.'
+date: 2027-01-02
+sidebar:
+  order: 7
+  label: '2.7 History of P&F'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Point & Figure goes back at least to the 1890s, when traders wrote prices down by hand in columns.
+Several people shaped it since: early writers who described it, A.W. Cohen and his firm Chartcraft
+who popularized the three-box X and O style, and later authors such as Thomas Dorsey and Jeremy du
+Plessis. No single inventor is firmly documented.
+
+## A timeline you can check
+
+| Year | Who | Contribution | Source |
+| --- | --- | --- | --- |
+| 1898 | "Hoyle", a pen name | *The Game in Wall Street*, one of the first known references to this kind of chart | [StockCharts](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/point-and-figure-charts/point-and-figure-basics/introduction-to-point-and-figure-charts) |
+| 1933 | Victor de Villiers | Described as the first book dedicated to Point & Figure | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| 1940s | Chartcraft | Popularized the method in the United States | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| 1947 | A.W. Cohen | Book on the three-point reversal and high/low methods | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| 1960s | Chartcraft | Produced charts on an IBM System/360 computer | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| Early 1980s | Jeremy du Plessis, Indexia | Automated P&F charting in the UK | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| 1995 | Thomas J. Dorsey | *Point & Figure Charting*, first edition, Wiley | [Book record](https://www.schweitzer-online.de/en/buch/Dorsey/Point-Figure-Charting/9780471119616/A28096483/) |
+| 2005 | Jeremy du Plessis | *The Definitive Guide to Point and Figure*, Harriman House | [Book record](https://ca.biblio.com/9781897597637) |
+
+Treat "first" with care. It means the earliest work these sources know of, and older notes may well
+have existed unpublished.
+
+## Before X and O: charts made of figures
+
+The early versions were literally written with numbers, which is why they were called figure charts.
+A chartist noted each price in a column and began the next column when direction changed. Over time
+the numbers gave way mostly to X's, with a few numbers kept as markers
+([StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/point-and-figure-charts/point-and-figure-basics/introduction-to-point-and-figure-charts)).
+
+You can still see that habit today. On a pnfTrading chart the digits `1` to `9` and the letters
+`A`, `B`, `C` inside columns mark the month, because the horizontal axis does not measure time.
+
+## From one box to three
+
+The older style reversed on a single box. StockCharts credits Cohen with the classic
+[three-box reversal](/en/basics/three-box-reversal/) chart in X and O, and he wrote several books on
+the three-point reversal method. The change made daily upkeep much lighter: fewer turns meant fewer
+new columns to draw.
+
+| Style | Turns after | What it suits |
+| --- | --- | --- |
+| One-box | 1 box against the column | Fine detail inside ranges |
+| Three-box | 3 boxes against the column | Trends and column patterns |
+
+Dorsey's 1995 book brought the method, together with Chartcraft's traditional box scale, to a wider
+readership.
+
+## From pencil to software
+
+Hand charting needed only squared paper and the price page of a newspaper. StockCharts notes that a
+practiced chartist could update more than 50 charts a day in under an hour.
+
+Computers changed the workload, not the rules:
+
+1. **1960s:** Chartcraft printed charts with a mainframe.
+2. **1980s:** personal computer software made charting available to more traders.
+3. **Today:** a browser redraws a chart in moments when you change the box size or reversal.
+
+The new freedom has a catch. It is easy to try settings until the past looks convenient. A hand
+chartist had to commit to one scale and live with it.
+
+## What from the pencil era still holds
+
+- **Record only meaningful moves.** A quiet market adds nothing to the chart.
+- **Fix your scale before you read.** Write down box size, reversal and price source, then keep them.
+- **Read columns against earlier columns.** Higher tops and lower bottoms matter more than any
+  single mark.
+- **Keep the chart simple.** The method started as a way to follow many stocks with little effort.
+
+If you want to try the old discipline, chart one symbol by hand for two weeks with a box of your
+choice. Then compare your drawing with the software version and explain every difference.
+
+## Where to go next
+
+The [Point & Figure Academy](/en/pnf-academy/) lays out a learning path. For the basic construction
+rules, read [what Point & Figure is](/en/basics/what-is-pnf/).
+
+## Frequently asked questions
+
+### Did Charles Dow invent Point & Figure?
+
+His name often appears in retellings. We have not found a firm original source that shows he
+invented it, so this timeline does not credit him with that.
+
+### Is Point & Figure related to Renko?
+
+Both ignore time and draw only when price moves far enough. They use different construction rules
+and are not interchangeable.
+
+### Why X and O?
+
+They are quick to write by hand and easy to tell apart: one marks rising columns, the other falling
+columns.
+
+### Which book should I read first?
+
+Dorsey's book is an approachable introduction. Du Plessis covers construction, counts and history in
+much more depth, including a
+[second edition from 2012](https://harriman-house.com/the-definitive-guide-to-point-and-figure).
+
+## Further reading
+
+<CardGrid>
+  <Card title="What is Point & Figure?" icon="open-book">
+    The construction rules and a five-step reading method.
+
+    [Read the article →](/en/basics/what-is-pnf/)
+  </Card>
+  <Card title="Three-box reversal" icon="setting">
+    The classic setting, built session by session.
+
+    [Read the article →](/en/basics/three-box-reversal/)
+  </Card>
+  <Card title="P&F Academy" icon="right-arrow">
+    All the theory lessons in order.
+
+    [Open the Academy →](/en/pnf-academy/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. This article describes the history of a charting
+> method.

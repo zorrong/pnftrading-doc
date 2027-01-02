@@ -1,0 +1,172 @@
+---
+title: Point & Figure on TradingView and pnfTrading
+description: 'How to switch on Point & Figure charts in TradingView, how the settings differ from pnfTrading, how to compare them fairly and which one to open.'
+date: 2027-01-02
+sidebar:
+  order: 8
+  label: '2.8 P&F on TradingView'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+On TradingView, Point & Figure is one of the chart types: pick it from the chart type selector, then
+set the box size method and reversal in the chart settings. pnfTrading is built around P&F, so it
+adds tools such as pattern labels, counts and zones. The two can draw different columns from the
+same symbol. The TradingView details here were checked on January 2, 2027.
+
+## Turn on P&F in TradingView
+
+<Steps>
+
+1. Open a chart (TradingView calls this Supercharts) and choose your symbol and timeframe.
+2. In the top toolbar, open `Chart type` and choose Point & Figure.
+3. Open the chart settings with the `Settings` button at the top right.
+4. Choose the box size assignment method and the reversal amount.
+5. Check the price source. It is `Close` by default.
+
+</Steps>
+
+Steps 2 and 3 follow TradingView's
+[Supercharts guide](https://www.tradingview.com/support/solutions/43000746464-getting-started-with-supercharts/).
+The options come from its
+[Point & Figure help page](https://www.tradingview.com/support/solutions/43000502276-learn-using-point-and-figure-charts/).
+Menus can change, so trust the current help page if yours looks different.
+
+## The TradingView settings
+
+| Setting | What the help page says |
+| --- | --- |
+| `ATR` | Box derived from the ATR of a candlestick chart; default length 14 |
+| `Traditional` | A box size you type in yourself |
+| `Percentage (LTP)` | A percentage of the last price, 1% by default, rounded to the tick size; past boxes can repaint |
+| Reversal amount | Number of boxes needed to start a new column |
+| Source | `Close` by default, other data points can be chosen |
+| One step back building | An alternative way to build 1-box charts |
+
+The biggest trap is the word `Traditional`. In TradingView it means a fixed number you enter. In
+pnfTrading, `Traditional` is a table that scales the box with the price level, and a number you
+enter is called `Fixed`.
+
+## Side by side
+
+| | TradingView | pnfTrading |
+| --- | --- | --- |
+| Box size | ATR, user-defined, percentage | ATR, Fixed, Percentage, Traditional table, Chartcraft table |
+| Default price source | `Close` | `H/L` |
+| Pattern labels | Not described on the P&F help page | Basic patterns built in; advanced groups on PRO and VIP |
+| V-Count and H-Count | Not described on the P&F help page | Price Targets layer, PRO and VIP |
+| Supply and demand zones | Not described on the P&F help page | PnF Supply & Demand layer |
+| Alerts | General alerts exist; the P&F page does not describe pattern alerts | Per-symbol price or pattern alerts; channels depend on plan |
+
+"Not described" means just that. TradingView also has a large library of community scripts, and some
+of them may cover these features. Check the current state yourself.
+
+## Compare with matching settings
+
+<Steps>
+
+1. Use the same symbol and the same timeframe, for example daily.
+2. In TradingView choose `Traditional` with box `1`. In pnfTrading choose `Fixed` with `Value` `1`.
+3. Set reversal to `3` on both.
+4. Set the price source to `Close` on both. pnfTrading calls the setting `Type`.
+5. Leave One step back building off.
+6. Compare the last several columns first.
+
+</Steps>
+
+The numbers above are illustrative. Pick a box that suits the symbol you test, and read
+[Box Size & Reversal](/en/basics/box-size-and-reversal/) for how.
+
+<img
+  src="/assets/academy/pnf-chart-settings-panel.png"
+  alt="pnfTrading Chart Config panel for FPT with Method, Value, Reversal and Type fields and display switches"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+## Why the charts can still differ
+
+- **Data.** Different providers, session handling and price adjustments change individual candles.
+- **History loaded.** A P&F chart depends on where it starts. A different first candle can shift early
+  columns.
+- **ATR boxes.** The two products may calculate and round ATR differently, so `ATR(14)` need not give
+  the same box. Use a fixed number when comparing.
+- **The running column.** The last column can change until the candle closes. TradingView marks
+  projected bars on intraday timeframes; pnfTrading draws the pending column in a different color.
+- **Box edges.** Platforms can round a price into a box differently.
+
+<Aside type="tip">
+If the charts disagree, check price source and box size before anything else.
+</Aside>
+
+## Which one to open
+
+**TradingView is enough** if you want a quick P&F view next to your other chart types, already keep
+your drawings and watchlists there, and read columns by eye.
+
+**Open pnfTrading** if P&F drives your decisions and you want
+[breakout patterns](/en/patterns/breakout-patterns/) labeled for you,
+[V-Count targets](/en/price-targets/v-count/) calculated, or supply and demand zones drawn from
+columns.
+
+<img
+  src="/assets/academy/patterns-breakout-app.png"
+  alt="Daily FPT P&amp;F chart in pnfTrading with pattern markers on columns and trendlines"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Using both is reasonable. Keep one of them as your reference for signals so that you do not choose
+whichever chart agrees with you.
+
+## Limits of this comparison
+
+- It relies on TradingView's public help pages, not on a feature-by-feature test of every plan.
+- Plan limits on either side can change.
+- A label or a target is an analysis aid. Neither platform can tell you how a trade will end.
+
+## Frequently asked questions
+
+### Is TradingView's P&F wrong if it differs from pnfTrading?
+
+No. Different data and conventions produce different columns. Match the settings first.
+
+### Does TradingView have a High/Low source?
+
+The help page says `Close` is the default and that you can choose another data point. Look at the
+options in your own settings panel.
+
+### Can I copy a box size from one to the other?
+
+Yes, as a fixed number. Read the box in use on one chart and enter it as `Traditional` in TradingView
+or `Fixed` in pnfTrading.
+
+### Why do my old TradingView columns change?
+
+The help page warns that the percentage method repaints, because the box follows the latest price.
+
+## Further reading
+
+<CardGrid>
+  <Card title="Box Size & Reversal" icon="setting">
+    What each box size method does in pnfTrading.
+
+    [Read the article →](/en/basics/box-size-and-reversal/)
+  </Card>
+  <Card title="Breakout patterns" icon="open-book">
+    The column structures behind the labels.
+
+    [Read the article →](/en/patterns/breakout-patterns/)
+  </Card>
+  <Card title="V-Count" icon="right-arrow">
+    A price target measured from one column.
+
+    [Read the article →](/en/price-targets/v-count/)
+  </Card>
+</CardGrid>
+
+> Educational content, not investment advice. TradingView is a trademark of its owner; this article is
+> an independent comparison.

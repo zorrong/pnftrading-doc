@@ -1,0 +1,130 @@
+---
+title: Lịch sử biểu đồ Point & Figure
+description: 'Point & Figure ra đời thế nào, ai định hình cách vẽ hiện nay, và việc ghi số bằng tay đã trở thành các cột X, O do máy tính dựng ra sao.'
+date: 2027-01-02
+sidebar:
+  order: 7
+  label: '2.7 Lịch sử P&F'
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Point & Figure có từ ít nhất thập niên 1890, khi người giao dịch ghi giá thành từng cột bằng tay.
+Nhiều người góp phần định hình nó: những tác giả đầu tiên mô tả phương pháp, A.W. Cohen cùng công ty
+Chartcraft phổ biến kiểu X/O đảo chiều 3 ô, rồi các tác giả sau này như Thomas Dorsey và Jeremy du
+Plessis. Không có tài liệu chắc chắn nào chỉ ra một người phát minh duy nhất.
+
+## Dòng thời gian có nguồn để kiểm tra
+
+| Năm | Người | Đóng góp | Nguồn |
+| --- | --- | --- | --- |
+| 1898 | "Hoyle" (bút danh) | *The Game in Wall Street*, một trong những tài liệu sớm nhất được biết về kiểu biểu đồ này | [StockCharts](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/point-and-figure-charts/point-and-figure-basics/introduction-to-point-and-figure-charts) |
+| 1933 | Victor de Villiers | Được xem là cuốn sách đầu tiên dành riêng cho Point & Figure | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| Thập niên 1940 | Chartcraft | Phổ biến phương pháp tại Mỹ | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| 1947 | A.W. Cohen | Sách về phương pháp đảo chiều ba điểm và cách vẽ theo high/low | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| Thập niên 1960 | Chartcraft | Lập biểu đồ bằng máy tính IBM System/360 | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| Đầu thập niên 1980 | Jeremy du Plessis, Indexia | Tự động hóa việc vẽ P&F tại Anh | [Wikipedia](https://en.wikipedia.org/wiki/Point_and_figure_chart) |
+| 1995 | Thomas J. Dorsey | *Point & Figure Charting*, ấn bản đầu, Wiley | [Thông tin sách](https://www.schweitzer-online.de/en/buch/Dorsey/Point-Figure-Charting/9780471119616/A28096483/) |
+| 2005 | Jeremy du Plessis | *The Definitive Guide to Point and Figure*, Harriman House | [Thông tin sách](https://ca.biblio.com/9781897597637) |
+
+Hãy đọc chữ "đầu tiên" một cách dè dặt. Đó là tài liệu sớm nhất mà các nguồn trên biết tới, còn ghi
+chép cũ hơn nhưng chưa in hoàn toàn có thể tồn tại.
+
+## Trước khi có X và O: biểu đồ bằng con số
+
+Những bản đầu tiên được viết bằng số, nên người ta gọi là figure chart. Người lập biểu đồ ghi từng mức
+giá vào một cột và sang cột mới khi giá đổi hướng. Về sau phần lớn con số được thay bằng dấu X, chỉ
+giữ lại vài số để làm mốc
+([StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/point-and-figure-charts/point-and-figure-basics/introduction-to-point-and-figure-charts)).
+
+Dấu vết đó vẫn còn. Trên biểu đồ pnfTrading, các số `1` tới `9` và chữ `A`, `B`, `C` nằm trong cột
+đánh dấu tháng, vì trục ngang không đo thời gian.
+
+## Từ một ô sang ba ô
+
+Kiểu cũ hơn đảo chiều chỉ sau một ô. StockCharts ghi nhận Cohen với biểu đồ
+[đảo chiều 3 ô](/basics/three-box-reversal/) cổ điển dùng X và O, và ông viết vài cuốn sách về phương
+pháp đảo chiều ba điểm. Thay đổi này làm việc cập nhật hằng ngày nhẹ đi nhiều: ít lần đổi chiều thì ít
+cột mới phải vẽ.
+
+| Kiểu | Đổi chiều khi | Hợp với |
+| --- | --- | --- |
+| 1 ô | Giá đi ngược 1 ô | Chi tiết bên trong vùng đi ngang |
+| 3 ô | Giá đi ngược 3 ô | Xu hướng và mẫu hình cột |
+
+Cuốn sách năm 1995 của Dorsey đưa phương pháp, cùng thang box truyền thống của Chartcraft, tới đông
+người đọc hơn.
+
+## Từ bút chì tới phần mềm
+
+Vẽ tay chỉ cần giấy kẻ ô và trang giá trên báo. StockCharts cho biết một người thạo việc có thể cập
+nhật hơn 50 biểu đồ mỗi ngày trong chưa tới một giờ.
+
+Máy tính thay đổi khối lượng công việc, còn quy tắc vẫn thế:
+
+1. **Thập niên 1960:** Chartcraft in biểu đồ bằng máy tính lớn.
+2. **Thập niên 1980:** phần mềm trên máy cá nhân đưa việc lập biểu đồ tới nhiều người hơn.
+3. **Ngày nay:** đổi box size hay reversal là trình duyệt vẽ lại gần như ngay.
+
+Sự tự do mới cũng có mặt trái. Bạn rất dễ thử cài đặt cho tới khi quá khứ trông vừa ý. Người vẽ tay
+phải chọn một thang và theo nó đến cùng.
+
+## Điều gì của thời vẽ tay còn đúng
+
+- **Chỉ ghi biến động đáng kể.** Thị trường im ắng không thêm gì vào biểu đồ.
+- **Chốt thang đo trước khi đọc.** Ghi lại box size, reversal, nguồn giá rồi giữ nguyên.
+- **Đọc cột trong tương quan với cột trước.** Đỉnh cao hơn, đáy thấp hơn quan trọng hơn một dấu lẻ.
+- **Giữ biểu đồ đơn giản.** Phương pháp này ra đời để theo dõi nhiều cổ phiếu mà ít tốn công.
+
+Muốn thử kỷ luật ngày xưa, bạn hãy vẽ tay một mã trong hai tuần với box size tự chọn, rồi so với bản
+phần mềm và giải thích từng chỗ khác.
+
+## Đọc tiếp ở đâu
+
+[Học viện Point & Figure](/pnf-academy/) xếp sẵn lộ trình học. Về quy tắc dựng biểu đồ cơ bản, đọc
+[Point & Figure là gì](/basics/what-is-pnf/).
+
+## Câu hỏi thường gặp
+
+### Charles Dow có phải người phát minh ra Point & Figure?
+
+Tên ông hay xuất hiện trong các bài kể lại. Chúng tôi chưa tìm được nguồn gốc chắc chắn cho thấy ông
+phát minh phương pháp này, nên dòng thời gian trên không ghi công đó.
+
+### Point & Figure có liên quan tới Renko không?
+
+Cả hai đều bỏ trục thời gian và chỉ vẽ khi giá đi đủ xa. Quy tắc dựng khác nhau nên không thay thế cho
+nhau được.
+
+### Vì sao lại là X và O?
+
+Hai ký hiệu này viết tay nhanh và dễ phân biệt: một cho cột tăng, một cho cột giảm.
+
+### Nên đọc sách nào trước?
+
+Sách của Dorsey dễ nhập môn. Du Plessis đi sâu hơn nhiều về cách dựng, cách đếm và lịch sử, có
+[ấn bản thứ hai năm 2012](https://harriman-house.com/the-definitive-guide-to-point-and-figure).
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Point & Figure là gì" icon="open-book">
+    Quy tắc dựng biểu đồ và cách đọc trong 5 bước.
+
+    [Đọc bài →](/basics/what-is-pnf/)
+  </Card>
+  <Card title="Đảo chiều 3 ô" icon="setting">
+    Cài đặt cổ điển, dựng qua từng phiên.
+
+    [Đọc bài →](/basics/three-box-reversal/)
+  </Card>
+  <Card title="Học viện P&F" icon="right-arrow">
+    Toàn bộ bài lý thuyết theo thứ tự.
+
+    [Mở học viện →](/pnf-academy/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Bài này kể lịch sử của một phương pháp
+> lập biểu đồ.

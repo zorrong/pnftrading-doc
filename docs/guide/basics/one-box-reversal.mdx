@@ -1,0 +1,188 @@
+---
+title: Biểu đồ P&F đảo chiều 1 ô
+description: 'Đảo chiều 1 ô khác 3 ô ở đâu, vì sao cột kiểu cổ điển có thể chứa cả X và O, pnfTrading vẽ thế nào và khi nào nên dùng biểu đồ này.'
+date: 2027-01-02
+sidebar:
+  order: 6
+  label: '2.6 Đảo chiều 1 ô'
+lastUpdated: 2027-01-02
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import PnfSketch from '../../../../components/academy/PnfSketch.astro';
+
+Biểu đồ đảo chiều 1 ô đổi chiều ngay khi giá đi ngược một ô so với cột hiện tại. Nó giữ nhiều chi
+tiết hơn biểu đồ 3 ô rất nhiều, nên hợp để xem kỹ vùng đi ngang và đếm ngang. Đổi lại, bạn chịu thêm
+nhiễu và rất nhiều cột ngắn.
+
+## Chỉ ngưỡng đổi chiều thay đổi
+
+Box size vẫn vậy, còn khoảng cách đảo chiều là `box size × 1`. Với box `1` (số minh họa), cột X có
+đỉnh `43` đổi chiều ngay khi giá chạm `42`. Trên [biểu đồ 3 ô](/basics/three-box-reversal/), cũng cột
+đó phải đợi tới `40`.
+
+Một ô nên lớn bao nhiêu là chuyện khác, xem bài
+[Box size & Reversal](/basics/box-size-and-reversal/).
+
+## Quy ước cổ điển: X và O có thể chung một cột
+
+Vẽ tay từng ô một sẽ vướng một chuyện: rất nhiều cột chỉ có đúng một dấu. Quy tắc cổ điển yêu cầu mỗi
+cột có ít nhất hai dấu. Khi cột hiện tại mới có một dấu mà giá quay đầu, dấu mới được ghi ngay vào cột
+đó. TradingView mô tả cách này ở tùy chọn
+[One Step Back Building](https://www.tradingview.com/support/solutions/43000564837-what-does-the-one-step-back-building-option-mean/)
+cho biểu đồ 1 ô.
+
+Lấy chuỗi giá sau với box `1`: 40, 43, 42, 44, 43, 42, 43, 42, 41.
+
+1. Từ 40 lên 43 vẽ một cột X.
+2. Giá xuống 42 mở cột thứ hai với một dấu O.
+3. Cột đó mới có một dấu, nên khi giá lên 44, hai dấu X ở 43 và 44 được ghi ngay vào cột, phía trên dấu O.
+4. Giá xuống 42 khi cột đã có vài dấu, nên mở cột O mới.
+5. Các nhịp lên 43 rồi xuống 42, 41 tạo thêm một cột nữa cũng trộn X và O.
+
+<PnfSketch
+  id="mot-o-co-dien"
+  title="Biểu đồ 1 ô cổ điển với cột trộn X và O"
+  caption="Quy ước cổ điển, box 1, reversal 1, số minh họa. Bốn cột."
+  base={40}
+  box={1}
+  columns={[
+    { type: 'X', from: 0, to: 3 },
+    { type: 'X', from: 3, to: 4, extra: [[2, 'O']] },
+    { type: 'O', from: 2, to: 3 },
+    { type: 'X', from: 3, to: 3, extra: [[2, 'O'], [1, 'O']] },
+  ]}
+/>
+
+## pnfTrading vẽ cùng chuỗi giá đó thế nào
+
+Ở `Rev: 1`, pnfTrading mở cột mới sau mỗi lần đảo chiều, kể cả khi cột đó chỉ có một dấu. Nhờ vậy mỗi
+cột chỉ toàn X hoặc toàn O, đúng như bài [Point & Figure là gì](/basics/what-is-pnf/) đã nêu. Đó là
+quy ước của pnfTrading; biểu đồ 1 ô cổ điển là trường hợp ngoại lệ.
+
+<PnfSketch
+  id="mot-o-pnftrading"
+  title="Cùng chuỗi giá, mỗi cột một loại dấu"
+  caption="Quy ước pnfTrading, cùng chuỗi giá. Sáu cột, trong đó có cột chỉ một dấu."
+  base={40}
+  box={1}
+  columns={[
+    { type: 'X', from: 0, to: 3 },
+    { type: 'O', from: 2, to: 2 },
+    { type: 'X', from: 3, to: 4 },
+    { type: 'O', from: 2, to: 3 },
+    { type: 'X', from: 3, to: 3 },
+    { type: 'O', from: 1, to: 2 },
+  ]}
+/>
+
+Trên biểu đồ thật bạn cũng thấy những cột một dấu:
+
+<img
+  src="/assets/academy/reversal-1.png"
+  alt="Biểu đồ P&amp;F FPT khung ngày, box 1, reversal 1 trên pnfTrading: các cột hẹp xen kẽ, nhiều cột chỉ có một dấu X hoặc O"
+  width="1600"
+  height="900"
+  loading="lazy"
+/>
+
+Hãy nhớ điều này khi so hai nền tảng. Dù box size, reversal và nguồn giá giống hệt, số cột vẫn có thể
+khác.
+
+## So sánh 1 ô và 3 ô
+
+| | Đảo chiều 1 ô | Đảo chiều 3 ô |
+| --- | --- | --- |
+| Số cột trong ví dụ trên | 6 theo pnfTrading, 4 theo cổ điển | 2 |
+| Độ nhiễu | Cao | Thấp hơn |
+| Nhịp ngược nhỏ nhất được vẽ | 1 ô | 3 ô |
+| Vùng đi ngang | Thấy nhiều dao động bên trong | Gom lại thành vài cột |
+| Hay dùng để | Xem vùng tích lũy, đếm ngang, nhịp ngắn | Xu hướng, phá vỡ, đọc mẫu hình |
+
+Với reversal `3`, chuỗi giá trên chỉ còn một cột X từ 40 tới 44 và một cột O từ 43 xuống 41.
+
+## Khi nào biểu đồ 1 ô có ích
+
+**Đọc vùng đi ngang.** Bạn thấy được giá quay lại từng mức bao nhiêu lần và từ đâu dao động bắt đầu
+hẹp dần.
+
+**Đếm ngang.** [H-Count](/price-targets/h-count/) chiếu độ rộng của vùng tích lũy thành mục tiêu. Công
+thức chiều tăng trong pnfTrading là `đáy + (width × reversal − 1)` ô. Vùng rộng 8 cột, đáy `40`,
+box `1`, reversal `1` cho mục tiêu `40 + 7 = 47` (số minh họa).
+
+<Aside type="caution" title="Đừng lấy số đếm của biểu đồ này dùng cho biểu đồ kia">
+Độ rộng phụ thuộc vào biểu đồ bạn đang đếm. Một vùng rộng 8 cột ở reversal `1` có thể chỉ còn 2 hay 3
+cột ở reversal `3`. Đếm, nhân và đặt mức vô hiệu phải trên cùng một biểu đồ. Mặc định pnfTrading cũng
+đòi tối thiểu 5 cột, và Price Targets cần gói PRO hoặc VIP.
+</Aside>
+
+**Chỗ nó không hợp.** Các mẫu như Triple Top hay Catapult được mô tả trên cột 3 ô, khi mỗi lần đổi
+chiều đã đi được một quãng đáng kể. Ở 1 ô, hình dạng tương tự có thể sinh ra từ những rung lắc rất
+nhỏ, đừng đọc chúng theo cùng một nghĩa.
+
+## Cách bật trong pnfTrading
+
+<Steps>
+
+1. Mở biểu đồ Point & Figure, bấm `Chart Settings`.
+2. Ở tab `Settings`, tìm nhóm `Box Size`.
+3. Đặt `Reversal` bằng `1`.
+4. Kiểm tra thanh thông tin đã hiện `Rev: 1`.
+5. Nếu cột quá dày, tăng box size hoặc quay về `3`.
+
+</Steps>
+
+<Aside type="tip">
+Muốn so `1` với `3` cho công bằng, đặt `Method` là `Fixed` và giữ nguyên `Type`. Khi đó chỉ còn
+reversal thay đổi.
+</Aside>
+
+## Giới hạn phải biết
+
+- Biểu đồ 1 ô đổi chiều liên tục, phần lớn các lần đổi không đi tiếp.
+- Một cột chỉ có một dấu chưa phải là nhịp đáng để hành động.
+- Sách cũ có thể dùng quy tắc cột trộn. Xem quy ước trước khi chép một phép đếm.
+- Giảm reversal không thêm dữ liệu. Biểu đồ vẫn dựng từ nến của khung bạn chọn.
+
+## Câu hỏi thường gặp
+
+### Vì sao có biểu đồ để X và O chung một cột?
+
+Vì họ theo quy tắc 1 ô cổ điển: cột cần ít nhất hai dấu, nên lần quay đầu từ một dấu đơn được ghi tại
+chỗ.
+
+### pnfTrading có tùy chọn đó không?
+
+Không. Ở `Rev: 1`, mỗi lần đảo chiều là một cột mới.
+
+### Người mới có nên bắt đầu bằng 1 ô?
+
+Thường là không. Hãy quen cột và tín hiệu trên biểu đồ 3 ô trước, rồi mở 1 ô khi muốn soi kỹ một vùng
+đi ngang.
+
+### Dùng giá `Close` với reversal 1 được không?
+
+Được. `Close` bỏ râu nến trong phiên, thường giảm bớt số cột rất ngắn.
+
+## Xem thêm
+
+<CardGrid>
+  <Card title="Đảo chiều 3 ô" icon="open-book">
+    Thứ tự kiểm tra và ví dụ dựng qua từng phiên.
+
+    [Đọc bài →](/basics/three-box-reversal/)
+  </Card>
+  <Card title="H-Count" icon="right-arrow">
+    Độ rộng vùng tích lũy trở thành mục tiêu giá ra sao.
+
+    [Đọc bài →](/price-targets/h-count/)
+  </Card>
+  <Card title="Box size & Reversal" icon="setting">
+    Hai cài đặt quyết định độ nhạy của biểu đồ.
+
+    [Đọc bài →](/basics/box-size-and-reversal/)
+  </Card>
+</CardGrid>
+
+> Nội dung mang tính giáo dục, không phải lời khuyên đầu tư. Giá và mục tiêu trong bài là số minh họa
+> để giải thích phương pháp.

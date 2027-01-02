@@ -5,7 +5,7 @@ date: 2026-10-18
 sidebar:
   order: 4
   label: '2.4 Point & Figure và nến Nhật'
-lastUpdated: 2026-12-25
+lastUpdated: 2027-01-02
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -84,6 +84,16 @@ nến.
 - **Vào và ra lệnh.** Chọn điểm vào, điểm dừng và theo dõi lệnh intraday gần như luôn cần nến — hoặc
   [footprint](/indicators/footprint/) nếu muốn đọc tới từng mức giá.
 - **Khoảng trống giá.** Gap mở cửa là thông tin về cung cầu ngoài phiên, và nến thể hiện nó trực tiếp.
+
+## Đường xu hướng: nối tay hay theo quy tắc
+
+Trên nến, bạn thường kẻ đường xu hướng bằng cách nối hai đáy hoặc hai đỉnh trở lên. Chọn điểm khác
+đi thì độ dốc khác đi, nên hai người xem cùng một mã dễ ra hai đường.
+
+[Đường 45° trên P&F](/trendlines/45-degree-lines/) chỉ cần một điểm xuất phát, sau đó đi đúng một ô
+mỗi cột. Ví dụ số minh họa với box size 1: cột `O` chạm đáy ở ô `50` và đủ điều kiện bắt đầu đường hỗ
+trợ, đường khởi đầu ở ô `49`, và sau năm cột nữa nằm ở ô `54`. Cùng dữ liệu, box size và reversal thì
+ai cũng ra cùng một đường. Đổi lại, khi giá chạy nhanh, đường có thể nằm rất xa giá và cảnh báo chậm.
 
 ## Khi nào dùng cái nào
 
