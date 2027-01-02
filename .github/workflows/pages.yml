@@ -43,6 +43,7 @@ jobs:
           DOCS_SITE: ${{ vars.DOCS_SITE || 'https://zorrong.github.io' }}
           DOCS_BASE: ${{ vars.DOCS_BASE || '/pnftrading-doc' }}
           DOCS_NOINDEX: ${{ vars.DOCS_NOINDEX || '1' }}
+          DOCS_EN_ENABLED: ${{ vars.DOCS_EN_ENABLED || '0' }}
         run: npm run build
 
       - name: Upload Pages artifact

@@ -8,7 +8,9 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 import { getAcademyUi } from '../../config/academy.mjs';
 import { CHART_URL, MAIN_SITE_ORIGIN, withBase } from '../../config/site.mjs';
 
-const { locale } = Astro.locals.starlightRoute;
+const { entry, locale } = Astro.locals.starlightRoute;
+// Trang chủ và trang danh sách không cần dòng "Sửa trang này" / ngày cập nhật.
+const isIndexPage = entry.data.template === 'splash' && !entry.data.hero;
 const openChartLabel = getAcademyUi('openChart', locale);
 const changelogLabel = getAcademyUi('changelog', locale);
 const termsLabel = getAcademyUi('terms', locale);
@@ -16,7 +18,7 @@ const privacyLabel = getAcademyUi('privacy', locale);
 const disclaimer = getAcademyUi('disclaimer', locale);
 ---
 
-<Default><slot /></Default>
+{!isIndexPage && <Default><slot /></Default>}
 
 <div class="docs-footer print:hidden" data-pagefind-ignore>
   <nav class="docs-footer-links" aria-label="Liên kết pnfTrading">
@@ -25,6 +27,8 @@ const disclaimer = getAcademyUi('disclaimer', locale);
     <a href={withBase('/changelog/')}>{changelogLabel}</a>
     <a href={`${MAIN_SITE_ORIGIN}/terms`}>{termsLabel}</a>
     <a href={`${MAIN_SITE_ORIGIN}/privacy`}>{privacyLabel}</a>
+    <a href="https://twitter.com/pnftrading">X</a>
+    <a href="https://t.me/pnftrading">Telegram</a>
   </nav>
   <p class="docs-footer-note">{disclaimer}</p>
 </div>

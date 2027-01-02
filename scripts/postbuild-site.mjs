@@ -7,6 +7,7 @@ import {
   DOCS_SITE,
   MAIN_SITE_ORIGIN,
 } from '../site/src/config/site.mjs';
+import { SLUG_REDIRECTS } from '../site/src/config/redirects.mjs';
 
 const DIST = join(process.cwd(), 'dist');
 
@@ -218,6 +219,37 @@ function generateLegacyRedirects(builtRoutes) {
   return created;
 }
 
+function generateSlugRedirects(builtRoutes) {
+  let created = 0;
+  for (const [from, to] of Object.entries(SLUG_REDIRECTS)) {
+    for (const [lang, localePrefix] of [
+      ['vi', ''],
+      ['en', '/en'],
+    ]) {
+      const target = `${localePrefix}${to}`;
+      if (!builtRoutes.has(target)) {
+        throw new Error(`Slug redirect target was not built: ${target}`);
+      }
+      const targetUrl = `${DOCS_BASE_PREFIX}${target}`;
+      const html = renderRedirectHtml({
+        lang,
+        targetUrl,
+        canonicalUrl: `${DOCS_SITE}${targetUrl}`,
+      });
+      for (const legacy of [`${localePrefix}${from}`, `${localePrefix}/guide${from}`]) {
+        const destFile = join(DIST, legacy, 'index.html');
+        if (existsSync(destFile)) {
+          throw new Error(`Slug redirect collides with existing file: ${destFile}`);
+        }
+        mkdirSync(dirname(destFile), { recursive: true });
+        writeFileSync(destFile, html, 'utf8');
+        created += 1;
+      }
+    }
+  }
+  return created;
+}
+
 const htmlFiles = walkHtml(DIST);
 const builtRoutes = collectBuiltRoutes(htmlFiles);
 let filesModified = 0;
@@ -253,7 +285,7 @@ for (const file of htmlFiles) {
   }
 }
 
-const redirectsCreated = generateLegacyRedirects(builtRoutes);
+const redirectsCreated = generateLegacyRedirects(builtRoutes) + generateSlugRedirects(builtRoutes);
 
 if (DOCS_NOINDEX) {
   for (const entry of readdirSync(DIST)) {

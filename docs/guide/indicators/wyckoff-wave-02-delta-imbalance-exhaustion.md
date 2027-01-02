@@ -116,6 +116,6 @@ Bật hai pane trong `Chart Settings` → tab `Indicators` (`Wave / box histogra
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài trước: [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/indicators/wyckoff-wave-01-doc-thi-truong-bang-song/)
-- Bài sau: [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/indicators/wyckoff-wave-03-tin-hieu-stooges-va-pullback/)
+- Bài trước: [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/indicators/wyckoff-wave-01-reading-waves/)
+- Bài sau: [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/indicators/wyckoff-wave-03-stooges-and-pullback-signals/)
 - Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

@@ -110,6 +110,6 @@ _Miễn trừ trách nhiệm: chuỗi bài viết và các biểu đồ lịch s
 
 **Điều hướng chuỗi bài:**
 
-- Bài trước: [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/indicators/wyckoff-wave-05-hai-cach-vao-lenh-va-bo-loc/)
-- Về đầu chuỗi: [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/indicators/wyckoff-wave-01-doc-thi-truong-bang-song/)
+- Bài trước: [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/indicators/wyckoff-wave-05-two-entry-methods-and-filters/)
+- Về đầu chuỗi: [Bài 1: Đọc thị trường bằng sóng — ba quy luật Wyckoff](/indicators/wyckoff-wave-01-reading-waves/)
 - Tài liệu tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

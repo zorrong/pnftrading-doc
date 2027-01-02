@@ -117,6 +117,6 @@ Nếu nhìn cấu trúc sóng xung quanh vẫn chưa trả lời được, hãy 
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài trước: [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/indicators/wyckoff-wave-03-tin-hieu-stooges-va-pullback/)
-- Bài sau: [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/indicators/wyckoff-wave-05-hai-cach-vao-lenh-va-bo-loc/)
+- Bài trước: [Bài 3: Tín hiệu `#` và `PB` — chọn bối cảnh và đặt điểm vô hiệu](/indicators/wyckoff-wave-03-stooges-and-pullback-signals/)
+- Bài sau: [Bài 5: Hai cách vào lệnh — mất cân bằng và theo đà](/indicators/wyckoff-wave-05-two-entry-methods-and-filters/)
 - Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

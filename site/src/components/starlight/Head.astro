@@ -7,6 +7,8 @@
  * - Khi DOCS_NOINDEX = false (subdomain riêng): kiểm soát robots & hreflang theo cờ ACADEMY_EN_ENABLED
  *   và trang fallback tiếng Anh.
  */
+import { getCollection } from 'astro:content';
+import { ARTICLES, ICT_ARTICLES, listArticles } from '../../components/academy/articles';
 import { ACADEMY_EN_ENABLED } from '../../config/academy.mjs';
 import { DOCS_NOINDEX, DOCS_SITE, stripBase, withBase } from '../../config/site.mjs';
 
@@ -15,6 +17,30 @@ const stripped = stripBase(Astro.url.pathname);
 const isEn = locale === 'en' || stripped.startsWith('/en/');
 
 let processedHead = head;
+
+// Mục chưa có bài nào thì chưa cho công cụ tìm kiếm index.
+const sectionMatch = stripped.match(/^\/(?:en\/)?(ict|price-action|risk-management)\/?$/);
+if (sectionMatch) {
+  const source = [...ARTICLES, ...ICT_ARTICLES].filter((i) => i.slug.startsWith(`${sectionMatch[1]}/`));
+  if ((await listArticles(source, isEn ? 'en' : 'vi', false)).length === 0) {
+    processedHead = [
+      ...processedHead,
+      { tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' } },
+    ];
+  }
+}
+
+// Trang chưa dịch: bỏ hreflang để không trỏ tới bản /en/ đang noindex.
+if (!isEn && ACADEMY_EN_ENABLED) {
+  const id = stripped.replace(/^\/+|\/+$/g, '');
+  const enId = id ? `en/${id}` : 'en';
+  const translated = (await getCollection('docs')).some((entry) => entry.id === enId);
+  if (!translated) {
+    processedHead = processedHead.filter(
+      (item) => !(item.tag === 'link' && item.attrs?.rel === 'alternate' && item.attrs?.hreflang)
+    );
+  }
+}
 
 if (isFallback) {
   const viPath = withBase(stripped.replace(/^\/en(?=\/|$)/, '') || '/');

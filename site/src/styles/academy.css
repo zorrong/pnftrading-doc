@@ -536,9 +536,24 @@ time {
   --sl-color-gray-4: #8b9bb0;
 }
 
-/* At mid widths (50rem–72rem), hide header social icons so search + Chart button keep room */
-@media (min-width: 50rem) and (max-width: 72rem) {
-  .guide-header-wrap .right-group .social-icons {
-    display: none;
+/* Trang không có sidebar: nội dung và đầu trang cùng một khung 75rem */
+:root[data-theme]:not([data-has-sidebar]) {
+  --sl-content-width: 75rem;
+}
+html:not([data-has-sidebar]):not([data-has-hero]) .content-panel:first-child:not(:only-child) {
+  padding-bottom: 0;
+}
+html:not([data-has-sidebar]) header.header {
+  padding-inline: max(var(--sl-nav-pad-x), calc((100vw - 75rem) / 2));
+}
+
+/* Ô tìm kiếm trong đầu trang */
+@media (min-width: 50rem) {
+  .gn site-search button[data-open-modal] {
+    width: 11.5rem;
+    height: 2.5rem;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: var(--academy-field);
   }
 }

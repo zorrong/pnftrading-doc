@@ -1,0 +1,501 @@
+---
+/**
+ * Trang chủ guide: hero, Học viện P&F, Chỉ báo & Chuyên đề, Bài viết, Hướng dẫn dùng app.
+ * Dùng trong docs/guide/index.mdx (vi) và docs/en/guide/index.mdx (en).
+ */
+import { ARTICLE_TOPICS, featuredArticles, hasIct, type Lang } from './articles';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'vi' } = Astro.props;
+const p = lang === 'en' ? '/en' : '';
+
+const COPY = {
+  vi: {
+    title: ['Bỏ nhiễu giá.', 'Thấy dòng tiền.'],
+    lead: 'Học Point & Figure bằng tiếng Việt, tra cách dùng pnfTrading, rồi mở chart áp dụng ngay.',
+    start: 'Học từ bài 1',
+    app: 'Tra cách dùng app',
+    chartAlt: 'Minh họa biểu đồ Point & Figure: giá tạo đáy rồi bứt phá lên',
+    academy: 'Học viện P&F',
+    academyAll: 'Xem cả lộ trình',
+    steps: [
+      ['Nền tảng', 'P&F là gì, box size, reversal, khác gì nến Nhật.', '/basics/what-is-pnf/'],
+      ['Mẫu hình', 'Bứt phá, đảo chiều, bẫy giá, catapult và tam giác.', '/patterns/breakout-patterns/'],
+      ['Mục tiêu giá', 'Đường 45°, V-Count, H-Count, vùng cung cầu.', '/price-targets/v-count/'],
+      ['Thực hành', 'Quy trình giao dịch, bộ lọc và cảnh báo mẫu hình.', '/workflow/trading-playbook/'],
+    ],
+    indicators: 'Chỉ báo & Chuyên đề',
+    feature: {
+      title: 'Wyckoff Wave trong 6 bài',
+      text: 'Từ đọc sóng và delta đến hai cách vào lệnh, kết hợp cùng Point & Figure.',
+      action: 'Bắt đầu bài 1',
+      href: '/indicators/wyckoff-wave-01-reading-waves/',
+    },
+    indicatorLinks: [
+      ['Order flow và Depth', 'Lệnh chờ và lệnh khớp trên biểu đồ crypto', '/indicators/order-flow-and-depth/'],
+      ['Footprint', 'Đọc bid, ask, delta và POC trong từng nến', '/indicators/footprint/'],
+      ['TPO và Market Profile', 'Vùng giá trị, POC và Initial Balance', '/indicators/tpo-market-profile/'],
+    ],
+    articles: 'Bài viết',
+    articlesAll: 'Xem tất cả bài viết',
+    ict: 'Mục lục ICT',
+    guide: 'Hướng dẫn dùng app',
+    guideNote: '',
+    guideLinks: [
+      ['Bắt đầu', 'Tài khoản, giao diện, cài app, các gói', '/getting-started/introduction/'],
+      ['Biểu đồ', 'Tìm mã, chỉ báo, công cụ vẽ, nhiều cửa sổ', '/charts/symbol-search-and-data-sources/'],
+      ['Point & Figure trên app', 'Thiết lập, mẫu hình, trendline, mục tiêu', '/point-and-figure/pnf-settings/'],
+      ['Công cụ giao dịch', 'Watchlist, cảnh báo, screener, Lab', '/tools/watchlist/'],
+      ['Kết nối AI (MCP)', 'Claude, ChatGPT, Cursor và hạn mức', '/ai/overview/'],
+      ['Tài khoản', 'Thanh toán, đồng bộ, Telegram, API Key', '/account/account-page/'],
+      ['Hỗ trợ', 'Câu hỏi thường gặp và xử lý sự cố', '/support/faq/'],
+      ['Thuật ngữ P&F', 'Tra nhanh các khái niệm trên biểu đồ', '/glossary/'],
+    ],
+  },
+  en: {
+    title: ['Cut the noise.', 'See the money flow.'],
+    lead: 'Learn Point & Figure, look up how pnfTrading works, then try it on a live chart.',
+    start: 'Start with lesson 1',
+    app: 'Find an app guide',
+    chartAlt: 'Point & Figure chart sketch: price bases, then breaks out',
+    academy: 'P&F Academy',
+    academyAll: 'See the full path',
+    steps: [
+      ['Foundations', 'What P&F is, box size, reversal, and how it differs from candles.', '/basics/what-is-pnf/'],
+      ['Patterns', 'Breakouts, reversals, traps, catapults and triangles.', '/patterns/breakout-patterns/'],
+      ['Price targets', '45° lines, V-Count, H-Count, supply and demand zones.', '/price-targets/v-count/'],
+      ['Practice', 'Trading workflow, pattern screener and alerts.', '/workflow/trading-playbook/'],
+    ],
+    indicators: 'Indicators & Guides',
+    feature: {
+      title: 'Order flow and Depth',
+      text: 'Read resting orders and executed trades live on crypto charts, next to Point & Figure.',
+      action: 'Read the guide',
+      href: '/indicators/order-flow-and-depth/',
+    },
+    indicatorLinks: [
+      ['Footprint', 'Bid, ask, delta and POC inside each candle', '/indicators/footprint/'],
+      ['TPO and Market Profile', 'Value area, POC and Initial Balance', '/indicators/tpo-market-profile/'],
+      ['Volume-by-Price', 'Volume at each price on P&F charts', '/indicators/volume-by-price/'],
+    ],
+    articles: 'Articles',
+    articlesAll: 'See all articles',
+    ict: 'ICT index',
+    guide: 'App guide',
+    guideNote: 'Most app guides are still in Vietnamese. English versions are on the way.',
+    guideLinks: [
+      ['Getting started', 'What pnfTrading does and how to open it', '/getting-started/introduction/'],
+      ['Charts', 'Symbols, indicators, drawing tools, multi-window', '/charts/symbol-search-and-data-sources/'],
+      ['Point & Figure in the app', 'Settings, patterns, trendlines, targets', '/point-and-figure/pnf-settings/'],
+      ['Trading tools', 'Watchlist, alerts, screener, Lab', '/tools/watchlist/'],
+      ['AI connections (MCP)', 'Claude, ChatGPT, Cursor and limits', '/ai/overview/'],
+      ['Account', 'Billing, sync, Telegram, API key', '/account/account-page/'],
+      ['Support', 'FAQ and troubleshooting', '/support/faq/'],
+      ['P&F glossary', 'Chart terms at a glance', '/glossary/'],
+    ],
+  },
+};
+
+const t = COPY[lang];
+const featured = await featuredArticles(lang);
+const showIct = await hasIct(lang);
+
+// [ký tự, hàng bắt đầu, số ô] của từng cột trong hình minh họa.
+const COLUMNS: [string, number, number][] = [
+  ['O', 4, 6],
+  ['X', 5, 4],
+  ['O', 6, 5],
+  ['X', 6, 4],
+  ['O', 7, 4],
+  ['X', 4, 6],
+  ['O', 5, 3],
+  ['X', 1, 6],
+  ['O', 2, 3],
+  ['X', 0, 4],
+];
+---
+
+<div class="gh not-content">
+  <section class="gh-hero">
+    <div class="gh-hero-copy">
+      <h1 id="_top" class="gh-h1">{t.title[0]}<br />{t.title[1]}</h1>
+      <p class="gh-lead">{t.lead}</p>
+      <div class="gh-actions">
+        <a class="gh-btn gh-btn-primary" href={`${p}/basics/what-is-pnf/`}>{t.start}</a>
+        <a class="gh-btn gh-btn-line" href="#app-guide">{t.app}</a>
+      </div>
+    </div>
+    <div class="gh-chart" role="img" aria-label={t.chartAlt}>
+      {
+        COLUMNS.map(([mark, row, count]) => (
+          <div class:list={['gh-col', mark === 'X' ? 'is-x' : 'is-o']} style={`--row:${row}`}>
+            {Array.from({ length: count }, () => (
+              <span>{mark}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section>
+    <div class="gh-head">
+      <h2 class="gh-h2">{t.academy}</h2>
+      <a class="gh-more" href={`${p}/pnf-academy/`}>{t.academyAll}</a>
+    </div>
+    <ol class="gh-steps">
+      {
+        t.steps.map(([title, text, href], i) => (
+          <li>
+            <a class="gh-step" href={`${p}${href}`}>
+              <span class="gh-step-title">
+                {i + 1}. {title}
+              </span>
+              <span>{text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section>
+    <div class="gh-head"><h2 class="gh-h2">{t.indicators}</h2></div>
+    <div class="gh-split">
+      <div class="gh-feature">
+        <div>
+          <h3 class="gh-h3">{t.feature.title}</h3>
+          <p>{t.feature.text}</p>
+        </div>
+        <a class="gh-btn gh-btn-light" href={`${p}${t.feature.href}`}>{t.feature.action}</a>
+      </div>
+      <ul class="gh-list">
+        {
+          t.indicatorLinks.map(([title, text, href]) => (
+            <li>
+              <a href={`${p}${href}`}>
+                <b>{title}</b>
+                <span>{text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section>
+        <div class="gh-head">
+          <h2 class="gh-h2">{t.articles}</h2>
+          <span class="gh-more-group">
+            {showIct && (
+              <a class="gh-more" href={`${p}/ict/`}>
+                {t.ict}
+              </a>
+            )}
+            <a class="gh-more" href={`${p}/articles/`}>
+              {t.articlesAll}
+            </a>
+          </span>
+        </div>
+        <ul class="gh-cols">
+          {featured.map((item) => (
+            <li>
+              <a href={item.href}>
+                <span class="gh-topic">{ARTICLE_TOPICS[item.group][lang]}</span>
+                <span class="gh-article">{item.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section id="app-guide">
+    <div class="gh-head"><h2 class="gh-h2">{t.guide}</h2></div>
+    {t.guideNote && <p class="gh-note">{t.guideNote}</p>}
+    <ul class="gh-list gh-list-grid">
+      {
+        t.guideLinks.map(([title, text, href]) => (
+          <li>
+            <a href={`${p}${href}`}>
+              <b>{title}</b>
+              <span>{text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</div>
+
+<style>
+  .gh {
+    --gh-line: rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 5.5rem;
+    padding-block: 2.5rem 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+  }
+  .gh section {
+    scroll-margin-top: 6rem;
+  }
+  .gh :is(ol, ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .gh p {
+    margin: 0;
+  }
+  .gh a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .gh .gh-h1,
+  .gh .gh-h2,
+  .gh .gh-h3,
+  .gh .gh-step-title,
+  .gh .gh-article {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .gh .gh-h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.08;
+  }
+  .gh .gh-h2 {
+    margin: 0;
+    font-size: clamp(1.625rem, 2.4vw, 2rem);
+    line-height: 1.2;
+  }
+  .gh .gh-h3 {
+    margin: 0 0 0.625rem;
+    font-size: 1.625rem;
+    line-height: 1.25;
+  }
+  .gh-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
+  }
+  .gh-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .gh-lead {
+    max-width: 31rem;
+    font-size: 1.125rem;
+  }
+  .gh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .gh .gh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.125rem;
+    padding-inline: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+  .gh .gh-btn-primary {
+    background: var(--sl-color-accent);
+    color: #04130d;
+  }
+  .gh .gh-btn-primary:hover {
+    background: var(--sl-color-accent-high);
+  }
+  .gh .gh-btn-line {
+    border-color: #475569;
+    color: #fff;
+  }
+  .gh .gh-btn-line:hover {
+    background: var(--academy-field, #131d2e);
+  }
+  .gh .gh-btn-light {
+    min-height: 2.875rem;
+    padding-inline: 1.25rem;
+    background: #d1fae5;
+    color: #04130d;
+  }
+  .gh .gh-btn-light:hover {
+    background: #fff;
+  }
+  .gh-chart {
+    --cw: 2.125rem;
+    --ch: 1.625rem;
+    display: flex;
+    height: calc(var(--ch) * 12);
+    padding-inline: calc(var(--cw) * 1);
+    border-radius: 12px;
+    background-color: #0f1624;
+    background-image: linear-gradient(#1a2436 1px, transparent 1px),
+      linear-gradient(90deg, #1a2436 1px, transparent 1px);
+    background-size: var(--cw) var(--ch);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: var(--ch);
+    text-align: center;
+  }
+  .gh-col {
+    width: var(--cw);
+    padding-top: calc(var(--row) * var(--ch) + 0.5 * var(--ch));
+  }
+  .gh-col span {
+    display: block;
+  }
+  .gh-col.is-x {
+    color: #34d399;
+  }
+  .gh-col.is-o {
+    color: #f8a5a5;
+  }
+  .gh-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .gh-more-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .gh .gh-more {
+    color: var(--sl-color-accent-high);
+    font-weight: 600;
+  }
+  .gh .gh-more:hover {
+    text-decoration: underline;
+  }
+  .gh .gh-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+    gap: 1rem;
+  }
+  .gh .gh-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: var(--academy-field, #131d2e);
+    font-size: 0.9375rem;
+    transition: background-color 0.15s ease;
+  }
+  .gh .gh-step:hover {
+    background: var(--academy-field-2, #1b263b);
+  }
+  .gh .gh-step-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .gh-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.5rem 3rem;
+  }
+  .gh-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: 12px;
+    background: #0f3d33;
+    color: #d1e7df;
+  }
+  .gh .gh-list a {
+    display: block;
+    padding-block: 1.125rem;
+    border-top: 1px solid var(--gh-line);
+    font-size: 0.9375rem;
+  }
+  .gh .gh-list b {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .gh .gh-list a:hover b,
+  .gh .gh-cols a:hover .gh-article {
+    color: var(--sl-color-accent-high);
+  }
+  .gh .gh-list-grid,
+  .gh .gh-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0 2.5rem;
+  }
+  .gh .gh-cols a {
+    display: block;
+    padding-block: 1.375rem;
+    border-top: 1px solid var(--gh-line);
+  }
+  .gh .gh-topic {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--sl-color-accent-high);
+  }
+  .gh .gh-article {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .gh .gh-note {
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 60rem) {
+    .gh {
+      gap: 3.5rem;
+      padding-top: 1rem;
+    }
+    .gh-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .gh-chart {
+      --cw: 1.75rem;
+      --ch: 1.4rem;
+      justify-self: start;
+      font-size: 1.15rem;
+    }
+  }
+  @media (max-width: 30rem) {
+    .gh-chart {
+      display: none;
+    }
+    .gh .gh-actions,
+    .gh .gh-actions .gh-btn {
+      width: 100%;
+    }
+    .gh-feature {
+      padding: 1.5rem;
+    }
+  }
+</style>

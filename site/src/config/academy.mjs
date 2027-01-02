@@ -3,12 +3,23 @@
  * Giữ đồng bộ với apps/website/src/config/academy.mjs trong pnftradingChart.
  */
 
-// Cờ bật/tắt hiển thị tiếng Anh (mặc định false giống pnftradingChart).
-// Khi false: locale 'en' vẫn khai báo nhưng ẩn LanguageSelect và noindex các trang /en/.
-export const ACADEMY_EN_ENABLED = false;
+// Cờ bật/tắt tiếng Anh, mặc định tắt giống pnftradingChart. Bật bằng biến DOCS_EN_ENABLED=1.
+// Khi tắt: locale 'en' vẫn khai báo nhưng ẩn nút VI/EN và noindex các trang /en/.
+export const ACADEMY_EN_ENABLED = process.env.DOCS_EN_ENABLED === '1';
+
+// Chế độ xem thử (DOCS_PREVIEW=1): hiện cả mục và bài đang chờ biên tập. Không dùng khi deploy.
+export const DOCS_PREVIEW = process.env.DOCS_PREVIEW === '1';
 
 export const ACADEMY_UI_STRINGS = {
   vi: {
+    siteName: 'pnfTrading Guide',
+    navAria: 'Chính',
+    menu: 'Menu',
+    navGuide: 'Hướng dẫn',
+    navAcademy: 'Học viện P&F',
+    navArticles: 'Bài viết',
+    navIct: 'ICT',
+    language: 'Ngôn ngữ',
     academy: 'Hướng dẫn',
     prevPage: 'Bài trước',
     nextPage: 'Bài sau',
@@ -25,6 +36,14 @@ export const ACADEMY_UI_STRINGS = {
       'Nội dung mang tính giáo dục và hướng dẫn sử dụng sản phẩm, không phải lời khuyên đầu tư.',
   },
   en: {
+    siteName: 'pnfTrading Guide',
+    navAria: 'Main',
+    menu: 'Menu',
+    navGuide: 'Guide',
+    navAcademy: 'P&F Academy',
+    navArticles: 'Articles',
+    navIct: 'ICT',
+    language: 'Language',
     academy: 'Guide',
     prevPage: 'Previous',
     nextPage: 'Next',
@@ -57,6 +76,9 @@ export const CATEGORY_LABELS = {
   indicators: { vi: 'Chỉ báo & Chuyên đề', en: 'Indicators & Guides' },
   workflow: { vi: 'Quy trình', en: 'Trading Workflow' },
   tools: { vi: 'Công cụ', en: 'Tools & Screeners' },
+  'price-action': { vi: 'Hành động giá', en: 'Price Action' },
+  'risk-management': { vi: 'Quản trị rủi ro', en: 'Risk Management' },
+  ict: { vi: 'ICT', en: 'ICT' },
   glossary: { vi: 'Thuật ngữ', en: 'Glossary' },
 };
 

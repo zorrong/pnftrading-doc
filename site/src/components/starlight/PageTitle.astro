@@ -20,6 +20,9 @@ const strippedPath = stripBase(Astro.url.pathname).replace(/\/+$/, '');
 const rawSegments = strippedPath.split('/').filter(Boolean);
 const segments = rawSegments[0] === 'en' ? rawSegments.slice(1) : rawSegments;
 
+// Trang chủ tự có H1 trong GuideHome.astro.
+const isHome = segments.length === 0;
+
 // Root-mounted docs: ['tools', 'alerts'] -> category 'tools'; ['pnf-academy'] -> no category
 const hasCategory = segments.length >= 2;
 const categorySlug = hasCategory ? segments[0] : null;
@@ -123,7 +126,7 @@ const updatedDateStr = formatDate(lastUpdated);
   )
 }
 
-<h1 id={PAGE_TITLE_ID}>{pageTitle}</h1>
+{!isHome && <h1 id={PAGE_TITLE_ID}>{pageTitle}</h1>}
 
 {
   !isSplash && (createdDateStr || updatedDateStr) && (

@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { ACADEMY_EN_ENABLED } from '../site/src/config/academy.mjs';
+import { SLUG_REDIRECTS } from '../site/src/config/redirects.mjs';
 import { DOCS_BASE_PREFIX, DOCS_NOINDEX, DOCS_SITE } from '../site/src/config/site.mjs';
 
 const ROOT = process.cwd();
@@ -22,8 +24,21 @@ function walkHtml(dir, out = []) {
   return out.sort();
 }
 
+const slugRedirects = new Map();
+for (const [from, to] of Object.entries(SLUG_REDIRECTS)) {
+  slugRedirects.set(`${from.slice(1)}index.html`, `${to.slice(1)}index.html`);
+  slugRedirects.set(`en${from}index.html`, `en${to}index.html`);
+}
+
+function hasEnContent(relPath) {
+  const route = relPath.slice('en/'.length).replace(/\/?index\.html$/, '');
+  const base = join(ROOT, 'docs', 'en', 'guide', route);
+  return ['.md', '.mdx', '/index.md', '/index.mdx'].some((ext) => existsSync(`${base}${ext}`));
+}
+
 function isRedirectFile(relPath) {
   return (
+    slugRedirects.has(relPath) ||
     relPath === 'guide/index.html' ||
     relPath.startsWith('guide/') ||
     relPath === 'en/guide/index.html' ||
@@ -90,10 +105,12 @@ if (!DOCS_NOINDEX) {
       if (/\/guide(\/|$)/.test(parsed.pathname)) {
         fail(`sitemap contains legacy /guide URL: ${u}`);
       }
-      if (parsed.pathname.includes('/en/')) {
-        fail(`sitemap contains /en/ URL while EN disabled: ${u}`);
-      }
       const f = urlPathToDistFile(parsed.pathname);
+      if (parsed.pathname.includes('/en/')) {
+        const enRel = relative(DIST, f).replace(/\\/g, '/');
+        if (!ACADEMY_EN_ENABLED) fail(`sitemap contains /en/ URL while EN disabled: ${u}`);
+        else if (!hasEnContent(enRel)) fail(`sitemap contains untranslated /en/ URL: ${u}`);
+      }
       if (!existsSync(f)) {
         fail(`sitemap URL missing in dist/: ${u} -> ${relative(ROOT, f)}`);
       }
@@ -105,9 +122,8 @@ if (!DOCS_NOINDEX) {
 let redirectsChecked = 0;
 for (const { full, relPath } of redirectPages) {
   const html = readFileSync(full, 'utf8');
-  const expectedNewRel = relPath.startsWith('en/guide/')
-    ? `en/${relPath.slice('en/guide/'.length)}`
-    : relPath.slice('guide/'.length);
+  const withoutGuide = relPath.replace(/^(en\/)?guide\//, '$1');
+  const expectedNewRel = slugRedirects.get(withoutGuide) ?? withoutGuide;
   const expectedRoute =
     expectedNewRel === 'index.html' ? '/' : `/${expectedNewRel.slice(0, -'index.html'.length)}`;
   const expectedTarget = DOCS_BASE_PREFIX ? `${DOCS_BASE_PREFIX}${expectedRoute}` : expectedRoute;
@@ -147,9 +163,11 @@ for (const { full, relPath } of realPages) {
   const html = readFileSync(full, 'utf8');
 
   if (relPath.startsWith('en/') && relPath !== 'en/guide/index.html') {
-    if (!html.includes('<html data-pagefind-ignore')) {
+    const ignored = html.includes('<html data-pagefind-ignore');
+    const shouldIgnore = !ACADEMY_EN_ENABLED || !hasEnContent(relPath);
+    if (shouldIgnore && !ignored) {
       fail(`/en/ page missing data-pagefind-ignore: ${relPath}`);
-    } else {
+    } else if (ignored) {
       enPagesIgnored += 1;
     }
   }

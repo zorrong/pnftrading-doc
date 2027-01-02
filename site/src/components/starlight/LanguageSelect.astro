@@ -1,10 +1,73 @@
 ---
 /**
- * Override Starlight `LanguageSelect`.
- * Chỉ hiển thị bộ chọn ngôn ngữ khi cờ ACADEMY_EN_ENABLED = true.
+ * Override Starlight `LanguageSelect`: nút VI / EN trỏ tới cùng trang ở ngôn ngữ kia.
+ * Chỉ hiện khi ACADEMY_EN_ENABLED bật (biến môi trường DOCS_EN_ENABLED=1).
  */
-import DefaultLanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
-import { ACADEMY_EN_ENABLED } from '../../config/academy.mjs';
+import { ACADEMY_EN_ENABLED, getAcademyUi } from '../../config/academy.mjs';
+import { stripBase, withBase } from '../../config/site.mjs';
+
+const { locale } = Astro.locals.starlightRoute;
+const lang = locale === 'en' ? 'en' : 'vi';
+const viPath = stripBase(Astro.url.pathname).replace(/^\/en(?=\/|$)/, '') || '/';
+const options = [
+  { code: 'vi', label: 'VI', name: 'Tiếng Việt', href: withBase(viPath) },
+  { code: 'en', label: 'EN', name: 'English', href: withBase(`/en${viPath}`) },
+];
 ---
 
-{ACADEMY_EN_ENABLED && <DefaultLanguageSelect><slot /></DefaultLanguageSelect>}
+{
+  ACADEMY_EN_ENABLED && (
+    <div class="lang" role="group" aria-label={getAcademyUi('language', lang)}>
+      {options.map((o) => (
+        <a
+          href={o.href}
+          hreflang={o.code}
+          lang={o.code}
+          aria-label={o.name}
+          aria-current={o.code === lang ? 'true' : undefined}
+        >
+          {o.label}
+        </a>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  @layer starlight.core {
+    .lang {
+      display: inline-flex;
+      overflow: hidden;
+      border: 1px solid #334155;
+      border-radius: 8px;
+    }
+    .lang a {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.375rem;
+      color: var(--sl-color-gray-2);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .lang a[aria-current] {
+      background: #d1fae5;
+      color: #04130d;
+    }
+    /* Đầu trang trên điện thoại: chỉ hiện ngôn ngữ còn lại để đủ chỗ cho tên site. */
+    @media (max-width: 49.99rem) {
+      :global(.gn) .lang {
+        border: 0;
+      }
+      :global(.gn) .lang a {
+        width: 2.75rem;
+        height: 2.75rem;
+        color: var(--sl-color-accent-high);
+      }
+      :global(.gn) .lang a[aria-current] {
+        display: none;
+      }
+    }
+  }
+</style>

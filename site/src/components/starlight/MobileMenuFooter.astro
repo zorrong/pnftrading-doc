@@ -6,23 +6,28 @@ import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { getAcademyUi } from '../../config/academy.mjs';
-import { CHART_URL, MAIN_SITE_ORIGIN, withBase } from '../../config/site.mjs';
+import { CHART_URL, MAIN_SITE_ORIGIN } from '../../config/site.mjs';
+import { getNavItems } from '../../lib/nav';
 
 const { locale } = Astro.locals.starlightRoute;
 const backText = getAcademyUi('backToMain', locale);
 const openChartText = getAcademyUi('openChart', locale);
-const changelogText = getAcademyUi('changelog', locale);
+const items = await getNavItems(locale === 'en' ? 'en' : 'vi', Astro.url.pathname);
 ---
 
 <div class="mobile-quick-links">
   <a class="mobile-chart-link" href={CHART_URL}>
     {openChartText} <span aria-hidden="true">↗</span>
   </a>
+  {
+    items.map((item) => (
+      <a class="mobile-home-link" href={item.href}>
+        {item.label}
+      </a>
+    ))
+  }
   <a class="mobile-home-link" href={`${MAIN_SITE_ORIGIN}/`}>
     <span aria-hidden="true">←</span> {backText}
-  </a>
-  <a class="mobile-home-link" href={withBase('/changelog/')}>
-    {changelogText}
   </a>
 </div>
 

@@ -2,9 +2,9 @@ name: Docs CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
-    branches: [main]
+    branches: [main, dev]
 
 permissions:
   contents: read
@@ -29,3 +29,12 @@ jobs:
 
       - name: Check Prettier formatting
         run: npm run format:check
+
+      - name: Build and check generated site
+        env:
+          DOCS_SITE: https://guide.pnftrading.com
+          DOCS_BASE: /
+          DOCS_NOINDEX: '0'
+        run: |
+          npm run build
+          npm run check:dist

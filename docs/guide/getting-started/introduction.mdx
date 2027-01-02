@@ -1,0 +1,125 @@
+---
+title: Giới thiệu pnfTrading
+description: pnfTrading làm được gì, khác TradingView ở đâu, cách mở ứng dụng và bản đồ toàn bộ tài liệu hướng dẫn.
+sidebar:
+  order: 1
+  label: 1.1 Giới thiệu pnfTrading
+lastUpdated: 2027-01-02
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+pnfTrading là ứng dụng biểu đồ cho nhà giao dịch Việt Nam: bạn mở chart, chọn mã và nguồn dữ liệu, rồi đọc cấu trúc giá bằng Point & Figure, nến, TPO hoặc footprint. Toàn bộ thao tác nằm trong một màn hình, không cần cài đặt phức tạp.
+
+## Ứng dụng làm được gì
+
+- **Bốn kiểu biểu đồ**: Point & Figure (PnF), Candlestick, Footprint (Order Flow), TPO (Market Profile).
+- **Dữ liệu đa thị trường**: chứng khoán Việt Nam, crypto, forex/CFD, cổ phiếu Mỹ — tuỳ nguồn dữ liệu bạn chọn.
+- **Công cụ phân tích**: mẫu hình P&F, trendline 45°, mục tiêu giá V/H count, vùng cung cầu, chỉ báo, công cụ vẽ.
+- **Công cụ giao dịch**: Watchlist, Alerts, Screener, Paper trading, Trading Lab (replay và backtest).
+- **Đồng bộ**: cấu hình chart và bản vẽ theo tài khoản khi bạn dùng gói PRO hoặc VIP.
+
+### Khác TradingView ở đâu
+
+TradingView là nền tảng biểu đồ tổng quát cho mọi thị trường. pnfTrading tập trung vào phương pháp Point & Figure và cách đọc cấu trúc giá kiểu Wyckoff: box size và reversal là công dân hạng nhất, mẫu hình P&F được dò tự động, mục tiêu giá tính bằng V-count/H-count, và có sẵn vùng cung cầu PnF cùng screener quét mẫu hình. Giao diện chỉ có tiếng Anh, hỗ trợ mở từ 1 đến 4 cửa sổ chart trong cùng một tab thay vì nhiều layout tự do phức tạp.
+
+## Mở ứng dụng
+
+1. Mở [pnftrading.com/chart](https://pnftrading.com/chart) trên trình duyệt.
+2. Chọn mã ở ô tìm kiếm, chọn nguồn dữ liệu và khung thời gian.
+3. Kéo, zoom và bật các lớp phân tích bạn cần.
+
+Khách chưa đăng nhập xem được 3 mã khác nhau mỗi ngày. Đăng nhập miễn phí để xem không giới hạn số mã.
+
+## Bản đồ tài liệu
+
+<CardGrid>
+  <Card title="01. Bắt đầu" icon="rocket">
+    Tài khoản, giao diện, cài app và quyền của từng gói.
+
+    * [1.2 Tạo tài khoản & đăng nhập](/getting-started/create-account/)
+    * [1.3 Tổng quan giao diện](/getting-started/interface-overview/)
+    * [1.4 Cài app lên điện thoại/máy tính](/getting-started/install-app/)
+    * [1.5 Các gói & quyền](/getting-started/plans-and-features/)
+
+    <a href="/getting-started/create-account/" class="map-card-btn">Bắt đầu nhóm 01 →</a>
+  </Card>
+
+  <Card title="02. Biểu đồ" icon="pencil">
+    Tìm mã, chọn khung thời gian, chỉnh cài đặt, vẽ và chia sẻ.
+
+    * [2.1 Tìm mã & nguồn dữ liệu](/charts/symbol-search-and-data-sources/)
+    * [2.4 Cài đặt biểu đồ](/charts/chart-settings/)
+    * [2.6 Công cụ vẽ](/charts/drawing-tools/)
+    * [2.8 Chia sẻ, chụp ảnh & lưu bố cục](/charts/share-and-save-layouts/)
+    * [2.9 Phím tắt](/charts/keyboard-shortcuts/)
+    * [2.10 Chart nhiều cửa sổ](/charts/multi-window/)
+
+    <a href="/charts/symbol-search-and-data-sources/" class="map-card-btn">Bắt đầu nhóm 02 →</a>
+  </Card>
+
+  <Card title="03. Point & Figure" icon="seti:graph">
+    Thiết lập box size, đọc mẫu hình, trendline, mục tiêu và vùng cung cầu trên app.
+
+    * [3.1 Thiết lập P&F](/point-and-figure/pnf-settings/)
+    * [3.2 Mẫu hình & lọc mẫu hình](/point-and-figure/patterns-and-screener/)
+    * [3.3 Trendline, mục tiêu giá, vùng cung cầu](/point-and-figure/trendlines-targets-supply-demand/)
+
+    <a href="/point-and-figure/pnf-settings/" class="map-card-btn">Bắt đầu nhóm 03 →</a>
+  </Card>
+
+  <Card title="04. Công cụ giao dịch" icon="laptop">
+    Watchlist, cảnh báo, screener, giao dịch giả lập, Trading Lab và công cụ trên website.
+
+    * [4.1 Watchlist](/tools/watchlist/)
+    * [4.2 Cảnh báo](/tools/alerts/)
+    * [4.3 Bộ lọc (Screener)](/tools/screener/)
+    * [4.4 Giao dịch giả lập](/tools/paper-trading/)
+    * [4.5 Trading Lab](/tools/lab/)
+    * [4.6 Sức mạnh tương đối](/tools/relative-strength/)
+    * [4.7 Công cụ trên website](/tools/website-tools/)
+    * [4.8 CPR Scanner](/tools/cpr-scanner/)
+    * [4.9 Bộ lọc Crabel & ORB](/tools/crabel-scanner/)
+    * [4.10 Bộ lọc và cảnh báo mẫu hình P&F](/tools/pattern-screener-alerts/)
+
+    <a href="/tools/watchlist/" class="map-card-btn">Bắt đầu nhóm 04 →</a>
+  </Card>
+
+  <Card title="05. Tài khoản" icon="setting">
+    Trang tài khoản, thanh toán, đồng bộ đám mây, Telegram, API Key và Affiliate.
+
+    * [5.1 Trang tài khoản](/account/account-page/)
+    * [5.2 Thanh toán & gia hạn](/#pricing)
+    * [5.3 Đồng bộ đám mây](/account/cloud-sync/)
+    * [5.4 Kết nối Telegram](/account/telegram/)
+    * [5.5 API Key (VIP)](/account/api-key/)
+    * [5.6 Chương trình Affiliate](/account/affiliate/)
+
+    <a href="/account/account-page/" class="map-card-btn">Bắt đầu nhóm 05 →</a>
+  </Card>
+
+  <Card title="06. Kết nối AI (MCP)" icon="setting">
+    Kết nối Claude, ChatGPT, Cursor và ứng dụng MCP khác để đọc phân tích P&F.
+
+    * [6.1 Tổng quan](/ai/overview/)
+    * [6.2 Kết nối Claude](/ai/connect-claude/)
+    * [6.3 Kết nối ChatGPT](/ai/connect-chatgpt/)
+    * [6.4 Kết nối Cursor và ứng dụng khác](/ai/connect-other-apps/)
+    * [6.5 Danh sách công cụ](/ai/tools/)
+    * [6.6 Dữ liệu và hạn mức](/ai/data-and-limits/)
+    * [6.7 Hỏi AI thế nào](/ai/example-questions/)
+    * [6.8 Lỗi thường gặp](/ai/troubleshooting/)
+
+    <a href="/ai/overview/" class="map-card-btn">Bắt đầu nhóm 06 →</a>
+  </Card>
+
+  <Card title="07. Hỗ trợ" icon="question">
+    Câu hỏi thường gặp, cách xử lý sự cố và nhật ký thay đổi.
+
+    * [7.1 Câu hỏi thường gặp](/support/faq/)
+    * [7.2 Khắc phục sự cố](/support/troubleshooting/)
+    * [7.3 Nhật ký thay đổi](/support/changelog/)
+
+    <a href="/support/faq/" class="map-card-btn">Bắt đầu nhóm 07 →</a>
+  </Card>
+</CardGrid>

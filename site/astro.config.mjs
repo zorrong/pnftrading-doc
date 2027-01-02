@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ACADEMY_EN_ENABLED } from './src/config/academy.mjs';
+import { ACADEMY_EN_ENABLED, DOCS_PREVIEW } from './src/config/academy.mjs';
 import {
   DOCS_BASE,
   DOCS_NOINDEX,
@@ -17,7 +17,7 @@ const STAGED_DOCS_DIR = fileURLToPath(new URL('./src/content/docs', import.meta.
 
 function hasEnDocContent(pathname) {
   const clean = pathname.replace(/^\/+|\/+$/g, '');
-  if (!clean.startsWith('en/')) return false;
+  if (clean !== 'en' && !clean.startsWith('en/')) return false;
   return (
     existsSync(join(STAGED_DOCS_DIR, `${clean}.mdx`)) ||
     existsSync(join(STAGED_DOCS_DIR, `${clean}.md`)) ||
@@ -25,6 +25,28 @@ function hasEnDocContent(pathname) {
     existsSync(join(STAGED_DOCS_DIR, clean, 'index.md'))
   );
 }
+
+/** Mục mới chỉ có trang danh sách, chưa có bài nào: ẩn khỏi sidebar và sitemap. */
+const NEW_SECTIONS = ['price-action', 'risk-management', 'ict'];
+function hasArticles(section, locale = '') {
+  const dir = join(STAGED_DOCS_DIR, locale, section);
+  return existsSync(dir) && readdirSync(dir).some((f) => /\.mdx?$/.test(f) && !/^index\./.test(f));
+}
+function isEmptySection(pathname) {
+  const [, en, section] = pathname.match(/^\/(en\/)?([^/]+)\/$/) ?? [];
+  return NEW_SECTIONS.includes(section) && !hasArticles(section, en ? 'en' : '');
+}
+const sectionGroup = (section, label, en) =>
+  DOCS_PREVIEW || hasArticles(section)
+    ? [
+        {
+          label,
+          translations: { en },
+          collapsed: true,
+          items: [{ autogenerate: { directory: section } }],
+        },
+      ]
+    : [];
 
 /**
  * Trang fallback của Starlight (bài VI render tại URL /en/...) không được vào
@@ -71,8 +93,11 @@ const integrations = [
     ? [
         sitemap({
           filter: (page) => {
-            if (!ACADEMY_EN_ENABLED && page.includes('/en/')) return false;
             const pathname = new URL(page).pathname;
+            if (/^\/en\//.test(pathname) && !(ACADEMY_EN_ENABLED && hasEnDocContent(pathname))) {
+              return false;
+            }
+            if (isEmptySection(pathname)) return false;
             if (/\/guide(\/|$)/.test(pathname)) return false;
             return true;
           },
@@ -151,14 +176,7 @@ const integrations = [
         label: '01. Bắt đầu',
         translations: { en: '01. Getting started' },
         collapsed: false,
-        items: [
-          {
-            label: '1.1 Giới thiệu pnfTrading',
-            translations: { en: '1.1 App overview' },
-            link: '/',
-          },
-          { autogenerate: { directory: 'getting-started' } },
-        ],
+        items: [{ autogenerate: { directory: 'getting-started' } }],
       },
       {
         label: '02. Biểu đồ',
@@ -239,6 +257,9 @@ const integrations = [
         collapsed: true,
         items: [{ autogenerate: { directory: 'workflow' } }],
       },
+      ...sectionGroup('price-action', 'Hành động giá', 'Price action'),
+      ...sectionGroup('risk-management', 'Quản trị rủi ro', 'Risk management'),
+      ...sectionGroup('ict', 'ICT', 'ICT'),
       {
         label: '14. Tra cứu & Hỗ trợ',
         translations: { en: '14. Reference & Support' },

@@ -1,17 +1,17 @@
 ---
 /**
- * Override Starlight `SiteTitle`:
- * Logo + tiêu đề trỏ về `${base}/` (hoặc `${base}/en/`),
- * kèm liên kết nhỏ quay về https://pnftrading.com.
+ * Override Starlight `SiteTitle`: logo + tên site trỏ về `${base}/` (hoặc `${base}/en/`).
+ * Liên kết về pnftrading.com nằm ở chân trang và menu điện thoại.
  */
 import { logos } from 'virtual:starlight/user-images';
 import config from 'virtual:starlight/user-config';
-import { MAIN_SITE_ORIGIN, withBase } from '../../config/site.mjs';
+import { getAcademyUi } from '../../config/academy.mjs';
+import { withBase } from '../../config/site.mjs';
 
-const { siteTitle, locale } = Astro.locals.starlightRoute;
+const { locale } = Astro.locals.starlightRoute;
 const isEn = locale === 'en' || Astro.currentLocale === 'en';
 const ACADEMY_HOME = withBase(isEn ? '/en/' : '/');
-const MAIN_SITE = `${MAIN_SITE_ORIGIN}/`;
+const siteName = getAcademyUi('siteName', isEn ? 'en' : 'vi');
 ---
 
 <div class="academy-title sl-flex">
@@ -38,11 +38,7 @@ const MAIN_SITE = `${MAIN_SITE_ORIGIN}/`;
         </>
       )
     }
-    <span class:list={{ 'sr-only': config.logo?.replacesTitle }} translate="no">{siteTitle}</span>
-  </a>
-  <a href={MAIN_SITE} class="academy-back">
-    <span aria-hidden="true">←</span>
-    <span class="academy-back-text">pnftrading.com</span>
+    <span class:list={{ 'sr-only': config.logo?.replacesTitle }} translate="no">{siteName}</span>
   </a>
 </div>
 
@@ -58,9 +54,9 @@ const MAIN_SITE = `${MAIN_SITE_ORIGIN}/`;
     .site-title {
       align-items: center;
       gap: var(--sl-nav-gap);
-      font-size: var(--sl-text-h4);
-      font-weight: 600;
-      color: var(--sl-color-text-accent);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: #fff;
       text-decoration: none;
       white-space: nowrap;
       min-width: 0;
@@ -70,36 +66,12 @@ const MAIN_SITE = `${MAIN_SITE_ORIGIN}/`;
       text-overflow: ellipsis;
     }
     .site-title img {
-      height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+      height: 2.125rem;
       width: auto;
       max-width: 100%;
       object-fit: contain;
       object-position: 0 50%;
     }
 
-    .academy-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.22rem 0.65rem;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      font-size: var(--sl-text-xs);
-      font-weight: 500;
-      color: var(--sl-color-gray-3);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .academy-back:hover {
-      color: var(--sl-color-accent-high);
-      border-color: var(--sl-color-accent);
-    }
-
-    @media (max-width: 46rem) {
-      .academy-back-text {
-        display: none;
-      }
-    }
   }
 </style>

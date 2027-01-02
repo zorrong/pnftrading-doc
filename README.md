@@ -21,6 +21,22 @@ Cấu trúc thư mục nội dung (`docs/`, `assets/`, `src-assets/`, `component
 | `.github/workflows/ci.yml`    | —                                      | GitHub Actions tự động chạy `npm run check` và `npm run format:check`                                                           |
 | `.github/workflows/pages.yml` | —                                      | GitHub Actions tự động build và deploy site tĩnh lên GitHub Pages                                                               |
 
+## Quy trình nhánh
+
+| Nhánh  | Dùng để                                                                                                         |
+| ------ | --------------------------------------------------------------------------------------------------------------- |
+| `dev`  | Làm việc và xem thử. Push lên `dev` chỉ chạy CI (kiểm tra và build), không deploy.                              |
+| `main` | Bản đang chạy tại `guide.pnftrading.com`. Mọi push lên `main` đều tự deploy, nên chỉ gộp từ `dev` khi đã duyệt. |
+
+Xem thử toàn bộ site tại máy, gồm cả tiếng Anh và các bài đang chờ biên tập: chạy `npm run preview:full` rồi mở `http://localhost:4321/`.
+
+## Quy ước đường dẫn
+
+- Không dùng `/guide`. Tiếng Việt ở `/<mục>/<bài>/`, tiếng Anh ở `/en/<mục>/<bài>/`, cùng tên file.
+- Tên thư mục và tên file luôn bằng tiếng Anh, kể cả bài tiếng Việt.
+- Khi đổi tên một bài, thêm dòng `cũ -> mới` vào `site/src/config/redirects.mjs` để link cũ tự chuyển hướng.
+- Danh mục bài viết và ICT nằm ở `components/academy/articles.ts`. Bài tự hiện trên site khi có file trong `docs/`. Mục `ict`, `price-action` và `risk-management` tự hiện trên menu khi có bài đầu tiên.
+
 ## Chạy kiểm tra & build ở máy local
 
 Yêu cầu: Node.js >= 22 (khuyến nghị Node 24 LTS).
@@ -55,7 +71,7 @@ Thư mục staging `.astro-site/` và đầu ra `dist/` đều nằm trong `.git
 Workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) tự động chạy mỗi khi push lên `main` (hoặc kích hoạt tay bằng `workflow_dispatch`):
 
 1. Chạy `npm ci`, `npm run check` và `npm run format:check`.
-2. Build site tĩnh bằng `npm run build` với các biến môi trường mặc định cho GitHub Pages:
+2. Build site tĩnh bằng `npm run build`. Nút VI/EN và các trang `/en/` chỉ bật khi đặt Repository Variable `DOCS_EN_ENABLED` = `1`. Các biến môi trường mặc định cho GitHub Pages:
    - `DOCS_SITE=https://zorrong.github.io`
    - `DOCS_BASE=/pnftrading-doc`
    - `DOCS_NOINDEX=1` (gắn `<meta name="robots" content="noindex, nofollow" />` trên mọi trang và `robots.txt` với `Disallow: /` để tránh trùng lặp SEO với `pnftrading.com`).
@@ -96,6 +112,7 @@ DOCS_SITE=https://docs.pnftrading.com DOCS_BASE=/ DOCS_NOINDEX=0 npm run build
   - `components/academy/` → `apps/website/src/components/academy/`
   - `changelog.md` → `apps/website/src/data/changelog.md`
 - Vì `lastUpdated` đã được ghi trực tiếp trong frontmatter của từng bài viết, trang build Starlight không phụ thuộc vào lịch sử git cũ của `pnftradingChart`.
+- `docs/guide/index.mdx` và các trang danh sách dùng `GuideHome.astro`, `ArticleIndex.astro` và `articles.ts` trong `components/academy/`.
 - Xác nhận cờ `ACADEMY_EN_ENABLED` trong `apps/website/src/config/academy.mjs` vẫn hoạt động như mong muốn khi build.
 
 ## Bản quyền

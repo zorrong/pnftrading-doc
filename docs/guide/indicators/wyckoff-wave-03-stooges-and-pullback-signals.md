@@ -117,6 +117,6 @@ Khi kịch bản bị phá, pnfTrading chuyển nhãn thành **mờ và gạch n
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài trước: [Bài 2: Delta, mất cân bằng và cạn lực (`BI`, `NS`, `ND` và hai pane)](/indicators/wyckoff-wave-02-delta-mat-can-bang-va-can-luc/)
-- Bài sau: [Bài 4: `SP`, `UT`, `CB` và sàn, trần (`2F`, `2C`, `LC`, `HF`)](/indicators/wyckoff-wave-04-spring-upthrust-cb-va-san-tran/)
+- Bài trước: [Bài 2: Delta, mất cân bằng và cạn lực (`BI`, `NS`, `ND` và hai pane)](/indicators/wyckoff-wave-02-delta-imbalance-exhaustion/)
+- Bài sau: [Bài 4: `SP`, `UT`, `CB` và sàn, trần (`2F`, `2C`, `LC`, `HF`)](/indicators/wyckoff-wave-04-spring-upthrust-floors-ceilings/)
 - Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

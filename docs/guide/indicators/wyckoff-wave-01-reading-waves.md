@@ -102,5 +102,5 @@ Trên cổ phiếu Việt Nam khung ngày (`1D`), sóng thưa hơn chart ngắn 
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài sau: [Bài 2: Delta, mất cân bằng và cạn lực (`BI`, `NS`, `ND` và hai pane)](/indicators/wyckoff-wave-02-delta-mat-can-bang-va-can-luc/)
+- Bài sau: [Bài 2: Delta, mất cân bằng và cạn lực (`BI`, `NS`, `ND` và hai pane)](/indicators/wyckoff-wave-02-delta-imbalance-exhaustion/)
 - Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)

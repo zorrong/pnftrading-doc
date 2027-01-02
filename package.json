@@ -12,7 +12,8 @@
     "prepare:site": "node scripts/prepare-site.mjs",
     "dev": "node scripts/prepare-site.mjs && astro dev --root .astro-site --port 4321",
     "build": "node scripts/prepare-site.mjs && astro build --root .astro-site && node scripts/postbuild-site.mjs",
-    "preview": "astro preview --root .astro-site --port 4321"
+    "preview": "astro preview --root .astro-site --port 4321",
+    "preview:full": "node scripts/dev-preview.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

@@ -112,6 +112,6 @@ Bộ lọc dùng **EMA 200** (giá đóng cửa trên EMA 200 = tăng, dưới =
 
 **Tiếp theo trong chuỗi bài:**
 
-- Bài trước: [Bài 4: `SP`, `UT`, `CB` và sàn, trần (`2F`, `2C`, `LC`, `HF`)](/indicators/wyckoff-wave-04-spring-upthrust-cb-va-san-tran/)
-- Bài sau: [Bài 6: Thực chiến cổ phiếu Việt Nam, crypto và kết hợp Point & Figure](/indicators/wyckoff-wave-06-thuc-chien-vn-crypto-va-pnf/)
+- Bài trước: [Bài 4: `SP`, `UT`, `CB` và sàn, trần (`2F`, `2C`, `LC`, `HF`)](/indicators/wyckoff-wave-04-spring-upthrust-floors-ceilings/)
+- Bài sau: [Bài 6: Thực chiến cổ phiếu Việt Nam, crypto và kết hợp Point & Figure](/indicators/wyckoff-wave-06-vietnam-stocks-crypto-and-pnf/)
 - Tra cứu cài đặt: [Hướng dẫn sử dụng Wyckoff Wave Signals](/indicators/wyckoff-wave-signals-guide/)
